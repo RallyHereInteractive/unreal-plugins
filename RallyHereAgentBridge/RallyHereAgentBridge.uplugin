@@ -1,0 +1,35 @@
+{
+	"FileVersion" : 3,
+
+	"FriendlyName" : "RallyHere Agent Bridge",
+	"Version" : 1,
+	"VersionName" : "1.0.0",
+	"CreatedBy" : "Rally Here Interactive, Inc.",
+	"CreatedByURL" : "rallyhere.gg",
+	"Description" : "Loopback only JSON over HTTP bridge that lets terminal tools and AI agents inspect and drive the RallyHereIntegration plugin in a running, non-shipping game instance. Inert unless -rh.agentbridge is on the command line.",
+	"Category" : "RallyHere",
+	"EnabledByDefault" : false,
+
+	"Modules" : [
+		{
+			"Name" : "RallyHereAgentBridge",
+			"Type" : "DeveloperTool",
+			"LoadingPhase" : "Default"
+		}
+	],
+
+	"Plugins" : [
+		{
+			"Name" : "RallyHereAPI",
+			"Enabled" : true
+		},
+		{
+			"Name" : "RallyHereIntegration",
+			"Enabled" : true
+		},
+		{
+			"Name" : "OnlineSubsystem",
+			"Enabled" : true
+		}
+	]
+}
