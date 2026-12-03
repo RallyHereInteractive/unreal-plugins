@@ -29,6 +29,11 @@ void FRHAPI_RankData::WriteJson(TSharedRef<TJsonWriter<>>& Writer) const
 		Writer->WriteIdentifierPrefix(TEXT("mu"));
 		RallyHereAPI::WriteJsonValue(Writer, Mu_Optional);
 	}
+	if (Members_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("members"));
+		RallyHereAPI::WriteJsonValue(Writer, Members_Optional);
+	}
 	Writer->WriteObjectEnd();
 }
 
@@ -48,6 +53,12 @@ bool FRHAPI_RankData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	{
 		Mu_IsSet = TryGetJsonValue(JsonMuField, Mu_Optional);
 		ParseSuccess &= Mu_IsSet;
+	}
+	const TSharedPtr<FJsonValue> JsonMembersField = (*Object)->TryGetField(TEXT("members"));
+	if (JsonMembersField.IsValid())
+	{
+		Members_IsSet = TryGetJsonValue(JsonMembersField, Members_Optional);
+		ParseSuccess &= Members_IsSet;
 	}
 
 	return ParseSuccess;
