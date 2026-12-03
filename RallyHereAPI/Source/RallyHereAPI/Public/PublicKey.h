@@ -16,7 +16,7 @@
  */
 
 /**
- * @brief Public key for verifying Access Token JWTs  This is in the JWK format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-4
+ * @brief Public key for verifying Access Token JWTs  This is in the JWK format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-4  Which other members a key has depends on its &#x60;kty&#x60;: an &#x60;RSA&#x60; key has &#x60;n&#x60; and &#x60;e&#x60;; an &#x60;EC&#x60; key has &#x60;crv&#x60;, &#x60;x&#x60; and &#x60;y&#x60;; an &#x60;OKP&#x60; key has &#x60;crv&#x60; and &#x60;x&#x60;.  Members that do not apply to a key&#39;s type are left out of the response.
  */
 USTRUCT(BlueprintType)
 struct RALLYHEREAPI_API FRHAPI_PublicKey : public FRHAPI_Model
@@ -65,27 +65,128 @@ struct RALLYHEREAPI_API FRHAPI_PublicKey : public FRHAPI_Model
 
 	/** @brief Modulus - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1 */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
-	FString N{  };
-	/** @brief Gets the value of N */
-	FORCEINLINE FString& GetN() { return N; }
-	/** @brief Gets the value of N */
-	FORCEINLINE const FString& GetN() const { return N; }
-	/** @brief Sets the value of N */
-	FORCEINLINE void SetN(const FString& NewValue) { N = NewValue;   }
-	/** @brief Sets the value of N using move semantics */
-	FORCEINLINE void SetN(FString&& NewValue) { N = NewValue;   }
+	FString N_Optional{  };
+	/** @brief true if N_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool N_IsSet{ false };
+	/** @brief Gets the value of N_Optional, regardless of it having been set */
+	FORCEINLINE FString& GetN() { return N_Optional; }
+	/** @brief Gets the value of N_Optional, regardless of it having been set */
+	FORCEINLINE const FString& GetN() const { return N_Optional; }
+	/** @brief Gets the value of N_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const FString& GetN(const FString& DefaultValue) const { if (N_IsSet) return N_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of N_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetN(FString& OutValue) const { if (N_IsSet) OutValue = N_Optional; return N_IsSet; }
+	/** @brief Returns a pointer to N_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE FString* GetNOrNull() { if (N_IsSet) return (&N_Optional); return nullptr; }
+	/** @brief Returns a pointer to N_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const FString* GetNOrNull() const { if (N_IsSet) return (&N_Optional); return nullptr; }
+	/** @brief Sets the value of N_Optional and also sets N_IsSet to true */
+	FORCEINLINE void SetN(const FString& NewValue) { N_Optional = NewValue; N_IsSet = true;  }
+	/** @brief Sets the value of N_Optional and also sets N_IsSet to true using move semantics */
+	FORCEINLINE void SetN(FString&& NewValue) { N_Optional = NewValue; N_IsSet = true;  }
+	/** @brief Clears the value of N_Optional and sets N_IsSet to false */
+	void ClearN() { N_IsSet = false;  }
 
 	/** @brief Exponent - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1 */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
-	FString E{  };
-	/** @brief Gets the value of E */
-	FORCEINLINE FString& GetE() { return E; }
-	/** @brief Gets the value of E */
-	FORCEINLINE const FString& GetE() const { return E; }
-	/** @brief Sets the value of E */
-	FORCEINLINE void SetE(const FString& NewValue) { E = NewValue;   }
-	/** @brief Sets the value of E using move semantics */
-	FORCEINLINE void SetE(FString&& NewValue) { E = NewValue;   }
+	FString E_Optional{  };
+	/** @brief true if E_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool E_IsSet{ false };
+	/** @brief Gets the value of E_Optional, regardless of it having been set */
+	FORCEINLINE FString& GetE() { return E_Optional; }
+	/** @brief Gets the value of E_Optional, regardless of it having been set */
+	FORCEINLINE const FString& GetE() const { return E_Optional; }
+	/** @brief Gets the value of E_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const FString& GetE(const FString& DefaultValue) const { if (E_IsSet) return E_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of E_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetE(FString& OutValue) const { if (E_IsSet) OutValue = E_Optional; return E_IsSet; }
+	/** @brief Returns a pointer to E_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE FString* GetEOrNull() { if (E_IsSet) return (&E_Optional); return nullptr; }
+	/** @brief Returns a pointer to E_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const FString* GetEOrNull() const { if (E_IsSet) return (&E_Optional); return nullptr; }
+	/** @brief Sets the value of E_Optional and also sets E_IsSet to true */
+	FORCEINLINE void SetE(const FString& NewValue) { E_Optional = NewValue; E_IsSet = true;  }
+	/** @brief Sets the value of E_Optional and also sets E_IsSet to true using move semantics */
+	FORCEINLINE void SetE(FString&& NewValue) { E_Optional = NewValue; E_IsSet = true;  }
+	/** @brief Clears the value of E_Optional and sets E_IsSet to false */
+	void ClearE() { E_IsSet = false;  }
+
+	/** @brief Curve, `P-256` for an EC key or `Ed25519` for an OKP key - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.1 and https://www.rfc-editor.org/rfc/rfc8037.html#section-2 */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	FString Crv_Optional{  };
+	/** @brief true if Crv_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool Crv_IsSet{ false };
+	/** @brief Gets the value of Crv_Optional, regardless of it having been set */
+	FORCEINLINE FString& GetCrv() { return Crv_Optional; }
+	/** @brief Gets the value of Crv_Optional, regardless of it having been set */
+	FORCEINLINE const FString& GetCrv() const { return Crv_Optional; }
+	/** @brief Gets the value of Crv_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const FString& GetCrv(const FString& DefaultValue) const { if (Crv_IsSet) return Crv_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of Crv_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetCrv(FString& OutValue) const { if (Crv_IsSet) OutValue = Crv_Optional; return Crv_IsSet; }
+	/** @brief Returns a pointer to Crv_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE FString* GetCrvOrNull() { if (Crv_IsSet) return (&Crv_Optional); return nullptr; }
+	/** @brief Returns a pointer to Crv_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const FString* GetCrvOrNull() const { if (Crv_IsSet) return (&Crv_Optional); return nullptr; }
+	/** @brief Sets the value of Crv_Optional and also sets Crv_IsSet to true */
+	FORCEINLINE void SetCrv(const FString& NewValue) { Crv_Optional = NewValue; Crv_IsSet = true;  }
+	/** @brief Sets the value of Crv_Optional and also sets Crv_IsSet to true using move semantics */
+	FORCEINLINE void SetCrv(FString&& NewValue) { Crv_Optional = NewValue; Crv_IsSet = true;  }
+	/** @brief Clears the value of Crv_Optional and sets Crv_IsSet to false */
+	void ClearCrv() { Crv_IsSet = false;  }
+
+	/** @brief X coordinate of an EC key, or the public key of an OKP key - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.2 and https://www.rfc-editor.org/rfc/rfc8037.html#section-2 */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	FString X_Optional{  };
+	/** @brief true if X_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool X_IsSet{ false };
+	/** @brief Gets the value of X_Optional, regardless of it having been set */
+	FORCEINLINE FString& GetX() { return X_Optional; }
+	/** @brief Gets the value of X_Optional, regardless of it having been set */
+	FORCEINLINE const FString& GetX() const { return X_Optional; }
+	/** @brief Gets the value of X_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const FString& GetX(const FString& DefaultValue) const { if (X_IsSet) return X_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of X_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetX(FString& OutValue) const { if (X_IsSet) OutValue = X_Optional; return X_IsSet; }
+	/** @brief Returns a pointer to X_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE FString* GetXOrNull() { if (X_IsSet) return (&X_Optional); return nullptr; }
+	/** @brief Returns a pointer to X_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const FString* GetXOrNull() const { if (X_IsSet) return (&X_Optional); return nullptr; }
+	/** @brief Sets the value of X_Optional and also sets X_IsSet to true */
+	FORCEINLINE void SetX(const FString& NewValue) { X_Optional = NewValue; X_IsSet = true;  }
+	/** @brief Sets the value of X_Optional and also sets X_IsSet to true using move semantics */
+	FORCEINLINE void SetX(FString&& NewValue) { X_Optional = NewValue; X_IsSet = true;  }
+	/** @brief Clears the value of X_Optional and sets X_IsSet to false */
+	void ClearX() { X_IsSet = false;  }
+
+	/** @brief Y coordinate of an EC key - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.3 */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	FString Y_Optional{  };
+	/** @brief true if Y_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool Y_IsSet{ false };
+	/** @brief Gets the value of Y_Optional, regardless of it having been set */
+	FORCEINLINE FString& GetY() { return Y_Optional; }
+	/** @brief Gets the value of Y_Optional, regardless of it having been set */
+	FORCEINLINE const FString& GetY() const { return Y_Optional; }
+	/** @brief Gets the value of Y_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const FString& GetY(const FString& DefaultValue) const { if (Y_IsSet) return Y_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of Y_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetY(FString& OutValue) const { if (Y_IsSet) OutValue = Y_Optional; return Y_IsSet; }
+	/** @brief Returns a pointer to Y_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE FString* GetYOrNull() { if (Y_IsSet) return (&Y_Optional); return nullptr; }
+	/** @brief Returns a pointer to Y_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const FString* GetYOrNull() const { if (Y_IsSet) return (&Y_Optional); return nullptr; }
+	/** @brief Sets the value of Y_Optional and also sets Y_IsSet to true */
+	FORCEINLINE void SetY(const FString& NewValue) { Y_Optional = NewValue; Y_IsSet = true;  }
+	/** @brief Sets the value of Y_Optional and also sets Y_IsSet to true using move semantics */
+	FORCEINLINE void SetY(FString&& NewValue) { Y_Optional = NewValue; Y_IsSet = true;  }
+	/** @brief Clears the value of Y_Optional and sets Y_IsSet to false */
+	void ClearY() { Y_IsSet = false;  }
 };
 
 /** @} */

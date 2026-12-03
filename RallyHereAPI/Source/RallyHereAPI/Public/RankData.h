@@ -9,6 +9,7 @@
 
 #include "RallyHereAPIBaseModel.h"
 #include "RallyHereAPIHelpers.h"
+#include "RankMemberData.h"
 #include "RankData.generated.h"
 
 /** @defgroup RHAPI_RankData RallyHere API Model RankData
@@ -75,6 +76,31 @@ struct RALLYHEREAPI_API FRHAPI_RankData : public FRHAPI_Model
 	FORCEINLINE void SetMu(float&& NewValue) { Mu_Optional = NewValue; Mu_IsSet = true;  }
 	/** @brief Clears the value of Mu_Optional and sets Mu_IsSet to false */
 	void ClearMu() { Mu_IsSet = false;  }
+
+	/** @brief Per-player ratings for this rank, for the players whose rating the ticket carried (players with a default rating have none) */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	TArray<FRHAPI_RankMemberData> Members_Optional{  };
+	/** @brief true if Members_Optional has been set to a value */
+	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
+	bool Members_IsSet{ false };
+	/** @brief Gets the value of Members_Optional, regardless of it having been set */
+	FORCEINLINE TArray<FRHAPI_RankMemberData>& GetMembers() { return Members_Optional; }
+	/** @brief Gets the value of Members_Optional, regardless of it having been set */
+	FORCEINLINE const TArray<FRHAPI_RankMemberData>& GetMembers() const { return Members_Optional; }
+	/** @brief Gets the value of Members_Optional, if it has been set, otherwise it returns DefaultValue */
+	FORCEINLINE const TArray<FRHAPI_RankMemberData>& GetMembers(const TArray<FRHAPI_RankMemberData>& DefaultValue) const { if (Members_IsSet) return Members_Optional; return DefaultValue; }
+	/** @brief Fills OutValue with the value of Members_Optional and returns true if it has been set, otherwise returns false */
+	FORCEINLINE bool GetMembers(TArray<FRHAPI_RankMemberData>& OutValue) const { if (Members_IsSet) OutValue = Members_Optional; return Members_IsSet; }
+	/** @brief Returns a pointer to Members_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE TArray<FRHAPI_RankMemberData>* GetMembersOrNull() { if (Members_IsSet) return (&Members_Optional); return nullptr; }
+	/** @brief Returns a pointer to Members_Optional, if it has been set, otherwise returns nullptr */
+	FORCEINLINE const TArray<FRHAPI_RankMemberData>* GetMembersOrNull() const { if (Members_IsSet) return (&Members_Optional); return nullptr; }
+	/** @brief Sets the value of Members_Optional and also sets Members_IsSet to true */
+	FORCEINLINE void SetMembers(const TArray<FRHAPI_RankMemberData>& NewValue) { Members_Optional = NewValue; Members_IsSet = true;  }
+	/** @brief Sets the value of Members_Optional and also sets Members_IsSet to true using move semantics */
+	FORCEINLINE void SetMembers(TArray<FRHAPI_RankMemberData>&& NewValue) { Members_Optional = NewValue; Members_IsSet = true;  }
+	/** @brief Clears the value of Members_Optional and sets Members_IsSet to false */
+	void ClearMembers() { Members_IsSet = false;  }
 };
 
 /** @} */

@@ -26,10 +26,31 @@ void FRHAPI_PublicKey::WriteJson(TSharedRef<TJsonWriter<>>& Writer) const
 	RallyHereAPI::WriteJsonValue(Writer, Kid);
 	Writer->WriteIdentifierPrefix(TEXT("kty"));
 	RallyHereAPI::WriteJsonValue(Writer, Kty);
-	Writer->WriteIdentifierPrefix(TEXT("n"));
-	RallyHereAPI::WriteJsonValue(Writer, N);
-	Writer->WriteIdentifierPrefix(TEXT("e"));
-	RallyHereAPI::WriteJsonValue(Writer, E);
+	if (N_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("n"));
+		RallyHereAPI::WriteJsonValue(Writer, N_Optional);
+	}
+	if (E_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("e"));
+		RallyHereAPI::WriteJsonValue(Writer, E_Optional);
+	}
+	if (Crv_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("crv"));
+		RallyHereAPI::WriteJsonValue(Writer, Crv_Optional);
+	}
+	if (X_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("x"));
+		RallyHereAPI::WriteJsonValue(Writer, X_Optional);
+	}
+	if (Y_IsSet)
+	{
+		Writer->WriteIdentifierPrefix(TEXT("y"));
+		RallyHereAPI::WriteJsonValue(Writer, Y_Optional);
+	}
 	Writer->WriteObjectEnd();
 }
 
@@ -48,11 +69,35 @@ bool FRHAPI_PublicKey::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	const bool Kty_IsValid = JsonKtyField.IsValid() && (!JsonKtyField->IsNull() && TryGetJsonValue(JsonKtyField, Kty));
 	ParseSuccess &= Kty_IsValid; 
 	const TSharedPtr<FJsonValue> JsonNField = (*Object)->TryGetField(TEXT("n"));
-	const bool N_IsValid = JsonNField.IsValid() && (!JsonNField->IsNull() && TryGetJsonValue(JsonNField, N));
-	ParseSuccess &= N_IsValid; 
+	if (JsonNField.IsValid())
+	{
+		N_IsSet = TryGetJsonValue(JsonNField, N_Optional);
+		ParseSuccess &= N_IsSet;
+	}
 	const TSharedPtr<FJsonValue> JsonEField = (*Object)->TryGetField(TEXT("e"));
-	const bool E_IsValid = JsonEField.IsValid() && (!JsonEField->IsNull() && TryGetJsonValue(JsonEField, E));
-	ParseSuccess &= E_IsValid; 
+	if (JsonEField.IsValid())
+	{
+		E_IsSet = TryGetJsonValue(JsonEField, E_Optional);
+		ParseSuccess &= E_IsSet;
+	}
+	const TSharedPtr<FJsonValue> JsonCrvField = (*Object)->TryGetField(TEXT("crv"));
+	if (JsonCrvField.IsValid())
+	{
+		Crv_IsSet = TryGetJsonValue(JsonCrvField, Crv_Optional);
+		ParseSuccess &= Crv_IsSet;
+	}
+	const TSharedPtr<FJsonValue> JsonXField = (*Object)->TryGetField(TEXT("x"));
+	if (JsonXField.IsValid())
+	{
+		X_IsSet = TryGetJsonValue(JsonXField, X_Optional);
+		ParseSuccess &= X_IsSet;
+	}
+	const TSharedPtr<FJsonValue> JsonYField = (*Object)->TryGetField(TEXT("y"));
+	if (JsonYField.IsValid())
+	{
+		Y_IsSet = TryGetJsonValue(JsonYField, Y_Optional);
+		ParseSuccess &= Y_IsSet;
+	}
 
 	return ParseSuccess;
 }

@@ -369,6 +369,7 @@ Private/RankAPI.cpp
 Private/RankConfigRequestResponseV3.cpp
 Private/RankConfigV3.cpp
 Private/RankData.cpp
+Private/RankMemberData.cpp
 Private/RankRankData.cpp
 Private/RankUpdateRequest.cpp
 Private/RankUpdateRequestV2.cpp
@@ -832,6 +833,7 @@ Public/RankAPI.h
 Public/RankConfigRequestResponseV3.h
 Public/RankConfigV3.h
 Public/RankData.h
+Public/RankMemberData.h
 Public/RankRankData.h
 Public/RankUpdateRequest.h
 Public/RankUpdateRequestV2.h
