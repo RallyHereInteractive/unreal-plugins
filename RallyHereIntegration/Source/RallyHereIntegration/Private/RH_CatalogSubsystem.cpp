@@ -220,7 +220,7 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful());
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
 }
 
 void URH_CatalogSubsystem::GetCatalogXpAll(const FRH_CatalogCallBlock& Delegate)
@@ -246,7 +246,7 @@ void URH_CatalogSubsystem::OnGetCatalogXpAllResponse(const TGetCatalogXpAll::Res
 		ParseAllXpTables(*Content);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful());
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
 }
 
 void URH_CatalogSubsystem::GetCatalogItem(int32 ItemId, const FRH_CatalogCallBlock& Delegate)
@@ -386,7 +386,7 @@ void URH_CatalogSubsystem::OnGetCatalogInventoryBucketUseRuleSetsAllResponse(con
 		ParseAllInventoryBucketUseRuleSets(*Content);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful());
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
 }
 
 void URH_CatalogSubsystem::ParseAllInventoryBucketUseRuleSets(const FRHAPI_InventoryBucketUseRuleSets& Content)
