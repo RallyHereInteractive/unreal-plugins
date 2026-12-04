@@ -997,24 +997,39 @@ int32 URH_CatalogBlueprintLibrary::GetCouponDiscountedPrice(URH_CatalogItem* Cou
 	return Price;
 }
 
+namespace
+{
+	// The entries of an xp table are keyed by level, written as text. A map hands them back in the order they were
+	// received, which for the keys of a JSON object is text order ("1", "10", "11", "2", ...), so the thresholds are
+	// put into level order before they are indexed or searched.
+	TArray<int32> GetXpThresholdsInLevelOrder(const TMap<FString, int32>& XpEntries)
+	{
+		TArray<TPair<int32, int32>> Levels;
+		Levels.Reserve(XpEntries.Num());
+		for (const auto& XpEntry : XpEntries)
+		{
+			Levels.Emplace(FCString::Atoi(*XpEntry.Key), XpEntry.Value);
+		}
+		Levels.StableSort([](const TPair<int32, int32>& A, const TPair<int32, int32>& B) { return A.Key < B.Key; });
+
+		TArray<int32> Thresholds;
+		Thresholds.Reserve(Levels.Num());
+		for (const auto& Level : Levels)
+		{
+			Thresholds.Add(Level.Value);
+		}
+		return Thresholds;
+	}
+}
+
 int64 URH_CatalogBlueprintLibrary::GetXpAtLevel(const FRHAPI_XpTable& XpTable, int32 XpLevel)
 {
 	if (const auto& Entries = XpTable.GetXpEntriesOrNull())
 	{
-		if (XpLevel > (*Entries).Num())
+		const TArray<int32> Thresholds = GetXpThresholdsInLevelOrder(*Entries);
+		if (Thresholds.IsValidIndex(XpLevel))
 		{
-			return INDEX_NONE;
-		}
-
-		int32 CurrentIndex = 0;
-		for (auto const& XpEntry : *Entries)
-		{
-			if (CurrentIndex == XpLevel)
-			{
-				return XpEntry.Value;
-			}
-
-			CurrentIndex++;
+			return Thresholds[XpLevel];
 		}
 	}
 	return INDEX_NONE;
@@ -1024,15 +1039,13 @@ int32 URH_CatalogBlueprintLibrary::GetLevelAtXp(const FRHAPI_XpTable& XpTable, i
 {
 	if (const auto& Entries = XpTable.GetXpEntriesOrNull())
 	{
-		int32 CurrentIndex = 0;
-		for (auto const& XpEntry : *Entries)
+		const TArray<int32> Thresholds = GetXpThresholdsInLevelOrder(*Entries);
+		for (int32 CurrentIndex = 0; CurrentIndex < Thresholds.Num(); ++CurrentIndex)
 		{
-			if (XpEntry.Value > XpPoints)
+			if (Thresholds[CurrentIndex] > XpPoints)
 			{
 				return CurrentIndex;
 			}
-
-			CurrentIndex++;
 		}
 	}
 
