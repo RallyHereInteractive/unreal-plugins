@@ -532,6 +532,25 @@ public:
 	}
 
 	/**
+	 * @brief Constructor for a successful response made from its parts, for example a response body saved on its own.
+	 * @param [in] InResponseCode The http response code.
+	 * @param [in] InContentType The content type of the body.
+	 * @param [in] InHeaders The response headers, each in "Name: Value" format.
+	 * @param [in] InContent The body; it is moved into the response.
+	 */
+	FRH_HttpResponseSerializable(int32 InResponseCode, const FString& InContentType, const TArray<FString>& InHeaders, TArray<uint8>&& InContent) : FRH_HttpResponseSerializable()
+	{
+		ResponseCode = InResponseCode;
+#if RH_FROM_ENGINE_VERSION(5,4)
+		Status = EHttpRequestStatus::Succeeded;
+#endif
+		ContentType = InContentType;
+		Headers = InHeaders;
+		Content = MoveTemp(InContent);
+		ContentLength = Content.Num();
+	}
+
+	/**
 	 * @brief Exports the contents of the response to a file.
 	 * @param [in] FilePath The file path to export the response to.
 	 * @param [in] bCanCompress Whether the content can be compressed.

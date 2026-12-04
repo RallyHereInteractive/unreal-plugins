@@ -10,6 +10,7 @@
 #include "RallyHereIntegrationModule.h"
 #include "RallyHereAPIHelpers.h"
 #include "Engine/World.h"
+#include "Misc/FileHelper.h"
 
 void URH_CatalogSubsystem::Initialize()
 {
@@ -153,19 +154,21 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 			}
 		}
 
+		// Take the loot from the vendors, as the vendor handlers do. The top-level loot section repeats the same loot
+		// (the server puts the same objects in both), so it is not read, and a saved catalog can leave it out.
 		CatalogLootItems.Empty();
-		if (const auto& Data = Content->GetLootOrNull())
 		{
 			SCOPED_NAMED_EVENT(Loot, FColor::Purple);
-			if (const auto& Loot = (*Data).GetLootOrNull())
+			for (const auto& VendorPair : CatalogVendors)
 			{
-				CatalogLootItems.Reserve(Loot->Num());
-				for (const auto& LootPair : (*Loot))
+				if (const auto* VendorItems = VendorPair.Value.GetLootOrNull())
 				{
-					CatalogLootItems.Add(FCString::Atoi(*LootPair.Key), LootPair.Value);
+					for (const auto& VendorItem : (*VendorItems))
+					{
+						CatalogLootItems.Add(VendorItem.Value.GetLootId(), VendorItem.Value);
+					}
 				}
 			}
-			// no etag, generally embedded in vendors
 		}
 
 		CatalogItems.Empty();
@@ -910,6 +913,32 @@ void URH_CatalogSubsystem::ImportCatalogFromFile(const FString& FilePath, const 
 	{
 		Delegate.ExecuteIfBound(false);
 	}
+}
+
+void URH_CatalogSubsystem::ImportCatalogFromJsonFile(const FString& JsonFilePath, const FString& ETag, const FRH_CatalogCallBlock& Delegate)
+{
+	TArray<uint8> Body;
+	if (JsonFilePath.IsEmpty() || !FFileHelper::LoadFileToArray(Body, *JsonFilePath, FILEREAD_Silent) || Body.Num() == 0)
+	{
+		Delegate.ExecuteIfBound(false);
+		return;
+	}
+
+	// The ETag is sent back to the server exactly as it was received, so it is stored without any change.
+	TArray<FString> Headers;
+	if (!ETag.IsEmpty())
+	{
+		Headers.Add(FString::Printf(TEXT("ETag: %s"), *ETag));
+	}
+
+	TSharedRef<FRH_HttpResponseSerializable> Response = MakeShared<FRH_HttpResponseSerializable>(EHttpResponseCodes::Ok, TEXT("application/json"), Headers, MoveTemp(Body));
+	auto HttpResponsePtr = Response;
+
+	auto InnerDelegate = TGetCatalogAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogAllResponse, Delegate);
+	RallyHereAPI::FRequestMetadata Metadata = FRH_HttpResponseSerializable::GetSerializableResponseMetadata();
+
+	// inject response into the catalog API (a body over the inline size limit of the API settings is parsed on a worker thread)
+	RH_APIs::GetCatalogAPI()->OnGetCatalogAllResponse(nullptr, HttpResponsePtr, true, InnerDelegate, Metadata, nullptr, GetDefault<URH_IntegrationSettings>()->GetCatalogAllPriority);
 }
 
 ///
