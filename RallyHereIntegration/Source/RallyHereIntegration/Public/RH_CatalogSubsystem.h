@@ -617,6 +617,13 @@ public:
 	 * @param [in] Delegate Callback when the API call is complete and the file is read.
 	 */
 	void ImportCatalogFromFile(const FString& FilePath = FString(), const FRH_CatalogCallBlock& Delegate = FRH_CatalogCallBlock());
+	/**
+	 * @brief Load the body of a "get catalog all" response from a JSON file into the catalog, as if it had just been received.
+	 * @param [in] JsonFilePath The file holding the JSON body, exactly as the endpoint returned it (for example from "rhctl catalog export").
+	 * @param [in] ETag The ETag header value that came with that body (kept apart from it; it cannot be derived from the body). Empty for none.
+	 * @param [in] Delegate Callback when the body has been parsed and applied, or false when the file could not be read.
+	 */
+	void ImportCatalogFromJsonFile(const FString& JsonFilePath, const FString& ETag, const FRH_CatalogCallBlock& Delegate = FRH_CatalogCallBlock());
 	
 protected:
 	/**
