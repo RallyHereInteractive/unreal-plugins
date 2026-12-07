@@ -186,6 +186,12 @@ public:
 		return KVs;
 	}
 	/**
+	* @brief Whether KVs have been received from the server. Until then, KVs holds only the ini defaults.
+	* @return True once a KV fetch has succeeded.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Config")
+	bool HasReceivedKVs() const { return bHasReceivedKVs; }
+	/**
 	* @brief Gets the value of a specific Publc KV.
 	* @param [in] Key Key of the KV to get the value of.
 	* @param [out] Value Value of the KV.
@@ -337,6 +343,8 @@ protected:
 	/** @brief ETag of last GetKVs call response. */
 	UPROPERTY(VisibleInstanceOnly, Category = "Config")
 	FString KVsETag;
+	/** @brief Set by the first successful KV fetch; cleared when KVs go back to the ini defaults. */
+	bool bHasReceivedKVs = false;
 	/** @brief Poller responsible for KVs. */
 	FRH_AutoPollerPtr KVsPoller;
 
