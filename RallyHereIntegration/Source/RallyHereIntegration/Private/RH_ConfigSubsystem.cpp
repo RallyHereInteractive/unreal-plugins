@@ -60,6 +60,7 @@ void URH_ConfigSubsystem::Deinitialize()
 void URH_ConfigSubsystem::InitPropertiesWithDefaultValues()
 {
 	KVs.Empty();
+	bHasReceivedKVs = false;
 	
 	// Load Default Feature Flags
 	FKeyValueSink Visitor;
@@ -101,6 +102,7 @@ void URH_ConfigSubsystem::OnFetchKVs(const GetKVsAPIType::Response& Resp)
 	{
 		// clear out old KVs
 		KVs.Reset();
+		bHasReceivedKVs = true;
 
 		// Load Default Feature Flags
 		FKeyValueSink Visitor;
