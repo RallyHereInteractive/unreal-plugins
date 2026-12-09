@@ -271,21 +271,21 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 {
 	if (!SessionOwnerPtr.IsValid())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	auto* RHPI = SessionOwnerPtr->GetPlayerInfoSubsystem();
 	if (RHPI == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	auto* PlayerInfo = RHPI->GetOrCreatePlayerInfo(PlayerUuid);
 	if (PlayerInfo == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -293,14 +293,14 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 	
 	if (!PlatformUserId.IsValid())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	const IOnlineSubsystem* OSS = SessionOwnerPtr->GetOSS();
 	if (OSS == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -308,7 +308,7 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 	const IMessageSanitizerPtr MessageSanitizer = OSS->GetMessageSanitizer(PlatformUserId, AuthTypeToExclude);
 	if (!MessageSanitizer.IsValid())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -316,16 +316,16 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 	const auto OptionalPlatformId = RH_GetPlatformFromOSSName(OSS->GetSubsystemName());
 	if (!OptionalPlatformId.IsSet())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
-	PlayerInfo->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsDelegate::CreateLambda([Delegate, SessionOwnerPtr, PlatformUserId, OptionalPlatformId](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms)
+	PlayerInfo->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateLambda([Delegate, SessionOwnerPtr, PlatformUserId, OptionalPlatformId](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo)
 		{
 			// if session owner pointer has become stale, do not continue
 			if (!SessionOwnerPtr.IsValid())
 			{
-				Delegate.ExecuteIfBound(false);
+				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
@@ -333,7 +333,7 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 			const IOnlineSubsystem* OSS = SessionOwnerPtr->GetOSS();
 			if (OSS == nullptr)
 			{
-				Delegate.ExecuteIfBound(false);
+				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
@@ -342,7 +342,7 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 			const IMessageSanitizerPtr MessageSanitizer = OSS->GetMessageSanitizer(PlatformUserId, AuthTypeToExclude);
 			if (!MessageSanitizer.IsValid())
 			{
-				Delegate.ExecuteIfBound(false);
+				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
@@ -358,7 +358,7 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 
 			if (TargetPlatformUserId.IsEmpty())
 			{
-				Delegate.ExecuteIfBound(false);
+				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
@@ -370,7 +370,7 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 				RH_GetPlatformNameFromPlatformEnum(OptionalPlatformId.GetValue()),
 				FOnQueryUserBlockedResponse::CreateLambda([Delegate](const FBlockedQueryResult& QueryResult)
 					{
-						Delegate.ExecuteIfBound(QueryResult.bIsBlocked || QueryResult.bIsBlockedNonFriends);
+						Delegate.ExecuteIfBound(QueryResult.bIsBlocked || QueryResult.bIsBlockedNonFriends, FRH_ErrorInfo());
 					}));
 		}));
 }

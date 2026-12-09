@@ -78,7 +78,7 @@ void FRHDTW_Presence::DoViewPresenceTab()
 				{
 					if (auto pp = PlayerInfo->GetPresence())
 					{
-						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Presence::HandleGetPresence, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Presence::HandleGetPresence, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -97,7 +97,7 @@ void FRHDTW_Presence::DoViewPresenceTab()
 				{
 					if (auto pp = PlayerInfo->GetPresence())
 					{
-						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Presence::HandleGetPresence, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Presence::HandleGetPresence, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -283,7 +283,7 @@ void FRHDTW_Presence::DoSelfTab()
 	}
 }
 
-void FRHDTW_Presence::HandleGetPresence(bool bSuccess, URH_PlayerInfoSubobject* PresenceData, FGuid PlayerUuid)
+void FRHDTW_Presence::HandleGetPresence(bool bSuccess, URH_PlayerInfoSubobject* PresenceData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{

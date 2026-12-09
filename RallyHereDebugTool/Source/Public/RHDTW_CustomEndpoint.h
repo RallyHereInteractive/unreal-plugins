@@ -14,7 +14,7 @@ struct FRHDTW_CustomEndpoint : public FRH_DebugToolWindow
 	virtual ~FRHDTW_CustomEndpoint();
 
 	virtual void Do() override;
-	void HandleCustomEndpointResult(const FRH_CustomEndpointResponseWrapper& Response);
+	void HandleCustomEndpointResult(bool bSuccess, const FRH_CustomEndpointResponseWrapper& Response, const FRH_ErrorInfo& ErrorInfo);
 
 	FString EndpointId;
 	FString ContentType;

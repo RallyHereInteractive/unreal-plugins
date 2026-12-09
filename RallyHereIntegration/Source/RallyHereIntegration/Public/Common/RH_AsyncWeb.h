@@ -160,6 +160,9 @@ protected:
 template<typename DelegateType, typename DynamicDelegateType, typename... ParamList>
 struct FRH_DelegateBlock
 {
+	/** @brief The native delegate type of this block */
+	using FDelegate = DelegateType;
+
 	/** @brief Native-only version of the delegate */
 	DelegateType Delegate;
 
@@ -313,6 +316,158 @@ struct FRH_ErrorInfo
 		}
 	}
 };
+
+/**
+ * Conforming completion shape
+ * ---------------------------
+ * Every asynchronous completion block reports (bool bSuccess, Payload..., const FRH_ErrorInfo& ErrorInfo), and every
+ * block exposes that native delegate type as Block::FDelegate. Bind new code to it, for example
+ *     PlayerInfo->GetLastKnownDisplayNameAsync(..., FRH_PlayerInfoGetDisplayNameBlock::FDelegate::CreateWeakLambda(this,
+ *         [this](bool bSuccess, const FString& DisplayName, const FRH_ErrorInfo& ErrorInfo) { ... }));
+ *
+ * Blocks that predate this shape are FRH_ConformingDelegateBlock. While RH_ALLOW_LEGACY_DELEGATE_BLOCKS is 1 (the
+ * default) they also accept their old native delegate type and can be fired with the old argument list, so existing
+ * code keeps compiling unchanged. A project that has moved to the conforming shape sets it to 0 (for example
+ * ProjectDefinitions.Add("RH_ALLOW_LEGACY_DELEGATE_BLOCKS=0") in its Target.cs files) and the old native delegate
+ * types and old-argument ExecuteIfBound overloads disappear.
+ *
+ * The blueprint delegates of these blocks keep their old shape in both modes: the header tool cannot make reflected
+ * declarations depend on a project define.
+ */
+#ifndef RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+#define RH_ALLOW_LEGACY_DELEGATE_BLOCKS 1
+#endif
+
+/** @brief Old shape (bool bSuccess, Payload...): the error info is dropped */
+struct FRH_LegacyBlockShape_NoErrorInfo
+{
+	static constexpr SIZE_T LegacyArity(SIZE_T NumPayload) { return NumPayload + 1; }
+
+	template<typename DelegateType, typename... PayloadTypes>
+	static void Execute(const DelegateType& Delegate, bool bSuccess, const FRH_ErrorInfo& ErrorInfo, PayloadTypes&&... Payload)
+	{
+		Delegate.ExecuteIfBound(bSuccess, Forward<PayloadTypes>(Payload)...);
+	}
+
+	template<typename BlockType, typename... ArgTypes>
+	static void ExecuteFromLegacy(const BlockType& Block, ArgTypes&&... Args)
+	{
+		Block.ExecuteIfBound(Forward<ArgTypes>(Args)..., FRH_ErrorInfo());
+	}
+};
+
+/** @brief Old shape (Payload...): neither success nor error info. Firing with the old argument list reports success. */
+struct FRH_LegacyBlockShape_PayloadOnly
+{
+	static constexpr SIZE_T LegacyArity(SIZE_T NumPayload) { return NumPayload; }
+
+	template<typename DelegateType, typename... PayloadTypes>
+	static void Execute(const DelegateType& Delegate, bool bSuccess, const FRH_ErrorInfo& ErrorInfo, PayloadTypes&&... Payload)
+	{
+		Delegate.ExecuteIfBound(Forward<PayloadTypes>(Payload)...);
+	}
+
+	template<typename BlockType, typename... ArgTypes>
+	static void ExecuteFromLegacy(const BlockType& Block, ArgTypes&&... Args)
+	{
+		Block.ExecuteIfBound(true, Forward<ArgTypes>(Args)..., FRH_ErrorInfo());
+	}
+};
+
+/**
+ * @brief Templated helper class for a completion block whose native delegate has the conforming shape
+ *	(bool bSuccess, Payload..., const FRH_ErrorInfo& ErrorInfo), with the old native shape (LegacyDelegateType, described
+ *	by LegacyShape) still accepted while RH_ALLOW_LEGACY_DELEGATE_BLOCKS is 1. The blueprint delegate keeps the old shape.
+ */
+template<typename LegacyDelegateType, typename DynamicDelegateType, typename LegacyShape, typename... PayloadList>
+struct FRH_ConformingDelegateBlock
+{
+	/** @brief The conforming native delegate type of this block */
+	using FDelegate = TDelegate<void(bool, PayloadList..., const FRH_ErrorInfo&)>;
+
+	/** @brief Native-only version of the delegate */
+	FDelegate Delegate;
+
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+	/** @brief Native-only version of the delegate, old shape */
+	LegacyDelegateType LegacyDelegate;
+#endif
+
+	/** @brief Blueprint friendly version of the delegate (old shape) */
+	DynamicDelegateType DynDelegate;
+
+	/** @brief Default constructor leaving all delegates unbound */
+	FRH_ConformingDelegateBlock()
+	{}
+
+	/** @brief Constructor for binding just the native-only version of the delegate */
+	FRH_ConformingDelegateBlock(const FDelegate& InDelegate)
+		: Delegate(InDelegate)
+	{}
+
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+	/** @brief Constructor for binding just the old native-only version of the delegate */
+	FRH_ConformingDelegateBlock(const LegacyDelegateType& InLegacyDelegate)
+		: LegacyDelegate(InLegacyDelegate)
+	{}
+#endif
+
+	/** @brief Constructor for binding just the blueprint friendly version of the delegate */
+	FRH_ConformingDelegateBlock(const DynamicDelegateType& InDynDelegate)
+		: DynDelegate(InDynDelegate)
+	{}
+
+	/** @brief Executes every bound version of the delegate */
+	void ExecuteIfBound(bool bSuccess, PayloadList... Payload, const FRH_ErrorInfo& ErrorInfo) const
+	{
+		SCOPED_NAMED_EVENT(RallyHere_ExecuteDelegateBlock, FColor::Purple);
+		Delegate.ExecuteIfBound(bSuccess, Payload..., ErrorInfo);
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+		LegacyShape::Execute(LegacyDelegate, bSuccess, ErrorInfo, Payload...);
+#endif
+		LegacyShape::Execute(DynDelegate, bSuccess, ErrorInfo, Payload...);
+	}
+
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+	/** @brief Executes every bound version of the delegate, given the old argument list (no error info) */
+	template<typename... ArgTypes, typename TEnableIf<sizeof...(ArgTypes) == LegacyShape::LegacyArity(sizeof...(PayloadList)), int>::Type = 0>
+	void ExecuteIfBound(ArgTypes&&... Args) const
+	{
+		LegacyShape::ExecuteFromLegacy(*this, Forward<ArgTypes>(Args)...);
+	}
+#endif
+
+	bool IsBound() const
+	{
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+		if (LegacyDelegate.IsBound())
+		{
+			return true;
+		}
+#endif
+		return Delegate.IsBound() || DynDelegate.IsBound();
+	}
+	bool IsBoundToObject(const void* Object) const
+	{
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+		if (LegacyDelegate.IsBoundToObject(Object))
+		{
+			return true;
+		}
+#endif
+		return Delegate.IsBoundToObject(Object) || DynDelegate.IsBoundToObject(Object);
+	}
+};
+
+#if RH_ALLOW_LEGACY_DELEGATE_BLOCKS
+/** @brief Helper for declaring FRH_ConformingDelegateBlock types; Payload excludes the leading bool and trailing FRH_ErrorInfo */
+#define DECLARE_RH_CONFORMING_DELEGATE_BLOCK(Type, LegacyDelegateType, DynamicDelegateType, LegacyShape, ...) typedef FRH_ConformingDelegateBlock<LegacyDelegateType, DynamicDelegateType, LegacyShape, ##__VA_ARGS__> Type;
+/** @brief Declares an old-shape native delegate; it only exists while RH_ALLOW_LEGACY_DELEGATE_BLOCKS is 1 */
+#define RH_LEGACY_DELEGATE(Declaration) Declaration
+#else
+#define DECLARE_RH_CONFORMING_DELEGATE_BLOCK(Type, LegacyDelegateType, DynamicDelegateType, LegacyShape, ...) typedef FRH_ConformingDelegateBlock<void, DynamicDelegateType, LegacyShape, ##__VA_ARGS__> Type;
+#define RH_LEGACY_DELEGATE(Declaration)
+#endif
 
 /** @brief Generic blueprint friendly delegate used to report success or failure with error info */
 UDELEGATE()
@@ -746,11 +901,9 @@ struct FRH_CustomEndpointResponseWrapper
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_CustomEndpointDynamicDelegate, const FRH_CustomEndpointResponseWrapper&, CustomResponseWrapper);
 /** @brief Native delegate used for custom endpoint calls */
-DECLARE_DELEGATE_OneParam(FRH_CustomEndpointDelegate, const FRH_CustomEndpointResponseWrapper&);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_CustomEndpointDelegate, const FRH_CustomEndpointResponseWrapper&);)
 /** @brief Generic blueprint and native delegate used to report success or failure */
-DECLARE_RH_DELEGATE_BLOCK(FRH_CustomEndpointDelegateBlock, FRH_CustomEndpointDelegate, FRH_CustomEndpointDynamicDelegate, const FRH_CustomEndpointResponseWrapper&)
-
-
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_CustomEndpointDelegateBlock, FRH_CustomEndpointDelegate, FRH_CustomEndpointDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, const FRH_CustomEndpointResponseWrapper&)
 /**
  * @brief Helper function to break a fully qualified URL into a base URL, API name, and an array of API parameters
  * @param [in] URL The fully qualified URL that we want to break apart

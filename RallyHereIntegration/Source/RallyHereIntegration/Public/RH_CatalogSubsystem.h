@@ -17,9 +17,8 @@
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_CatalogCallDynamicDelegate, bool, bSuccess);
-DECLARE_DELEGATE_OneParam(FRH_CatalogCallDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_CatalogCallBlock, FRH_CatalogCallDelegate, FRH_CatalogCallDynamicDelegate, bool)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_CatalogCallDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_CatalogCallBlock, FRH_CatalogCallDelegate, FRH_CatalogCallDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 DECLARE_DELEGATE_OneParam(FRH_CatalogItemUpdatedDelegate, URH_CatalogItem*);
 
 /** @defgroup Catalog RallyHere Catalog

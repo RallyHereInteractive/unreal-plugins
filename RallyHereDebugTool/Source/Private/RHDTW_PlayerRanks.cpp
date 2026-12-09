@@ -129,14 +129,14 @@ void FRHDTW_PlayerRanks::DoModifyRankings()
 			{
 				if (PlayerInfo)
 				{
-					auto Delegate = FRH_PlayerInfoGetPlayerRankingsDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerRanks::HandleUpdateRankingResponse, PlayerInfo->GetRHPlayerUuid());
+					auto Delegate = FRH_PlayerInfoGetPlayerRankingsBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerRanks::HandleUpdateRankingResponse, PlayerInfo->GetRHPlayerUuid());
 					PlayerInfo->UpdatePlayerRanking(ImGuiGetStringFromTextInputBuffer(ModifyRankIdInput), UpdateRequest, MoveTemp(Delegate));
 				}
 			}));
 	}
 }
 
-void FRHDTW_PlayerRanks::HandleUpdateRankingResponse(bool bSuccess, const TArray<FRHAPI_PlayerRankResponseV2>& PlayerRankingInfo, FGuid PlayerUuid)
+void FRHDTW_PlayerRanks::HandleUpdateRankingResponse(bool bSuccess, const TArray<FRHAPI_PlayerRankResponseV2>& PlayerRankingInfo, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{

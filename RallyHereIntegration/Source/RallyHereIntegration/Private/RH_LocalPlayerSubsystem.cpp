@@ -383,7 +383,7 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 			// start an inventory session so that inventory queries will work as expected for session based inventory grants
 
 			// create a delegate that calls the multicast delegate when the inventory session is created
-			auto InventoryDelegate = FRH_OnInventorySessionUpdateDelegate::CreateWeakLambda(this, [this, AutoProcessPlatformEntitlements](bool bSuccess)
+			auto InventoryDelegate = FRH_OnInventorySessionUpdateDelegateBlock::FDelegate::CreateWeakLambda(this, [this, AutoProcessPlatformEntitlements](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 				{
 					if (bSuccess)
 					{
@@ -654,7 +654,7 @@ void URH_LocalPlayerSubsystem::CustomEndpoint(const FRH_CustomEndpointRequestWra
 	auto InternalDelegate = RallyHereAPI::FDelegate_CustomEndpointSend::CreateLambda([Delegate](const RallyHereAPI::FResponse_CustomEndpointSend& Resp)
 		{
 			FRH_CustomEndpointResponseWrapper ResponseWrapper(Resp);
-			Delegate.ExecuteIfBound(ResponseWrapper);
+			Delegate.ExecuteIfBound(Resp.IsSuccessful(), ResponseWrapper, FRH_ErrorInfo(Resp));
 		});
 	CustomEndpoint(Request, InternalDelegate);
 }

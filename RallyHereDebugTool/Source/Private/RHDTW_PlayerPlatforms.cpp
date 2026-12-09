@@ -46,7 +46,7 @@ void FRHDTW_PlayerPlatforms::Do()
 			{
 				if (PlayerInfo)
 				{
-					PlayerInfo->GetLinkedPlatformInfo(FTimespan(), true, FRH_PlayerInfoGetPlatformsDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerPlatforms::HandleGetLinkedPlatforms, PlayerInfo->GetRHPlayerUuid()));
+					PlayerInfo->GetLinkedPlatformInfo(FTimespan(), true, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerPlatforms::HandleGetLinkedPlatforms, PlayerInfo->GetRHPlayerUuid()));
 				}
 			}));
 	}
@@ -89,7 +89,7 @@ void FRHDTW_PlayerPlatforms::Do()
 	}
 }
 
-void FRHDTW_PlayerPlatforms::HandleGetLinkedPlatforms(bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& LinkedPlatforms, FGuid PlayerUuid)
+void FRHDTW_PlayerPlatforms::HandleGetLinkedPlatforms(bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& LinkedPlatforms, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{

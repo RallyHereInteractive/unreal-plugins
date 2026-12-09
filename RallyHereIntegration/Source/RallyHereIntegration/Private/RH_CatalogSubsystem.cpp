@@ -95,7 +95,7 @@ void URH_CatalogSubsystem::GetCatalogAll(const FRH_CatalogCallBlock& Delegate)
 
 	if (!TGetCatalogAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -223,7 +223,7 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::GetCatalogXpAll(const FRH_CatalogCallBlock& Delegate)
@@ -235,7 +235,7 @@ void URH_CatalogSubsystem::GetCatalogXpAll(const FRH_CatalogCallBlock& Delegate)
 
 	if (!TGetCatalogXpAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogXpAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogXpAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogXpAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -249,7 +249,7 @@ void URH_CatalogSubsystem::OnGetCatalogXpAllResponse(const TGetCatalogXpAll::Res
 		ParseAllXpTables(*Content);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::GetCatalogItem(int32 ItemId, const FRH_CatalogCallBlock& Delegate)
@@ -258,7 +258,7 @@ void URH_CatalogSubsystem::GetCatalogItem(int32 ItemId, const FRH_CatalogCallBlo
 
 	if (GetCatalogItemByItemId(ItemId))
 	{
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo());
 		return;
 	}
 
@@ -285,7 +285,7 @@ void URH_CatalogSubsystem::GetCatalogLoot(int32 LootId, const FRH_CatalogCallBlo
 {
 	if (GetLootByLootId(LootId) != nullptr)
 	{
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo());
 		return;
 	}
 
@@ -321,7 +321,7 @@ void URH_CatalogSubsystem::OnGetCatalogItemResponse(const TGetCatalogItem::Respo
 	{
 		for (const auto& Delegate : CallbackList)
 		{
-			Delegate.ExecuteIfBound(Resp.IsSuccessful());
+			Delegate.ExecuteIfBound(Resp.IsSuccessful(), FRH_ErrorInfo(Resp));
 		}
 	}	
 }
@@ -347,7 +347,7 @@ void URH_CatalogSubsystem::OnGetCatalogLootResponse(const TGetCatalogLoot::Respo
 	{
 		for (const auto& Delegate : CallbackList)
 		{
-			Delegate.ExecuteIfBound(Resp.IsSuccessful());
+			Delegate.ExecuteIfBound(Resp.IsSuccessful(), FRH_ErrorInfo(Resp));
 		}
 	}	
 }
@@ -375,7 +375,7 @@ void URH_CatalogSubsystem::GetCatalogInventoryBucketUseRuleSetsAll(const FRH_Cat
 
 	if (!TGetCatalogInventoryBucketUseRuleSetsAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogInventoryBucketUseRuleSetsAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogInventoryBucketUseRuleSetsAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogInventoryBucketUseRuleSetsAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -389,7 +389,7 @@ void URH_CatalogSubsystem::OnGetCatalogInventoryBucketUseRuleSetsAllResponse(con
 		ParseAllInventoryBucketUseRuleSets(*Content);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::ParseAllInventoryBucketUseRuleSets(const FRHAPI_InventoryBucketUseRuleSets& Content)
@@ -516,7 +516,7 @@ void URH_CatalogSubsystem::GetCatalogVendor(const FRHVendorGetRequest& InVendorR
 	// If there were no requested vendors, fail the request.
 	if (InVendorRequest.VendorIds.Num() == 0)
 	{
-		InVendorRequest.Delegate.ExecuteIfBound(false);
+		InVendorRequest.Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -635,7 +635,7 @@ void URH_CatalogSubsystem::OnGetCatalogVendorResponseComplete(bool bSuccess, con
 			// execute any completed request delegates to propagate the failure (this happens last so that the processing state is complete before the delegates are executed)
 			for (const auto& CompletionDelegate : CompletedRequestDelegates)
 			{
-				CompletionDelegate.ExecuteIfBound(false);
+				CompletionDelegate.ExecuteIfBound(false, ErrorInfo);
 			}
 		}
 
@@ -687,7 +687,7 @@ void URH_CatalogSubsystem::ProcessVendorRequests()
 	// finally, execute any completed request delegates (this happens last so that the processing state is complete before the delegates are executed)
 	for (const auto& Delegate : CompletedRequestDelegates)
 	{
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo());
 	}
 }
 
@@ -743,7 +743,7 @@ void URH_CatalogSubsystem::GetCatalogVendorsAll(const FRH_CatalogCallBlock& Dele
 
 	if (!TGetCatalogVendorsAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogVendorsAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogVendorsAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogVendorsAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -784,7 +784,7 @@ void URH_CatalogSubsystem::OnGetCatalogVendorsAllResponse(const TGetCatalogVendo
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::GetCatalogPricePointsAll(const FRH_CatalogCallBlock& Delegate)
@@ -796,7 +796,7 @@ void URH_CatalogSubsystem::GetCatalogPricePointsAll(const FRH_CatalogCallBlock& 
 
 	if (!TGetCatalogPricePointsAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogPricePointsAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogPricePointsAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogPricePointsAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -818,7 +818,7 @@ void URH_CatalogSubsystem::OnGetCatalogPricePointsAllResponse(const TGetCatalogP
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::GetCatalogTimeFramesAll(const FRH_CatalogCallBlock& Delegate)
@@ -830,7 +830,7 @@ void URH_CatalogSubsystem::GetCatalogTimeFramesAll(const FRH_CatalogCallBlock& D
 
 	if (!TGetCatalogTimeFramesAll::DoCall(RH_APIs::GetCatalogAPI(), Request, TGetCatalogTimeFramesAll::Delegate::CreateUObject(this, &URH_CatalogSubsystem::OnGetCatalogTimeFramesAllResponse, Delegate), GetDefault<URH_IntegrationSettings>()->GetCatalogTimeFramesAllPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -852,7 +852,7 @@ void URH_CatalogSubsystem::OnGetCatalogTimeFramesAllResponse(const TGetCatalogTi
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 void URH_CatalogSubsystem::ExportCatalogToFile(const FString& FilePath, const FRH_GenericSuccessWithErrorBlock& Delegate) const
@@ -911,7 +911,7 @@ void URH_CatalogSubsystem::ImportCatalogFromFile(const FString& FilePath, const 
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -920,7 +920,7 @@ void URH_CatalogSubsystem::ImportCatalogFromJsonFile(const FString& JsonFilePath
 	TArray<uint8> Body;
 	if (JsonFilePath.IsEmpty() || !FFileHelper::LoadFileToArray(Body, *JsonFilePath, FILEREAD_Silent) || Body.Num() == 0)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 

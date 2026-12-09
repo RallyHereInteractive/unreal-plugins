@@ -119,8 +119,8 @@ struct RALLYHEREINTEGRATION_API FRH_SessionBrowserSearchResult
 // generic delegate for multiple types of session events
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_OnSessionSearchCompleteDynamicDelegate, bool, bSuccess, const FRH_SessionBrowserSearchResult&, SearchResult);
-DECLARE_DELEGATE_TwoParams(FRH_OnSessionSearchCompleteDelegate, bool, const FRH_SessionBrowserSearchResult&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OnSessionSearchCompleteDelegateBlock, FRH_OnSessionSearchCompleteDelegate, FRH_OnSessionSearchCompleteDynamicDelegate, bool, const FRH_SessionBrowserSearchResult&);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_OnSessionSearchCompleteDelegate, bool, const FRH_SessionBrowserSearchResult&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnSessionSearchCompleteDelegateBlock, FRH_OnSessionSearchCompleteDelegate, FRH_OnSessionSearchCompleteDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FRH_SessionBrowserSearchResult&)
 
 /** @ingroup Session
  *  @{

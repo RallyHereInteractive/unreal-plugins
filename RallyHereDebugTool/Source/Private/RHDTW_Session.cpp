@@ -1362,7 +1362,7 @@ void FRHDTW_Session::ImGuiDisplayPlayerSessions(URH_GameInstanceSubsystem* pGISu
 				{
 					if (auto pp = PlayerInfo->GetSessions())
 					{
-						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerSessions, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerSessions, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -1381,7 +1381,7 @@ void FRHDTW_Session::ImGuiDisplayPlayerSessions(URH_GameInstanceSubsystem* pGISu
 				{
 					if (auto pp = PlayerInfo->GetSessions())
 					{
-						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerSessions, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerSessions, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -1501,7 +1501,7 @@ void FRHDTW_Session::ImGuiDisplayPlayerDeserter(URH_GameInstanceSubsystem* pGISu
 				{
 					if (auto pp = PlayerInfo->GetDeserter())
 					{
-						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(false, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -1520,7 +1520,7 @@ void FRHDTW_Session::ImGuiDisplayPlayerDeserter(URH_GameInstanceSubsystem* pGISu
 				{
 					if (auto pp = PlayerInfo->GetDeserter())
 					{
-						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
+						pp->RequestUpdate(true, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -1567,7 +1567,7 @@ void FRHDTW_Session::ImGuiDisplayPlayerDeserter(URH_GameInstanceSubsystem* pGISu
 				{
 					if (auto pp = PlayerInfo->GetDeserter())
 					{
-						pp->SetDeserterStatus(DeserterId, Request, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
+						pp->SetDeserterStatus(DeserterId, Request, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Session::HandleGetPlayerDeserter, PlayerInfo->GetRHPlayerUuid()));
 					}
 					else
 					{
@@ -1757,7 +1757,7 @@ void FRHDTW_Session::ImGuiDisplaySessionBrowser(URH_GameInstanceSubsystem* pGISu
 		params.PageSize = SearchPageSize;
 		params.bCacheSessionDetails = SearchCacheSessions;
 		params.RegionId = ImGuiGetStringFromTextInputBuffer(SearchByRegionIdString);
-		pLPSessionSubsystem->SearchForSessions(params, FRH_OnSessionSearchCompleteDelegate::CreateSP(this, &FRHDTW_Session::HandleBrowserSearchResult));
+		pLPSessionSubsystem->SearchForSessions(params, FRH_OnSessionSearchCompleteDelegateBlock::FDelegate::CreateSP(this, &FRHDTW_Session::HandleBrowserSearchResult));
 	}
 
 	ImGui::Separator();
@@ -1791,7 +1791,7 @@ void FRHDTW_Session::ImGuiDisplaySessionBrowser(URH_GameInstanceSubsystem* pGISu
 				{
 					FRH_SessionBrowserSearchParams params = Result.SearchParams;
 					params.Cursor = Result.NextPageCursor;
-					pLPSessionSubsystem->SearchForSessions(params, FRH_OnSessionSearchCompleteDelegate::CreateSP(this, &FRHDTW_Session::HandleBrowserSearchResult));
+					pLPSessionSubsystem->SearchForSessions(params, FRH_OnSessionSearchCompleteDelegateBlock::FDelegate::CreateSP(this, &FRHDTW_Session::HandleBrowserSearchResult));
 				}
 			}
 
@@ -2422,7 +2422,7 @@ void FRHDTW_Session::Do()
 	}
 }
 
-void FRHDTW_Session::HandleBrowserSearchResult(bool bSuccess, const FRH_SessionBrowserSearchResult& Result)
+void FRHDTW_Session::HandleBrowserSearchResult(bool bSuccess, const FRH_SessionBrowserSearchResult& Result, const FRH_ErrorInfo& ErrorInfo)
 {
 	if (bSuccess)
 	{
@@ -2443,7 +2443,7 @@ void FRHDTW_Session::HandleSessionUpdatedResult(bool bSuccess, URH_SessionView* 
 	}
 }
 
-void FRHDTW_Session::HandleGetPlayerSessions(bool bSuccess, URH_PlayerInfoSubobject* SessionsData, FGuid PlayerUuid)
+void FRHDTW_Session::HandleGetPlayerSessions(bool bSuccess, URH_PlayerInfoSubobject* SessionsData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{
@@ -2468,7 +2468,7 @@ void FRHDTW_Session::HandleGetPlayerSessionsDetails(bool bSuccess, const FRH_Ses
 }
 
 
-void FRHDTW_Session::HandleGetPlayerDeserter(bool bSuccess, URH_PlayerInfoSubobject* SessionsData, FGuid PlayerUuid)
+void FRHDTW_Session::HandleGetPlayerDeserter(bool bSuccess, URH_PlayerInfoSubobject* SessionsData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{

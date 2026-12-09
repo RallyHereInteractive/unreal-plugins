@@ -279,7 +279,7 @@ void FRH_AgentBridgeLiveSpec::Define()
 
 				TestTrue(TEXT("Player info uuid matches the logged in player"), PlayerInfo->GetRHPlayerUuid() == LocalPlayerSubsystem->GetPlayerUuid());
 
-				PlayerInfo->GetLinkedPlatformInfo(FTimespan(), true, FRH_PlayerInfoGetPlatformsDelegate::CreateLambda([this, Done](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms)
+				PlayerInfo->GetLinkedPlatformInfo(FTimespan(), true, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateLambda([this, Done](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo)
 				{
 					TestTrue(TEXT("GetLinkedPlatformInfo succeeded"), bSuccess);
 					TestTrue(TEXT("At least one linked platform"), Platforms.Num() > 0);

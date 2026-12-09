@@ -454,27 +454,27 @@ void URH_InvitedSession::QueryInviterBlockedOnPlatformAsync(const FRH_OnSessionP
 	auto SessionOwner = GetSessionOwner();
 	if (SessionOwner == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	if (!SessionOwner->GetPlayerUuid().IsValid())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	const FRHAPI_SessionPlayer* pSessionPlayer = GetSessionPlayer(SessionOwner->GetPlayerUuid());
 	if (pSessionPlayer == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	const FGuid InviterId = pSessionPlayer->GetInvitingPlayerUuid(FGuid());
-	URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(MakeWeakInterface(SessionOwner), InviterId, FRH_OnSessionPlayerIsBlockedDelegate::CreateWeakLambda(this, [Delegate](bool bIsInviterBlocked)
+	URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(MakeWeakInterface(SessionOwner), InviterId, FRH_OnSessionPlayerIsBlockedDelegateBlock::FDelegate::CreateWeakLambda(this, [Delegate](bool bIsInviterBlocked, const FRH_ErrorInfo& ErrorInfo)
 		{
-			Delegate.ExecuteIfBound(bIsInviterBlocked);
+			Delegate.ExecuteIfBound(bIsInviterBlocked, ErrorInfo);
 		}));
 }
 
@@ -647,7 +647,7 @@ void URH_JoinedSession::EnqueueUpdateInstanceInfo(const FRH_QueuedSessionInstanc
 {
 	if (!IsWaitingForUpdateInstanceInfoResponse())
 	{
-		Delegate.ExecuteIfBound(this);
+		Delegate.ExecuteIfBound(true, this, FRH_ErrorInfo());
 	}
 	else
 	{
@@ -661,7 +661,7 @@ void URH_JoinedSession::OnUpdateInstanceInfoComplete()
 	{
 		for (auto Delegate : QueuedSessionInstanceInfoUpdateDelegates)
 		{
-			Delegate.ExecuteIfBound(this);
+			Delegate.ExecuteIfBound(true, this, FRH_ErrorInfo());
 		}
 
 		QueuedSessionInstanceInfoUpdateDelegates.Empty();
@@ -799,19 +799,19 @@ void URH_JoinedSession::QueryPlayerBlockedOnPlatformAsync(const FGuid& PlayerUui
 	auto SessionOwner = GetSessionOwner();
 	if (SessionOwner == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
 	if (!SessionOwner->GetPlayerUuid().IsValid())
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
-	URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(MakeWeakInterface(SessionOwner), PlayerUuid, FRH_OnSessionPlayerIsBlockedDelegate::CreateWeakLambda(this, [Delegate](bool bIsInviterBlocked)
+	URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(MakeWeakInterface(SessionOwner), PlayerUuid, FRH_OnSessionPlayerIsBlockedDelegateBlock::FDelegate::CreateWeakLambda(this, [Delegate](bool bIsInviterBlocked, const FRH_ErrorInfo& ErrorInfo)
 		{
-			Delegate.ExecuteIfBound(bIsInviterBlocked);
+			Delegate.ExecuteIfBound(bIsInviterBlocked, ErrorInfo);
 		}));
 }
 

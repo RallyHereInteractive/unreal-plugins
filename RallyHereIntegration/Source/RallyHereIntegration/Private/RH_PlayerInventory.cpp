@@ -125,7 +125,7 @@ void URH_PlayerInventory::GetInventoryCount(const int32& ItemId, const FRH_GetIn
 			}
 			else
 			{
-				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess)
+				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallBlock::FDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 					{
 						if (bSuccess)
 						{
@@ -133,19 +133,19 @@ void URH_PlayerInventory::GetInventoryCount(const int32& ItemId, const FRH_GetIn
 						}
 						else
 						{
-							Delegate.ExecuteIfBound(0);
+							Delegate.ExecuteIfBound(false, 0, ErrorInfo);
 						}
 					}));
 			}
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(0);
+			Delegate.ExecuteIfBound(false, 0, FRH_ErrorInfo());
 		}
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(0);
+		Delegate.ExecuteIfBound(false, 0, FRH_ErrorInfo());
 	}
 }
 
@@ -179,7 +179,7 @@ void URH_PlayerInventory::GetInventoryCount_INTERNAL(URH_CatalogItem* Item, cons
 		}
 	}
 
-	Delegate.ExecuteIfBound(Count);
+	Delegate.ExecuteIfBound(Item != nullptr && GetPlayerInfo() != nullptr && GetCatalogSubsystem() != nullptr, Count, FRH_ErrorInfo());
 }
 
 void URH_PlayerInventory::IsInventoryItemOwned(const int32& ItemId, const FRH_GetInventoryStateBlock& Delegate) const
@@ -194,7 +194,7 @@ void URH_PlayerInventory::IsInventoryItemOwned(const int32& ItemId, const FRH_Ge
 			}
 			else
 			{
-				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess)
+				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallBlock::FDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 					{
 						if (bSuccess)
 						{
@@ -202,7 +202,7 @@ void URH_PlayerInventory::IsInventoryItemOwned(const int32& ItemId, const FRH_Ge
 						}
 						else
 						{
-							Delegate.ExecuteIfBound(false);
+							Delegate.ExecuteIfBound(false, ErrorInfo);
 						}
 					}));
 			}
@@ -210,7 +210,7 @@ void URH_PlayerInventory::IsInventoryItemOwned(const int32& ItemId, const FRH_Ge
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -232,14 +232,14 @@ void URH_PlayerInventory::IsInventoryItemOwned_INTERNAL(URH_CatalogItem* Item, c
 
 				if (!InventoryItem.Expires.IsSet() && InventoryItem.Count > 0)
 				{
-					Delegate.ExecuteIfBound(true);
+					Delegate.ExecuteIfBound(true, FRH_ErrorInfo());
 					return;
 				}
 			}
 		}
 	}
 
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 }
 
 void URH_PlayerInventory::IsInventoryItemRented(const int32& ItemId, const FRH_GetInventoryStateBlock& Delegate) const
@@ -254,7 +254,7 @@ void URH_PlayerInventory::IsInventoryItemRented(const int32& ItemId, const FRH_G
 			}
 			else
 			{
-				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess)
+				CatalogSubsystem->GetCatalogItem(ItemId, FRH_CatalogCallBlock::FDelegate::CreateLambda([this, ItemId, CatalogSubsystem, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 					{
 						if (bSuccess)
 						{
@@ -262,7 +262,7 @@ void URH_PlayerInventory::IsInventoryItemRented(const int32& ItemId, const FRH_G
 						}
 						else
 						{
-							Delegate.ExecuteIfBound(false);
+							Delegate.ExecuteIfBound(false, ErrorInfo);
 						}
 					}));
 			}
@@ -270,7 +270,7 @@ void URH_PlayerInventory::IsInventoryItemRented(const int32& ItemId, const FRH_G
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -292,14 +292,14 @@ void URH_PlayerInventory::IsInventoryItemRented_INTERNAL(URH_CatalogItem* Item, 
 
 				if (InventoryItem.Expires.IsSet() && InventoryItem.Expires.GetValue() >= FDateTime::UtcNow() && InventoryItem.Count > 0)
 				{
-					Delegate.ExecuteIfBound(true);
+					Delegate.ExecuteIfBound(true, FRH_ErrorInfo());
 					return;
 				}
 			}
 		}
 	}
 
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 }
 
 void URH_PlayerInventory::CreateInventorySession(const TOptional<ERHAPI_InventoryPlatform> Platform, const FRH_OnInventorySessionUpdateDelegateBlock& Delegate)
@@ -324,7 +324,7 @@ void URH_PlayerInventory::CreateInventorySession(const TOptional<ERHAPI_Inventor
 
 	if (HttpPtr == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -347,7 +347,7 @@ void URH_PlayerInventory::HandleCreateInventorySession(const RallyHereAPI::FResp
 			InventorySession.SessionPlatform = *SessionPlatform;
 		}
 
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 		return;
 	}
 
@@ -356,7 +356,7 @@ void URH_PlayerInventory::HandleCreateInventorySession(const RallyHereAPI::FResp
 		InventorySession = {};
 	}
 
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::GetInventorySession(const FRH_OnInventorySessionUpdateDelegateBlock& Delegate)
@@ -373,7 +373,7 @@ void URH_PlayerInventory::GetInventorySession(const FRH_OnInventorySessionUpdate
 
 	if (HttpPtr == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -390,7 +390,7 @@ void URH_PlayerInventory::HandleGetInventorySession(const RallyHereAPI::FRespons
 
 		InventorySession.AppliedDurableLoot = Content->GetAppliedDurableLoot(TArray<int32>());
 
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 		return;
 	}
 
@@ -399,7 +399,7 @@ void URH_PlayerInventory::HandleGetInventorySession(const RallyHereAPI::FRespons
 		InventorySession = {};
 	}
 
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 }
 
 
@@ -521,7 +521,7 @@ void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bFor
 
 	if (HttpPtr == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -531,7 +531,7 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 	const auto Content = Response.TryGetDefaultContentAsPointer();
 	if (!Response.IsSuccessful() || Content == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 		return;
 	}
 
@@ -567,7 +567,7 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 			}
 
 			BroadcastOnInventoryCacheUpdated(ItemIds);
-			Delegate.ExecuteIfBound(true);
+			Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 			return;
 		}
 
@@ -594,7 +594,7 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 		}
 
 		BroadcastOnInventoryCacheUpdated(ItemIds);
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 		return;
 	}
 
@@ -602,7 +602,7 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 	{
 		InventoryCache = TMap<int32, TArray<FRH_ItemInventory>>();
 		BroadcastOnInventoryCacheUpdated(ItemIds);
-		Delegate.ExecuteIfBound(true);
+		Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 		return;
 	}
 
@@ -636,7 +636,7 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 	}
 
 	BroadcastOnInventoryCacheUpdated(FullInventoryItemIds);
-	Delegate.ExecuteIfBound(true);
+	Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::CreateInventory(const TOptional<FGuid>& ClientOrderReferenceId, const TArray<FRH_CreateInventory>& CreateInventories, const ERHAPI_Source Source,
@@ -644,7 +644,7 @@ void URH_PlayerInventory::CreateInventory(const TOptional<FGuid>& ClientOrderRef
 {
 	if (CreateInventories.Num() <= 0)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -682,7 +682,7 @@ void URH_PlayerInventory::CreateInventory(const TOptional<FGuid>& ClientOrderRef
 
 	if (HttpPtr == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -701,7 +701,7 @@ void URH_PlayerInventory::HandleCreateInventory(const RallyHereAPI::FResponse_Cr
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(false);
+			Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 		}
 		return;
 	}
@@ -712,12 +712,12 @@ void URH_PlayerInventory::HandleCreateInventory(const RallyHereAPI::FResponse_Cr
 		{
 			check(!Response200.OrderId.IsEmpty());
 			ParseOrderResult(Response200);
-			Delegate.ExecuteIfBound(true);
+			Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 			return;
 		}
 	}
 	
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::UpdateInventory(const TOptional<FGuid>& ClientOrderReferenceId, const TArray<FRH_UpdateInventory>& UpdateInventories, const ERHAPI_Source Source,
@@ -725,7 +725,7 @@ void URH_PlayerInventory::UpdateInventory(const TOptional<FGuid>& ClientOrderRef
 {
 	if (UpdateInventories.Num() <= 0)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return;
 	}
 
@@ -761,7 +761,7 @@ void URH_PlayerInventory::UpdateInventory(const TOptional<FGuid>& ClientOrderRef
 
 	if (HttpPtr == nullptr)
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 	}
 }
 
@@ -780,7 +780,7 @@ void URH_PlayerInventory::HandleUpdateInventory(const RallyHereAPI::FResponse_Mo
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(false);
+			Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 		}
 		return;
 	}
@@ -791,12 +791,12 @@ void URH_PlayerInventory::HandleUpdateInventory(const RallyHereAPI::FResponse_Mo
 		{
 			check(!Response200.OrderId.IsEmpty());
 			ParseOrderResult(Response200);
-			Delegate.ExecuteIfBound(true);
+			Delegate.ExecuteIfBound(true, FRH_ErrorInfo(Response));
 			return;
 		}
 	}
 	
-	Delegate.ExecuteIfBound(false);
+	Delegate.ExecuteIfBound(false, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::GetItemLevelsAsync(const TArray<int32>& ItemIdsToCheck, const FRH_GenericSuccessWithErrorBlock& Delegate)
@@ -999,7 +999,7 @@ void URH_PlayerInventory::RedeemPromoCode(const FString& PromoCode, const FRH_Pr
 
 	if (!Request.AuthContext.IsValid())
 	{
-		Delegate.ExecuteIfBound(GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder());
+		Delegate.ExecuteIfBound(false, GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder(), FRH_ErrorInfo());
 		return;
 	}
 
@@ -1013,7 +1013,7 @@ void URH_PlayerInventory::RedeemPromoCode(const FString& PromoCode, const FRH_Pr
 
 	if (!TCreateOrder::DoCall(RH_APIs::GetInventoryAPI(), Request, TCreateOrder::Delegate::CreateUObject(this, &URH_PlayerInventory::RedeemPromoCodeResponse, Delegate, PromoCode), GetDefault<URH_IntegrationSettings>()->InventoryCreateOrderPriority))
 	{
-		Delegate.ExecuteIfBound(GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder());
+		Delegate.ExecuteIfBound(false, GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder(), FRH_ErrorInfo());
 	}
 }
 
@@ -1032,7 +1032,7 @@ void URH_PlayerInventory::RedeemPromoCodeResponse(const TCreateOrder::Response& 
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder());
+			Delegate.ExecuteIfBound(false, GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder(), FRH_ErrorInfo(Response));
 		}
 		return;
 	}
@@ -1043,12 +1043,12 @@ void URH_PlayerInventory::RedeemPromoCodeResponse(const TCreateOrder::Response& 
 		{
 			check(!Response200.OrderId.IsEmpty());
 			ParseOrderResult(Response200);
-			Delegate.ExecuteIfBound(GetPlayerInfo(), PromoCode, Response200);
+			Delegate.ExecuteIfBound(true, GetPlayerInfo(), PromoCode, Response200, FRH_ErrorInfo(Response));
 			return;
 		}
 	}
 
-	Delegate.ExecuteIfBound(GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder());
+	Delegate.ExecuteIfBound(false, GetPlayerInfo(), PromoCode, FRHAPI_PlayerOrder(), FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::ParseOrderResult(const FRHAPI_PlayerOrder& Content)
@@ -1221,7 +1221,7 @@ void URH_PlayerInventory::CreateNewPlayerOrder(ERHAPI_Source OrderSource, bool I
 
 	if (!Request.AuthContext.IsValid())
 	{
-		Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder());
+		Delegate.ExecuteIfBound(false, GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder(), FRH_ErrorInfo());
 		return;
 	}
 
@@ -1234,13 +1234,13 @@ void URH_PlayerInventory::CreateNewPlayerOrder(ERHAPI_Source OrderSource, bool I
 
 	if (Request.PlayerOrderCreateInput.Entries.Num() == 0)
 	{
-		Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder());
+		Delegate.ExecuteIfBound(false, GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder(), FRH_ErrorInfo());
 		return;
 	}
 
 	if (!TCreateOrder::DoCall(RH_APIs::GetInventoryAPI(), Request, TCreateOrder::Delegate::CreateUObject(this, &URH_PlayerInventory::CreatePlayerOrderResponse, Delegate, OrderEntries), GetDefault<URH_IntegrationSettings>()->InventoryCreateOrderPriority))
 	{
-		Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder());
+		Delegate.ExecuteIfBound(false, GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder(), FRH_ErrorInfo());
 	}
 }
 
@@ -1337,7 +1337,7 @@ void URH_PlayerInventory::CreatePlayerOrderResponse(const TCreateOrder::Response
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder());
+			Delegate.ExecuteIfBound(false, GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder(), FRH_ErrorInfo(Response));
 		}
 		return;
 	}
@@ -1348,12 +1348,12 @@ void URH_PlayerInventory::CreatePlayerOrderResponse(const TCreateOrder::Response
 		{
 			check(!Response200.OrderId.IsEmpty());
 			ParseOrderResult(Response200);
-			Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, Response200);
+			Delegate.ExecuteIfBound(true, GetPlayerInfo(), OrderEntries, Response200, FRH_ErrorInfo(Response));
 			return;
 		}
 	}
 
-	Delegate.ExecuteIfBound(GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder());
+	Delegate.ExecuteIfBound(false, GetPlayerInfo(), OrderEntries, FRHAPI_PlayerOrder(), FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInventory::ClearPendingOrder(const FRHAPI_PlayerOrder& OrderResult)
@@ -1559,7 +1559,7 @@ bool URH_PlayerOrderWatch::RequestOrders(const FRH_GenericSuccessWithErrorBlock&
 	// if we have not yet requested the player's inventory, do so now and wait for completion
 	if (!PlayerInventory->LastFullInventoryTime.IsSet())
 	{
-		PlayerInventory->GetInventory(FTimespan{}, true, TArray<int32>(), FRH_OnInventoryUpdateDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess)
+		PlayerInventory->GetInventory(FTimespan{}, true, TArray<int32>(), FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 			{
 				auto PlayerInventory = GetPlayerInventory(); 
 				if (bSuccess && PlayerInventory != nullptr && PlayerInventory->LastFullInventoryTime.IsSet())
@@ -1570,7 +1570,7 @@ bool URH_PlayerOrderWatch::RequestOrders(const FRH_GenericSuccessWithErrorBlock&
 				else
 				{
 					// if we failed to get the inventory, we should keep polling
-					Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
+					Delegate.ExecuteIfBound(false, ErrorInfo);
 				}
 			}));
 		return true;
@@ -1640,7 +1640,7 @@ void URH_PlayerOrderWatch::RequestOrdersResponse(const TGetOrders::Response& Res
 
 			for (const auto& Delegate : Delegates)
 			{
-				Delegate.ExecuteIfBound(*Data);
+				Delegate.ExecuteIfBound(true, *Data, FRH_ErrorInfo());
 			}
 		}
 	}
@@ -1730,7 +1730,7 @@ URH_PendingPromoCodeOrder::URH_PendingPromoCodeOrder(const FObjectInitializer& O
 
 void URH_PendingPromoCodeOrder::BroadcastComplete(URH_PlayerInventory* PlayerInventory, const FRHAPI_PlayerOrder& Content)
 {
-	PromoCodeResultsDelegate.ExecuteIfBound(PlayerInventory->GetPlayerInfo(), PromoCode, Content);
+	PromoCodeResultsDelegate.ExecuteIfBound(true, PlayerInventory->GetPlayerInfo(), PromoCode, Content, FRH_ErrorInfo());
 }
 
 URH_PendingInventoryUpdateOrder::URH_PendingInventoryUpdateOrder(const FObjectInitializer& ObjectInitializer)
@@ -1741,7 +1741,7 @@ URH_PendingInventoryUpdateOrder::URH_PendingInventoryUpdateOrder(const FObjectIn
 
 void URH_PendingInventoryUpdateOrder::BroadcastComplete(URH_PlayerInventory* PlayerInventory, const FRHAPI_PlayerOrder& Content)
 {
-	InventoryUpdateDelegate.ExecuteIfBound(true);
+	InventoryUpdateDelegate.ExecuteIfBound(true, FRH_ErrorInfo());
 }
 
 URH_PendingPlayerOrder::URH_PendingPlayerOrder(const FObjectInitializer& ObjectInitializer)
@@ -1752,7 +1752,7 @@ URH_PendingPlayerOrder::URH_PendingPlayerOrder(const FObjectInitializer& ObjectI
 
 void URH_PendingPlayerOrder::BroadcastComplete(URH_PlayerInventory* PlayerInventory, const FRHAPI_PlayerOrder& Content)
 {
-	OrderResultDelegate.ExecuteIfBound(PlayerInventory->GetPlayerInfo(), OrderEntries, Content);
+	OrderResultDelegate.ExecuteIfBound(true, PlayerInventory->GetPlayerInfo(), OrderEntries, Content, FRH_ErrorInfo());
 }
 
 URH_PendingOrderDetailsOrder::URH_PendingOrderDetailsOrder(const FObjectInitializer& ObjectInitializer)
@@ -1764,7 +1764,7 @@ URH_PendingOrderDetailsOrder::URH_PendingOrderDetailsOrder(const FObjectInitiali
 void URH_PendingOrderDetailsOrder::BroadcastComplete(URH_PlayerInventory* PlayerInventory, const FRHAPI_PlayerOrder& Content)
 {
 	const TArray<FRHAPI_PlayerOrder> OrderArray{ Content };
-	OrderDetailsDelegate.ExecuteIfBound(OrderArray);
+	OrderDetailsDelegate.ExecuteIfBound(true, OrderArray, FRH_ErrorInfo());
 }
 ///
 

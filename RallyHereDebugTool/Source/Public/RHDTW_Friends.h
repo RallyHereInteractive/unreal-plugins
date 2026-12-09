@@ -20,17 +20,17 @@ struct FRHDTW_Friends : public FRH_DebugToolWindow
 	void DoBlockedPlayersTab(URH_FriendSubsystem* Urh_FriendSubsystem);
 	void DoRecentPlayers();
 
-	void HandleFetchFriendsList(bool bSuccessful, const FGuid InstigatorUuid);
-	void HandleAddFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendsStatus, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleRemoveFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleAddNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FString& NewNote, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleDeleteNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleFetchFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleFetchFriendsList(bool bSuccessful, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid);
+	void HandleAddFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendsStatus, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleRemoveFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleAddNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FString& NewNote, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleDeleteNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleFetchFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
 
-	void HandleFetchBlockedPlayers(bool bSuccessful, const FGuid InstigatorUuid);
-	void HandleBlockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleUnblockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
-	void HandleFetchBlockedPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleFetchBlockedPlayers(bool bSuccessful, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid);
+	void HandleBlockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleUnblockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
+	void HandleFetchBlockedPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid);
 
 	TArray<ANSICHAR> PlatformUserIdString;
 

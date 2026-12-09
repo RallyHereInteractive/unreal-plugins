@@ -684,7 +684,7 @@ void URH_LocalPlayerSessionSubsystem::SearchForSessions(const FRH_SessionBrowser
 	if (!bSearched)
 	{
 		FRH_SessionBrowserSearchResult emptyResult;
-		Delegate.ExecuteIfBound(false, emptyResult);
+		Delegate.ExecuteIfBound(false, emptyResult, FRH_ErrorInfo());
 	}
 }
 
