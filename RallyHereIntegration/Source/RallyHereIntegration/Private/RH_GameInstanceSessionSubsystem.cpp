@@ -1552,6 +1552,17 @@ bool URH_GameInstanceSessionSubsystem::IsReadyToJoinInstanceWithReason(const URH
 		return false;
 	}
 
+	// A Closed instance is never ready to join, for its host as well as for a client. Closed is final ("Host has left,
+	// been timed out, or could not be found"), and an instance can stay on its session in that state so its data
+	// (instance id, match id, custom data) stays readable. The joinable-state test below covers only instances hosted
+	// elsewhere, so a locally hosted Closed instance would otherwise be hosted a second time. Unjoinable is left alone:
+	// it may become joinable again, and a host must be able to bring its own Unjoinable instance up.
+	if (Instance->GetJoinStatus() == ERHAPI_InstanceJoinableStatus::Closed)
+	{
+		Error = FString::Printf(TEXT("[%s] - Instance %s of session %s is closed"), ANSI_TO_TCHAR(__FUNCTION__), *Instance->GetInstanceId(), *Session->GetSessionId());
+		return false;
+	}
+
 	// todo - ensure all local players are in the session
 	// see if host player id is in the list of local players
 	UGameInstance* pGameInstance = GetGameInstanceSubsystem()->GetGameInstance();
