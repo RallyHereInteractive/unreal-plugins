@@ -1706,14 +1706,6 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Instance does not exist"));
 		return false;
 	}
-	else if (DesiredSession->GetSessionData().GetInstance().GetJoinStatus() == ERHAPI_InstanceJoinableStatus::Closed)
-	{
-		// IsReadyToJoinInstance refuses this too, but only at Verbose
-		UE_LOG(LogRallyHereIntegration, Warning, TEXT("[%s] - Not joining session %s: its instance %s is closed"), ANSI_TO_TCHAR(__FUNCTION__),
-			*DesiredSession->GetSessionId(), *DesiredSession->GetSessionData().GetInstance().GetInstanceId());
-		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Instance is closed"));
-		return false;
-	}
 	else if (!IsReadyToJoinInstance(DesiredSession, true))
 	{
 		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Client not ready to join instance"));
