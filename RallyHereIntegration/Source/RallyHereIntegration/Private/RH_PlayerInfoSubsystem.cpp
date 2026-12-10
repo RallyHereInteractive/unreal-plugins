@@ -171,7 +171,7 @@ void URH_PlayerInfoSubsystem::LookupPlayer(FString PlayerName, const FRH_PlayerI
 	Request.AuthContext = GetAuthContext();
 	if (!TLookupPlayer::DoCall(RH_APIs::GetUsersAPI(), Request, TLookupPlayer::Delegate::CreateUObject(this, &URH_PlayerInfoSubsystem::OnLookupPlayerResponse, Delegate), GetDefault<URH_IntegrationSettings>()->UsersLookupPlayerPriority))
 	{
-		Delegate.ExecuteIfBound(false, TArray<URH_PlayerInfo*>());
+		Delegate.ExecuteIfBound(false, TArray<URH_PlayerInfo*>(), FRH_ErrorInfo());
 	}
 }
 
@@ -197,7 +197,7 @@ void URH_PlayerInfoSubsystem::OnLookupPlayerResponse(const TLookupPlayer::Respon
 		}
 	}
 
-	Delegate.ExecuteIfBound(OutInfos.Num() > 0, OutInfos);
+	Delegate.ExecuteIfBound(OutInfos.Num() > 0, OutInfos, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInfoSubsystem::LookupPlayerByPlatformUserId(FRH_PlayerPlatformId PlayerPlatformId, const FRH_PlayerInfoLookupPlayerBlock& Delegate)
@@ -210,7 +210,7 @@ void URH_PlayerInfoSubsystem::LookupPlayerByPlatformUserId(FRH_PlayerPlatformId 
 	Request.AuthContext = GetAuthContext();
 	if (!TLookupPlayer::DoCall(RH_APIs::GetUsersAPI(), Request, TLookupPlayer::Delegate::CreateUObject(this, &URH_PlayerInfoSubsystem::OnLookupPlayerByPlatformUserIdResponse, Delegate), GetDefault<URH_IntegrationSettings>()->UsersLookupPlayerPriority))
 	{
-		Delegate.ExecuteIfBound(false, TArray<URH_PlayerInfo*>());
+		Delegate.ExecuteIfBound(false, TArray<URH_PlayerInfo*>(), FRH_ErrorInfo());
 	}
 }
 
@@ -239,7 +239,7 @@ void URH_PlayerInfoSubsystem::OnLookupPlayerByPlatformUserIdResponse(const TLook
 		}
 	}
 
-	Delegate.ExecuteIfBound(OutInfos.Num() > 0, OutInfos);
+	Delegate.ExecuteIfBound(OutInfos.Num() > 0, OutInfos, FRH_ErrorInfo(Response));
 }
 
 ///
@@ -386,12 +386,12 @@ void URH_PlayerInfo::GetLastKnownDisplayNameAsync(const FTimespan& StaleThreshol
 		if (LastRequestPlatforms + StaleThreshold < Now || StaleThreshold.IsZero())
 		{
 			FString OutDisplayName;
-			Delegate.ExecuteIfBound(GetLastKnownDisplayName(OutDisplayName, PreferredPlatformType), OutDisplayName);
+			Delegate.ExecuteIfBound(GetLastKnownDisplayName(OutDisplayName, PreferredPlatformType), OutDisplayName, FRH_ErrorInfo());
 			return;
 		}
 	}
 
-	GetLinkedPlatformInfo(StaleThreshold, bForceRefresh, FRH_PlayerInfoGetPlatformsDelegate::CreateUObject(this, &URH_PlayerInfo::OnGetPlayerLinkedPlatformsForLastKnownDisplayNameResponse, PreferredPlatformType, Delegate, LocalPlayerSubsystem));
+	GetLinkedPlatformInfo(StaleThreshold, bForceRefresh, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateWeakLambda(this, [this, PreferredPlatformType, Delegate, LocalPlayerSubsystem](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo) { OnGetPlayerLinkedPlatformsForLastKnownDisplayNameResponse(bSuccess, Platforms, PreferredPlatformType, Delegate, LocalPlayerSubsystem); }));
 }
 
 void URH_PlayerInfo::OnGetPlayerLinkedPlatformsForLastKnownDisplayNameResponse(bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, ERHAPI_Platform PreferredPlatformType, const FRH_PlayerInfoGetDisplayNameBlock Delegate, const URH_LocalPlayerSubsystem* LocalPlayerSubsystem)
@@ -441,12 +441,12 @@ void URH_PlayerInfo::OnGetPlayerLinkedPlatformsForLastKnownDisplayNameResponse(b
 				}
 			}
 
-			Delegate.ExecuteIfBound(true, PlatformInfo->GetLastKnownDisplayName());
+			Delegate.ExecuteIfBound(true, PlatformInfo->GetLastKnownDisplayName(), FRH_ErrorInfo());
 			return;
 		}
 	}
 
-	Delegate.ExecuteIfBound(false, FString());
+	Delegate.ExecuteIfBound(false, FString(), FRH_ErrorInfo());
 }
 
 void URH_PlayerInfo::OnDisplayNameSanitized(bool bSuccess, const FString& SanitizedMessage, ERHAPI_Platform PreferredPlatformType, const FRH_PlayerInfoGetDisplayNameBlock Delegate)
@@ -466,11 +466,11 @@ void URH_PlayerInfo::OnDisplayNameSanitized(bool bSuccess, const FString& Saniti
 			PlatformInfo->DisplayName = SanitizedMessage;
 		}
 
-		Delegate.ExecuteIfBound(true, SanitizedMessage);
+		Delegate.ExecuteIfBound(true, SanitizedMessage, FRH_ErrorInfo());
 		return;
 	}
 
-	Delegate.ExecuteIfBound(false, FString());
+	Delegate.ExecuteIfBound(false, FString(), FRH_ErrorInfo());
 }
 
 bool URH_PlayerInfo::IsLinkedPlatformInfoStale(const FTimespan& StaleThreshold) const
@@ -482,7 +482,7 @@ void URH_PlayerInfo::GetLinkedPlatformInfo(const FTimespan& StaleThreshold /* = 
 {
 	if (!bForceRefresh && !IsLinkedPlatformInfoStale(StaleThreshold))
 	{
-		Delegate.ExecuteIfBound(true, GetPlayerPlatforms());
+		Delegate.ExecuteIfBound(true, GetPlayerPlatforms(), FRH_ErrorInfo());
 		return;
 	}
 
@@ -491,7 +491,7 @@ void URH_PlayerInfo::GetLinkedPlatformInfo(const FTimespan& StaleThreshold /* = 
 	Request.AuthContext = GetAuthContext();
 	if (!GetPlatforms::DoCall(RH_APIs::GetUsersAPI(), Request, GetPlatforms::Delegate::CreateUObject(this, &URH_PlayerInfo::OnGetPlayerLinkedPlatformsResponse, Delegate), GetDefault<URH_IntegrationSettings>()->UsersGetLinkedPlatformsPriority))
 	{
-		Delegate.ExecuteIfBound(false, TArray<URH_PlayerPlatformInfo*>());
+		Delegate.ExecuteIfBound(false, TArray<URH_PlayerPlatformInfo*>(), FRH_ErrorInfo());
 	}
 }
 
@@ -536,7 +536,7 @@ void URH_PlayerInfo::OnGetPlayerLinkedPlatformsResponse(const GetPlatforms::Resp
 	}
 
 	LastRequestPlatforms = FDateTime::UtcNow();
-	Delegate.ExecuteIfBound(Response.IsSuccessful(), Infos);
+	Delegate.ExecuteIfBound(Response.IsSuccessful(), Infos, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInfo::GetPlayerRankings(const FTimespan& StaleThreshold /* = FTimespan()*/, bool bForceRefresh /*= false*/, const FRH_PlayerInfoGetPlayerRankingsBlock& Delegate /*= FRH_PlayerInfoGetPlayerRankingsBlock()*/)
@@ -549,7 +549,7 @@ void URH_PlayerInfo::GetPlayerRankings(const FTimespan& StaleThreshold /* = FTim
 		{
 			TArray<FRHAPI_PlayerRankResponseV2> Values;
 			PlayerRankingsByRankingId.GenerateValueArray(Values);
-			Delegate.ExecuteIfBound(false, Values);
+			Delegate.ExecuteIfBound(false, Values, FRH_ErrorInfo());
 			return;
 		}
 	}
@@ -561,7 +561,7 @@ void URH_PlayerInfo::GetPlayerRankings(const FTimespan& StaleThreshold /* = FTim
 	{
 		TArray<FRHAPI_PlayerRankResponseV2> Values;
 		PlayerRankingsByRankingId.GenerateValueArray(Values);
-		Delegate.ExecuteIfBound(false, Values);
+		Delegate.ExecuteIfBound(false, Values, FRH_ErrorInfo());
 	}
 }
 
@@ -582,7 +582,7 @@ void URH_PlayerInfo::OnGetPlayerRankingsResponse(const GetRankings::Response& Re
 
 	TArray<FRHAPI_PlayerRankResponseV2> Values;
 	PlayerRankingsByRankingId.GenerateValueArray(Values);
-	Delegate.ExecuteIfBound(true, Values);
+	Delegate.ExecuteIfBound(true, Values, FRH_ErrorInfo(Response));
 }
 
 void URH_PlayerInfo::UpdatePlayerRanking(const FString& RankId, const FRHAPI_PlayerRankUpdateRequest& RankData, const FRH_PlayerInfoGetPlayerRankingsBlock& Delegate /*= FRH_PlayerInfoGetPlayerRankingsBlock()*/)
@@ -597,7 +597,7 @@ void URH_PlayerInfo::UpdatePlayerRanking(const FString& RankId, const FRHAPI_Pla
 	{
 		TArray<FRHAPI_PlayerRankResponseV2> Values;
 		PlayerRankingsByRankingId.GenerateValueArray(Values);
-		Delegate.ExecuteIfBound(false, Values);
+		Delegate.ExecuteIfBound(false, Values, FRH_ErrorInfo());
 	}
 }
 
@@ -615,13 +615,13 @@ void URH_PlayerInfo::OnUpdatePlayerRankingResponse(const UpdateRanking::Response
 		}
 		TArray<FRHAPI_PlayerRankResponseV2> Values;
 		PlayerRankingsByRankingId.GenerateValueArray(Values);
-		Delegate.ExecuteIfBound(true, Values);
+		Delegate.ExecuteIfBound(true, Values, FRH_ErrorInfo(Response));
 	}
 	else
 	{
 		TArray<FRHAPI_PlayerRankResponseV2> Values;
 		PlayerRankingsByRankingId.GenerateValueArray(Values);
-		Delegate.ExecuteIfBound(false, Values);
+		Delegate.ExecuteIfBound(false, Values, FRH_ErrorInfo(Response));
 	}
 }
 
@@ -691,7 +691,7 @@ void URH_PlayerInfoSubobject::RequestUpdateIfStale(const FTimespan& StaleThresho
 {
 	if (!bForceRefresh && !IsStale(StaleThreshold))
 	{
-		Delegate.ExecuteIfBound(true, this);
+		Delegate.ExecuteIfBound(true, this, FRH_ErrorInfo());
 		return;
 	}
 
@@ -755,7 +755,7 @@ void URH_PlayerInfoSubobject::ExecuteUpdatedDelegates(bool bSuccess)
 	TemporaryRequestDelegates.Reset();
 	for (auto& Delegate : Temp)
 	{
-		Delegate.ExecuteIfBound(bSuccess, this);
+		Delegate.ExecuteIfBound(bSuccess, this, FRH_ErrorInfo());
 	}
 }
 
@@ -1131,7 +1131,7 @@ void URH_PlayerDeserter::SetDeserterStatus(const FString& DeserterId, const FRHA
 			}),
 		FRH_GenericSuccessWithErrorDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 			{
-				Delegate.ExecuteIfBound(bSuccess, this);
+				Delegate.ExecuteIfBound(bSuccess, this, ErrorInfo);
 			}),
 		GetDefault<URH_IntegrationSettings>()->DeserterSetPriority
 	);

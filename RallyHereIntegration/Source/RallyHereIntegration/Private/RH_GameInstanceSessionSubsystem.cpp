@@ -148,7 +148,7 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 	}
 
 	UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable EnqueueUpdateInstanceInfo"));
-	ActiveSession->EnqueueUpdateInstanceInfo(FRH_QueuedSessionInstanceInfoUpdateDelegate::CreateWeakLambda(this, [this, WeakWorld = MakeWeakObjectPtr(pWorld)](URH_JoinedSession* Session)
+	ActiveSession->EnqueueUpdateInstanceInfo(FRH_QueuedSessionInstanceInfoUpdateDelegateBlock::FDelegate::CreateWeakLambda(this, [this, WeakWorld = MakeWeakObjectPtr(pWorld)](bool bSuccess, URH_JoinedSession* Session, const FRH_ErrorInfo& ErrorInfo)
 		{
 			UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable EnqueueUpdateInstanceInfo complete %i %i"), WeakWorld.IsValid(), GetActiveSession() == Session);
 			if (WeakWorld.IsValid() && GetActiveSession() == Session)
@@ -1492,13 +1492,13 @@ void URH_GameInstanceSessionSubsystem::SyncToSession(URH_JoinedSession* SessionI
 		EmitJoinInstanceStartedEvent(DesiredSession);
 
 		// wrapper the delegate to fire the completed analytics event to match the started event
-		Delegate = FRH_GameInstanceSessionSyncDelegate::CreateWeakLambda(this, [this, InDelegate](URH_JoinedSession* Session, bool bSuccess, const FString& Error)
+		Delegate = FRH_GameInstanceSessionSyncBlock::FDelegate::CreateWeakLambda(this, [this, InDelegate](bool bSuccess, URH_JoinedSession* Session, const FString& Error, const FRH_ErrorInfo& ErrorInfo)
 			{
 				// notify analytics that we are done joining a session
 				EmitJoinInstanceCompletedEvent(DesiredSession, bSuccess, Error);
 
 				// fire delegate
-				InDelegate.ExecuteIfBound(Session, bSuccess, Error);
+				InDelegate.ExecuteIfBound(bSuccess, Session, Error, ErrorInfo);
 			});
 	}
 
@@ -1520,7 +1520,7 @@ void URH_GameInstanceSessionSubsystem::SyncToSession(URH_JoinedSession* SessionI
 	else
 	{
 		check(pOldActiveSession == DesiredSession);
-		Delegate.ExecuteIfBound(DesiredSession, true, TEXT("Already in session"));
+		Delegate.ExecuteIfBound(true, DesiredSession, TEXT("Already in session"), FRH_ErrorInfo());
 	}
 }
 
@@ -1698,17 +1698,17 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 
 	if (DesiredSession == nullptr)
 	{
-		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Session does not exist"));
+		Delegate.ExecuteIfBound(false, DesiredSession, TEXT("Session does not exist"), FRH_ErrorInfo());
 		return false;
 	}
 	if (DesiredSession->GetSessionData().GetInstanceOrNull() == nullptr)
 	{
-		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Instance does not exist"));
+		Delegate.ExecuteIfBound(false, DesiredSession, TEXT("Instance does not exist"), FRH_ErrorInfo());
 		return false;
 	}
 	else if (!IsReadyToJoinInstance(DesiredSession, true))
 	{
-		Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Client not ready to join instance"));
+		Delegate.ExecuteIfBound(false, DesiredSession, TEXT("Client not ready to join instance"), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -1739,7 +1739,7 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 
 			const bool bTravelStarted = HostTravel(pWorldContext->World(), hostURL);
 			
-			Delegate.ExecuteIfBound(ActiveSession, bTravelStarted, TEXT("Travel Started"));
+			Delegate.ExecuteIfBound(bTravelStarted, ActiveSession, TEXT("Travel Started"), FRH_ErrorInfo());
 			SendGamesightMatchPlayed(pGameInstance, Instance);
 			return true;
 		}
@@ -1765,7 +1765,7 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 
 		bool bTravelStarted = ClientTravel(pWorldContext->World(), JoinURL);
 
-		Delegate.ExecuteIfBound(GetActiveSession(), bTravelStarted, TEXT("Travel started"));
+		Delegate.ExecuteIfBound(bTravelStarted, GetActiveSession(), TEXT("Travel started"), FRH_ErrorInfo());
 
 		SendGamesightMatchPlayed(pGameInstance, Instance);
 		return true;
@@ -1775,7 +1775,7 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 		UE_LOG(LogRallyHereIntegration, Warning, TEXT("Could not join session because URL could not be generated correctly"));
 	}
 
-	Delegate.ExecuteIfBound(DesiredSession, false, TEXT("Could not generate URL to join"));
+	Delegate.ExecuteIfBound(false, DesiredSession, TEXT("Could not generate URL to join"), FRH_ErrorInfo());
 
 	return false;
 }
@@ -1970,7 +1970,7 @@ void URH_GameInstanceSessionSubsystem::StartLeaveInstanceFlow(bool bAlreadyDisco
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(DesiredSession, true, TEXT("Travelled to null or did not want to travel after leaving a session"));
+		Delegate.ExecuteIfBound(true, DesiredSession, TEXT("Travelled to null or did not want to travel after leaving a session"), FRH_ErrorInfo());
 	}
 }
 

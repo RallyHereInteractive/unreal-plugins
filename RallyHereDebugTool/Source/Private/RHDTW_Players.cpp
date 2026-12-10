@@ -254,7 +254,7 @@ void FRHDTW_Players::Do()
 
 		if (URH_PlayerInfo* pi = pRH_PlayerInfoSubsystem->GetOrCreatePlayerInfo(PlayerInfoId))
 		{
-			pi->GetLastKnownDisplayNameAsync(FTimespan(), false, ERHAPI_Platform::Anon, FRH_PlayerInfoGetDisplayNameDelegate::CreateLambda([pRH_PlayerInfoSubsystem, PlayerInfoId, pi, pOwner](bool bSuccess, const FString& DisplayName)
+			pi->GetLastKnownDisplayNameAsync(FTimespan(), false, ERHAPI_Platform::Anon, FRH_PlayerInfoGetDisplayNameBlock::FDelegate::CreateLambda([pRH_PlayerInfoSubsystem, PlayerInfoId, pi, pOwner](bool bSuccess, const FString& DisplayName, const FRH_ErrorInfo& ErrorInfo)
 				{
 					if (!bSuccess)
 					{
@@ -276,7 +276,7 @@ void FRHDTW_Players::Do()
 	{
 		if (!PlayerNameInput.IsEmpty())
 		{
-			pRH_PlayerInfoSubsystem->LookupPlayer(PlayerNameInput, FRH_PlayerInfoLookupPlayerDelegate::CreateLambda([](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos)
+			pRH_PlayerInfoSubsystem->LookupPlayer(PlayerNameInput, FRH_PlayerInfoLookupPlayerBlock::FDelegate::CreateLambda([](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos, const FRH_ErrorInfo& ErrorInfo)
 				{
 					if (bSuccess)
 					{

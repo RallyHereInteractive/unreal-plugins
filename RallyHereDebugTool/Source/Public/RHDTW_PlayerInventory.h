@@ -40,15 +40,15 @@ private:
 	TArray<std::string> InventoryTypeStrings;
 	TArray<const ANSICHAR*> InventoryTypeChars;
 	void RefreshInventory(URH_PlayerInventory* pURH_PlayerInventory);
-	void HandleGetInventory(bool bSuccess);
+	void HandleGetInventory(bool bSuccess, const FRH_ErrorInfo& ErrorInfo);
 
 	//Inventory Session Tab
 	TOptional<ERHAPI_InventoryPlatform> SelectedPlatform;
-	void HandleInventorySessionUpdated(bool bSucess, FGuid PlayerUuid);
+	void HandleInventorySessionUpdated(bool bSucess, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid);
 	FString InventorySessionResult;
 
 	//Modify Inventory Tab
-	void HandleInventoryUpdated(bool bSucess, FGuid PlayerUuid);
+	void HandleInventoryUpdated(bool bSucess, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid);
 	int32 InputSelectedOperation;
 	int32 InputModifyInventoryItemId;
 	int32 SelectedSourceType;

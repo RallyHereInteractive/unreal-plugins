@@ -63,7 +63,7 @@ void FRHDTW_CustomEndpoint::Do()
 		Request.ContentType = ContentType;
 		Request.Body = FRHAPI_JsonValue(JsonValue);
 		Request.Priority = Priority;
-		auto Delegate = FRH_CustomEndpointDelegate::CreateSP(SharedThis(this), &FRHDTW_CustomEndpoint::HandleCustomEndpointResult);
+		auto Delegate = FRH_CustomEndpointDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_CustomEndpoint::HandleCustomEndpointResult);
 
 		ForEachSelectedLocalRHPlayer(FRHDT_RHLPAction::CreateLambda([this, Request, Delegate](URH_LocalPlayerSubsystem* pLocalPlayerSubsystem)
 			{
@@ -80,7 +80,7 @@ void FRHDTW_CustomEndpoint::Do()
 		Request.ContentType = ContentType;
 		Request.Body = FRHAPI_JsonValue(JsonValue);
 		Request.Priority = Priority;
-		auto Delegate = FRH_CustomEndpointDelegate::CreateSP(SharedThis(this), &FRHDTW_CustomEndpoint::HandleCustomEndpointResult);
+		auto Delegate = FRH_CustomEndpointDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_CustomEndpoint::HandleCustomEndpointResult);
 
 		auto pGameInstance = GetGameInstance();
 		if (pGameInstance != nullptr)
@@ -105,7 +105,7 @@ void FRHDTW_CustomEndpoint::Do()
 	}
 }
 
-void FRHDTW_CustomEndpoint::HandleCustomEndpointResult(const FRH_CustomEndpointResponseWrapper& Response)
+void FRHDTW_CustomEndpoint::HandleCustomEndpointResult(bool bSuccess, const FRH_CustomEndpointResponseWrapper& Response, const FRH_ErrorInfo& ErrorInfo)
 {
 	LastResults.Add(Response);
 }

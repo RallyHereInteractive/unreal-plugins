@@ -1138,7 +1138,7 @@ void URH_GameInstanceServerBootstrapper::SyncToSession()
 		RHSession->OnSessionUpdatedDelegate.AddUObject(this, &URH_GameInstanceServerBootstrapper::OnSessionUpdated);
 		RHSession->OnSessionNotFoundDelegate.AddUObject(this, &URH_GameInstanceServerBootstrapper::OnSessionNotFound);
 		
-		SessionSubsystem->SyncToSession(RHSession, FRH_GameInstanceSessionSyncDelegate::CreateUObject(this, &URH_GameInstanceServerBootstrapper::OnSyncToSessionComplete));
+		SessionSubsystem->SyncToSession(RHSession, FRH_GameInstanceSessionSyncBlock::FDelegate::CreateWeakLambda(this, [this](bool bSuccess, URH_JoinedSession* Session, const FString& Error, const FRH_ErrorInfo& ErrorInfo) { OnSyncToSessionComplete(Session, bSuccess, Error); }));
 	}
 	else if (RHSession == nullptr)
 	{
@@ -1310,7 +1310,7 @@ void URH_GameInstanceServerBootstrapper::CleanupAfterInstanceRemoval()
 		UE_LOG(LogRallyHereIntegration, Warning, TEXT("[%s] - session is active, unsyncing it and using unsync logic to trigger cleanup"), ANSI_TO_TCHAR(__FUNCTION__));
 		
 		// unsync the session and trigger cleanup on completion
-		SessionSubsystem->SyncToSession(nullptr, FRH_GameInstanceSessionSyncDelegate::CreateUObject(this, &URH_GameInstanceServerBootstrapper::OnCleanupSessionSyncComplete));
+		SessionSubsystem->SyncToSession(nullptr, FRH_GameInstanceSessionSyncBlock::FDelegate::CreateWeakLambda(this, [this](bool bSuccess, URH_JoinedSession* Session, const FString& Error, const FRH_ErrorInfo& ErrorInfo) { OnCleanupSessionSyncComplete(Session, bSuccess, Error); }));
 	}
 	else
 	{

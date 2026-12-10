@@ -38,29 +38,27 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_BlockedPlayerUpdateErrorDynamic
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_GenericFriendDynamicDelegate, bool, bSuccess);
-DECLARE_DELEGATE_OneParam(FRH_GenericFriendDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GenericFriendBlock, FRH_GenericFriendDelegate, FRH_GenericFriendDynamicDelegate, bool)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_GenericFriendDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GenericFriendBlock, FRH_GenericFriendDelegate, FRH_GenericFriendDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_GenericFriendWithUuidDynamicDelegate, bool, bSuccess, const FGuid&, FriendsPlayerUuid);
-DECLARE_DELEGATE_TwoParams(FRH_GenericFriendWithUuidDelegate, bool, const FGuid&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GenericFriendWithUuidBlock, FRH_GenericFriendWithUuidDelegate, FRH_GenericFriendWithUuidDynamicDelegate, bool, const FGuid&);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_GenericFriendWithUuidDelegate, bool, const FGuid&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GenericFriendWithUuidBlock, FRH_GenericFriendWithUuidDelegate, FRH_GenericFriendWithUuidDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FGuid&)
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_AddFriendDynamicDelegate, bool, bSuccess, const FGuid&, FriendsPlayerUuid, ERHAPI_FriendshipStatus, FriendStatus);
-DECLARE_DELEGATE_ThreeParams(FRH_AddFriendDelegate, bool, const FGuid&, ERHAPI_FriendshipStatus);
-DECLARE_RH_DELEGATE_BLOCK(FRH_AddFriendBlock, FRH_AddFriendDelegate, FRH_AddFriendDynamicDelegate, bool, const FGuid&, ERHAPI_FriendshipStatus);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_ThreeParams(FRH_AddFriendDelegate, bool, const FGuid&, ERHAPI_FriendshipStatus);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_AddFriendBlock, FRH_AddFriendDelegate, FRH_AddFriendDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FGuid&, ERHAPI_FriendshipStatus)
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_AddNotesDynamicDelegate, bool, bSuccess, const FGuid&, FriendsPlayerUuid, const FString&, NewNote);
-DECLARE_DELEGATE_ThreeParams(FRH_AddNotesDelegate, bool, const FGuid&, const FString&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_AddNotesBlock, FRH_AddNotesDelegate, FRH_AddNotesDynamicDelegate, bool, const FGuid&, const FString&);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_ThreeParams(FRH_AddNotesDelegate, bool, const FGuid&, const FString&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_AddNotesBlock, FRH_AddNotesDelegate, FRH_AddNotesDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FGuid&, const FString&)
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_GetRHPlayerUuidDynamicDelegate, bool, bSuccess, const FGuid&, PlayerUuid);
-DECLARE_DELEGATE_TwoParams(FRH_GetRHPlayerUuidDelegate, bool, const FGuid&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GetRHPlayerUuidBlock, FRH_GetRHPlayerUuidDelegate, FRH_GetRHPlayerUuidDynamicDelegate, bool, const FGuid&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_GetRHPlayerUuidDelegate, bool, const FGuid&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GetRHPlayerUuidBlock, FRH_GetRHPlayerUuidDelegate, FRH_GetRHPlayerUuidDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FGuid&)
 /** @defgroup Friends RallyHere Friends
  *  @{
  */

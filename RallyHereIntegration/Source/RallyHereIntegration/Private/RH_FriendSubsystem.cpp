@@ -137,13 +137,13 @@ bool URH_FriendSubsystem::FetchFriendsList(const FRH_GenericFriendBlock& Delegat
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return false;
 	}
 
 	if (!GetFriendsListType::DoCall(RH_APIs::GetFriendsAPI(), Request, GetFriendsListType::Delegate::CreateUObject(this, &URH_FriendSubsystem::OnFetchFriendsListResponse, Delegate), GetDefault<URH_IntegrationSettings>()->FetchFriendListPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return false;
 	}
 
@@ -224,7 +224,7 @@ void URH_FriendSubsystem::OnFetchFriendsListResponse(const GetFriendsListType::R
 				PlayerInfo->GetLinkedPlatformInfo(
 					FTimespan(),
 					false,
-					FRH_PlayerInfoGetPlatformsDelegate::CreateUObject(this, &URH_FriendSubsystem::GetLinkedPlatformInfoHandler, MakeWeakObjectPtr(UpdatedFriend)));
+					FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateWeakLambda(this, [this, WeakFriend = MakeWeakObjectPtr(UpdatedFriend)](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo) { GetLinkedPlatformInfoHandler(bSuccess, Platforms, WeakFriend); }));
 			}
 			
 			UpdatedFriend->bPreviousHadRHFriendStatus = !bIsNew && UpdatedFriend->bHasRHFriendStatus;
@@ -259,7 +259,7 @@ void URH_FriendSubsystem::OnFetchFriendsListResponse(const GetFriendsListType::R
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::FetchFriend(const FGuid& PlayerUuid, const FRH_GenericFriendWithUuidBlock& Delegate /* = FRH_GenericFriendWithUuidBlock() */)
@@ -278,7 +278,7 @@ bool URH_FriendSubsystem::FetchFriend(const FGuid& PlayerUuid, const FRH_Generic
 
 	if (!GetFriendRelationshipType::DoCall(RH_APIs::GetFriendsAPI(), Request, GetFriendRelationshipType::Delegate::CreateUObject(this, &URH_FriendSubsystem::OnFetchFriendResponse, Delegate), GetDefault<URH_IntegrationSettings>()->FetchFriendPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -312,7 +312,7 @@ void URH_FriendSubsystem::OnFetchFriendResponse(const GetFriendRelationshipType:
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, NewFriend ? NewFriend->GetFriendsPlayerUuid() : FGuid());
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, NewFriend ? NewFriend->GetFriendsPlayerUuid() : FGuid(), FRH_ErrorInfo(Resp));
 }
 
 URH_RHFriendAndPlatformFriend* URH_FriendSubsystem::CreateFriendObject(const FGuid& PlayerUuid)
@@ -412,7 +412,7 @@ bool URH_FriendSubsystem::AddFriend(const FGuid& PlayerUuid, const FRH_AddFriend
 	if (!AddFriendType::DoCall(RH_APIs::GetFriendsAPI(), Request, AddFriendType::Delegate::CreateUObject(this, &URH_FriendSubsystem::OnAddFriendResponse,
 		Delegate, Request, 1), GetDefault<URH_IntegrationSettings>()->AddFriendPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid(), ERHAPI_FriendshipStatus::None);
+		Delegate.ExecuteIfBound(false, FGuid(), ERHAPI_FriendshipStatus::None, FRH_ErrorInfo());
 		return false;
 	}
 	return true;
@@ -468,7 +468,7 @@ void URH_FriendSubsystem::OnAddFriendResponse(const AddFriendType::Response& Res
 	auto FriendsPlayerUuid = NewFriend ? NewFriend->GetFriendsPlayerUuid() : FGuid();
 	auto Status = NewFriend ? NewFriend->GetStatus() : ERHAPI_FriendshipStatus::None;
 	
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), FriendsPlayerUuid, Status);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), FriendsPlayerUuid, Status, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::RemoveFriend(const FGuid& PlayerUuid, const FRH_GenericFriendWithUuidBlock& Delegate /*= FRH_GenericFriendWithUuidBlock()*/)
@@ -517,7 +517,7 @@ bool URH_FriendSubsystem::RemoveFriend(const FGuid& PlayerUuid, const FRH_Generi
 		&URH_FriendSubsystem::OnRemoveFriendResponse,
 		Delegate, Request, 1), GetDefault<URH_IntegrationSettings>()->RemoveFriendPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -576,7 +576,7 @@ void URH_FriendSubsystem::OnRemoveFriendResponse(const DeleteFriendType::Respons
 		BLUEPRINT_FriendUpdateErrorDelegate.Broadcast(Request.OtherPlayerUuid, ErrorCode);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), Request.OtherPlayerUuid);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), Request.OtherPlayerUuid, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::AddNotes(const FGuid& PlayerUuid, const FString& Notes, const FRH_AddNotesBlock& Delegate /* = FRH_AddNotesBlock() */)
@@ -626,7 +626,7 @@ bool URH_FriendSubsystem::AddNotes(const FGuid& PlayerUuid, const FString& Notes
 		this, &URH_FriendSubsystem::OnAddNotesResponse,
 		Delegate, Request, 1), GetDefault<URH_IntegrationSettings>()->AddFriendNotesPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid(), FString());
+		Delegate.ExecuteIfBound(false, FGuid(), FString(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -683,7 +683,7 @@ void URH_FriendSubsystem::OnAddNotesResponse(const AddNotesType::Response& Resp,
 	FGuid FriendsPlayerUuid = UpdatedFriend ? UpdatedFriend->GetFriendsPlayerUuid() : FGuid();
 	FString NotesStr = UpdatedFriend ? UpdatedFriend->GetNotes(TEXT("")) : FString();
 	
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), FriendsPlayerUuid, NotesStr);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), FriendsPlayerUuid, NotesStr, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::DeleteNotes(const FGuid& PlayerUuid, const FRH_GenericFriendWithUuidBlock& Delegate)
@@ -732,7 +732,7 @@ bool URH_FriendSubsystem::DeleteNotes(const FGuid& PlayerUuid, const FRH_Generic
 		this, &URH_FriendSubsystem::OnDeleteNotesResponse,
 		Delegate, Request, 1), GetDefault<URH_IntegrationSettings>()->DeleteFriendNotesPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -777,7 +777,7 @@ void URH_FriendSubsystem::OnDeleteNotesResponse(const DeleteNotesType::Response&
 		BLUEPRINT_FriendUpdateErrorDelegate.Broadcast(Request.OtherPlayerUuid, ErrorCode);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), Request.OtherPlayerUuid);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), Request.OtherPlayerUuid, FRH_ErrorInfo(Resp));
 }
 
 void URH_FriendSubsystem::OSSReadFriendsList(const FString& ListName /* = "Default"*/)
@@ -944,7 +944,7 @@ void URH_FriendSubsystem::OnOSSBlockListChanged(int32 LocalUserNum, const FStrin
 			if (const auto pRH_PlayerInfoSubsystem = GetRH_PlayerInfoSubsystem())
 			{
 				TWeakObjectPtr<URH_RHFriendAndPlatformFriend> WeakFriend = NewFriend;
-				pRH_PlayerInfoSubsystem->LookupPlayerByPlatformUserId(PlayerPlatformId, FRH_PlayerInfoLookupPlayerDelegate::CreateLambda([WeakFriend](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos)
+				pRH_PlayerInfoSubsystem->LookupPlayerByPlatformUserId(PlayerPlatformId, FRH_PlayerInfoLookupPlayerBlock::FDelegate::CreateLambda([WeakFriend](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos, const FRH_ErrorInfo& ErrorInfo)
 					{
 						if (bSuccess && WeakFriend.IsValid() && PlayerInfos.IsValidIndex(0) && PlayerInfos[0] != nullptr)
 						{
@@ -1452,7 +1452,7 @@ bool URH_FriendSubsystem::FetchBlockedList(const FRH_GenericFriendBlock& Delegat
 		this, &URH_FriendSubsystem::OnFetchBlockedListResponse,
 		Delegate), GetDefault<URH_IntegrationSettings>()->FetchBlockedListPriority))
 	{
-		Delegate.ExecuteIfBound(false);
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 		return false;
 	}
 
@@ -1515,7 +1515,7 @@ void URH_FriendSubsystem::OnFetchBlockedListResponse(const GetBlockedListType::R
 		}
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::FetchBlockedPlayer(const FGuid& PlayerUUID, const FRH_GenericFriendWithUuidBlock& Delegate /* = FRH_GenericFriendWithUuidBlock() */)
@@ -1542,7 +1542,7 @@ bool URH_FriendSubsystem::FetchBlockedPlayer(const FGuid& PlayerUUID, const FRH_
 
 	if (!GetBlockedType::DoCall(RH_APIs::GetFriendsAPI(), Request, GetBlockedType::Delegate::CreateUObject(this, &URH_FriendSubsystem::OnFetchBlockedPlayerResponse, Delegate, Request.OtherPlayerUuid), GetDefault<URH_IntegrationSettings>()->FetchBlockedPlayerPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -1561,7 +1561,7 @@ void URH_FriendSubsystem::OnFetchBlockedPlayerResponse(const GetBlockedType::Res
 		BLUEPRINT_BlockedPlayerUpdatedDelegate.Broadcast(PlayerUuid, true);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, PlayerUuid);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, PlayerUuid, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::BlockPlayer(const FGuid& PlayerUuid, const FRH_GenericFriendWithUuidBlock& Delegate /* = FRH_GenericFriendWithUuidBlock() */)
@@ -1590,7 +1590,7 @@ bool URH_FriendSubsystem::BlockPlayer(const FGuid& PlayerUuid, const FRH_Generic
 		this, &URH_FriendSubsystem::OnBlockPlayerResponse,
 		Delegate, Request.OtherPlayerUuid), GetDefault<URH_IntegrationSettings>()->BlockUnblockPlayerPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return false;
 	}
 
@@ -1616,7 +1616,7 @@ void URH_FriendSubsystem::OnBlockPlayerResponse(const BlockType::Response& Resp,
 		BLUEPRINT_BlockedPlayerUpdateErrorDelegate.Broadcast(PlayerUuid, ErrorCode);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), PlayerUuid);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), PlayerUuid, FRH_ErrorInfo(Resp));
 }
 
 bool URH_FriendSubsystem::UnblockPlayer(const FGuid& PlayerUuid, const FRH_GenericFriendWithUuidBlock& Delegate /* = FRH_GenericFriendWithUuidBlock() */)
@@ -1646,7 +1646,7 @@ bool URH_FriendSubsystem::UnblockPlayer(const FGuid& PlayerUuid, const FRH_Gener
 		&URH_FriendSubsystem::OnUnblockPlayerResponse,
 		Delegate, Request.OtherPlayerUuid), GetDefault<URH_IntegrationSettings>()->BlockUnblockPlayerPriority))
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 	}
 
 	return true;
@@ -1669,7 +1669,7 @@ void URH_FriendSubsystem::OnUnblockPlayerResponse(const UnblockType::Response& R
 		BLUEPRINT_BlockedPlayerUpdateErrorDelegate.Broadcast(PlayerUuid, ErrorCode);
 	}
 
-	Delegate.ExecuteIfBound(Resp.IsSuccessful(), PlayerUuid);
+	Delegate.ExecuteIfBound(Resp.IsSuccessful(), PlayerUuid, FRH_ErrorInfo(Resp));
 }
 
 void URH_FriendSubsystem::StartFriendsRefreshTimer()
@@ -1692,7 +1692,7 @@ void URH_FriendSubsystem::PollFriendsList(const FRH_PollCompleteFunc& Delegate)
 		return;
 	}
 
-	auto bPoll = FetchFriendsList(FRH_GenericFriendDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess)
+	auto bPoll = FetchFriendsList(FRH_GenericFriendBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 		{
 			Delegate.ExecuteIfBound(bSuccess, true);
 		}));
@@ -1732,7 +1732,7 @@ void URH_FriendSubsystem::PollBlockedPlayers(const FRH_PollCompleteFunc& Delegat
 		return;
 	}
 
-	auto bPoll = FetchBlockedList(FRH_GenericFriendDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess)
+	auto bPoll = FetchBlockedList(FRH_GenericFriendBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 		{
 			Delegate.ExecuteIfBound(bSuccess, true);
 		}));
@@ -1825,7 +1825,7 @@ void URH_FriendSubsystem::UpdateRecentPlayerForOSS(const URH_LocalPlayerSubsyste
 	{
 		return;
 	}
-	PlayerPresence->RequestUpdateIfStale(FTimespan(), false, FRH_OnRequestPlayerInfoSubobjectDelegate::CreateUObject(this, &URH_FriendSubsystem::DoCheckPlatformAndUpdateRecentPlayerForOSSFromPresence));
+	PlayerPresence->RequestUpdateIfStale(FTimespan(), false, FRH_OnRequestPlayerInfoSubobjectDelegateBlock::FDelegate::CreateWeakLambda(this, [this](bool bSuccess, URH_PlayerInfoSubobject* Subobj, const FRH_ErrorInfo& ErrorInfo) { DoCheckPlatformAndUpdateRecentPlayerForOSSFromPresence(bSuccess, Subobj); }));
 }
 
 void URH_FriendSubsystem::DoCheckPlatformAndUpdateRecentPlayerForOSSFromPresence(bool bSuccess, URH_PlayerInfoSubobject* Subobj)
@@ -1844,7 +1844,7 @@ void URH_FriendSubsystem::DoCheckPlatformAndUpdateRecentPlayerForOSSFromPresence
 	{
 		return;
 	}
-	PlayerPresence->GetPlayerInfo()->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsDelegate::CreateUObject(this, &URH_FriendSubsystem::OnLinksUpdated_UpdateRecentPlayerForOSS));
+	PlayerPresence->GetPlayerInfo()->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateWeakLambda(this, [this](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo) { OnLinksUpdated_UpdateRecentPlayerForOSS(bSuccess, Platforms); }));
 }
 
 void URH_FriendSubsystem::OnLinksUpdated_UpdateRecentPlayerForOSS(bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms)
@@ -2158,15 +2158,15 @@ void URH_RHFriendAndPlatformFriend::GetLastKnownDisplayNameAsync(const FTimespan
 
 		if (const URH_PlayerPlatformInfo* PlayerPlatformInfo = PlayerInfoSubsystem->GetPlayerPlatformInfo(PlayerAndPlatformInfo.PlayerPlatformId))
 		{
-			Delegate.ExecuteIfBound(true, PlayerPlatformInfo->GetLastKnownDisplayName());
+			Delegate.ExecuteIfBound(true, PlayerPlatformInfo->GetLastKnownDisplayName(), FRH_ErrorInfo());
 			return;
 		}
 
-		Delegate.ExecuteIfBound(false, FString());
+		Delegate.ExecuteIfBound(false, FString(), FRH_ErrorInfo());
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false, FString());
+		Delegate.ExecuteIfBound(false, FString(), FRH_ErrorInfo());
 	}
 }
 
@@ -2174,20 +2174,20 @@ void URH_RHFriendAndPlatformFriend::GetRHPlayerUuidAsync(const FRH_GetRHPlayerUu
 {
 	if (GetRHPlayerUuid().IsValid())
 	{
-		Delegate.ExecuteIfBound(true, GetRHPlayerUuid());
+		Delegate.ExecuteIfBound(true, GetRHPlayerUuid(), FRH_ErrorInfo());
 		return;
 	}
 
 	if (!GetPlayerAndPlatformInfo().PlayerPlatformId.IsValid())
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 		return;
 	}
 
 	auto* PlayerInfoSubsystem = GetFriendSubsystem()->GetRH_PlayerInfoSubsystem();
 	if (PlayerInfoSubsystem != nullptr)
 	{
-		PlayerInfoSubsystem->LookupPlayerByPlatformUserId(GetPlayerAndPlatformInfo().PlayerPlatformId, FRH_PlayerInfoLookupPlayerDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos)
+		PlayerInfoSubsystem->LookupPlayerByPlatformUserId(GetPlayerAndPlatformInfo().PlayerPlatformId, FRH_PlayerInfoLookupPlayerBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos, const FRH_ErrorInfo& ErrorInfo)
 		{
 			auto FriendSubsystem = GetFriendSubsystem();
 			
@@ -2204,22 +2204,22 @@ void URH_RHFriendAndPlatformFriend::GetRHPlayerUuidAsync(const FRH_GetRHPlayerUu
 						SetPlayerInfoUpdateBindings();
 					}
 					
-					Delegate.ExecuteIfBound(true, PlayerUuid);
+					Delegate.ExecuteIfBound(true, PlayerUuid, FRH_ErrorInfo());
 				}
 				else
 				{
-					Delegate.ExecuteIfBound(false, FGuid());
+					Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 				}
 			}
 			else
 			{
-				Delegate.ExecuteIfBound(false, FGuid());
+				Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 			}
 		}));
 	}
 	else
 	{
-		Delegate.ExecuteIfBound(false, FGuid());
+		Delegate.ExecuteIfBound(false, FGuid(), FRH_ErrorInfo());
 	}
 }
 

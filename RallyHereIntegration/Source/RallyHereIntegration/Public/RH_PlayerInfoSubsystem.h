@@ -50,9 +50,8 @@ public:
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_PlayerInfoGetPlatformsDynamicDelegate, bool, bSuccess, const TArray<URH_PlayerPlatformInfo*>&, Platforms);
-DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetPlatformsDelegate, bool, const TArray<URH_PlayerPlatformInfo*>&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_PlayerInfoGetPlatformsBlock, FRH_PlayerInfoGetPlatformsDelegate, FRH_PlayerInfoGetPlatformsDynamicDelegate, bool, const TArray<URH_PlayerPlatformInfo*>&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetPlatformsDelegate, bool, const TArray<URH_PlayerPlatformInfo*>&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_PlayerInfoGetPlatformsBlock, FRH_PlayerInfoGetPlatformsDelegate, FRH_PlayerInfoGetPlatformsDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const TArray<URH_PlayerPlatformInfo*>&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_PlayerInfoGetPlayerSettingsDynamicDelegate, bool, bSuccess, const FRH_PlayerSettingsDataWrapper&, Response, const FRH_ErrorInfo&, ErrorInfo);
 DECLARE_DELEGATE_ThreeParams(FRH_PlayerInfoGetPlayerSettingsDelegate, bool, const FRH_PlayerSettingsDataWrapper&, const FRH_ErrorInfo&);
@@ -70,19 +69,16 @@ DECLARE_RH_DELEGATE_BLOCK(FRH_PlayerInfoSetPlayerSettingBlock, FRH_PlayerInfoSet
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_PlayerInfoGetDisplayNameDynamicDelegate, bool, bSuccess, const FString&, DisplayName);
-DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetDisplayNameDelegate, bool, const FString&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_PlayerInfoGetDisplayNameBlock, FRH_PlayerInfoGetDisplayNameDelegate, FRH_PlayerInfoGetDisplayNameDynamicDelegate, bool, const FString&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetDisplayNameDelegate, bool, const FString&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_PlayerInfoGetDisplayNameBlock, FRH_PlayerInfoGetDisplayNameDelegate, FRH_PlayerInfoGetDisplayNameDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const FString&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_PlayerInfoLookupPlayerDynamicDelegate, bool, bSuccess, const TArray<URH_PlayerInfo*>&, PlayerInfo);
-DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoLookupPlayerDelegate, bool, const TArray<URH_PlayerInfo*>&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_PlayerInfoLookupPlayerBlock, FRH_PlayerInfoLookupPlayerDelegate, FRH_PlayerInfoLookupPlayerDynamicDelegate, bool, const TArray<URH_PlayerInfo*>&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoLookupPlayerDelegate, bool, const TArray<URH_PlayerInfo*>&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_PlayerInfoLookupPlayerBlock, FRH_PlayerInfoLookupPlayerDelegate, FRH_PlayerInfoLookupPlayerDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const TArray<URH_PlayerInfo*>&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_PlayerInfoGetPlayerRankingsDynamicDelegate, bool, bSuccess, const TArray<FRHAPI_PlayerRankResponseV2>&, PlayerRankingInfo);
-DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetPlayerRankingsDelegate, bool, const TArray<FRHAPI_PlayerRankResponseV2>&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_PlayerInfoGetPlayerRankingsBlock, FRH_PlayerInfoGetPlayerRankingsDelegate, FRH_PlayerInfoGetPlayerRankingsDynamicDelegate, bool, const TArray<FRHAPI_PlayerRankResponseV2>&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_PlayerInfoGetPlayerRankingsDelegate, bool, const TArray<FRHAPI_PlayerRankResponseV2>&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_PlayerInfoGetPlayerRankingsBlock, FRH_PlayerInfoGetPlayerRankingsDelegate, FRH_PlayerInfoGetPlayerRankingsDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, const TArray<FRHAPI_PlayerRankResponseV2>&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_FourParams(FRH_PlayerInfoGetPlayerReportsDynamicDelegate, bool, bSuccess, const TArray<FRHAPI_PlayerReport>&, PlayerReports, const FString&, Cursor, const FRH_ErrorInfo&, ErrorInfo);
 DECLARE_DELEGATE_FourParams(FRH_PlayerInfoGetPlayerReportsDelegate, bool, const TArray<FRHAPI_PlayerReport>&, const FString&, const FRH_ErrorInfo&);
@@ -105,9 +101,8 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FRH_OnPlayerInfoSubobjectUpdatedMulticastDel
 // non multicast delegates for update request tracking
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_TwoParams(FRH_OnRequestPlayerInfoSubobjectDynamicDelegate, bool, bSuccess, URH_PlayerInfoSubobject*, Subobject);
-DECLARE_DELEGATE_TwoParams(FRH_OnRequestPlayerInfoSubobjectDelegate, bool, URH_PlayerInfoSubobject*);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OnRequestPlayerInfoSubobjectDelegateBlock, FRH_OnRequestPlayerInfoSubobjectDelegate, FRH_OnRequestPlayerInfoSubobjectDynamicDelegate, bool, URH_PlayerInfoSubobject*)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_TwoParams(FRH_OnRequestPlayerInfoSubobjectDelegate, bool, URH_PlayerInfoSubobject*);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnRequestPlayerInfoSubobjectDelegateBlock, FRH_OnRequestPlayerInfoSubobjectDelegate, FRH_OnRequestPlayerInfoSubobjectDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo, URH_PlayerInfoSubobject*)
 /** @defgroup PlayerInfo RallyHere Player Info
  *  @{
  */

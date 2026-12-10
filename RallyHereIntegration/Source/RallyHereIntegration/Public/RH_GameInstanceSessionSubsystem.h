@@ -28,9 +28,24 @@ class ARH_OnlineBeaconHost;
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_GameInstanceSessionSyncDynamicDelegate, URH_JoinedSession*, Session, bool, bSuccess, const FString&, Error);
-DECLARE_DELEGATE_ThreeParams(FRH_GameInstanceSessionSyncDelegate, URH_JoinedSession*, bool, const FString&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GameInstanceSessionSyncBlock, FRH_GameInstanceSessionSyncDelegate, FRH_GameInstanceSessionSyncDynamicDelegate, URH_JoinedSession*, bool, const FString&)
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_ThreeParams(FRH_GameInstanceSessionSyncDelegate, URH_JoinedSession*, bool, const FString&);)
+struct FRH_LegacyBlockShape_GameInstanceSessionSync
+{
+	static constexpr SIZE_T LegacyArity(SIZE_T NumPayload) { return 3; }
 
+	template<typename DelegateType>
+	static void Execute(const DelegateType& Delegate, bool bSuccess, const FRH_ErrorInfo& ErrorInfo, URH_JoinedSession* Session, const FString& Error)
+	{
+		Delegate.ExecuteIfBound(Session, bSuccess, Error);
+	}
+
+	template<typename BlockType>
+	static void ExecuteFromLegacy(const BlockType& Block, URH_JoinedSession* Session, bool bSuccess, const FString& Error)
+	{
+		Block.ExecuteIfBound(bSuccess, Session, Error, FRH_ErrorInfo());
+	}
+};
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GameInstanceSessionSyncBlock, FRH_GameInstanceSessionSyncDelegate, FRH_GameInstanceSessionSyncDynamicDelegate, FRH_LegacyBlockShape_GameInstanceSessionSync, URH_JoinedSession*, const FString&)
 UDELEGATE()
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FRH_OnBeaconCreatedDynamicDelegate, ARH_OnlineBeaconHost*, Host);
 DECLARE_MULTICAST_DELEGATE_OneParam(FRH_OnBeaconCreatedDelegate, ARH_OnlineBeaconHost*);

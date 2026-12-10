@@ -56,7 +56,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 						{
 							if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 							{
-								if (!pFriendSubsystem->AddFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_AddFriendDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+								if (!pFriendSubsystem->AddFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_AddFriendBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 								{
 									FriendActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Add Friend request to ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 								}
@@ -77,7 +77,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 						{
 							if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 							{
-								if (!pFriendSubsystem->RemoveFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+								if (!pFriendSubsystem->RemoveFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 								{
 									FriendActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Remove Friend request to ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 								}
@@ -98,7 +98,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 						{
 							if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 							{
-								if (!pFriendSubsystem->FetchFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+								if (!pFriendSubsystem->FetchFriend(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchFriend, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 								{
 									FriendActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Refresh Friend request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 								}
@@ -121,7 +121,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 						{
 							if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 							{
-								if (!pFriendSubsystem->AddNotes(TargetedPlayer->GetRHPlayerUuid(), NotesInput[0] != '\0' ? FString(NotesInput.c_str()) : FString(), FRH_AddNotesDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddNote, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+								if (!pFriendSubsystem->AddNotes(TargetedPlayer->GetRHPlayerUuid(), NotesInput[0] != '\0' ? FString(NotesInput.c_str()) : FString(), FRH_AddNotesBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddNote, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 								{
 									FriendActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Add Notes request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 								}
@@ -142,7 +142,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 						{
 							if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 							{
-								if (!pFriendSubsystem->DeleteNotes(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleDeleteNote, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+								if (!pFriendSubsystem->DeleteNotes(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleDeleteNote, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 								{
 									FriendActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Delete Notes request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 								}
@@ -160,7 +160,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 			{
 				if (auto pFriendSubsystem = pLocalPlayerSubsystem->GetFriendSubsystem())
 				{
-					if (!pFriendSubsystem->FetchFriendsList(FRH_GenericFriendDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchFriendsList, pLocalPlayerSubsystem->GetPlayerUuid())))
+					if (!pFriendSubsystem->FetchFriendsList(FRH_GenericFriendBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchFriendsList, pLocalPlayerSubsystem->GetPlayerUuid())))
 					{
 						FriendActionResult += "[" + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + "] Failed to send Fetch Friends Request";
 					}
@@ -250,7 +250,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 				if (ImGui::SmallButton("Accept"))
 				{
 					FriendActionResult.Empty();
-					if (!pRH_FriendSubsystem->AddFriend(fr->GetRHPlayerUuid(), FRH_AddFriendDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
+					if (!pRH_FriendSubsystem->AddFriend(fr->GetRHPlayerUuid(), FRH_AddFriendBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleAddFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
 					{
 						FriendActionResult = "Failed to send Accept Friend request";
 					}
@@ -259,7 +259,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 				if (ImGui::SmallButton("Reject"))
 				{
 					FriendActionResult.Empty();
-					if (!pRH_FriendSubsystem->RemoveFriend(fr->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
+					if (!pRH_FriendSubsystem->RemoveFriend(fr->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
 					{
 						FriendActionResult = "Failed to send Reject Friend request";
 					}
@@ -271,7 +271,7 @@ void FRHDTW_Friends::DoRHFriendTab(URH_FriendSubsystem* pRH_FriendSubsystem)
 				if (ImGui::SmallButton(fr->AreRHFriends() ? "Remove" : "Cancel"))
 				{
 					FriendActionResult.Empty();
-					if (!pRH_FriendSubsystem->RemoveFriend(fr->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
+					if (!pRH_FriendSubsystem->RemoveFriend(fr->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleRemoveFriend, LocalPlayerUuid, fr->GetRHPlayerUuid())))
 					{
 						FriendActionResult = "Failed to send Remove/Cancel Friend request";
 					}
@@ -313,7 +313,7 @@ void FRHDTW_Friends::DoBlockedPlayersTab(URH_FriendSubsystem* pRH_FriendSubsyste
 					{
 						if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 						{
-							if (!pFriendSubsystem->BlockPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleBlockPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+							if (!pFriendSubsystem->BlockPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleBlockPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 							{
 								BlockActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Block Player request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 							}
@@ -335,7 +335,7 @@ void FRHDTW_Friends::DoBlockedPlayersTab(URH_FriendSubsystem* pRH_FriendSubsyste
 					{
 						if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 						{
-							if (!pFriendSubsystem->UnblockPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleUnblockPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+							if (!pFriendSubsystem->UnblockPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleUnblockPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 							{
 								BlockActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Unblock Player request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 							}
@@ -357,7 +357,7 @@ void FRHDTW_Friends::DoBlockedPlayersTab(URH_FriendSubsystem* pRH_FriendSubsyste
 					{
 						if (TargetedPlayer && TargetedPlayer->GetRHPlayerUuid() != pLocalPlayerSubsystem->GetPlayerUuid())
 						{
-							if (!pFriendSubsystem->FetchBlockedPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchBlockedPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
+							if (!pFriendSubsystem->FetchBlockedPlayer(TargetedPlayer->GetRHPlayerUuid(), FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchBlockedPlayer, pLocalPlayerSubsystem->GetPlayerUuid(), TargetedPlayer->GetRHPlayerUuid())))
 							{
 								BlockActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Refresh Blocked Player request for ") + TargetedPlayer->GetRHPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 							}
@@ -374,7 +374,7 @@ void FRHDTW_Friends::DoBlockedPlayersTab(URH_FriendSubsystem* pRH_FriendSubsyste
 			{
 				if (auto pFriendSubsystem = pLocalPlayerSubsystem->GetFriendSubsystem())
 				{
-					if (!pFriendSubsystem->FetchBlockedList(FRH_GenericFriendDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchBlockedPlayers, pLocalPlayerSubsystem->GetPlayerUuid())))
+					if (!pFriendSubsystem->FetchBlockedList(FRH_GenericFriendBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleFetchBlockedPlayers, pLocalPlayerSubsystem->GetPlayerUuid())))
 					{
 						BlockActionResult += TEXT("[") + GetShortUuid(pLocalPlayerSubsystem->GetPlayerUuid()) + TEXT("] Failed to send Fetch Blocked List Request for ") + pLocalPlayerSubsystem->GetPlayerUuid().ToString(EGuidFormats::DigitsWithHyphensLower) + TEXT(".") LINE_TERMINATOR;
 					}
@@ -438,7 +438,7 @@ void FRHDTW_Friends::DoBlockedPlayersTab(URH_FriendSubsystem* pRH_FriendSubsyste
 			if (ImGui::SmallButton("Unblock"))
 			{
 				BlockActionResult.Empty();
-				if (!pRH_FriendSubsystem->UnblockPlayer(blockedUUID, FRH_GenericFriendWithUuidDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleUnblockPlayer, LocalPlayerUuid, blockedUUID)))
+				if (!pRH_FriendSubsystem->UnblockPlayer(blockedUUID, FRH_GenericFriendWithUuidBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_Friends::HandleUnblockPlayer, LocalPlayerUuid, blockedUUID)))
 				{
 					BlockActionResult = "Failed to send Unblock Player request ";
 				}
@@ -530,11 +530,11 @@ void FRHDTW_Friends::DoPlatformFriendTab(URH_FriendSubsystem* pRH_FriendSubsyste
 				{
 					if (pRH_PlayerInfoSubsystem && pRH_FriendSubsystem)
 					{
-						pRH_PlayerInfoSubsystem->LookupPlayerByPlatformUserId(portalFriends[0]->GetPlayerPlatformId(), FRH_PlayerInfoLookupPlayerDelegate::CreateLambda([pRH_FriendSubsystem](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos)
+						pRH_PlayerInfoSubsystem->LookupPlayerByPlatformUserId(portalFriends[0]->GetPlayerPlatformId(), FRH_PlayerInfoLookupPlayerBlock::FDelegate::CreateLambda([pRH_FriendSubsystem](bool bSuccess, const TArray<URH_PlayerInfo*>& PlayerInfos, const FRH_ErrorInfo& ErrorInfo)
 							{
 								if (bSuccess && PlayerInfos.IsValidIndex(0) && PlayerInfos[0] != nullptr)
 								{
-									pRH_FriendSubsystem->AddFriend(PlayerInfos[0]->GetRHPlayerUuid(), FRH_AddFriendDelegate::CreateLambda([pRH_FriendSubsystem](bool bSuccess, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendStatus)
+									pRH_FriendSubsystem->AddFriend(PlayerInfos[0]->GetRHPlayerUuid(), FRH_AddFriendBlock::FDelegate::CreateLambda([pRH_FriendSubsystem](bool bSuccess, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendStatus, const FRH_ErrorInfo& ErrorInfo)
 										{
 											if (bSuccess)
 											{
@@ -709,7 +709,7 @@ void FRHDTW_Friends::DoRecentPlayers()
 	}
 }
 
-void FRHDTW_Friends::HandleFetchFriendsList(bool bSuccessful, const FGuid InstigatorUuid)
+void FRHDTW_Friends::HandleFetchFriendsList(bool bSuccessful, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid)
 {
 	if (bSuccessful)
 	{
@@ -722,7 +722,7 @@ void FRHDTW_Friends::HandleFetchFriendsList(bool bSuccessful, const FGuid Instig
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleAddFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendsStatus, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleAddFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, ERHAPI_FriendshipStatus FriendsStatus, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -736,7 +736,7 @@ void FRHDTW_Friends::HandleAddFriend(bool bSuccessful, const FGuid& FriendsPlaye
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleAddNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FString& NewNote, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleAddNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FString& NewNote, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -749,7 +749,7 @@ void FRHDTW_Friends::HandleAddNote(bool bSuccessful, const FGuid& FriendsPlayerU
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleDeleteNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleDeleteNote(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -762,7 +762,7 @@ void FRHDTW_Friends::HandleDeleteNote(bool bSuccessful, const FGuid& FriendsPlay
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleFetchFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleFetchFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -775,7 +775,7 @@ void FRHDTW_Friends::HandleFetchFriend(bool bSuccessful, const FGuid& FriendsPla
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleRemoveFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleRemoveFriend(bool bSuccessful, const FGuid& FriendsPlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -788,7 +788,7 @@ void FRHDTW_Friends::HandleRemoveFriend(bool bSuccessful, const FGuid& FriendsPl
 	FriendActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleFetchBlockedPlayers(bool bSuccessful, const FGuid InstigatorUuid)
+void FRHDTW_Friends::HandleFetchBlockedPlayers(bool bSuccessful, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid)
 {
 	if (bSuccessful)
 	{
@@ -801,7 +801,7 @@ void FRHDTW_Friends::HandleFetchBlockedPlayers(bool bSuccessful, const FGuid Ins
 	BlockActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleFetchBlockedPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleFetchBlockedPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -814,7 +814,7 @@ void FRHDTW_Friends::HandleFetchBlockedPlayer(bool bSuccessful, const FGuid& Pla
 	BlockActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleBlockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleBlockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{
@@ -827,7 +827,7 @@ void FRHDTW_Friends::HandleBlockPlayer(bool bSuccessful, const FGuid& PlayerUuid
 	BlockActionResult += LINE_TERMINATOR;
 }
 
-void FRHDTW_Friends::HandleUnblockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FGuid InstigatorUuid, const FGuid TargetUuid)
+void FRHDTW_Friends::HandleUnblockPlayer(bool bSuccessful, const FGuid& PlayerUuid, const FRH_ErrorInfo& ErrorInfo, const FGuid InstigatorUuid, const FGuid TargetUuid)
 {
 	if (bSuccessful)
 	{

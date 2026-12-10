@@ -42,8 +42,8 @@ DECLARE_MULTICAST_DELEGATE_OneParam(FRH_OnSessionUpdatedMulticastDelegate, URH_S
 // delegate for querying if player is blocked
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_OnSessionPlayerIsBlockedDynamicDelegate, bool, bIsBlocked);
-DECLARE_DELEGATE_OneParam(FRH_OnSessionPlayerIsBlockedDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OnSessionPlayerIsBlockedDelegateBlock, FRH_OnSessionPlayerIsBlockedDelegate, FRH_OnSessionPlayerIsBlockedDynamicDelegate, bool);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_OnSessionPlayerIsBlockedDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnSessionPlayerIsBlockedDelegateBlock, FRH_OnSessionPlayerIsBlockedDelegate, FRH_OnSessionPlayerIsBlockedDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 
 // delegate for retrieving VOIP tokens
 UDELEGATE()
@@ -59,8 +59,8 @@ DECLARE_RH_DELEGATE_BLOCK(FRH_OnSessionGetEpicVoiceJoinTokenDelegateBlock, FRH_O
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_QueuedSessionInstanceInfoUpdateDynamicDelegate, URH_JoinedSession*, Session);
-DECLARE_DELEGATE_OneParam(FRH_QueuedSessionInstanceInfoUpdateDelegate, URH_JoinedSession*);
-DECLARE_RH_DELEGATE_BLOCK(FRH_QueuedSessionInstanceInfoUpdateDelegateBlock, FRH_QueuedSessionInstanceInfoUpdateDelegate, FRH_QueuedSessionInstanceInfoUpdateDynamicDelegate, URH_JoinedSession*);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_QueuedSessionInstanceInfoUpdateDelegate, URH_JoinedSession*);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_QueuedSessionInstanceInfoUpdateDelegateBlock, FRH_QueuedSessionInstanceInfoUpdateDelegate, FRH_QueuedSessionInstanceInfoUpdateDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, URH_JoinedSession*)
 
 /** @defgroup Session RallyHere Session
  *  @{

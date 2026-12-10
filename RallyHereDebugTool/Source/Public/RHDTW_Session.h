@@ -112,15 +112,15 @@ protected:
 	void ImGuiDisplayQueuesBrowser(URH_GameInstanceSubsystem* pGISubsystem);
 	void ImGuiDisplayMatchmakingProfiles(URH_GameInstanceSubsystem* pGISubsystem);
 	void ImGuiDisplayInstanceRequestTemplates(URH_GameInstanceSubsystem* pGISubsystem);
-	void HandleBrowserSearchResult(bool bSuccess, const FRH_SessionBrowserSearchResult& Result);
+	void HandleBrowserSearchResult(bool bSuccess, const FRH_SessionBrowserSearchResult& Result, const FRH_ErrorInfo& ErrorInfo);
 	void HandleSessionUpdatedResult(bool bSuccess, URH_SessionView* SessionData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid);
 
-	void HandleGetPlayerSessions(bool bSuccess, class URH_PlayerInfoSubobject* SessionsData, FGuid PlayerUuid);
+	void HandleGetPlayerSessions(bool bSuccess, class URH_PlayerInfoSubobject* SessionsData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid);
 	FString GetPlayerSessionsResult;
 	void HandleGetPlayerSessionsDetails(bool bSuccess, const FRH_SessionBrowserSearchResult& Result);
 	FString GetPlayerSessionsDetailsResult;
 
-	void HandleGetPlayerDeserter(bool bSuccess, class URH_PlayerInfoSubobject* SessionsData, FGuid PlayerUuid);
+	void HandleGetPlayerDeserter(bool bSuccess, class URH_PlayerInfoSubobject* SessionsData, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid);
 	FString GetPlayerDeserterResult;
 	FString SetDeserterId;
 	int32 SetDeserterTime[3] = {0,0,0};

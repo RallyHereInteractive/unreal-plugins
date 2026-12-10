@@ -69,7 +69,7 @@ FRHDTW_PlayerInventory::FRHDTW_PlayerInventory()
 	ModifyInventoryIdInput.SetNumZeroed(RH_STRINGENTRY_GUIDSIZE);
 
 	// bind orders block to an empty lambda, so it is valid
-	OrderDetailsBlock = FRH_OrderDetailsDelegate::CreateLambda([](const TArray<FRHAPI_PlayerOrder>& Orders)
+	OrderDetailsBlock = FRH_OrderDetailsBlock::FDelegate::CreateLambda([](bool bSuccess, const TArray<FRHAPI_PlayerOrder>& Orders, const FRH_ErrorInfo& ErrorInfo)
 	{
 		
 	});
@@ -151,7 +151,7 @@ void FRHDTW_PlayerInventory::DoInventorySession()
 				{
 					if (URH_PlayerInventory* pURH_PlayerInventory = PlayerInfo->GetPlayerInventory())
 					{
-						auto Delegate = FRH_OnInventorySessionUpdateDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventorySessionUpdated, PlayerInfo->GetRHPlayerUuid());
+						auto Delegate = FRH_OnInventorySessionUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventorySessionUpdated, PlayerInfo->GetRHPlayerUuid());
 						
 						pURH_PlayerInventory->CreateInventorySession(SelectedPlatform, MoveTemp(Delegate));
 					}
@@ -173,7 +173,7 @@ void FRHDTW_PlayerInventory::DoInventorySession()
 				{
 					if (URH_PlayerInventory* pURH_PlayerInventory = PlayerInfo->GetPlayerInventory())
 					{
-						auto Delegate = FRH_OnInventorySessionUpdateDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventorySessionUpdated, PlayerInfo->GetRHPlayerUuid());
+						auto Delegate = FRH_OnInventorySessionUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventorySessionUpdated, PlayerInfo->GetRHPlayerUuid());
 
 						pURH_PlayerInventory->GetInventorySession(MoveTemp(Delegate));
 					}
@@ -227,7 +227,7 @@ void FRHDTW_PlayerInventory::DoInventorySession()
 	ImGuiDisplayCopyableValue(TEXT("Applied Durable Loot"), AppliedDurableLootIds);
 }
 
-void FRHDTW_PlayerInventory::HandleInventorySessionUpdated(bool bSuccess, FGuid PlayerUuid)
+void FRHDTW_PlayerInventory::HandleInventorySessionUpdated(bool bSuccess, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (bSuccess)
 	{
@@ -370,11 +370,11 @@ void FRHDTW_PlayerInventory::RefreshInventory(URH_PlayerInventory* pURH_PlayerIn
 		ItemIds.Emplace(InputItemId);
 	}
 
-	auto Delegate = FRH_OnInventoryUpdateDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleGetInventory);
+	auto Delegate = FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleGetInventory);
 	pURH_PlayerInventory->GetInventory(FTimespan{}, true, ItemIds, MoveTemp(Delegate));
 }
 
-void FRHDTW_PlayerInventory::HandleGetInventory(bool success)
+void FRHDTW_PlayerInventory::HandleGetInventory(bool success, const FRH_ErrorInfo& ErrorInfo)
 {
 }
 
@@ -472,7 +472,7 @@ void FRHDTW_PlayerInventory::DoModifyInventory()
 					{
 						if (URH_PlayerInventory* pURH_PlayerInventory = PlayerInfo->GetPlayerInventory())
 						{
-							pURH_PlayerInventory->UpdateInventory(ClientOrderRefId, { inv }, SourceTypes[SelectedSourceType], FRH_OnInventoryUpdateDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventoryUpdated, PlayerInfo->GetRHPlayerUuid()));
+							pURH_PlayerInventory->UpdateInventory(ClientOrderRefId, { inv }, SourceTypes[SelectedSourceType], FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventoryUpdated, PlayerInfo->GetRHPlayerUuid()));
 						}
 						else
 						{
@@ -526,7 +526,7 @@ void FRHDTW_PlayerInventory::DoModifyInventory()
 					{
 						if (URH_PlayerInventory* pURH_PlayerInventory = PlayerInfo->GetPlayerInventory())
 						{
-							pURH_PlayerInventory->CreateInventory(ClientOrderRefId, { inv }, SourceTypes[SelectedSourceType], FRH_OnInventoryUpdateDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventoryUpdated, PlayerInfo->GetRHPlayerUuid()));
+							pURH_PlayerInventory->CreateInventory(ClientOrderRefId, { inv }, SourceTypes[SelectedSourceType], FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleInventoryUpdated, PlayerInfo->GetRHPlayerUuid()));
 						}
 						else
 						{
@@ -538,7 +538,7 @@ void FRHDTW_PlayerInventory::DoModifyInventory()
 	}
 }
 
-void FRHDTW_PlayerInventory::HandleInventoryUpdated(bool success, FGuid PlayerUuid)
+void FRHDTW_PlayerInventory::HandleInventoryUpdated(bool success, const FRH_ErrorInfo& ErrorInfo, FGuid PlayerUuid)
 {
 	if (success)
 	{

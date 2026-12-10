@@ -18,41 +18,36 @@
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_OnInventoryUpdateDynamicDelegate, bool, bSuccess);
-DECLARE_DELEGATE_OneParam(FRH_OnInventoryUpdateDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OnInventoryUpdateDelegateBlock, FRH_OnInventoryUpdateDelegate, FRH_OnInventoryUpdateDynamicDelegate, bool);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_OnInventoryUpdateDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnInventoryUpdateDelegateBlock, FRH_OnInventoryUpdateDelegate, FRH_OnInventoryUpdateDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_PromoCodeResultDynamicDelegate, const URH_PlayerInfo*, PlayerInfo, const FString&, PromoCode, const FRHAPI_PlayerOrder&, OrderResult);
-DECLARE_DELEGATE_ThreeParams(FRH_PromoCodeResultDelegate, const URH_PlayerInfo*, const FString&, const FRHAPI_PlayerOrder&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_PromoCodeResultBlock, FRH_PromoCodeResultDelegate, FRH_PromoCodeResultDynamicDelegate, const URH_PlayerInfo*, const FString&, const FRHAPI_PlayerOrder&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_ThreeParams(FRH_PromoCodeResultDelegate, const URH_PlayerInfo*, const FString&, const FRHAPI_PlayerOrder&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_PromoCodeResultBlock, FRH_PromoCodeResultDelegate, FRH_PromoCodeResultDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, const URH_PlayerInfo*, const FString&, const FRHAPI_PlayerOrder&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_OrderResultDynamicDelegate, const URH_PlayerInfo*, PlayerInfo, TArray<URH_PlayerOrderEntry*>, OrderEntries, const FRHAPI_PlayerOrder&, OrderResult);
-DECLARE_DELEGATE_ThreeParams(FRH_OrderResultDelegate, const URH_PlayerInfo*, TArray<URH_PlayerOrderEntry*>, const FRHAPI_PlayerOrder&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OrderResultBlock, FRH_OrderResultDelegate, FRH_OrderResultDynamicDelegate, const URH_PlayerInfo*, TArray<URH_PlayerOrderEntry*>, const FRHAPI_PlayerOrder&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_ThreeParams(FRH_OrderResultDelegate, const URH_PlayerInfo*, TArray<URH_PlayerOrderEntry*>, const FRHAPI_PlayerOrder&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OrderResultBlock, FRH_OrderResultDelegate, FRH_OrderResultDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, const URH_PlayerInfo*, const TArray<URH_PlayerOrderEntry*>&, const FRHAPI_PlayerOrder&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_OrderDetailsDynamicDelegate, const TArray<FRHAPI_PlayerOrder>&, OrderResults);
-DECLARE_DELEGATE_OneParam(FRH_OrderDetailsDelegate, const TArray<FRHAPI_PlayerOrder>&);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OrderDetailsBlock, FRH_OrderDetailsDelegate, FRH_OrderDetailsDynamicDelegate, const TArray<FRHAPI_PlayerOrder>&)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_OrderDetailsDelegate, const TArray<FRHAPI_PlayerOrder>&);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OrderDetailsBlock, FRH_OrderDetailsDelegate, FRH_OrderDetailsDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, const TArray<FRHAPI_PlayerOrder>&)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_GetInventoryCountDynamicDelegate, int32, InstanceCount);
-DECLARE_DELEGATE_OneParam(FRH_GetInventoryCountDelegate, int32);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GetInventoryCountBlock, FRH_GetInventoryCountDelegate, FRH_GetInventoryCountDynamicDelegate, int32)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_GetInventoryCountDelegate, int32);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GetInventoryCountBlock, FRH_GetInventoryCountDelegate, FRH_GetInventoryCountDynamicDelegate, FRH_LegacyBlockShape_PayloadOnly, int32)
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_GetInventoryStateDynamicDelegate, bool, IsValid);
-DECLARE_DELEGATE_OneParam(FRH_GetInventoryStateDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_GetInventoryStateBlock, FRH_GetInventoryStateDelegate, FRH_GetInventoryStateDynamicDelegate, bool)
-
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_GetInventoryStateDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_GetInventoryStateBlock, FRH_GetInventoryStateDelegate, FRH_GetInventoryStateDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_InventoryUpdatedDynamicDelegate, const TArray<int32>&, ItemIds, URH_PlayerInfo*, PlayerInfo);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FRH_InventoryUpdatedDelegate, const TArray<int32>&, URH_PlayerInfo*);
 
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_OnInventorySessionUpdateDynamicDelegate, bool, bSuccess);
-DECLARE_DELEGATE_OneParam(FRH_OnInventorySessionUpdateDelegate, bool);
-DECLARE_RH_DELEGATE_BLOCK(FRH_OnInventorySessionUpdateDelegateBlock, FRH_OnInventorySessionUpdateDelegate, FRH_OnInventorySessionUpdateDynamicDelegate, bool);
+RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_OnInventorySessionUpdateDelegate, bool);)
+DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnInventorySessionUpdateDelegateBlock, FRH_OnInventorySessionUpdateDelegate, FRH_OnInventorySessionUpdateDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 
 class URH_PlayerOrderEntry;
 class URH_PlayerInfo;
@@ -906,7 +901,7 @@ public:
 	* @brief Calls the Inventory API to get the players active Inventory Session.
 	* @param [in] Delegate Callback delegate for getting the players session.
 	*/
-	void GetInventorySession(const FRH_OnInventorySessionUpdateDelegateBlock& Delegate = FRH_OnInventorySessionUpdateDelegate());
+	void GetInventorySession(const FRH_OnInventorySessionUpdateDelegateBlock& Delegate = FRH_OnInventorySessionUpdateDelegateBlock());
 	/** @private */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Inventory Session", AutoCreateRefTerm = "Delegate"))
 	void BLUEPRINT_GetInventorySession(const FRH_OnInventorySessionUpdateDynamicDelegate& Delegate) { return GetInventorySession(Delegate); };
@@ -916,7 +911,7 @@ public:
 	* @param [in] Platform The platform to create the session for.
 	* @param [in] Delegate Callback delegate for creating the players session.
 	*/
-	void CreateInventorySession(const TOptional<ERHAPI_InventoryPlatform> Platform, const FRH_OnInventorySessionUpdateDelegateBlock& Delegate = FRH_OnInventorySessionUpdateDelegate());
+	void CreateInventorySession(const TOptional<ERHAPI_InventoryPlatform> Platform, const FRH_OnInventorySessionUpdateDelegateBlock& Delegate = FRH_OnInventorySessionUpdateDelegateBlock());
 	/** @private */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Create Inventory Session", AutoCreateRefTerm = "Delegate"))
 	void BLUEPRINT_CreateInventorySession(const FRH_OnInventorySessionUpdateDynamicDelegate& Delegate) { return CreateInventorySession({}, Delegate); };
@@ -934,7 +929,7 @@ public:
 	* @param [in] ItemIds The Item Ids of inventory requested, if empty all inventory will be returned.
 	* @param [in] Delegate Callback delegate for getting the inventory.
 	*/
-	void GetInventory(const FTimespan& StaleThresold = FTimespan(), bool bForce = false, TArray<int32> ItemIds = TArray<int32>(), const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegate());
+	void GetInventory(const FTimespan& StaleThresold = FTimespan(), bool bForce = false, TArray<int32> ItemIds = TArray<int32>(), const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock());
 	/** @private */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Inventory", AutoCreateRefTerm = "ItemIds,Delegate"))
 	void BLUEPRINT_GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, const FRH_OnInventoryUpdateDynamicDelegate& Delegate) { return GetInventory(StaleThresold, bForce, ItemIds, Delegate); };
@@ -1052,7 +1047,7 @@ public:
 	* @param [in] Delegate Callback delegate when the inventory creation completes.
 	*/
 	void CreateInventory(const TOptional<FGuid>& ClientOrderReferenceId, const TArray<FRH_CreateInventory>& CreateInventories, const ERHAPI_Source Source = ERHAPI_Source::Client,
-		const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegate());
+		const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock());
 	/** @private */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Create Inventory", AutoCreateRefTerm = "ClientOrderReferenceId,CreateInventories,Source,Delegate"))
 	void BLUEPRINT_CreateInventory(const FGuid& ClientOrderReferenceId, const TArray<FRH_CreateInventory>& CreateInventories, const FRH_OnInventoryUpdateDynamicDelegate& Delegate, const ERHAPI_Source Source = ERHAPI_Source::Client)
@@ -1081,7 +1076,7 @@ public:
 	* @param [in] Delegate Callback delegate when the inventory modification completes.
 	*/
 	void UpdateInventory(const TOptional<FGuid>& ClientOrderReferenceId, const TArray<FRH_UpdateInventory>& UpdateInventories, const ERHAPI_Source Source = ERHAPI_Source::Client,
-		const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegate());
+		const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock());
 	/** @private */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Update Inventory", AutoCreateRefTerm = "ClientOrderReferenceId,UpdateInventories,Source,Delegate"))
 	void BLUEPRINT_UpdateInventory(const FGuid& ClientOrderReferenceId, const TArray<FRH_UpdateInventory>& UpdateInventories, const FRH_OnInventoryUpdateDynamicDelegate& Delegate, const ERHAPI_Source Source = ERHAPI_Source::Client)

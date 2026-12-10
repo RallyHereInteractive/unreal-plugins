@@ -175,7 +175,7 @@ void URH_GameInstanceSubsystem::CustomEndpoint(const FRH_CustomEndpointRequestWr
 	auto InternalDelegate = RallyHereAPI::FDelegate_CustomEndpointSend::CreateLambda([Delegate](const RallyHereAPI::FResponse_CustomEndpointSend& Resp)
 		{
 			FRH_CustomEndpointResponseWrapper ResponseWrapper(Resp);
-			Delegate.ExecuteIfBound(ResponseWrapper);
+			Delegate.ExecuteIfBound(Resp.IsSuccessful(), ResponseWrapper, FRH_ErrorInfo(Resp));
 		});
 	CustomEndpoint(Request, InternalDelegate);
 }

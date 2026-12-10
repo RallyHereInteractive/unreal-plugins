@@ -269,7 +269,7 @@ protected:
 			}
 		}
 
-		Delegate.ExecuteIfBound(bSuccess, Result);
+		Delegate.ExecuteIfBound(bSuccess, Result, FRH_ErrorInfo());
 	}
 
 	FRH_SessionOwnerPtr SessionOwner;
