@@ -74,7 +74,7 @@ FRHDTW_Session::FRHDTW_Session()
 	JoinPlayerTeam = 0;
 	InviteSessionString.SetNumZeroed(IMGUI_SESSION_TEXTENTRY_PREALLOCATION_SIZE);
 	JoinSessionString.SetNumZeroed(IMGUI_SESSION_TEXTENTRY_PREALLOCATION_SIZE);
-	JoinQueueByIdString.SetNumZeroed(IMGUI_SESSION_TEXTENTRY_PREALLOCATION_SIZE);
+	JoinQueueRequest.SetQueueId(FString());
 
 	InstanceLaunchParamsDisplay->ResetToDefaults();
 
@@ -734,19 +734,21 @@ void FRHDTW_Session::ImGuiDisplaySession(const FRH_APISessionWithETag& SessionWr
 					}
 				}
 
-				ImGuiDisplayCopyableValue(TEXT("TicketId"), MatchMaking->TicketId);
-				ImGuiDisplayCustomData(MatchMaking->GetCustomData());
+				ImGuiDisplayModelData(*MatchMaking);
 			}
 			else if (RHOnlineSession != nullptr)
 			{
-				ImGui::InputText("##QueueId", JoinQueueByIdString.GetData(), JoinQueueByIdString.Num());
-				ImGui::SameLine();
 				if (ImGui::Button("Join Queue"))
 				{
-					FRHAPI_QueueJoinRequest JoinQueueRequest;
-					JoinQueueRequest.SetQueueId(ImGuiGetStringFromTextInputBuffer(JoinQueueByIdString));
 					RHOnlineSession->JoinQueue(JoinQueueRequest);
 				}
+				ImGui::SameLine();
+				if (ImGui::Button("Reset"))
+				{
+					JoinQueueRequest = FRHAPI_QueueJoinRequest();
+					JoinQueueRequest.SetQueueId(FString());
+				}
+				ImGuiEditModelData(JoinQueueRequest);
 			}
 
 			ImGui::TreePop();

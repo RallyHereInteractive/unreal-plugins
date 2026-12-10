@@ -5,6 +5,7 @@
 #include "RH_DebugToolWindow.h"
 #include "RH_GameInstanceSubsystem.h"
 #include "SessionsAPI.h"
+#include "QueueJoinRequest.h"
 
 #include "RH_SessionData.h"
 #include "RH_SessionBrowser.h"
@@ -41,7 +42,7 @@ public:
 	int32 JoinPlayerTeam;
 	TArray<ANSICHAR> InviteSessionString;
 	TArray<ANSICHAR> JoinSessionString;
-	TArray<ANSICHAR> JoinQueueByIdString;
+	FRHAPI_QueueJoinRequest JoinQueueRequest;
 	
 	struct FInstanceLaunchParamsDisplay
 	{
