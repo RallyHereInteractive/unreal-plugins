@@ -32,19 +32,19 @@ class FConfigAPI;
  * 
  * If authenticated and with correct permissions, will return all KVs. Otherwise it will only return non secret KVs.
 */
-struct RALLYHEREAPI_API FRequest_GetAppSettingsAll : public FRequest
+struct FRequest_GetAppSettingsAll : public FRequest
 {
-	FRequest_GetAppSettingsAll();
+	RALLYHEREAPI_API FRequest_GetAppSettingsAll();
 	virtual ~FRequest_GetAppSettingsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -59,19 +59,19 @@ struct RALLYHEREAPI_API FRequest_GetAppSettingsAll : public FRequest
 };
 
 /** The response type for FRequest_GetAppSettingsAll */
-struct RALLYHEREAPI_API FResponse_GetAppSettingsAll : public FResponseAccessorTemplate<FRHAPI_KVsResponseV1, FRHAPI_HTTPValidationError>
+struct FResponse_GetAppSettingsAll : public FResponseAccessorTemplate<FRHAPI_KVsResponseV1, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KVsResponseV1, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAppSettingsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAppSettingsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAppSettingsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -107,9 +107,9 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsAll : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KVsResponseV1& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KVsResponseV1& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -122,7 +122,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsAll : public FResponseAccessorTe
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -130,7 +130,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsAll : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetAppSettingsAll, const FResponse_GetAppSettingsAll&);
 
 /** @brief A helper metadata object for GetAppSettingsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAppSettingsAll
+struct Traits_GetAppSettingsAll
 {
 	/** The request type */
 	typedef FRequest_GetAppSettingsAll Request;
@@ -141,7 +141,7 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsAll
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -151,7 +151,7 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -160,19 +160,19 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsAll
  * 
  * Returns app settings that are configured to be available to the client.
 */
-struct RALLYHEREAPI_API FRequest_GetAppSettingsClient : public FRequest
+struct FRequest_GetAppSettingsClient : public FRequest
 {
-	FRequest_GetAppSettingsClient();
+	RALLYHEREAPI_API FRequest_GetAppSettingsClient();
 	virtual ~FRequest_GetAppSettingsClient() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 	/* If you provide the ETag that matches the current ETag for this content, will return a 304 response - indicating that the content has not changed. */
 	TOptional<FString> IfNoneMatch;
@@ -181,19 +181,19 @@ struct RALLYHEREAPI_API FRequest_GetAppSettingsClient : public FRequest
 };
 
 /** The response type for FRequest_GetAppSettingsClient */
-struct RALLYHEREAPI_API FResponse_GetAppSettingsClient : public FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HTTPValidationError>
+struct FResponse_GetAppSettingsClient : public FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAppSettingsClient(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAppSettingsClient(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAppSettingsClient() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -229,9 +229,9 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsClient : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TArray<FRHAPI_KVV1>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TArray<FRHAPI_KVV1>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -244,7 +244,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsClient : public FResponseAccesso
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -252,7 +252,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsClient : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetAppSettingsClient, const FResponse_GetAppSettingsClient&);
 
 /** @brief A helper metadata object for GetAppSettingsClient that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAppSettingsClient
+struct Traits_GetAppSettingsClient
 {
 	/** The request type */
 	typedef FRequest_GetAppSettingsClient Request;
@@ -263,7 +263,7 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsClient
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -273,7 +273,7 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsClient
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -284,19 +284,19 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsClient
  * 
  * Required Permissions: : `config:app_settings:server:read`
 */
-struct RALLYHEREAPI_API FRequest_GetAppSettingsServer : public FRequest
+struct FRequest_GetAppSettingsServer : public FRequest
 {
-	FRequest_GetAppSettingsServer();
+	RALLYHEREAPI_API FRequest_GetAppSettingsServer();
 	virtual ~FRequest_GetAppSettingsServer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -309,19 +309,19 @@ struct RALLYHEREAPI_API FRequest_GetAppSettingsServer : public FRequest
 };
 
 /** The response type for FRequest_GetAppSettingsServer */
-struct RALLYHEREAPI_API FResponse_GetAppSettingsServer : public FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetAppSettingsServer : public FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TArray<FRHAPI_KVV1>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAppSettingsServer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAppSettingsServer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAppSettingsServer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -357,9 +357,9 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsServer : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TArray<FRHAPI_KVV1>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TArray<FRHAPI_KVV1>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -368,7 +368,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsServer : public FResponseAccesso
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	Content has changed since the ETag was provided
@@ -377,7 +377,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsServer : public FResponseAccesso
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -385,7 +385,7 @@ struct RALLYHEREAPI_API FResponse_GetAppSettingsServer : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetAppSettingsServer, const FResponse_GetAppSettingsServer&);
 
 /** @brief A helper metadata object for GetAppSettingsServer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAppSettingsServer
+struct Traits_GetAppSettingsServer
 {
 	/** The request type */
 	typedef FRequest_GetAppSettingsServer Request;
@@ -396,7 +396,7 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsServer
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -406,43 +406,43 @@ struct RALLYHEREAPI_API Traits_GetAppSettingsServer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Environment Id
  * Returns the Environment configuration.
 */
-struct RALLYHEREAPI_API FRequest_GetEnvironmentId : public FRequest
+struct FRequest_GetEnvironmentId : public FRequest
 {
-	FRequest_GetEnvironmentId();
+	RALLYHEREAPI_API FRequest_GetEnvironmentId();
 	virtual ~FRequest_GetEnvironmentId() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 };
 
 /** The response type for FRequest_GetEnvironmentId */
-struct RALLYHEREAPI_API FResponse_GetEnvironmentId : public FResponseAccessorTemplate<FRHAPI_EnvironmentConfig>
+struct FResponse_GetEnvironmentId : public FResponseAccessorTemplate<FRHAPI_EnvironmentConfig>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_EnvironmentConfig> Super;
 
-	FResponse_GetEnvironmentId(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetEnvironmentId(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetEnvironmentId() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -464,7 +464,7 @@ struct RALLYHEREAPI_API FResponse_GetEnvironmentId : public FResponseAccessorTem
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_EnvironmentConfig& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_EnvironmentConfig& OutContent) const;
 
 };
 
@@ -472,7 +472,7 @@ struct RALLYHEREAPI_API FResponse_GetEnvironmentId : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_GetEnvironmentId, const FResponse_GetEnvironmentId&);
 
 /** @brief A helper metadata object for GetEnvironmentId that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetEnvironmentId
+struct Traits_GetEnvironmentId
 {
 	/** The request type */
 	typedef FRequest_GetEnvironmentId Request;
@@ -483,7 +483,7 @@ struct RALLYHEREAPI_API Traits_GetEnvironmentId
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -493,7 +493,7 @@ struct RALLYHEREAPI_API Traits_GetEnvironmentId
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -502,19 +502,19 @@ struct RALLYHEREAPI_API Traits_GetEnvironmentId
  * 
  * Required permissions for secret KVs: : `config:secret_kvs:read`
 */
-struct RALLYHEREAPI_API FRequest_GetKvsV2 : public FRequest
+struct FRequest_GetKvsV2 : public FRequest
 {
-	FRequest_GetKvsV2();
+	RALLYHEREAPI_API FRequest_GetKvsV2();
 	virtual ~FRequest_GetKvsV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -529,19 +529,19 @@ struct RALLYHEREAPI_API FRequest_GetKvsV2 : public FRequest
 };
 
 /** The response type for FRequest_GetKvsV2 */
-struct RALLYHEREAPI_API FResponse_GetKvsV2 : public FResponseAccessorTemplate<FRHAPI_KVsResponseV2, FRHAPI_HTTPValidationError>
+struct FResponse_GetKvsV2 : public FResponseAccessorTemplate<FRHAPI_KVsResponseV2, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KVsResponseV2, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetKvsV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKvsV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKvsV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -577,9 +577,9 @@ struct RALLYHEREAPI_API FResponse_GetKvsV2 : public FResponseAccessorTemplate<FR
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KVsResponseV2& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KVsResponseV2& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -592,7 +592,7 @@ struct RALLYHEREAPI_API FResponse_GetKvsV2 : public FResponseAccessorTemplate<FR
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -600,7 +600,7 @@ struct RALLYHEREAPI_API FResponse_GetKvsV2 : public FResponseAccessorTemplate<FR
 DECLARE_DELEGATE_OneParam(FDelegate_GetKvsV2, const FResponse_GetKvsV2&);
 
 /** @brief A helper metadata object for GetKvsV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKvsV2
+struct Traits_GetKvsV2
 {
 	/** The request type */
 	typedef FRequest_GetKvsV2 Request;
@@ -611,7 +611,7 @@ struct RALLYHEREAPI_API Traits_GetKvsV2
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -621,43 +621,43 @@ struct RALLYHEREAPI_API Traits_GetKvsV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Utc Time
  * Returns the current UTC time for use by the game client. Allows a game client with a incorrect local time to compare against the API's time and create a offset to act upon.
 */
-struct RALLYHEREAPI_API FRequest_GetUtcTime : public FRequest
+struct FRequest_GetUtcTime : public FRequest
 {
-	FRequest_GetUtcTime();
+	RALLYHEREAPI_API FRequest_GetUtcTime();
 	virtual ~FRequest_GetUtcTime() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 };
 
 /** The response type for FRequest_GetUtcTime */
-struct RALLYHEREAPI_API FResponse_GetUtcTime : public FResponseAccessorTemplate<FDateTime>
+struct FResponse_GetUtcTime : public FResponseAccessorTemplate<FDateTime>
 {
 	typedef FResponseAccessorTemplate<FDateTime> Super;
 
-	FResponse_GetUtcTime(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetUtcTime(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetUtcTime() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -679,7 +679,7 @@ struct RALLYHEREAPI_API FResponse_GetUtcTime : public FResponseAccessorTemplate<
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FDateTime& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FDateTime& OutContent) const;
 
 };
 
@@ -687,7 +687,7 @@ struct RALLYHEREAPI_API FResponse_GetUtcTime : public FResponseAccessorTemplate<
 DECLARE_DELEGATE_OneParam(FDelegate_GetUtcTime, const FResponse_GetUtcTime&);
 
 /** @brief A helper metadata object for GetUtcTime that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetUtcTime
+struct Traits_GetUtcTime
 {
 	/** The request type */
 	typedef FRequest_GetUtcTime Request;
@@ -698,7 +698,7 @@ struct RALLYHEREAPI_API Traits_GetUtcTime
 	/** The API object that supports this API call */
 	typedef FConfigAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -708,7 +708,7 @@ struct RALLYHEREAPI_API Traits_GetUtcTime
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

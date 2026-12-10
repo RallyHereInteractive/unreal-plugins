@@ -41,19 +41,19 @@ class FInventoryAPI;
  * @brief Create Many Player Order
  * Create many number of orders across multiple players
 */
-struct RALLYHEREAPI_API FRequest_CreateManyPlayerOrder : public FRequest
+struct FRequest_CreateManyPlayerOrder : public FRequest
 {
-	FRequest_CreateManyPlayerOrder();
+	RALLYHEREAPI_API FRequest_CreateManyPlayerOrder();
 	virtual ~FRequest_CreateManyPlayerOrder() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -63,19 +63,19 @@ struct RALLYHEREAPI_API FRequest_CreateManyPlayerOrder : public FRequest
 };
 
 /** The response type for FRequest_CreateManyPlayerOrder */
-struct RALLYHEREAPI_API FResponse_CreateManyPlayerOrder : public FResponseAccessorTemplate<FRHAPI_ManyPlayerOrderResponse, FRHAPI_HTTPValidationError>
+struct FResponse_CreateManyPlayerOrder : public FResponseAccessorTemplate<FRHAPI_ManyPlayerOrderResponse, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_ManyPlayerOrderResponse, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateManyPlayerOrder(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateManyPlayerOrder(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateManyPlayerOrder() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -97,12 +97,12 @@ struct RALLYHEREAPI_API FResponse_CreateManyPlayerOrder : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_ManyPlayerOrderResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_ManyPlayerOrderResponse& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -110,7 +110,7 @@ struct RALLYHEREAPI_API FResponse_CreateManyPlayerOrder : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_CreateManyPlayerOrder, const FResponse_CreateManyPlayerOrder&);
 
 /** @brief A helper metadata object for CreateManyPlayerOrder that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateManyPlayerOrder
+struct Traits_CreateManyPlayerOrder
 {
 	/** The request type */
 	typedef FRequest_CreateManyPlayerOrder Request;
@@ -121,7 +121,7 @@ struct RALLYHEREAPI_API Traits_CreateManyPlayerOrder
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -131,26 +131,26 @@ struct RALLYHEREAPI_API Traits_CreateManyPlayerOrder
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create New Inventory Session
  * Create a new Inventory Session for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewInventorySession : public FRequest
+struct FRequest_CreateNewInventorySession : public FRequest
 {
-	FRequest_CreateNewInventorySession();
+	RALLYHEREAPI_API FRequest_CreateNewInventorySession();
 	virtual ~FRequest_CreateNewInventorySession() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -161,19 +161,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewInventorySession : public FRequest
 };
 
 /** The response type for FRequest_CreateNewInventorySession */
-struct RALLYHEREAPI_API FResponse_CreateNewInventorySession : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewInventorySession : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewInventorySession(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewInventorySession(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewInventorySession() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -195,17 +195,17 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySession : public FResponseAc
 	/* Response 202
 	Successful Response
 	*/
-	bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -213,7 +213,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySession : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewInventorySession, const FResponse_CreateNewInventorySession&);
 
 /** @brief A helper metadata object for CreateNewInventorySession that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewInventorySession
+struct Traits_CreateNewInventorySession
 {
 	/** The request type */
 	typedef FRequest_CreateNewInventorySession Request;
@@ -224,7 +224,7 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySession
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -234,26 +234,26 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySession
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create New Inventory Session By Player Uuid
  * Create a new Inventory Session for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuid : public FRequest
+struct FRequest_CreateNewInventorySessionByPlayerUuid : public FRequest
 {
-	FRequest_CreateNewInventorySessionByPlayerUuid();
+	RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuid();
 	virtual ~FRequest_CreateNewInventorySessionByPlayerUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -264,19 +264,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuid : public 
 };
 
 /** The response type for FRequest_CreateNewInventorySessionByPlayerUuid */
-struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuid : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewInventorySessionByPlayerUuid : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewInventorySessionByPlayerUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewInventorySessionByPlayerUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -298,17 +298,17 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuid : public
 	/* Response 202
 	Successful Response
 	*/
-	bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -316,7 +316,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuid : public
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewInventorySessionByPlayerUuid, const FResponse_CreateNewInventorySessionByPlayerUuid&);
 
 /** @brief A helper metadata object for CreateNewInventorySessionByPlayerUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuid
+struct Traits_CreateNewInventorySessionByPlayerUuid
 {
 	/** The request type */
 	typedef FRequest_CreateNewInventorySessionByPlayerUuid Request;
@@ -327,7 +327,7 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -337,26 +337,26 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create New Inventory Session By Player Uuid Self
  * Create a new Inventory Session for the currently logged in player.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuidSelf : public FRequest
+struct FRequest_CreateNewInventorySessionByPlayerUuidSelf : public FRequest
 {
-	FRequest_CreateNewInventorySessionByPlayerUuidSelf();
+	RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuidSelf();
 	virtual ~FRequest_CreateNewInventorySessionByPlayerUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -366,19 +366,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionByPlayerUuidSelf : pub
 };
 
 /** The response type for FRequest_CreateNewInventorySessionByPlayerUuidSelf */
-struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewInventorySessionByPlayerUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewInventorySessionByPlayerUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewInventorySessionByPlayerUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -400,17 +400,17 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuidSelf : pu
 	/* Response 202
 	Successful Response
 	*/
-	bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -418,7 +418,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionByPlayerUuidSelf : pu
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewInventorySessionByPlayerUuidSelf, const FResponse_CreateNewInventorySessionByPlayerUuidSelf&);
 
 /** @brief A helper metadata object for CreateNewInventorySessionByPlayerUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuidSelf
+struct Traits_CreateNewInventorySessionByPlayerUuidSelf
 {
 	/** The request type */
 	typedef FRequest_CreateNewInventorySessionByPlayerUuidSelf Request;
@@ -429,7 +429,7 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -439,26 +439,26 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionByPlayerUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create New Inventory Session Self
  * Create a new Inventory Session for the currently logged in player.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionSelf : public FRequest
+struct FRequest_CreateNewInventorySessionSelf : public FRequest
 {
-	FRequest_CreateNewInventorySessionSelf();
+	RALLYHEREAPI_API FRequest_CreateNewInventorySessionSelf();
 	virtual ~FRequest_CreateNewInventorySessionSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -468,19 +468,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewInventorySessionSelf : public FRequest
 };
 
 /** The response type for FRequest_CreateNewInventorySessionSelf */
-struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionSelf : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewInventorySessionSelf : public FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySessionCreateResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewInventorySessionSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewInventorySessionSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewInventorySessionSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -502,17 +502,17 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionSelf : public FRespon
 	/* Response 202
 	Successful Response
 	*/
-	bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_InventorySessionCreateResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -520,7 +520,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewInventorySessionSelf : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewInventorySessionSelf, const FResponse_CreateNewInventorySessionSelf&);
 
 /** @brief A helper metadata object for CreateNewInventorySessionSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewInventorySessionSelf
+struct Traits_CreateNewInventorySessionSelf
 {
 	/** The request type */
 	typedef FRequest_CreateNewInventorySessionSelf Request;
@@ -531,7 +531,7 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -541,7 +541,7 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -550,19 +550,19 @@ struct RALLYHEREAPI_API Traits_CreateNewInventorySessionSelf
  * 
  * Note that some orders may not be fulfilled at the completion of this request and need to be polled separately for results.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewPlayerOrder : public FRequest
+struct FRequest_CreateNewPlayerOrder : public FRequest
 {
-	FRequest_CreateNewPlayerOrder();
+	RALLYHEREAPI_API FRequest_CreateNewPlayerOrder();
 	virtual ~FRequest_CreateNewPlayerOrder() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -573,19 +573,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewPlayerOrder : public FRequest
 };
 
 /** The response type for FRequest_CreateNewPlayerOrder */
-struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrder : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewPlayerOrder : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewPlayerOrder(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewPlayerOrder(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewPlayerOrder() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -607,22 +607,22 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrder : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -630,7 +630,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrder : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewPlayerOrder, const FResponse_CreateNewPlayerOrder&);
 
 /** @brief A helper metadata object for CreateNewPlayerOrder that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewPlayerOrder
+struct Traits_CreateNewPlayerOrder
 {
 	/** The request type */
 	typedef FRequest_CreateNewPlayerOrder Request;
@@ -641,7 +641,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrder
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -651,7 +651,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrder
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -660,19 +660,19 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrder
  * 
  * Note that some orders may not be fulfilled at the completion of this request and need to be polled separately for results.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewPlayerOrderSelf : public FRequest
+struct FRequest_CreateNewPlayerOrderSelf : public FRequest
 {
-	FRequest_CreateNewPlayerOrderSelf();
+	RALLYHEREAPI_API FRequest_CreateNewPlayerOrderSelf();
 	virtual ~FRequest_CreateNewPlayerOrderSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -682,19 +682,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewPlayerOrderSelf : public FRequest
 };
 
 /** The response type for FRequest_CreateNewPlayerOrderSelf */
-struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrderSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewPlayerOrderSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewPlayerOrderSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewPlayerOrderSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewPlayerOrderSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -716,22 +716,22 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrderSelf : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -739,7 +739,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerOrderSelf : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewPlayerOrderSelf, const FResponse_CreateNewPlayerOrderSelf&);
 
 /** @brief A helper metadata object for CreateNewPlayerOrderSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewPlayerOrderSelf
+struct Traits_CreateNewPlayerOrderSelf
 {
 	/** The request type */
 	typedef FRequest_CreateNewPlayerOrderSelf Request;
@@ -750,7 +750,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrderSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -760,7 +760,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrderSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -769,19 +769,19 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerOrderSelf
  * 
  * Note that some orders may not be fulfilled at the completion of this request and need to be polled separately for results.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrder : public FRequest
+struct FRequest_CreateNewPlayerUuidOrder : public FRequest
 {
-	FRequest_CreateNewPlayerUuidOrder();
+	RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrder();
 	virtual ~FRequest_CreateNewPlayerUuidOrder() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -792,19 +792,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrder : public FRequest
 };
 
 /** The response type for FRequest_CreateNewPlayerUuidOrder */
-struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrder : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewPlayerUuidOrder : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewPlayerUuidOrder(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrder(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewPlayerUuidOrder() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -826,22 +826,22 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrder : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -849,7 +849,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrder : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewPlayerUuidOrder, const FResponse_CreateNewPlayerUuidOrder&);
 
 /** @brief A helper metadata object for CreateNewPlayerUuidOrder that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrder
+struct Traits_CreateNewPlayerUuidOrder
 {
 	/** The request type */
 	typedef FRequest_CreateNewPlayerUuidOrder Request;
@@ -860,7 +860,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrder
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -870,7 +870,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrder
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -879,19 +879,19 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrder
  * 
  * Note that some orders may not be fulfilled at the completion of this request and need to be polled separately for results.
 */
-struct RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrderSelf : public FRequest
+struct FRequest_CreateNewPlayerUuidOrderSelf : public FRequest
 {
-	FRequest_CreateNewPlayerUuidOrderSelf();
+	RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrderSelf();
 	virtual ~FRequest_CreateNewPlayerUuidOrderSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -901,19 +901,19 @@ struct RALLYHEREAPI_API FRequest_CreateNewPlayerUuidOrderSelf : public FRequest
 };
 
 /** The response type for FRequest_CreateNewPlayerUuidOrderSelf */
-struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrderSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateNewPlayerUuidOrderSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateNewPlayerUuidOrderSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrderSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateNewPlayerUuidOrderSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -935,22 +935,22 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrderSelf : public FRespons
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -958,7 +958,7 @@ struct RALLYHEREAPI_API FResponse_CreateNewPlayerUuidOrderSelf : public FRespons
 DECLARE_DELEGATE_OneParam(FDelegate_CreateNewPlayerUuidOrderSelf, const FResponse_CreateNewPlayerUuidOrderSelf&);
 
 /** @brief A helper metadata object for CreateNewPlayerUuidOrderSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrderSelf
+struct Traits_CreateNewPlayerUuidOrderSelf
 {
 	/** The request type */
 	typedef FRequest_CreateNewPlayerUuidOrderSelf Request;
@@ -969,7 +969,7 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrderSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -979,26 +979,26 @@ struct RALLYHEREAPI_API Traits_CreateNewPlayerUuidOrderSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create Player Inventory
  * Create Inventory for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_CreatePlayerInventory : public FRequest
+struct FRequest_CreatePlayerInventory : public FRequest
 {
-	FRequest_CreatePlayerInventory();
+	RALLYHEREAPI_API FRequest_CreatePlayerInventory();
 	virtual ~FRequest_CreatePlayerInventory() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1009,19 +1009,19 @@ struct RALLYHEREAPI_API FRequest_CreatePlayerInventory : public FRequest
 };
 
 /** The response type for FRequest_CreatePlayerInventory */
-struct RALLYHEREAPI_API FResponse_CreatePlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreatePlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreatePlayerInventory(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePlayerInventory(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePlayerInventory() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1043,22 +1043,22 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventory : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1066,7 +1066,7 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventory : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePlayerInventory, const FResponse_CreatePlayerInventory&);
 
 /** @brief A helper metadata object for CreatePlayerInventory that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePlayerInventory
+struct Traits_CreatePlayerInventory
 {
 	/** The request type */
 	typedef FRequest_CreatePlayerInventory Request;
@@ -1077,7 +1077,7 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventory
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1087,26 +1087,26 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventory
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create Player Inventory Self
  * Create Inventory for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_CreatePlayerInventorySelf : public FRequest
+struct FRequest_CreatePlayerInventorySelf : public FRequest
 {
-	FRequest_CreatePlayerInventorySelf();
+	RALLYHEREAPI_API FRequest_CreatePlayerInventorySelf();
 	virtual ~FRequest_CreatePlayerInventorySelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1116,19 +1116,19 @@ struct RALLYHEREAPI_API FRequest_CreatePlayerInventorySelf : public FRequest
 };
 
 /** The response type for FRequest_CreatePlayerInventorySelf */
-struct RALLYHEREAPI_API FResponse_CreatePlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreatePlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreatePlayerInventorySelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePlayerInventorySelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePlayerInventorySelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1150,22 +1150,22 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventorySelf : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1173,7 +1173,7 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventorySelf : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePlayerInventorySelf, const FResponse_CreatePlayerInventorySelf&);
 
 /** @brief A helper metadata object for CreatePlayerInventorySelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePlayerInventorySelf
+struct Traits_CreatePlayerInventorySelf
 {
 	/** The request type */
 	typedef FRequest_CreatePlayerInventorySelf Request;
@@ -1184,7 +1184,7 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventorySelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1194,26 +1194,26 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventorySelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create Player Inventory Uuid
  * Create Inventory for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuid : public FRequest
+struct FRequest_CreatePlayerInventoryUuid : public FRequest
 {
-	FRequest_CreatePlayerInventoryUuid();
+	RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuid();
 	virtual ~FRequest_CreatePlayerInventoryUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1224,19 +1224,19 @@ struct RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuid : public FRequest
 };
 
 /** The response type for FRequest_CreatePlayerInventoryUuid */
-struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreatePlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreatePlayerInventoryUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePlayerInventoryUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1258,22 +1258,22 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuid : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1281,7 +1281,7 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuid : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePlayerInventoryUuid, const FResponse_CreatePlayerInventoryUuid&);
 
 /** @brief A helper metadata object for CreatePlayerInventoryUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuid
+struct Traits_CreatePlayerInventoryUuid
 {
 	/** The request type */
 	typedef FRequest_CreatePlayerInventoryUuid Request;
@@ -1292,7 +1292,7 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1302,26 +1302,26 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Create Player Inventory Uuid Self
  * Create Inventory for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuidSelf : public FRequest
+struct FRequest_CreatePlayerInventoryUuidSelf : public FRequest
 {
-	FRequest_CreatePlayerInventoryUuidSelf();
+	RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuidSelf();
 	virtual ~FRequest_CreatePlayerInventoryUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1331,19 +1331,19 @@ struct RALLYHEREAPI_API FRequest_CreatePlayerInventoryUuidSelf : public FRequest
 };
 
 /** The response type for FRequest_CreatePlayerInventoryUuidSelf */
-struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreatePlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreatePlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePlayerInventoryUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1365,22 +1365,22 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuidSelf : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1388,7 +1388,7 @@ struct RALLYHEREAPI_API FResponse_CreatePlayerInventoryUuidSelf : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePlayerInventoryUuidSelf, const FResponse_CreatePlayerInventoryUuidSelf&);
 
 /** @brief A helper metadata object for CreatePlayerInventoryUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuidSelf
+struct Traits_CreatePlayerInventoryUuidSelf
 {
 	/** The request type */
 	typedef FRequest_CreatePlayerInventoryUuidSelf Request;
@@ -1399,7 +1399,7 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1409,26 +1409,26 @@ struct RALLYHEREAPI_API Traits_CreatePlayerInventoryUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Inventory Session Info
  * Get an Inventory Session for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_GetInventorySessionInfo : public FRequest
+struct FRequest_GetInventorySessionInfo : public FRequest
 {
-	FRequest_GetInventorySessionInfo();
+	RALLYHEREAPI_API FRequest_GetInventorySessionInfo();
 	virtual ~FRequest_GetInventorySessionInfo() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1438,19 +1438,19 @@ struct RALLYHEREAPI_API FRequest_GetInventorySessionInfo : public FRequest
 };
 
 /** The response type for FRequest_GetInventorySessionInfo */
-struct RALLYHEREAPI_API FResponse_GetInventorySessionInfo : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetInventorySessionInfo : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetInventorySessionInfo(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetInventorySessionInfo(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetInventorySessionInfo() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1472,17 +1472,17 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfo : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1490,7 +1490,7 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfo : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetInventorySessionInfo, const FResponse_GetInventorySessionInfo&);
 
 /** @brief A helper metadata object for GetInventorySessionInfo that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetInventorySessionInfo
+struct Traits_GetInventorySessionInfo
 {
 	/** The request type */
 	typedef FRequest_GetInventorySessionInfo Request;
@@ -1501,7 +1501,7 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfo
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1511,26 +1511,26 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfo
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Inventory Session Info By Player Uuid
  * Get an Inventory Session for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuid : public FRequest
+struct FRequest_GetInventorySessionInfoByPlayerUuid : public FRequest
 {
-	FRequest_GetInventorySessionInfoByPlayerUuid();
+	RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuid();
 	virtual ~FRequest_GetInventorySessionInfoByPlayerUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1540,19 +1540,19 @@ struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuid : public FR
 };
 
 /** The response type for FRequest_GetInventorySessionInfoByPlayerUuid */
-struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuid : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetInventorySessionInfoByPlayerUuid : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetInventorySessionInfoByPlayerUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetInventorySessionInfoByPlayerUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1574,17 +1574,17 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuid : public F
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1592,7 +1592,7 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuid : public F
 DECLARE_DELEGATE_OneParam(FDelegate_GetInventorySessionInfoByPlayerUuid, const FResponse_GetInventorySessionInfoByPlayerUuid&);
 
 /** @brief A helper metadata object for GetInventorySessionInfoByPlayerUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuid
+struct Traits_GetInventorySessionInfoByPlayerUuid
 {
 	/** The request type */
 	typedef FRequest_GetInventorySessionInfoByPlayerUuid Request;
@@ -1603,7 +1603,7 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1613,26 +1613,26 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Inventory Session Info By Player Uuid Self
  * Get an Inventory Session for the currently logged in player.
 */
-struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuidSelf : public FRequest
+struct FRequest_GetInventorySessionInfoByPlayerUuidSelf : public FRequest
 {
-	FRequest_GetInventorySessionInfoByPlayerUuidSelf();
+	RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuidSelf();
 	virtual ~FRequest_GetInventorySessionInfoByPlayerUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1641,19 +1641,19 @@ struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoByPlayerUuidSelf : publi
 };
 
 /** The response type for FRequest_GetInventorySessionInfoByPlayerUuidSelf */
-struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel>
+struct FResponse_GetInventorySessionInfoByPlayerUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetInventorySessionInfoByPlayerUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetInventorySessionInfoByPlayerUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1675,12 +1675,12 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuidSelf : publ
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1688,7 +1688,7 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoByPlayerUuidSelf : publ
 DECLARE_DELEGATE_OneParam(FDelegate_GetInventorySessionInfoByPlayerUuidSelf, const FResponse_GetInventorySessionInfoByPlayerUuidSelf&);
 
 /** @brief A helper metadata object for GetInventorySessionInfoByPlayerUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuidSelf
+struct Traits_GetInventorySessionInfoByPlayerUuidSelf
 {
 	/** The request type */
 	typedef FRequest_GetInventorySessionInfoByPlayerUuidSelf Request;
@@ -1699,7 +1699,7 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1709,26 +1709,26 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoByPlayerUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Inventory Session Info Self
  * Get an Inventory Session for the currently logged in player.
 */
-struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoSelf : public FRequest
+struct FRequest_GetInventorySessionInfoSelf : public FRequest
 {
-	FRequest_GetInventorySessionInfoSelf();
+	RALLYHEREAPI_API FRequest_GetInventorySessionInfoSelf();
 	virtual ~FRequest_GetInventorySessionInfoSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1737,19 +1737,19 @@ struct RALLYHEREAPI_API FRequest_GetInventorySessionInfoSelf : public FRequest
 };
 
 /** The response type for FRequest_GetInventorySessionInfoSelf */
-struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoSelf : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel>
+struct FResponse_GetInventorySessionInfoSelf : public FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventorySession, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetInventorySessionInfoSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetInventorySessionInfoSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetInventorySessionInfoSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1771,12 +1771,12 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoSelf : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventorySession& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1784,7 +1784,7 @@ struct RALLYHEREAPI_API FResponse_GetInventorySessionInfoSelf : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetInventorySessionInfoSelf, const FResponse_GetInventorySessionInfoSelf&);
 
 /** @brief A helper metadata object for GetInventorySessionInfoSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetInventorySessionInfoSelf
+struct Traits_GetInventorySessionInfoSelf
 {
 	/** The request type */
 	typedef FRequest_GetInventorySessionInfoSelf Request;
@@ -1795,7 +1795,7 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1805,26 +1805,26 @@ struct RALLYHEREAPI_API Traits_GetInventorySessionInfoSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Inventory
  * Get the Inventory for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventory : public FRequest
+struct FRequest_GetPlayerInventory : public FRequest
 {
-	FRequest_GetPlayerInventory();
+	RALLYHEREAPI_API FRequest_GetPlayerInventory();
 	virtual ~FRequest_GetPlayerInventory() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1840,19 +1840,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventory : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventory */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventory : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventory : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventory(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventory(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventory() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1874,24 +1874,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventory : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -1899,7 +1899,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventory : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventory, const FResponse_GetPlayerInventory&);
 
 /** @brief A helper metadata object for GetPlayerInventory that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventory
+struct Traits_GetPlayerInventory
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventory Request;
@@ -1910,7 +1910,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventory
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1920,7 +1920,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventory
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1933,19 +1933,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventory
  * 
  * - For the player themselves : `inv:read_inv:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventoryLevel : public FRequest
+struct FRequest_GetPlayerInventoryLevel : public FRequest
 {
-	FRequest_GetPlayerInventoryLevel();
+	RALLYHEREAPI_API FRequest_GetPlayerInventoryLevel();
 	virtual ~FRequest_GetPlayerInventoryLevel() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1956,19 +1956,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventoryLevel : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventoryLevel */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevel : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventoryLevel : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventoryLevel(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventoryLevel(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventoryLevel() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1990,29 +1990,29 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevel : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	The specified player was not found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -2020,7 +2020,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevel : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventoryLevel, const FResponse_GetPlayerInventoryLevel&);
 
 /** @brief A helper metadata object for GetPlayerInventoryLevel that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevel
+struct Traits_GetPlayerInventoryLevel
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventoryLevel Request;
@@ -2031,7 +2031,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevel
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2041,7 +2041,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevel
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2054,19 +2054,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevel
  * 
  * - For the player themselves : `inv:read_inv:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventoryLevelSelf : public FRequest
+struct FRequest_GetPlayerInventoryLevelSelf : public FRequest
 {
-	FRequest_GetPlayerInventoryLevelSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerInventoryLevelSelf();
 	virtual ~FRequest_GetPlayerInventoryLevelSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2076,19 +2076,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventoryLevelSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventoryLevelSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevelSelf : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventoryLevelSelf : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventoryLevelSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventoryLevelSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventoryLevelSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2110,29 +2110,29 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevelSelf : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	The specified player was not found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -2140,7 +2140,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryLevelSelf : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventoryLevelSelf, const FResponse_GetPlayerInventoryLevelSelf&);
 
 /** @brief A helper metadata object for GetPlayerInventoryLevelSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevelSelf
+struct Traits_GetPlayerInventoryLevelSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventoryLevelSelf Request;
@@ -2151,7 +2151,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevelSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2161,26 +2161,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryLevelSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Inventory Self
  * Get the Inventory for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventorySelf : public FRequest
+struct FRequest_GetPlayerInventorySelf : public FRequest
 {
-	FRequest_GetPlayerInventorySelf();
+	RALLYHEREAPI_API FRequest_GetPlayerInventorySelf();
 	virtual ~FRequest_GetPlayerInventorySelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2193,19 +2193,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventorySelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventorySelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventorySelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventorySelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventorySelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2227,24 +2227,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventorySelf : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -2252,7 +2252,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventorySelf : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventorySelf, const FResponse_GetPlayerInventorySelf&);
 
 /** @brief A helper metadata object for GetPlayerInventorySelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventorySelf
+struct Traits_GetPlayerInventorySelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventorySelf Request;
@@ -2263,7 +2263,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventorySelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2273,26 +2273,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventorySelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Inventory Uuid
  * Get the Inventory for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventoryUuid : public FRequest
+struct FRequest_GetPlayerInventoryUuid : public FRequest
 {
-	FRequest_GetPlayerInventoryUuid();
+	RALLYHEREAPI_API FRequest_GetPlayerInventoryUuid();
 	virtual ~FRequest_GetPlayerInventoryUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2306,19 +2306,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventoryUuid : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventoryUuid */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventoryUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2340,24 +2340,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuid : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -2365,7 +2365,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuid : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventoryUuid, const FResponse_GetPlayerInventoryUuid&);
 
 /** @brief A helper metadata object for GetPlayerInventoryUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuid
+struct Traits_GetPlayerInventoryUuid
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventoryUuid Request;
@@ -2376,7 +2376,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2386,26 +2386,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Inventory Uuid Self
  * Get the Inventory for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerInventoryUuidSelf : public FRequest
+struct FRequest_GetPlayerInventoryUuidSelf : public FRequest
 {
-	FRequest_GetPlayerInventoryUuidSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerInventoryUuidSelf();
 	virtual ~FRequest_GetPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2418,19 +2418,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerInventoryUuidSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerInventoryUuidSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryContextResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2452,24 +2452,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuidSelf : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryContextResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -2477,7 +2477,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerInventoryUuidSelf : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerInventoryUuidSelf, const FResponse_GetPlayerInventoryUuidSelf&);
 
 /** @brief A helper metadata object for GetPlayerInventoryUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuidSelf
+struct Traits_GetPlayerInventoryUuidSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerInventoryUuidSelf Request;
@@ -2488,7 +2488,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2498,26 +2498,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerInventoryUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Order By Id
  * Get a single Order for a player by order id. This API only returns recent Orders for Players
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerOrderById : public FRequest
+struct FRequest_GetPlayerOrderById : public FRequest
 {
-	FRequest_GetPlayerOrderById();
+	RALLYHEREAPI_API FRequest_GetPlayerOrderById();
 	virtual ~FRequest_GetPlayerOrderById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2528,19 +2528,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerOrderById : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerOrderById */
-struct RALLYHEREAPI_API FResponse_GetPlayerOrderById : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerOrderById : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerOrderById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerOrderById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerOrderById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2562,22 +2562,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrderById : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Order was not found for player
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2585,7 +2585,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrderById : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerOrderById, const FResponse_GetPlayerOrderById&);
 
 /** @brief A helper metadata object for GetPlayerOrderById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerOrderById
+struct Traits_GetPlayerOrderById
 {
 	/** The request type */
 	typedef FRequest_GetPlayerOrderById Request;
@@ -2596,7 +2596,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrderById
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2606,26 +2606,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrderById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Order By Id Self
  * Get a single Order for a player by order id. This API only returns recent Orders for Players
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerOrderByIdSelf : public FRequest
+struct FRequest_GetPlayerOrderByIdSelf : public FRequest
 {
-	FRequest_GetPlayerOrderByIdSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerOrderByIdSelf();
 	virtual ~FRequest_GetPlayerOrderByIdSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2635,19 +2635,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerOrderByIdSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerOrderByIdSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerOrderByIdSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerOrderByIdSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerOrderByIdSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerOrderByIdSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerOrderByIdSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2669,22 +2669,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrderByIdSelf : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Order was not found for player
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2692,7 +2692,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrderByIdSelf : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerOrderByIdSelf, const FResponse_GetPlayerOrderByIdSelf&);
 
 /** @brief A helper metadata object for GetPlayerOrderByIdSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerOrderByIdSelf
+struct Traits_GetPlayerOrderByIdSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerOrderByIdSelf Request;
@@ -2703,7 +2703,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrderByIdSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2713,26 +2713,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrderByIdSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Orders
  * Get recent player orders about a player. Empty results means there were no recent orders.If starting_position and cursor are given, starting_position will be ignored in favor of cursor
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerOrders : public FRequest
+struct FRequest_GetPlayerOrders : public FRequest
 {
-	FRequest_GetPlayerOrders();
+	RALLYHEREAPI_API FRequest_GetPlayerOrders();
 	virtual ~FRequest_GetPlayerOrders() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2750,19 +2750,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerOrders : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerOrders */
-struct RALLYHEREAPI_API FResponse_GetPlayerOrders : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerOrders : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerOrders(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerOrders(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerOrders() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2784,17 +2784,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrders : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2802,7 +2802,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrders : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerOrders, const FResponse_GetPlayerOrders&);
 
 /** @brief A helper metadata object for GetPlayerOrders that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerOrders
+struct Traits_GetPlayerOrders
 {
 	/** The request type */
 	typedef FRequest_GetPlayerOrders Request;
@@ -2813,7 +2813,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrders
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2823,26 +2823,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrders
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Orders Self
  * Get recent player orders about a player. Empty results means there were no recent orders.If starting_position and cursor are given, starting_position will be ignored in favor of cursor
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerOrdersSelf : public FRequest
+struct FRequest_GetPlayerOrdersSelf : public FRequest
 {
-	FRequest_GetPlayerOrdersSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerOrdersSelf();
 	virtual ~FRequest_GetPlayerOrdersSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2859,19 +2859,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerOrdersSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerOrdersSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerOrdersSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerOrdersSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerOrdersSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerOrdersSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerOrdersSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2893,17 +2893,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrdersSelf : public FResponseAccessor
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2911,7 +2911,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerOrdersSelf : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerOrdersSelf, const FResponse_GetPlayerOrdersSelf&);
 
 /** @brief A helper metadata object for GetPlayerOrdersSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerOrdersSelf
+struct Traits_GetPlayerOrdersSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerOrdersSelf Request;
@@ -2922,7 +2922,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrdersSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2932,7 +2932,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrdersSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2945,19 +2945,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerOrdersSelf
  * 
  * - For the player themselves : `inv:read_inv:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevel : public FRequest
+struct FRequest_GetPlayerUuidInventoryLevel : public FRequest
 {
-	FRequest_GetPlayerUuidInventoryLevel();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevel();
 	virtual ~FRequest_GetPlayerUuidInventoryLevel() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2968,19 +2968,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevel : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidInventoryLevel */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevel : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidInventoryLevel : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidInventoryLevel(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevel(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidInventoryLevel() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3002,29 +3002,29 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevel : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	The specified player was not found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -3032,7 +3032,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevel : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidInventoryLevel, const FResponse_GetPlayerUuidInventoryLevel&);
 
 /** @brief A helper metadata object for GetPlayerUuidInventoryLevel that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevel
+struct Traits_GetPlayerUuidInventoryLevel
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidInventoryLevel Request;
@@ -3043,7 +3043,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevel
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3053,7 +3053,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevel
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -3066,19 +3066,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevel
  * 
  * - For the player themselves : `inv:read_inv:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevelSelf : public FRequest
+struct FRequest_GetPlayerUuidInventoryLevelSelf : public FRequest
 {
-	FRequest_GetPlayerUuidInventoryLevelSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevelSelf();
 	virtual ~FRequest_GetPlayerUuidInventoryLevelSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3088,19 +3088,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidInventoryLevelSelf : public FReque
 };
 
 /** The response type for FRequest_GetPlayerUuidInventoryLevelSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevelSelf : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidInventoryLevelSelf : public FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryLevels, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidInventoryLevelSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevelSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidInventoryLevelSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3122,29 +3122,29 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevelSelf : public FResp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryLevels& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	The specified player was not found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	Service was unable to fulfill the request at this time and should be retried after the Retry-After wait time
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 	/* Number of seconds after which to retry the request */
-	TOptional<int32> GetHeader503_RetryAfter() const;
+	RALLYHEREAPI_API TOptional<int32> GetHeader503_RetryAfter() const;
 
 };
 
@@ -3152,7 +3152,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidInventoryLevelSelf : public FResp
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidInventoryLevelSelf, const FResponse_GetPlayerUuidInventoryLevelSelf&);
 
 /** @brief A helper metadata object for GetPlayerUuidInventoryLevelSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevelSelf
+struct Traits_GetPlayerUuidInventoryLevelSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidInventoryLevelSelf Request;
@@ -3163,7 +3163,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevelSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3173,26 +3173,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidInventoryLevelSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Order By Id
  * Get a single Order for a player by order id. This API only returns recent Orders for Players
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrderById : public FRequest
+struct FRequest_GetPlayerUuidOrderById : public FRequest
 {
-	FRequest_GetPlayerUuidOrderById();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidOrderById();
 	virtual ~FRequest_GetPlayerUuidOrderById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3203,19 +3203,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrderById : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidOrderById */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderById : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidOrderById : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidOrderById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidOrderById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidOrderById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3237,22 +3237,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderById : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Order was not found for player
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3260,7 +3260,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderById : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidOrderById, const FResponse_GetPlayerUuidOrderById&);
 
 /** @brief A helper metadata object for GetPlayerUuidOrderById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderById
+struct Traits_GetPlayerUuidOrderById
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidOrderById Request;
@@ -3271,7 +3271,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderById
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3281,26 +3281,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Order By Id Self
  * Get a single Order for a player by order id. This API only returns recent Orders for Players
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrderByIdSelf : public FRequest
+struct FRequest_GetPlayerUuidOrderByIdSelf : public FRequest
 {
-	FRequest_GetPlayerUuidOrderByIdSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidOrderByIdSelf();
 	virtual ~FRequest_GetPlayerUuidOrderByIdSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3310,19 +3310,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrderByIdSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidOrderByIdSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderByIdSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidOrderByIdSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidOrderByIdSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidOrderByIdSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidOrderByIdSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3344,22 +3344,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderByIdSelf : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Order was not found for player
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3367,7 +3367,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrderByIdSelf : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidOrderByIdSelf, const FResponse_GetPlayerUuidOrderByIdSelf&);
 
 /** @brief A helper metadata object for GetPlayerUuidOrderByIdSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderByIdSelf
+struct Traits_GetPlayerUuidOrderByIdSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidOrderByIdSelf Request;
@@ -3378,7 +3378,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderByIdSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3388,26 +3388,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrderByIdSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Orders
  * Get recent player orders about a player. Empty results means there were no recent orders.If starting_position and cursor are given, starting_position will be ignored in favor of cursor
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrders : public FRequest
+struct FRequest_GetPlayerUuidOrders : public FRequest
 {
-	FRequest_GetPlayerUuidOrders();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidOrders();
 	virtual ~FRequest_GetPlayerUuidOrders() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3425,19 +3425,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrders : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidOrders */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrders : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidOrders : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidOrders(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidOrders(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidOrders() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3459,17 +3459,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrders : public FResponseAccessor
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3477,7 +3477,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrders : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidOrders, const FResponse_GetPlayerUuidOrders&);
 
 /** @brief A helper metadata object for GetPlayerUuidOrders that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidOrders
+struct Traits_GetPlayerUuidOrders
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidOrders Request;
@@ -3488,7 +3488,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrders
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3498,26 +3498,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrders
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Orders Self
  * Get recent player orders about a player. Empty results means there were no recent orders.If starting_position and cursor are given, starting_position will be ignored in favor of cursor
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrdersSelf : public FRequest
+struct FRequest_GetPlayerUuidOrdersSelf : public FRequest
 {
-	FRequest_GetPlayerUuidOrdersSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidOrdersSelf();
 	virtual ~FRequest_GetPlayerUuidOrdersSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3534,19 +3534,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidOrdersSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidOrdersSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrdersSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidOrdersSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrdersResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidOrdersSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidOrdersSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidOrdersSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3568,17 +3568,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrdersSelf : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrdersResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3586,7 +3586,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidOrdersSelf : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidOrdersSelf, const FResponse_GetPlayerUuidOrdersSelf&);
 
 /** @brief A helper metadata object for GetPlayerUuidOrdersSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidOrdersSelf
+struct Traits_GetPlayerUuidOrdersSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidOrdersSelf Request;
@@ -3597,7 +3597,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrdersSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3607,26 +3607,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidOrdersSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Many Player Inventory
  * Modify many Inventory records for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventory : public FRequest
+struct FRequest_ModifyManyPlayerInventory : public FRequest
 {
-	FRequest_ModifyManyPlayerInventory();
+	RALLYHEREAPI_API FRequest_ModifyManyPlayerInventory();
 	virtual ~FRequest_ModifyManyPlayerInventory() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3637,19 +3637,19 @@ struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventory : public FRequest
 };
 
 /** The response type for FRequest_ModifyManyPlayerInventory */
-struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyManyPlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyManyPlayerInventory(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyManyPlayerInventory(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyManyPlayerInventory() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3671,22 +3671,22 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventory : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3694,7 +3694,7 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventory : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyManyPlayerInventory, const FResponse_ModifyManyPlayerInventory&);
 
 /** @brief A helper metadata object for ModifyManyPlayerInventory that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventory
+struct Traits_ModifyManyPlayerInventory
 {
 	/** The request type */
 	typedef FRequest_ModifyManyPlayerInventory Request;
@@ -3705,7 +3705,7 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventory
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3715,26 +3715,26 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventory
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Many Player Inventory Self
  * Modify many Inventory records for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventorySelf : public FRequest
+struct FRequest_ModifyManyPlayerInventorySelf : public FRequest
 {
-	FRequest_ModifyManyPlayerInventorySelf();
+	RALLYHEREAPI_API FRequest_ModifyManyPlayerInventorySelf();
 	virtual ~FRequest_ModifyManyPlayerInventorySelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3744,19 +3744,19 @@ struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventorySelf : public FRequest
 };
 
 /** The response type for FRequest_ModifyManyPlayerInventorySelf */
-struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyManyPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyManyPlayerInventorySelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyManyPlayerInventorySelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyManyPlayerInventorySelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3778,22 +3778,22 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventorySelf : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3801,7 +3801,7 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventorySelf : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyManyPlayerInventorySelf, const FResponse_ModifyManyPlayerInventorySelf&);
 
 /** @brief A helper metadata object for ModifyManyPlayerInventorySelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventorySelf
+struct Traits_ModifyManyPlayerInventorySelf
 {
 	/** The request type */
 	typedef FRequest_ModifyManyPlayerInventorySelf Request;
@@ -3812,7 +3812,7 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventorySelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3822,26 +3822,26 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventorySelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Many Player Inventory Uuid
  * Modify many Inventory records for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuid : public FRequest
+struct FRequest_ModifyManyPlayerInventoryUuid : public FRequest
 {
-	FRequest_ModifyManyPlayerInventoryUuid();
+	RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuid();
 	virtual ~FRequest_ModifyManyPlayerInventoryUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3852,19 +3852,19 @@ struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuid : public FRequest
 };
 
 /** The response type for FRequest_ModifyManyPlayerInventoryUuid */
-struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyManyPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyManyPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyManyPlayerInventoryUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3886,22 +3886,22 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuid : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -3909,7 +3909,7 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuid : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyManyPlayerInventoryUuid, const FResponse_ModifyManyPlayerInventoryUuid&);
 
 /** @brief A helper metadata object for ModifyManyPlayerInventoryUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuid
+struct Traits_ModifyManyPlayerInventoryUuid
 {
 	/** The request type */
 	typedef FRequest_ModifyManyPlayerInventoryUuid Request;
@@ -3920,7 +3920,7 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -3930,26 +3930,26 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Many Player Inventory Uuid Self
  * Modify many Inventory records for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuidSelf : public FRequest
+struct FRequest_ModifyManyPlayerInventoryUuidSelf : public FRequest
 {
-	FRequest_ModifyManyPlayerInventoryUuidSelf();
+	RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuidSelf();
 	virtual ~FRequest_ModifyManyPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -3959,19 +3959,19 @@ struct RALLYHEREAPI_API FRequest_ModifyManyPlayerInventoryUuidSelf : public FReq
 };
 
 /** The response type for FRequest_ModifyManyPlayerInventoryUuidSelf */
-struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyManyPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyManyPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyManyPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -3993,22 +3993,22 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuidSelf : public FRe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -4016,7 +4016,7 @@ struct RALLYHEREAPI_API FResponse_ModifyManyPlayerInventoryUuidSelf : public FRe
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyManyPlayerInventoryUuidSelf, const FResponse_ModifyManyPlayerInventoryUuidSelf&);
 
 /** @brief A helper metadata object for ModifyManyPlayerInventoryUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuidSelf
+struct Traits_ModifyManyPlayerInventoryUuidSelf
 {
 	/** The request type */
 	typedef FRequest_ModifyManyPlayerInventoryUuidSelf Request;
@@ -4027,7 +4027,7 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -4037,26 +4037,26 @@ struct RALLYHEREAPI_API Traits_ModifyManyPlayerInventoryUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Player Inventory
  * Modify a single Inventory record for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyPlayerInventory : public FRequest
+struct FRequest_ModifyPlayerInventory : public FRequest
 {
-	FRequest_ModifyPlayerInventory();
+	RALLYHEREAPI_API FRequest_ModifyPlayerInventory();
 	virtual ~FRequest_ModifyPlayerInventory() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -4068,19 +4068,19 @@ struct RALLYHEREAPI_API FRequest_ModifyPlayerInventory : public FRequest
 };
 
 /** The response type for FRequest_ModifyPlayerInventory */
-struct RALLYHEREAPI_API FResponse_ModifyPlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyPlayerInventory : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyPlayerInventory(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyPlayerInventory(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyPlayerInventory() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -4102,22 +4102,22 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventory : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -4125,7 +4125,7 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventory : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyPlayerInventory, const FResponse_ModifyPlayerInventory&);
 
 /** @brief A helper metadata object for ModifyPlayerInventory that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyPlayerInventory
+struct Traits_ModifyPlayerInventory
 {
 	/** The request type */
 	typedef FRequest_ModifyPlayerInventory Request;
@@ -4136,7 +4136,7 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventory
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -4146,26 +4146,26 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventory
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Player Inventory Self
  * Modify a single Inventory record for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyPlayerInventorySelf : public FRequest
+struct FRequest_ModifyPlayerInventorySelf : public FRequest
 {
-	FRequest_ModifyPlayerInventorySelf();
+	RALLYHEREAPI_API FRequest_ModifyPlayerInventorySelf();
 	virtual ~FRequest_ModifyPlayerInventorySelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -4176,19 +4176,19 @@ struct RALLYHEREAPI_API FRequest_ModifyPlayerInventorySelf : public FRequest
 };
 
 /** The response type for FRequest_ModifyPlayerInventorySelf */
-struct RALLYHEREAPI_API FResponse_ModifyPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyPlayerInventorySelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyPlayerInventorySelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyPlayerInventorySelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyPlayerInventorySelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -4210,22 +4210,22 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventorySelf : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -4233,7 +4233,7 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventorySelf : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyPlayerInventorySelf, const FResponse_ModifyPlayerInventorySelf&);
 
 /** @brief A helper metadata object for ModifyPlayerInventorySelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyPlayerInventorySelf
+struct Traits_ModifyPlayerInventorySelf
 {
 	/** The request type */
 	typedef FRequest_ModifyPlayerInventorySelf Request;
@@ -4244,7 +4244,7 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventorySelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -4254,26 +4254,26 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventorySelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Player Inventory Uuid
  * Modify a single Inventory record for the specified player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuid : public FRequest
+struct FRequest_ModifyPlayerInventoryUuid : public FRequest
 {
-	FRequest_ModifyPlayerInventoryUuid();
+	RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuid();
 	virtual ~FRequest_ModifyPlayerInventoryUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -4285,19 +4285,19 @@ struct RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuid : public FRequest
 };
 
 /** The response type for FRequest_ModifyPlayerInventoryUuid */
-struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyPlayerInventoryUuid : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyPlayerInventoryUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -4319,22 +4319,22 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuid : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -4342,7 +4342,7 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuid : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyPlayerInventoryUuid, const FResponse_ModifyPlayerInventoryUuid&);
 
 /** @brief A helper metadata object for ModifyPlayerInventoryUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuid
+struct Traits_ModifyPlayerInventoryUuid
 {
 	/** The request type */
 	typedef FRequest_ModifyPlayerInventoryUuid Request;
@@ -4353,7 +4353,7 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuid
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -4363,26 +4363,26 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Modify Player Inventory Uuid Self
  * Modify a single Inventory record for the currently authenticated player.
 */
-struct RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuidSelf : public FRequest
+struct FRequest_ModifyPlayerInventoryUuidSelf : public FRequest
 {
-	FRequest_ModifyPlayerInventoryUuidSelf();
+	RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuidSelf();
 	virtual ~FRequest_ModifyPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -4393,19 +4393,19 @@ struct RALLYHEREAPI_API FRequest_ModifyPlayerInventoryUuidSelf : public FRequest
 };
 
 /** The response type for FRequest_ModifyPlayerInventoryUuidSelf */
-struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ModifyPlayerInventoryUuidSelf : public FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerOrder, FRHAPI_PlayerOrderCreateOutput, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ModifyPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuidSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ModifyPlayerInventoryUuidSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -4427,22 +4427,22 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuidSelf : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerOrder& OutContent) const;
 
 	/* Response 202
 	Accepted
 	*/
-	bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor202(FRHAPI_PlayerOrderCreateOutput& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -4450,7 +4450,7 @@ struct RALLYHEREAPI_API FResponse_ModifyPlayerInventoryUuidSelf : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_ModifyPlayerInventoryUuidSelf, const FResponse_ModifyPlayerInventoryUuidSelf&);
 
 /** @brief A helper metadata object for ModifyPlayerInventoryUuidSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuidSelf
+struct Traits_ModifyPlayerInventoryUuidSelf
 {
 	/** The request type */
 	typedef FRequest_ModifyPlayerInventoryUuidSelf Request;
@@ -4461,7 +4461,7 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuidSelf
 	/** The API object that supports this API call */
 	typedef FInventoryAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -4471,7 +4471,7 @@ struct RALLYHEREAPI_API Traits_ModifyPlayerInventoryUuidSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

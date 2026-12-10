@@ -19,7 +19,7 @@
  * @brief Notes to set for the Player&#39;s friend. If you don&#39;t want to modify notes, no not include in body when adding a friend.
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_Notes : public FRHAPI_Model
+struct FRHAPI_Notes : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -30,14 +30,14 @@ struct RALLYHEREAPI_API FRHAPI_Notes : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	FString Notes_Optional{  };

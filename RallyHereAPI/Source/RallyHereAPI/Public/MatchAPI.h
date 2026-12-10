@@ -48,19 +48,19 @@ class FMatchAPI;
  * 
  * - For match if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_CreateMatch : public FRequest
+struct FRequest_CreateMatch : public FRequest
 {
-	FRequest_CreateMatch();
+	RALLYHEREAPI_API FRequest_CreateMatch();
 	virtual ~FRequest_CreateMatch() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -70,19 +70,19 @@ struct RALLYHEREAPI_API FRequest_CreateMatch : public FRequest
 };
 
 /** The response type for FRequest_CreateMatch */
-struct RALLYHEREAPI_API FResponse_CreateMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreateMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreateMatch(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateMatch(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateMatch() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -104,17 +104,17 @@ struct RALLYHEREAPI_API FResponse_CreateMatch : public FResponseAccessorTemplate
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -122,7 +122,7 @@ struct RALLYHEREAPI_API FResponse_CreateMatch : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_CreateMatch, const FResponse_CreateMatch&);
 
 /** @brief A helper metadata object for CreateMatch that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateMatch
+struct Traits_CreateMatch
 {
 	/** The request type */
 	typedef FRequest_CreateMatch Request;
@@ -133,7 +133,7 @@ struct RALLYHEREAPI_API Traits_CreateMatch
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -143,7 +143,7 @@ struct RALLYHEREAPI_API Traits_CreateMatch
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -154,19 +154,19 @@ struct RALLYHEREAPI_API Traits_CreateMatch
  * 
  * Or you have any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority` and are the host of the match.
 */
-struct RALLYHEREAPI_API FRequest_CreateMatchPlayer : public FRequest
+struct FRequest_CreateMatchPlayer : public FRequest
 {
-	FRequest_CreateMatchPlayer();
+	RALLYHEREAPI_API FRequest_CreateMatchPlayer();
 	virtual ~FRequest_CreateMatchPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -178,19 +178,19 @@ struct RALLYHEREAPI_API FRequest_CreateMatchPlayer : public FRequest
 };
 
 /** The response type for FRequest_CreateMatchPlayer */
-struct RALLYHEREAPI_API FResponse_CreateMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreateMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreateMatchPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateMatchPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateMatchPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -212,22 +212,22 @@ struct RALLYHEREAPI_API FResponse_CreateMatchPlayer : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -235,7 +235,7 @@ struct RALLYHEREAPI_API FResponse_CreateMatchPlayer : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_CreateMatchPlayer, const FResponse_CreateMatchPlayer&);
 
 /** @brief A helper metadata object for CreateMatchPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateMatchPlayer
+struct Traits_CreateMatchPlayer
 {
 	/** The request type */
 	typedef FRequest_CreateMatchPlayer Request;
@@ -246,7 +246,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchPlayer
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -256,7 +256,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -269,19 +269,19 @@ struct RALLYHEREAPI_API Traits_CreateMatchPlayer
  * 
  * - For match if the player is the host any of: `match:*`, `match:reward:any`, `match:reward:authority`
 */
-struct RALLYHEREAPI_API FRequest_CreateMatchRewards : public FRequest
+struct FRequest_CreateMatchRewards : public FRequest
 {
-	FRequest_CreateMatchRewards();
+	RALLYHEREAPI_API FRequest_CreateMatchRewards();
 	virtual ~FRequest_CreateMatchRewards() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -292,19 +292,19 @@ struct RALLYHEREAPI_API FRequest_CreateMatchRewards : public FRequest
 };
 
 /** The response type for FRequest_CreateMatchRewards */
-struct RALLYHEREAPI_API FResponse_CreateMatchRewards : public FResponseAccessorTemplate<FRHAPI_JsonObject, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreateMatchRewards : public FResponseAccessorTemplate<FRHAPI_JsonObject, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonObject, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreateMatchRewards(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateMatchRewards(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateMatchRewards() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -326,27 +326,27 @@ struct RALLYHEREAPI_API FResponse_CreateMatchRewards : public FResponseAccessorT
 	/* Response 201
 	Successful Response
 	*/
-	bool TryGetContentFor201(FRHAPI_JsonObject& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor201(FRHAPI_JsonObject& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -354,7 +354,7 @@ struct RALLYHEREAPI_API FResponse_CreateMatchRewards : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_CreateMatchRewards, const FResponse_CreateMatchRewards&);
 
 /** @brief A helper metadata object for CreateMatchRewards that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateMatchRewards
+struct Traits_CreateMatchRewards
 {
 	/** The request type */
 	typedef FRequest_CreateMatchRewards Request;
@@ -365,7 +365,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchRewards
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -375,7 +375,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchRewards
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -386,19 +386,19 @@ struct RALLYHEREAPI_API Traits_CreateMatchRewards
  * 
  * - For match segment if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_CreateMatchSegment : public FRequest
+struct FRequest_CreateMatchSegment : public FRequest
 {
-	FRequest_CreateMatchSegment();
+	RALLYHEREAPI_API FRequest_CreateMatchSegment();
 	virtual ~FRequest_CreateMatchSegment() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -409,19 +409,19 @@ struct RALLYHEREAPI_API FRequest_CreateMatchSegment : public FRequest
 };
 
 /** The response type for FRequest_CreateMatchSegment */
-struct RALLYHEREAPI_API FResponse_CreateMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreateMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreateMatchSegment(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateMatchSegment(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateMatchSegment() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -443,17 +443,17 @@ struct RALLYHEREAPI_API FResponse_CreateMatchSegment : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -461,7 +461,7 @@ struct RALLYHEREAPI_API FResponse_CreateMatchSegment : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_CreateMatchSegment, const FResponse_CreateMatchSegment&);
 
 /** @brief A helper metadata object for CreateMatchSegment that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateMatchSegment
+struct Traits_CreateMatchSegment
 {
 	/** The request type */
 	typedef FRequest_CreateMatchSegment Request;
@@ -472,7 +472,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchSegment
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -482,7 +482,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchSegment
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -495,19 +495,19 @@ struct RALLYHEREAPI_API Traits_CreateMatchSegment
  * 
  * - For match if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_CreateMatchTimeline : public FRequest
+struct FRequest_CreateMatchTimeline : public FRequest
 {
-	FRequest_CreateMatchTimeline();
+	RALLYHEREAPI_API FRequest_CreateMatchTimeline();
 	virtual ~FRequest_CreateMatchTimeline() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -518,19 +518,19 @@ struct RALLYHEREAPI_API FRequest_CreateMatchTimeline : public FRequest
 };
 
 /** The response type for FRequest_CreateMatchTimeline */
-struct RALLYHEREAPI_API FResponse_CreateMatchTimeline : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreateMatchTimeline : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreateMatchTimeline(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateMatchTimeline(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateMatchTimeline() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -545,22 +545,22 @@ struct RALLYHEREAPI_API FResponse_CreateMatchTimeline : public FResponseAccessor
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -568,7 +568,7 @@ struct RALLYHEREAPI_API FResponse_CreateMatchTimeline : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_CreateMatchTimeline, const FResponse_CreateMatchTimeline&);
 
 /** @brief A helper metadata object for CreateMatchTimeline that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateMatchTimeline
+struct Traits_CreateMatchTimeline
 {
 	/** The request type */
 	typedef FRequest_CreateMatchTimeline Request;
@@ -579,7 +579,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchTimeline
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -589,7 +589,7 @@ struct RALLYHEREAPI_API Traits_CreateMatchTimeline
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -600,19 +600,19 @@ struct RALLYHEREAPI_API Traits_CreateMatchTimeline
  * 
  * - For any match any of: `match:*`, `match:match:edit:any`
 */
-struct RALLYHEREAPI_API FRequest_DeleteMatch : public FRequest
+struct FRequest_DeleteMatch : public FRequest
 {
-	FRequest_DeleteMatch();
+	RALLYHEREAPI_API FRequest_DeleteMatch();
 	virtual ~FRequest_DeleteMatch() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -622,19 +622,19 @@ struct RALLYHEREAPI_API FRequest_DeleteMatch : public FRequest
 };
 
 /** The response type for FRequest_DeleteMatch */
-struct RALLYHEREAPI_API FResponse_DeleteMatch : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_DeleteMatch : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_DeleteMatch(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteMatch(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteMatch() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -649,17 +649,17 @@ struct RALLYHEREAPI_API FResponse_DeleteMatch : public FResponseAccessorTemplate
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -667,7 +667,7 @@ struct RALLYHEREAPI_API FResponse_DeleteMatch : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteMatch, const FResponse_DeleteMatch&);
 
 /** @brief A helper metadata object for DeleteMatch that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteMatch
+struct Traits_DeleteMatch
 {
 	/** The request type */
 	typedef FRequest_DeleteMatch Request;
@@ -678,7 +678,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatch
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -688,7 +688,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatch
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -699,19 +699,19 @@ struct RALLYHEREAPI_API Traits_DeleteMatch
  * 
  * - For any match (including themselves) any of: `match:*`, `match:match:edit:any`
 */
-struct RALLYHEREAPI_API FRequest_DeleteMatchPlayer : public FRequest
+struct FRequest_DeleteMatchPlayer : public FRequest
 {
-	FRequest_DeleteMatchPlayer();
+	RALLYHEREAPI_API FRequest_DeleteMatchPlayer();
 	virtual ~FRequest_DeleteMatchPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -722,19 +722,19 @@ struct RALLYHEREAPI_API FRequest_DeleteMatchPlayer : public FRequest
 };
 
 /** The response type for FRequest_DeleteMatchPlayer */
-struct RALLYHEREAPI_API FResponse_DeleteMatchPlayer : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_DeleteMatchPlayer : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_DeleteMatchPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteMatchPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteMatchPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -749,17 +749,17 @@ struct RALLYHEREAPI_API FResponse_DeleteMatchPlayer : public FResponseAccessorTe
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -767,7 +767,7 @@ struct RALLYHEREAPI_API FResponse_DeleteMatchPlayer : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteMatchPlayer, const FResponse_DeleteMatchPlayer&);
 
 /** @brief A helper metadata object for DeleteMatchPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteMatchPlayer
+struct Traits_DeleteMatchPlayer
 {
 	/** The request type */
 	typedef FRequest_DeleteMatchPlayer Request;
@@ -778,7 +778,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatchPlayer
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -788,7 +788,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatchPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -799,19 +799,19 @@ struct RALLYHEREAPI_API Traits_DeleteMatchPlayer
  * 
  * - For any match any of: `match:*`, `match:match:edit:any`
 */
-struct RALLYHEREAPI_API FRequest_DeleteMatchSegment : public FRequest
+struct FRequest_DeleteMatchSegment : public FRequest
 {
-	FRequest_DeleteMatchSegment();
+	RALLYHEREAPI_API FRequest_DeleteMatchSegment();
 	virtual ~FRequest_DeleteMatchSegment() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -822,19 +822,19 @@ struct RALLYHEREAPI_API FRequest_DeleteMatchSegment : public FRequest
 };
 
 /** The response type for FRequest_DeleteMatchSegment */
-struct RALLYHEREAPI_API FResponse_DeleteMatchSegment : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_DeleteMatchSegment : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_DeleteMatchSegment(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteMatchSegment(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteMatchSegment() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -849,17 +849,17 @@ struct RALLYHEREAPI_API FResponse_DeleteMatchSegment : public FResponseAccessorT
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -867,7 +867,7 @@ struct RALLYHEREAPI_API FResponse_DeleteMatchSegment : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteMatchSegment, const FResponse_DeleteMatchSegment&);
 
 /** @brief A helper metadata object for DeleteMatchSegment that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteMatchSegment
+struct Traits_DeleteMatchSegment
 {
 	/** The request type */
 	typedef FRequest_DeleteMatchSegment Request;
@@ -878,7 +878,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatchSegment
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -888,7 +888,7 @@ struct RALLYHEREAPI_API Traits_DeleteMatchSegment
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -901,19 +901,19 @@ struct RALLYHEREAPI_API Traits_DeleteMatchSegment
  * 
  * - For match if the player was in match any of: `match:*`, `match:match:player:read`
 */
-struct RALLYHEREAPI_API FRequest_GetMatch : public FRequest
+struct FRequest_GetMatch : public FRequest
 {
-	FRequest_GetMatch();
+	RALLYHEREAPI_API FRequest_GetMatch();
 	virtual ~FRequest_GetMatch() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -923,19 +923,19 @@ struct RALLYHEREAPI_API FRequest_GetMatch : public FRequest
 };
 
 /** The response type for FRequest_GetMatch */
-struct RALLYHEREAPI_API FResponse_GetMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetMatch(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMatch(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMatch() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -957,22 +957,22 @@ struct RALLYHEREAPI_API FResponse_GetMatch : public FResponseAccessorTemplate<FR
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -980,7 +980,7 @@ struct RALLYHEREAPI_API FResponse_GetMatch : public FResponseAccessorTemplate<FR
 DECLARE_DELEGATE_OneParam(FDelegate_GetMatch, const FResponse_GetMatch&);
 
 /** @brief A helper metadata object for GetMatch that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMatch
+struct Traits_GetMatch
 {
 	/** The request type */
 	typedef FRequest_GetMatch Request;
@@ -991,7 +991,7 @@ struct RALLYHEREAPI_API Traits_GetMatch
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1001,7 +1001,7 @@ struct RALLYHEREAPI_API Traits_GetMatch
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1014,19 +1014,19 @@ struct RALLYHEREAPI_API Traits_GetMatch
  * 
  * - For the player themselves any of: `match:match:player:read`, `match:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_GetMatchPlayer : public FRequest
+struct FRequest_GetMatchPlayer : public FRequest
 {
-	FRequest_GetMatchPlayer();
+	RALLYHEREAPI_API FRequest_GetMatchPlayer();
 	virtual ~FRequest_GetMatchPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1037,19 +1037,19 @@ struct RALLYHEREAPI_API FRequest_GetMatchPlayer : public FRequest
 };
 
 /** The response type for FRequest_GetMatchPlayer */
-struct RALLYHEREAPI_API FResponse_GetMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetMatchPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMatchPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMatchPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1071,22 +1071,22 @@ struct RALLYHEREAPI_API FResponse_GetMatchPlayer : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1094,7 +1094,7 @@ struct RALLYHEREAPI_API FResponse_GetMatchPlayer : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetMatchPlayer, const FResponse_GetMatchPlayer&);
 
 /** @brief A helper metadata object for GetMatchPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMatchPlayer
+struct Traits_GetMatchPlayer
 {
 	/** The request type */
 	typedef FRequest_GetMatchPlayer Request;
@@ -1105,7 +1105,7 @@ struct RALLYHEREAPI_API Traits_GetMatchPlayer
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1115,7 +1115,7 @@ struct RALLYHEREAPI_API Traits_GetMatchPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1126,19 +1126,19 @@ struct RALLYHEREAPI_API Traits_GetMatchPlayer
  * 
  * - For match if the player was in match any of: `match:*`, `match:match:player:read`
 */
-struct RALLYHEREAPI_API FRequest_GetMatchSegment : public FRequest
+struct FRequest_GetMatchSegment : public FRequest
 {
-	FRequest_GetMatchSegment();
+	RALLYHEREAPI_API FRequest_GetMatchSegment();
 	virtual ~FRequest_GetMatchSegment() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1149,19 +1149,19 @@ struct RALLYHEREAPI_API FRequest_GetMatchSegment : public FRequest
 };
 
 /** The response type for FRequest_GetMatchSegment */
-struct RALLYHEREAPI_API FResponse_GetMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetMatchSegment(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMatchSegment(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMatchSegment() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1183,22 +1183,22 @@ struct RALLYHEREAPI_API FResponse_GetMatchSegment : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1206,7 +1206,7 @@ struct RALLYHEREAPI_API FResponse_GetMatchSegment : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_GetMatchSegment, const FResponse_GetMatchSegment&);
 
 /** @brief A helper metadata object for GetMatchSegment that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMatchSegment
+struct Traits_GetMatchSegment
 {
 	/** The request type */
 	typedef FRequest_GetMatchSegment Request;
@@ -1217,7 +1217,7 @@ struct RALLYHEREAPI_API Traits_GetMatchSegment
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1227,7 +1227,7 @@ struct RALLYHEREAPI_API Traits_GetMatchSegment
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1240,19 +1240,19 @@ struct RALLYHEREAPI_API Traits_GetMatchSegment
  * 
  * - For match if the player was in match any of: `match:*`, `match:match:player:read`
 */
-struct RALLYHEREAPI_API FRequest_GetMatchTimelinePage : public FRequest
+struct FRequest_GetMatchTimelinePage : public FRequest
 {
-	FRequest_GetMatchTimelinePage();
+	RALLYHEREAPI_API FRequest_GetMatchTimelinePage();
 	virtual ~FRequest_GetMatchTimelinePage() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1263,19 +1263,19 @@ struct RALLYHEREAPI_API FRequest_GetMatchTimelinePage : public FRequest
 };
 
 /** The response type for FRequest_GetMatchTimelinePage */
-struct RALLYHEREAPI_API FResponse_GetMatchTimelinePage : public FResponseAccessorTemplate<FRHAPI_MatchTimelinePage, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetMatchTimelinePage : public FResponseAccessorTemplate<FRHAPI_MatchTimelinePage, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchTimelinePage, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetMatchTimelinePage(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMatchTimelinePage(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMatchTimelinePage() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1297,22 +1297,22 @@ struct RALLYHEREAPI_API FResponse_GetMatchTimelinePage : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchTimelinePage& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchTimelinePage& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1320,7 +1320,7 @@ struct RALLYHEREAPI_API FResponse_GetMatchTimelinePage : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetMatchTimelinePage, const FResponse_GetMatchTimelinePage&);
 
 /** @brief A helper metadata object for GetMatchTimelinePage that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMatchTimelinePage
+struct Traits_GetMatchTimelinePage
 {
 	/** The request type */
 	typedef FRequest_GetMatchTimelinePage Request;
@@ -1331,7 +1331,7 @@ struct RALLYHEREAPI_API Traits_GetMatchTimelinePage
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1341,7 +1341,7 @@ struct RALLYHEREAPI_API Traits_GetMatchTimelinePage
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1352,19 +1352,19 @@ struct RALLYHEREAPI_API Traits_GetMatchTimelinePage
  * 
  * - For any match any of: `match:*`, `match:match:any:read`
 */
-struct RALLYHEREAPI_API FRequest_GetMatches : public FRequest
+struct FRequest_GetMatches : public FRequest
 {
-	FRequest_GetMatches();
+	RALLYHEREAPI_API FRequest_GetMatches();
 	virtual ~FRequest_GetMatches() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1395,19 +1395,19 @@ struct RALLYHEREAPI_API FRequest_GetMatches : public FRequest
 };
 
 /** The response type for FRequest_GetMatches */
-struct RALLYHEREAPI_API FResponse_GetMatches : public FResponseAccessorTemplate<FRHAPI_PagedMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetMatches : public FResponseAccessorTemplate<FRHAPI_PagedMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PagedMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetMatches(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMatches(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMatches() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1429,17 +1429,17 @@ struct RALLYHEREAPI_API FResponse_GetMatches : public FResponseAccessorTemplate<
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PagedMatchResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PagedMatchResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1447,7 +1447,7 @@ struct RALLYHEREAPI_API FResponse_GetMatches : public FResponseAccessorTemplate<
 DECLARE_DELEGATE_OneParam(FDelegate_GetMatches, const FResponse_GetMatches&);
 
 /** @brief A helper metadata object for GetMatches that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMatches
+struct Traits_GetMatches
 {
 	/** The request type */
 	typedef FRequest_GetMatches Request;
@@ -1458,7 +1458,7 @@ struct RALLYHEREAPI_API Traits_GetMatches
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1468,7 +1468,7 @@ struct RALLYHEREAPI_API Traits_GetMatches
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1481,19 +1481,19 @@ struct RALLYHEREAPI_API Traits_GetMatches
  * 
  * - For the player themselves any of: `match:match:player:read`, `match:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerMatchesSelf : public FRequest
+struct FRequest_GetPlayerMatchesSelf : public FRequest
 {
-	FRequest_GetPlayerMatchesSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerMatchesSelf();
 	virtual ~FRequest_GetPlayerMatchesSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1505,19 +1505,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerMatchesSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerMatchesSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerMatchesSelf : public FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetPlayerMatchesSelf : public FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetPlayerMatchesSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerMatchesSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerMatchesSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1539,17 +1539,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerMatchesSelf : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PagedPlayerMatchResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PagedPlayerMatchResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1557,7 +1557,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerMatchesSelf : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerMatchesSelf, const FResponse_GetPlayerMatchesSelf&);
 
 /** @brief A helper metadata object for GetPlayerMatchesSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerMatchesSelf
+struct Traits_GetPlayerMatchesSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerMatchesSelf Request;
@@ -1568,7 +1568,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerMatchesSelf
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1578,7 +1578,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerMatchesSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1591,19 +1591,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerMatchesSelf
  * 
  * - For the player themselves any of: `match:match:player:read`, `match:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerRecentlyPlayedWith : public FRequest
+struct FRequest_GetPlayerRecentlyPlayedWith : public FRequest
 {
-	FRequest_GetPlayerRecentlyPlayedWith();
+	RALLYHEREAPI_API FRequest_GetPlayerRecentlyPlayedWith();
 	virtual ~FRequest_GetPlayerRecentlyPlayedWith() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1619,19 +1619,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerRecentlyPlayedWith : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerRecentlyPlayedWith */
-struct RALLYHEREAPI_API FResponse_GetPlayerRecentlyPlayedWith : public FResponseAccessorTemplate<FRHAPI_RecentlyPlayedWithResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetPlayerRecentlyPlayedWith : public FResponseAccessorTemplate<FRHAPI_RecentlyPlayedWithResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_RecentlyPlayedWithResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetPlayerRecentlyPlayedWith(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerRecentlyPlayedWith(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerRecentlyPlayedWith() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1667,20 +1667,20 @@ struct RALLYHEREAPI_API FResponse_GetPlayerRecentlyPlayedWith : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_RecentlyPlayedWithResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_RecentlyPlayedWithResponse& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1689,7 +1689,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerRecentlyPlayedWith : public FResponse
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1697,7 +1697,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerRecentlyPlayedWith : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerRecentlyPlayedWith, const FResponse_GetPlayerRecentlyPlayedWith&);
 
 /** @brief A helper metadata object for GetPlayerRecentlyPlayedWith that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerRecentlyPlayedWith
+struct Traits_GetPlayerRecentlyPlayedWith
 {
 	/** The request type */
 	typedef FRequest_GetPlayerRecentlyPlayedWith Request;
@@ -1708,7 +1708,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerRecentlyPlayedWith
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1718,7 +1718,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerRecentlyPlayedWith
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1731,19 +1731,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerRecentlyPlayedWith
  * 
  * - For the player themselves any of: `match:match:player:read`, `match:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerStats : public FRequest
+struct FRequest_GetPlayerStats : public FRequest
 {
-	FRequest_GetPlayerStats();
+	RALLYHEREAPI_API FRequest_GetPlayerStats();
 	virtual ~FRequest_GetPlayerStats() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1753,19 +1753,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerStats : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerStats */
-struct RALLYHEREAPI_API FResponse_GetPlayerStats : public FResponseAccessorTemplate<FRHAPI_PlayerStatsResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetPlayerStats : public FResponseAccessorTemplate<FRHAPI_PlayerStatsResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerStatsResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetPlayerStats(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerStats(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerStats() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1787,22 +1787,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerStats : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerStatsResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerStatsResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1810,7 +1810,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerStats : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerStats, const FResponse_GetPlayerStats&);
 
 /** @brief A helper metadata object for GetPlayerStats that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerStats
+struct Traits_GetPlayerStats
 {
 	/** The request type */
 	typedef FRequest_GetPlayerStats Request;
@@ -1821,7 +1821,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerStats
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1831,7 +1831,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerStats
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1844,19 +1844,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerStats
  * 
  * - For the player themselves any of: `match:match:player:read`, `match:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayersMatches : public FRequest
+struct FRequest_GetPlayersMatches : public FRequest
 {
-	FRequest_GetPlayersMatches();
+	RALLYHEREAPI_API FRequest_GetPlayersMatches();
 	virtual ~FRequest_GetPlayersMatches() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1869,19 +1869,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayersMatches : public FRequest
 };
 
 /** The response type for FRequest_GetPlayersMatches */
-struct RALLYHEREAPI_API FResponse_GetPlayersMatches : public FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetPlayersMatches : public FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PagedPlayerMatchResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetPlayersMatches(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayersMatches(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayersMatches() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1903,17 +1903,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayersMatches : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PagedPlayerMatchResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PagedPlayerMatchResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -1921,7 +1921,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayersMatches : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayersMatches, const FResponse_GetPlayersMatches&);
 
 /** @brief A helper metadata object for GetPlayersMatches that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayersMatches
+struct Traits_GetPlayersMatches
 {
 	/** The request type */
 	typedef FRequest_GetPlayersMatches Request;
@@ -1932,7 +1932,7 @@ struct RALLYHEREAPI_API Traits_GetPlayersMatches
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1942,7 +1942,7 @@ struct RALLYHEREAPI_API Traits_GetPlayersMatches
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1957,19 +1957,19 @@ struct RALLYHEREAPI_API Traits_GetPlayersMatches
  * 
  * - For match if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_PatchMatch : public FRequest
+struct FRequest_PatchMatch : public FRequest
 {
-	FRequest_PatchMatch();
+	RALLYHEREAPI_API FRequest_PatchMatch();
 	virtual ~FRequest_PatchMatch() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1980,19 +1980,19 @@ struct RALLYHEREAPI_API FRequest_PatchMatch : public FRequest
 };
 
 /** The response type for FRequest_PatchMatch */
-struct RALLYHEREAPI_API FResponse_PatchMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_PatchMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_PatchMatch(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PatchMatch(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PatchMatch() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2014,27 +2014,27 @@ struct RALLYHEREAPI_API FResponse_PatchMatch : public FResponseAccessorTemplate<
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2042,7 +2042,7 @@ struct RALLYHEREAPI_API FResponse_PatchMatch : public FResponseAccessorTemplate<
 DECLARE_DELEGATE_OneParam(FDelegate_PatchMatch, const FResponse_PatchMatch&);
 
 /** @brief A helper metadata object for PatchMatch that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PatchMatch
+struct Traits_PatchMatch
 {
 	/** The request type */
 	typedef FRequest_PatchMatch Request;
@@ -2053,7 +2053,7 @@ struct RALLYHEREAPI_API Traits_PatchMatch
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2063,7 +2063,7 @@ struct RALLYHEREAPI_API Traits_PatchMatch
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2078,19 +2078,19 @@ struct RALLYHEREAPI_API Traits_PatchMatch
  * 
  * - For match if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_PatchMatchPlayer : public FRequest
+struct FRequest_PatchMatchPlayer : public FRequest
 {
-	FRequest_PatchMatchPlayer();
+	RALLYHEREAPI_API FRequest_PatchMatchPlayer();
 	virtual ~FRequest_PatchMatchPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2102,19 +2102,19 @@ struct RALLYHEREAPI_API FRequest_PatchMatchPlayer : public FRequest
 };
 
 /** The response type for FRequest_PatchMatchPlayer */
-struct RALLYHEREAPI_API FResponse_PatchMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_PatchMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_PatchMatchPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PatchMatchPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PatchMatchPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2136,22 +2136,22 @@ struct RALLYHEREAPI_API FResponse_PatchMatchPlayer : public FResponseAccessorTem
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2159,7 +2159,7 @@ struct RALLYHEREAPI_API FResponse_PatchMatchPlayer : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_PatchMatchPlayer, const FResponse_PatchMatchPlayer&);
 
 /** @brief A helper metadata object for PatchMatchPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PatchMatchPlayer
+struct Traits_PatchMatchPlayer
 {
 	/** The request type */
 	typedef FRequest_PatchMatchPlayer Request;
@@ -2170,7 +2170,7 @@ struct RALLYHEREAPI_API Traits_PatchMatchPlayer
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2180,7 +2180,7 @@ struct RALLYHEREAPI_API Traits_PatchMatchPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2196,19 +2196,19 @@ struct RALLYHEREAPI_API Traits_PatchMatchPlayer
  * 
  * - For match segment if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_PatchMatchSegment : public FRequest
+struct FRequest_PatchMatchSegment : public FRequest
 {
-	FRequest_PatchMatchSegment();
+	RALLYHEREAPI_API FRequest_PatchMatchSegment();
 	virtual ~FRequest_PatchMatchSegment() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2220,19 +2220,19 @@ struct RALLYHEREAPI_API FRequest_PatchMatchSegment : public FRequest
 };
 
 /** The response type for FRequest_PatchMatchSegment */
-struct RALLYHEREAPI_API FResponse_PatchMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_PatchMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_PatchMatchSegment(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PatchMatchSegment(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PatchMatchSegment() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2254,22 +2254,22 @@ struct RALLYHEREAPI_API FResponse_PatchMatchSegment : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2277,7 +2277,7 @@ struct RALLYHEREAPI_API FResponse_PatchMatchSegment : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_PatchMatchSegment, const FResponse_PatchMatchSegment&);
 
 /** @brief A helper metadata object for PatchMatchSegment that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PatchMatchSegment
+struct Traits_PatchMatchSegment
 {
 	/** The request type */
 	typedef FRequest_PatchMatchSegment Request;
@@ -2288,7 +2288,7 @@ struct RALLYHEREAPI_API Traits_PatchMatchSegment
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2298,7 +2298,7 @@ struct RALLYHEREAPI_API Traits_PatchMatchSegment
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2313,19 +2313,19 @@ struct RALLYHEREAPI_API Traits_PatchMatchSegment
  * 
  * - For match if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_UpdateMatch : public FRequest
+struct FRequest_UpdateMatch : public FRequest
 {
-	FRequest_UpdateMatch();
+	RALLYHEREAPI_API FRequest_UpdateMatch();
 	virtual ~FRequest_UpdateMatch() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2336,19 +2336,19 @@ struct RALLYHEREAPI_API FRequest_UpdateMatch : public FRequest
 };
 
 /** The response type for FRequest_UpdateMatch */
-struct RALLYHEREAPI_API FResponse_UpdateMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_UpdateMatch : public FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_UpdateMatch(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdateMatch(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdateMatch() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2370,27 +2370,27 @@ struct RALLYHEREAPI_API FResponse_UpdateMatch : public FResponseAccessorTemplate
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchWithPlayers& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2398,7 +2398,7 @@ struct RALLYHEREAPI_API FResponse_UpdateMatch : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_UpdateMatch, const FResponse_UpdateMatch&);
 
 /** @brief A helper metadata object for UpdateMatch that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdateMatch
+struct Traits_UpdateMatch
 {
 	/** The request type */
 	typedef FRequest_UpdateMatch Request;
@@ -2409,7 +2409,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatch
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2419,7 +2419,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatch
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2432,19 +2432,19 @@ struct RALLYHEREAPI_API Traits_UpdateMatch
  * 
  * any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority` - update match if the player is the host of the match.
 */
-struct RALLYHEREAPI_API FRequest_UpdateMatchPlayer : public FRequest
+struct FRequest_UpdateMatchPlayer : public FRequest
 {
-	FRequest_UpdateMatchPlayer();
+	RALLYHEREAPI_API FRequest_UpdateMatchPlayer();
 	virtual ~FRequest_UpdateMatchPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2456,19 +2456,19 @@ struct RALLYHEREAPI_API FRequest_UpdateMatchPlayer : public FRequest
 };
 
 /** The response type for FRequest_UpdateMatchPlayer */
-struct RALLYHEREAPI_API FResponse_UpdateMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_UpdateMatchPlayer : public FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchPlayerWithMatch, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_UpdateMatchPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdateMatchPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdateMatchPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2490,22 +2490,22 @@ struct RALLYHEREAPI_API FResponse_UpdateMatchPlayer : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchPlayerWithMatch& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2513,7 +2513,7 @@ struct RALLYHEREAPI_API FResponse_UpdateMatchPlayer : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_UpdateMatchPlayer, const FResponse_UpdateMatchPlayer&);
 
 /** @brief A helper metadata object for UpdateMatchPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdateMatchPlayer
+struct Traits_UpdateMatchPlayer
 {
 	/** The request type */
 	typedef FRequest_UpdateMatchPlayer Request;
@@ -2524,7 +2524,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatchPlayer
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2534,7 +2534,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatchPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2549,19 +2549,19 @@ struct RALLYHEREAPI_API Traits_UpdateMatchPlayer
  * 
  * - For match segment if the player is the host any of: `match:*`, `match:match:edit:any`, `match:match:edit:authority`
 */
-struct RALLYHEREAPI_API FRequest_UpdateMatchSegment : public FRequest
+struct FRequest_UpdateMatchSegment : public FRequest
 {
-	FRequest_UpdateMatchSegment();
+	RALLYHEREAPI_API FRequest_UpdateMatchSegment();
 	virtual ~FRequest_UpdateMatchSegment() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2573,19 +2573,19 @@ struct RALLYHEREAPI_API FRequest_UpdateMatchSegment : public FRequest
 };
 
 /** The response type for FRequest_UpdateMatchSegment */
-struct RALLYHEREAPI_API FResponse_UpdateMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_UpdateMatchSegment : public FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MatchSegmentWithPlayers, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_UpdateMatchSegment(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdateMatchSegment(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdateMatchSegment() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2607,22 +2607,22 @@ struct RALLYHEREAPI_API FResponse_UpdateMatchSegment : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MatchSegmentWithPlayers& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -2630,7 +2630,7 @@ struct RALLYHEREAPI_API FResponse_UpdateMatchSegment : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_UpdateMatchSegment, const FResponse_UpdateMatchSegment&);
 
 /** @brief A helper metadata object for UpdateMatchSegment that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdateMatchSegment
+struct Traits_UpdateMatchSegment
 {
 	/** The request type */
 	typedef FRequest_UpdateMatchSegment Request;
@@ -2641,7 +2641,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatchSegment
 	/** The API object that supports this API call */
 	typedef FMatchAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2651,7 +2651,7 @@ struct RALLYHEREAPI_API Traits_UpdateMatchSegment
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

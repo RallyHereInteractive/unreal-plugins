@@ -31,19 +31,19 @@ class FLeaderboardAPI;
  * @brief Get All Leaderboard Config
  * Get the leaderboard config for all leaderboards
 */
-struct RALLYHEREAPI_API FRequest_GetAllLeaderboardConfig : public FRequest
+struct FRequest_GetAllLeaderboardConfig : public FRequest
 {
-	FRequest_GetAllLeaderboardConfig();
+	RALLYHEREAPI_API FRequest_GetAllLeaderboardConfig();
 	virtual ~FRequest_GetAllLeaderboardConfig() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -52,19 +52,19 @@ struct RALLYHEREAPI_API FRequest_GetAllLeaderboardConfig : public FRequest
 };
 
 /** The response type for FRequest_GetAllLeaderboardConfig */
-struct RALLYHEREAPI_API FResponse_GetAllLeaderboardConfig : public FResponseAccessorTemplate<FRHAPI_LeaderboardConfigList, FRHAPI_HzApiErrorModel>
+struct FResponse_GetAllLeaderboardConfig : public FResponseAccessorTemplate<FRHAPI_LeaderboardConfigList, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_LeaderboardConfigList, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetAllLeaderboardConfig(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllLeaderboardConfig(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllLeaderboardConfig() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -86,12 +86,12 @@ struct RALLYHEREAPI_API FResponse_GetAllLeaderboardConfig : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_LeaderboardConfigList& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_LeaderboardConfigList& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -99,7 +99,7 @@ struct RALLYHEREAPI_API FResponse_GetAllLeaderboardConfig : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllLeaderboardConfig, const FResponse_GetAllLeaderboardConfig&);
 
 /** @brief A helper metadata object for GetAllLeaderboardConfig that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllLeaderboardConfig
+struct Traits_GetAllLeaderboardConfig
 {
 	/** The request type */
 	typedef FRequest_GetAllLeaderboardConfig Request;
@@ -110,7 +110,7 @@ struct RALLYHEREAPI_API Traits_GetAllLeaderboardConfig
 	/** The API object that supports this API call */
 	typedef FLeaderboardAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -120,26 +120,26 @@ struct RALLYHEREAPI_API Traits_GetAllLeaderboardConfig
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Leaderboard
  * Get a paged response for a leaderboard
 */
-struct RALLYHEREAPI_API FRequest_GetLeaderboard : public FRequest
+struct FRequest_GetLeaderboard : public FRequest
 {
-	FRequest_GetLeaderboard();
+	RALLYHEREAPI_API FRequest_GetLeaderboard();
 	virtual ~FRequest_GetLeaderboard() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -155,19 +155,19 @@ struct RALLYHEREAPI_API FRequest_GetLeaderboard : public FRequest
 };
 
 /** The response type for FRequest_GetLeaderboard */
-struct RALLYHEREAPI_API FResponse_GetLeaderboard : public FResponseAccessorTemplate<FRHAPI_LeaderboardPage, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetLeaderboard : public FResponseAccessorTemplate<FRHAPI_LeaderboardPage, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_LeaderboardPage, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetLeaderboard(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetLeaderboard(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetLeaderboard() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -189,22 +189,22 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboard : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_LeaderboardPage& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_LeaderboardPage& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -212,7 +212,7 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboard : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetLeaderboard, const FResponse_GetLeaderboard&);
 
 /** @brief A helper metadata object for GetLeaderboard that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetLeaderboard
+struct Traits_GetLeaderboard
 {
 	/** The request type */
 	typedef FRequest_GetLeaderboard Request;
@@ -223,7 +223,7 @@ struct RALLYHEREAPI_API Traits_GetLeaderboard
 	/** The API object that supports this API call */
 	typedef FLeaderboardAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -233,26 +233,26 @@ struct RALLYHEREAPI_API Traits_GetLeaderboard
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Leaderboard Config
  * Get the leaderboard config for a specific leaderboard
 */
-struct RALLYHEREAPI_API FRequest_GetLeaderboardConfig : public FRequest
+struct FRequest_GetLeaderboardConfig : public FRequest
 {
-	FRequest_GetLeaderboardConfig();
+	RALLYHEREAPI_API FRequest_GetLeaderboardConfig();
 	virtual ~FRequest_GetLeaderboardConfig() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -262,19 +262,19 @@ struct RALLYHEREAPI_API FRequest_GetLeaderboardConfig : public FRequest
 };
 
 /** The response type for FRequest_GetLeaderboardConfig */
-struct RALLYHEREAPI_API FResponse_GetLeaderboardConfig : public FResponseAccessorTemplate<FRHAPI_LeaderboardConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetLeaderboardConfig : public FResponseAccessorTemplate<FRHAPI_LeaderboardConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_LeaderboardConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetLeaderboardConfig(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetLeaderboardConfig(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetLeaderboardConfig() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -296,22 +296,22 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardConfig : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_LeaderboardConfig& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_LeaderboardConfig& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -319,7 +319,7 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardConfig : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetLeaderboardConfig, const FResponse_GetLeaderboardConfig&);
 
 /** @brief A helper metadata object for GetLeaderboardConfig that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetLeaderboardConfig
+struct Traits_GetLeaderboardConfig
 {
 	/** The request type */
 	typedef FRequest_GetLeaderboardConfig Request;
@@ -330,7 +330,7 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardConfig
 	/** The API object that supports this API call */
 	typedef FLeaderboardAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -340,26 +340,26 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardConfig
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Leaderboard Meta Data
  * Get metadata about a specific leaderboard
 */
-struct RALLYHEREAPI_API FRequest_GetLeaderboardMetaData : public FRequest
+struct FRequest_GetLeaderboardMetaData : public FRequest
 {
-	FRequest_GetLeaderboardMetaData();
+	RALLYHEREAPI_API FRequest_GetLeaderboardMetaData();
 	virtual ~FRequest_GetLeaderboardMetaData() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -369,19 +369,19 @@ struct RALLYHEREAPI_API FRequest_GetLeaderboardMetaData : public FRequest
 };
 
 /** The response type for FRequest_GetLeaderboardMetaData */
-struct RALLYHEREAPI_API FResponse_GetLeaderboardMetaData : public FResponseAccessorTemplate<FRHAPI_LeaderboardMetaData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetLeaderboardMetaData : public FResponseAccessorTemplate<FRHAPI_LeaderboardMetaData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_LeaderboardMetaData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetLeaderboardMetaData(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetLeaderboardMetaData(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetLeaderboardMetaData() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -403,22 +403,22 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardMetaData : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_LeaderboardMetaData& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_LeaderboardMetaData& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -426,7 +426,7 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardMetaData : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetLeaderboardMetaData, const FResponse_GetLeaderboardMetaData&);
 
 /** @brief A helper metadata object for GetLeaderboardMetaData that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetLeaderboardMetaData
+struct Traits_GetLeaderboardMetaData
 {
 	/** The request type */
 	typedef FRequest_GetLeaderboardMetaData Request;
@@ -437,7 +437,7 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardMetaData
 	/** The API object that supports this API call */
 	typedef FLeaderboardAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -447,26 +447,26 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardMetaData
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Leaderboard Position Entry
  * Get a leaderboard entry at a specific position
 */
-struct RALLYHEREAPI_API FRequest_GetLeaderboardPositionEntry : public FRequest
+struct FRequest_GetLeaderboardPositionEntry : public FRequest
 {
-	FRequest_GetLeaderboardPositionEntry();
+	RALLYHEREAPI_API FRequest_GetLeaderboardPositionEntry();
 	virtual ~FRequest_GetLeaderboardPositionEntry() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -477,19 +477,19 @@ struct RALLYHEREAPI_API FRequest_GetLeaderboardPositionEntry : public FRequest
 };
 
 /** The response type for FRequest_GetLeaderboardPositionEntry */
-struct RALLYHEREAPI_API FResponse_GetLeaderboardPositionEntry : public FResponseAccessorTemplate<FRHAPI_LeaderboardEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetLeaderboardPositionEntry : public FResponseAccessorTemplate<FRHAPI_LeaderboardEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_LeaderboardEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetLeaderboardPositionEntry(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetLeaderboardPositionEntry(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetLeaderboardPositionEntry() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -511,22 +511,22 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardPositionEntry : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_LeaderboardEntry& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_LeaderboardEntry& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -534,7 +534,7 @@ struct RALLYHEREAPI_API FResponse_GetLeaderboardPositionEntry : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetLeaderboardPositionEntry, const FResponse_GetLeaderboardPositionEntry&);
 
 /** @brief A helper metadata object for GetLeaderboardPositionEntry that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetLeaderboardPositionEntry
+struct Traits_GetLeaderboardPositionEntry
 {
 	/** The request type */
 	typedef FRequest_GetLeaderboardPositionEntry Request;
@@ -545,7 +545,7 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardPositionEntry
 	/** The API object that supports this API call */
 	typedef FLeaderboardAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -555,7 +555,7 @@ struct RALLYHEREAPI_API Traits_GetLeaderboardPositionEntry
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

@@ -31,19 +31,19 @@ class FPresenceAPI;
  * - A status of invisible will be reported as offline
  * - The status will become offline if older than the configured age
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerPresencePublicById : public FRequest
+struct FRequest_GetPlayerPresencePublicById : public FRequest
 {
-	FRequest_GetPlayerPresencePublicById();
+	RALLYHEREAPI_API FRequest_GetPlayerPresencePublicById();
 	virtual ~FRequest_GetPlayerPresencePublicById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -56,19 +56,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerPresencePublicById : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerPresencePublicById */
-struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicById : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerPresencePublicById : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerPresencePublicById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerPresencePublicById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerPresencePublicById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -104,24 +104,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicById : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -129,7 +129,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicById : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerPresencePublicById, const FResponse_GetPlayerPresencePublicById&);
 
 /** @brief A helper metadata object for GetPlayerPresencePublicById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicById
+struct Traits_GetPlayerPresencePublicById
 {
 	/** The request type */
 	typedef FRequest_GetPlayerPresencePublicById Request;
@@ -140,7 +140,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicById
 	/** The API object that supports this API call */
 	typedef FPresenceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -150,7 +150,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -159,19 +159,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicById
  * - A status of invisible will be reported as offline
  * - The status will become offline if older than the configured age
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerPresencePublicByUuid : public FRequest
+struct FRequest_GetPlayerPresencePublicByUuid : public FRequest
 {
-	FRequest_GetPlayerPresencePublicByUuid();
+	RALLYHEREAPI_API FRequest_GetPlayerPresencePublicByUuid();
 	virtual ~FRequest_GetPlayerPresencePublicByUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -184,19 +184,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerPresencePublicByUuid : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerPresencePublicByUuid */
-struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicByUuid : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerPresencePublicByUuid : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerPresencePublicByUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerPresencePublicByUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerPresencePublicByUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -232,24 +232,24 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicByUuid : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -257,7 +257,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresencePublicByUuid : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerPresencePublicByUuid, const FResponse_GetPlayerPresencePublicByUuid&);
 
 /** @brief A helper metadata object for GetPlayerPresencePublicByUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicByUuid
+struct Traits_GetPlayerPresencePublicByUuid
 {
 	/** The request type */
 	typedef FRequest_GetPlayerPresencePublicByUuid Request;
@@ -268,7 +268,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicByUuid
 	/** The API object that supports this API call */
 	typedef FPresenceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -278,7 +278,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicByUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -286,19 +286,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresencePublicByUuid
  * Get the player's presence information. The status reflects the true value and is not modified before it
  * is returned.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerPresenceSelf : public FRequest
+struct FRequest_GetPlayerPresenceSelf : public FRequest
 {
-	FRequest_GetPlayerPresenceSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerPresenceSelf();
 	virtual ~FRequest_GetPlayerPresenceSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -307,19 +307,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerPresenceSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerPresenceSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerPresenceSelf : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel>
+struct FResponse_GetPlayerPresenceSelf : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetPlayerPresenceSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerPresenceSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerPresenceSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -355,14 +355,14 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresenceSelf : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -370,7 +370,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerPresenceSelf : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerPresenceSelf, const FResponse_GetPlayerPresenceSelf&);
 
 /** @brief A helper metadata object for GetPlayerPresenceSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerPresenceSelf
+struct Traits_GetPlayerPresenceSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerPresenceSelf Request;
@@ -381,7 +381,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresenceSelf
 	/** The API object that supports this API call */
 	typedef FPresenceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -391,43 +391,43 @@ struct RALLYHEREAPI_API Traits_GetPlayerPresenceSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Presence Settings
  * Settings which help tell the client how it should interact with this service.
 */
-struct RALLYHEREAPI_API FRequest_GetPresenceSettings : public FRequest
+struct FRequest_GetPresenceSettings : public FRequest
 {
-	FRequest_GetPresenceSettings();
+	RALLYHEREAPI_API FRequest_GetPresenceSettings();
 	virtual ~FRequest_GetPresenceSettings() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 };
 
 /** The response type for FRequest_GetPresenceSettings */
-struct RALLYHEREAPI_API FResponse_GetPresenceSettings : public FResponseAccessorTemplate<FRHAPI_ClientVisibleSettings>
+struct FResponse_GetPresenceSettings : public FResponseAccessorTemplate<FRHAPI_ClientVisibleSettings>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_ClientVisibleSettings> Super;
 
-	FResponse_GetPresenceSettings(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPresenceSettings(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPresenceSettings() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -449,7 +449,7 @@ struct RALLYHEREAPI_API FResponse_GetPresenceSettings : public FResponseAccessor
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_ClientVisibleSettings& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_ClientVisibleSettings& OutContent) const;
 
 };
 
@@ -457,7 +457,7 @@ struct RALLYHEREAPI_API FResponse_GetPresenceSettings : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_GetPresenceSettings, const FResponse_GetPresenceSettings&);
 
 /** @brief A helper metadata object for GetPresenceSettings that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPresenceSettings
+struct Traits_GetPresenceSettings
 {
 	/** The request type */
 	typedef FRequest_GetPresenceSettings Request;
@@ -468,7 +468,7 @@ struct RALLYHEREAPI_API Traits_GetPresenceSettings
 	/** The API object that supports this API call */
 	typedef FPresenceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -478,7 +478,7 @@ struct RALLYHEREAPI_API Traits_GetPresenceSettings
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -488,19 +488,19 @@ struct RALLYHEREAPI_API Traits_GetPresenceSettings
  * Player clients are expected to send requests to this endpoint on an interval of self_ping_interval_seconds.
  * Otherwise they will be considered offline.
 */
-struct RALLYHEREAPI_API FRequest_UpdatePlayerPresenceSelf : public FRequest
+struct FRequest_UpdatePlayerPresenceSelf : public FRequest
 {
-	FRequest_UpdatePlayerPresenceSelf();
+	RALLYHEREAPI_API FRequest_UpdatePlayerPresenceSelf();
 	virtual ~FRequest_UpdatePlayerPresenceSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -510,19 +510,19 @@ struct RALLYHEREAPI_API FRequest_UpdatePlayerPresenceSelf : public FRequest
 };
 
 /** The response type for FRequest_UpdatePlayerPresenceSelf */
-struct RALLYHEREAPI_API FResponse_UpdatePlayerPresenceSelf : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_UpdatePlayerPresenceSelf : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UpdatePlayerPresenceSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdatePlayerPresenceSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdatePlayerPresenceSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -548,22 +548,22 @@ struct RALLYHEREAPI_API FResponse_UpdatePlayerPresenceSelf : public FResponseAcc
 	Successful Response
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -571,7 +571,7 @@ struct RALLYHEREAPI_API FResponse_UpdatePlayerPresenceSelf : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_UpdatePlayerPresenceSelf, const FResponse_UpdatePlayerPresenceSelf&);
 
 /** @brief A helper metadata object for UpdatePlayerPresenceSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdatePlayerPresenceSelf
+struct Traits_UpdatePlayerPresenceSelf
 {
 	/** The request type */
 	typedef FRequest_UpdatePlayerPresenceSelf Request;
@@ -582,7 +582,7 @@ struct RALLYHEREAPI_API Traits_UpdatePlayerPresenceSelf
 	/** The API object that supports this API call */
 	typedef FPresenceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -592,7 +592,7 @@ struct RALLYHEREAPI_API Traits_UpdatePlayerPresenceSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

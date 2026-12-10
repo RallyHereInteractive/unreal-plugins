@@ -31,19 +31,19 @@ class FDeserterAPI;
  * @brief Clear All Deserter
  * Clear deserter status for all deserter ids
 */
-struct RALLYHEREAPI_API FRequest_ClearAllDeserter : public FRequest
+struct FRequest_ClearAllDeserter : public FRequest
 {
-	FRequest_ClearAllDeserter();
+	RALLYHEREAPI_API FRequest_ClearAllDeserter();
 	virtual ~FRequest_ClearAllDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -52,19 +52,19 @@ struct RALLYHEREAPI_API FRequest_ClearAllDeserter : public FRequest
 };
 
 /** The response type for FRequest_ClearAllDeserter */
-struct RALLYHEREAPI_API FResponse_ClearAllDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel>
+struct FResponse_ClearAllDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_ClearAllDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClearAllDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClearAllDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -79,7 +79,7 @@ struct RALLYHEREAPI_API FResponse_ClearAllDeserter : public FResponseAccessorTem
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -87,7 +87,7 @@ struct RALLYHEREAPI_API FResponse_ClearAllDeserter : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_ClearAllDeserter, const FResponse_ClearAllDeserter&);
 
 /** @brief A helper metadata object for ClearAllDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClearAllDeserter
+struct Traits_ClearAllDeserter
 {
 	/** The request type */
 	typedef FRequest_ClearAllDeserter Request;
@@ -98,7 +98,7 @@ struct RALLYHEREAPI_API Traits_ClearAllDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -108,26 +108,26 @@ struct RALLYHEREAPI_API Traits_ClearAllDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Clear Specific Deserter
  * Clear deserter status for a specific deserter id
 */
-struct RALLYHEREAPI_API FRequest_ClearSpecificDeserter : public FRequest
+struct FRequest_ClearSpecificDeserter : public FRequest
 {
-	FRequest_ClearSpecificDeserter();
+	RALLYHEREAPI_API FRequest_ClearSpecificDeserter();
 	virtual ~FRequest_ClearSpecificDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -137,19 +137,19 @@ struct RALLYHEREAPI_API FRequest_ClearSpecificDeserter : public FRequest
 };
 
 /** The response type for FRequest_ClearSpecificDeserter */
-struct RALLYHEREAPI_API FResponse_ClearSpecificDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ClearSpecificDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ClearSpecificDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClearSpecificDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClearSpecificDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -164,12 +164,12 @@ struct RALLYHEREAPI_API FResponse_ClearSpecificDeserter : public FResponseAccess
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -177,7 +177,7 @@ struct RALLYHEREAPI_API FResponse_ClearSpecificDeserter : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_ClearSpecificDeserter, const FResponse_ClearSpecificDeserter&);
 
 /** @brief A helper metadata object for ClearSpecificDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClearSpecificDeserter
+struct Traits_ClearSpecificDeserter
 {
 	/** The request type */
 	typedef FRequest_ClearSpecificDeserter Request;
@@ -188,7 +188,7 @@ struct RALLYHEREAPI_API Traits_ClearSpecificDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -198,26 +198,26 @@ struct RALLYHEREAPI_API Traits_ClearSpecificDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Delete All Player Deserter
  * Delete all of a player's deserter statuses
 */
-struct RALLYHEREAPI_API FRequest_DeleteAllPlayerDeserter : public FRequest
+struct FRequest_DeleteAllPlayerDeserter : public FRequest
 {
-	FRequest_DeleteAllPlayerDeserter();
+	RALLYHEREAPI_API FRequest_DeleteAllPlayerDeserter();
 	virtual ~FRequest_DeleteAllPlayerDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -227,19 +227,19 @@ struct RALLYHEREAPI_API FRequest_DeleteAllPlayerDeserter : public FRequest
 };
 
 /** The response type for FRequest_DeleteAllPlayerDeserter */
-struct RALLYHEREAPI_API FResponse_DeleteAllPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteAllPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteAllPlayerDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteAllPlayerDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteAllPlayerDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -254,12 +254,12 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerDeserter : public FResponseAcce
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -267,7 +267,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerDeserter : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteAllPlayerDeserter, const FResponse_DeleteAllPlayerDeserter&);
 
 /** @brief A helper metadata object for DeleteAllPlayerDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteAllPlayerDeserter
+struct Traits_DeleteAllPlayerDeserter
 {
 	/** The request type */
 	typedef FRequest_DeleteAllPlayerDeserter Request;
@@ -278,7 +278,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -288,26 +288,26 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Delete Player Deserter
  * Delete a single deserter status for a specific player
 */
-struct RALLYHEREAPI_API FRequest_DeletePlayerDeserter : public FRequest
+struct FRequest_DeletePlayerDeserter : public FRequest
 {
-	FRequest_DeletePlayerDeserter();
+	RALLYHEREAPI_API FRequest_DeletePlayerDeserter();
 	virtual ~FRequest_DeletePlayerDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -318,19 +318,19 @@ struct RALLYHEREAPI_API FRequest_DeletePlayerDeserter : public FRequest
 };
 
 /** The response type for FRequest_DeletePlayerDeserter */
-struct RALLYHEREAPI_API FResponse_DeletePlayerDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeletePlayerDeserter : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeletePlayerDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeletePlayerDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeletePlayerDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -345,12 +345,12 @@ struct RALLYHEREAPI_API FResponse_DeletePlayerDeserter : public FResponseAccesso
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -358,7 +358,7 @@ struct RALLYHEREAPI_API FResponse_DeletePlayerDeserter : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_DeletePlayerDeserter, const FResponse_DeletePlayerDeserter&);
 
 /** @brief A helper metadata object for DeletePlayerDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeletePlayerDeserter
+struct Traits_DeletePlayerDeserter
 {
 	/** The request type */
 	typedef FRequest_DeletePlayerDeserter Request;
@@ -369,7 +369,7 @@ struct RALLYHEREAPI_API Traits_DeletePlayerDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -379,26 +379,26 @@ struct RALLYHEREAPI_API Traits_DeletePlayerDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get All Deserter Configs
  * Get all deserter configs
 */
-struct RALLYHEREAPI_API FRequest_GetAllDeserterConfigs : public FRequest
+struct FRequest_GetAllDeserterConfigs : public FRequest
 {
-	FRequest_GetAllDeserterConfigs();
+	RALLYHEREAPI_API FRequest_GetAllDeserterConfigs();
 	virtual ~FRequest_GetAllDeserterConfigs() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -407,19 +407,19 @@ struct RALLYHEREAPI_API FRequest_GetAllDeserterConfigs : public FRequest
 };
 
 /** The response type for FRequest_GetAllDeserterConfigs */
-struct RALLYHEREAPI_API FResponse_GetAllDeserterConfigs : public FResponseAccessorTemplate<FRHAPI_DeserterConfigResponse, FRHAPI_HzApiErrorModel>
+struct FResponse_GetAllDeserterConfigs : public FResponseAccessorTemplate<FRHAPI_DeserterConfigResponse, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_DeserterConfigResponse, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetAllDeserterConfigs(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllDeserterConfigs(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllDeserterConfigs() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -441,12 +441,12 @@ struct RALLYHEREAPI_API FResponse_GetAllDeserterConfigs : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_DeserterConfigResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_DeserterConfigResponse& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -454,7 +454,7 @@ struct RALLYHEREAPI_API FResponse_GetAllDeserterConfigs : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllDeserterConfigs, const FResponse_GetAllDeserterConfigs&);
 
 /** @brief A helper metadata object for GetAllDeserterConfigs that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllDeserterConfigs
+struct Traits_GetAllDeserterConfigs
 {
 	/** The request type */
 	typedef FRequest_GetAllDeserterConfigs Request;
@@ -465,7 +465,7 @@ struct RALLYHEREAPI_API Traits_GetAllDeserterConfigs
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -475,26 +475,26 @@ struct RALLYHEREAPI_API Traits_GetAllDeserterConfigs
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get All Player Deserters
  * Get a specific player's deserter status
 */
-struct RALLYHEREAPI_API FRequest_GetAllPlayerDeserters : public FRequest
+struct FRequest_GetAllPlayerDeserters : public FRequest
 {
-	FRequest_GetAllPlayerDeserters();
+	RALLYHEREAPI_API FRequest_GetAllPlayerDeserters();
 	virtual ~FRequest_GetAllPlayerDeserters() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -504,19 +504,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPlayerDeserters : public FRequest
 };
 
 /** The response type for FRequest_GetAllPlayerDeserters */
-struct RALLYHEREAPI_API FResponse_GetAllPlayerDeserters : public FResponseAccessorTemplate<FRHAPI_AllPlayerDeserterStatuses, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetAllPlayerDeserters : public FResponseAccessorTemplate<FRHAPI_AllPlayerDeserterStatuses, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_AllPlayerDeserterStatuses, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAllPlayerDeserters(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPlayerDeserters(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPlayerDeserters() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -538,17 +538,17 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerDeserters : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_AllPlayerDeserterStatuses& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_AllPlayerDeserterStatuses& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -556,7 +556,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerDeserters : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPlayerDeserters, const FResponse_GetAllPlayerDeserters&);
 
 /** @brief A helper metadata object for GetAllPlayerDeserters that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPlayerDeserters
+struct Traits_GetAllPlayerDeserters
 {
 	/** The request type */
 	typedef FRequest_GetAllPlayerDeserters Request;
@@ -567,7 +567,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerDeserters
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -577,26 +577,26 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerDeserters
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Deserter
  * Get a specific player's deserter status
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerDeserter : public FRequest
+struct FRequest_GetPlayerDeserter : public FRequest
 {
-	FRequest_GetPlayerDeserter();
+	RALLYHEREAPI_API FRequest_GetPlayerDeserter();
 	virtual ~FRequest_GetPlayerDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -607,19 +607,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerDeserter : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerDeserter */
-struct RALLYHEREAPI_API FResponse_GetPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -641,17 +641,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerDeserter : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -659,7 +659,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerDeserter : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerDeserter, const FResponse_GetPlayerDeserter&);
 
 /** @brief A helper metadata object for GetPlayerDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerDeserter
+struct Traits_GetPlayerDeserter
 {
 	/** The request type */
 	typedef FRequest_GetPlayerDeserter Request;
@@ -670,7 +670,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -680,26 +680,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Deserter Self
  * Get currently authed player's deserter status
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerDeserterSelf : public FRequest
+struct FRequest_GetPlayerDeserterSelf : public FRequest
 {
-	FRequest_GetPlayerDeserterSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerDeserterSelf();
 	virtual ~FRequest_GetPlayerDeserterSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -709,19 +709,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerDeserterSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerDeserterSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerDeserterSelf : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerDeserterSelf : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerDeserterSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerDeserterSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerDeserterSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -743,17 +743,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerDeserterSelf : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -761,7 +761,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerDeserterSelf : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerDeserterSelf, const FResponse_GetPlayerDeserterSelf&);
 
 /** @brief A helper metadata object for GetPlayerDeserterSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerDeserterSelf
+struct Traits_GetPlayerDeserterSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerDeserterSelf Request;
@@ -772,7 +772,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerDeserterSelf
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -782,26 +782,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerDeserterSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Specific Deserter Config
  * Get specific deserter configs
 */
-struct RALLYHEREAPI_API FRequest_GetSpecificDeserterConfig : public FRequest
+struct FRequest_GetSpecificDeserterConfig : public FRequest
 {
-	FRequest_GetSpecificDeserterConfig();
+	RALLYHEREAPI_API FRequest_GetSpecificDeserterConfig();
 	virtual ~FRequest_GetSpecificDeserterConfig() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -811,19 +811,19 @@ struct RALLYHEREAPI_API FRequest_GetSpecificDeserterConfig : public FRequest
 };
 
 /** The response type for FRequest_GetSpecificDeserterConfig */
-struct RALLYHEREAPI_API FResponse_GetSpecificDeserterConfig : public FResponseAccessorTemplate<FRHAPI_DeserterConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetSpecificDeserterConfig : public FResponseAccessorTemplate<FRHAPI_DeserterConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_DeserterConfig, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetSpecificDeserterConfig(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetSpecificDeserterConfig(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetSpecificDeserterConfig() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -845,17 +845,17 @@ struct RALLYHEREAPI_API FResponse_GetSpecificDeserterConfig : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_DeserterConfig& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_DeserterConfig& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -863,7 +863,7 @@ struct RALLYHEREAPI_API FResponse_GetSpecificDeserterConfig : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_GetSpecificDeserterConfig, const FResponse_GetSpecificDeserterConfig&);
 
 /** @brief A helper metadata object for GetSpecificDeserterConfig that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetSpecificDeserterConfig
+struct Traits_GetSpecificDeserterConfig
 {
 	/** The request type */
 	typedef FRequest_GetSpecificDeserterConfig Request;
@@ -874,7 +874,7 @@ struct RALLYHEREAPI_API Traits_GetSpecificDeserterConfig
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -884,26 +884,26 @@ struct RALLYHEREAPI_API Traits_GetSpecificDeserterConfig
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Put Player Deserter
  * Update a specific player's deserter status
 */
-struct RALLYHEREAPI_API FRequest_PutPlayerDeserter : public FRequest
+struct FRequest_PutPlayerDeserter : public FRequest
 {
-	FRequest_PutPlayerDeserter();
+	RALLYHEREAPI_API FRequest_PutPlayerDeserter();
 	virtual ~FRequest_PutPlayerDeserter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -915,19 +915,19 @@ struct RALLYHEREAPI_API FRequest_PutPlayerDeserter : public FRequest
 };
 
 /** The response type for FRequest_PutPlayerDeserter */
-struct RALLYHEREAPI_API FResponse_PutPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PutPlayerDeserter : public FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerDeserterStatus, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PutPlayerDeserter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PutPlayerDeserter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PutPlayerDeserter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -949,17 +949,17 @@ struct RALLYHEREAPI_API FResponse_PutPlayerDeserter : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerDeserterStatus& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -967,7 +967,7 @@ struct RALLYHEREAPI_API FResponse_PutPlayerDeserter : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_PutPlayerDeserter, const FResponse_PutPlayerDeserter&);
 
 /** @brief A helper metadata object for PutPlayerDeserter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PutPlayerDeserter
+struct Traits_PutPlayerDeserter
 {
 	/** The request type */
 	typedef FRequest_PutPlayerDeserter Request;
@@ -978,7 +978,7 @@ struct RALLYHEREAPI_API Traits_PutPlayerDeserter
 	/** The API object that supports this API call */
 	typedef FDeserterAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -988,7 +988,7 @@ struct RALLYHEREAPI_API Traits_PutPlayerDeserter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

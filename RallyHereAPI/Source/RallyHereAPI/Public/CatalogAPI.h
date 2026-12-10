@@ -52,19 +52,19 @@ class FCatalogAPI;
  * 
  * We generally encourage having a well-known list of vendors to request from `/inventory/v1/catalog/vendor/{vendor_id}`, and then requesting the entire set of xp tables, price points, and bucket rulesets (as those are generally pretty small lists).  That list of vendors could come from anywhere, it could be hardcoded, be set from an ini (if your client is unlikely to need arbitrary vendor additions, but you want to retain the ability to patch it) or it could come down in a kv.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogAll : public FRequest
+struct FRequest_GetCatalogAll : public FRequest
 {
-	FRequest_GetCatalogAll();
+	RALLYHEREAPI_API FRequest_GetCatalogAll();
 	virtual ~FRequest_GetCatalogAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -75,19 +75,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogAll : public FResponseAccessorTemplate<FRHAPI_Catalog, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogAll : public FResponseAccessorTemplate<FRHAPI_Catalog, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Catalog, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -123,9 +123,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogAll : public FResponseAccessorTempla
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Catalog& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Catalog& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -134,17 +134,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogAll : public FResponseAccessorTempla
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -152,7 +152,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogAll : public FResponseAccessorTempla
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogAll, const FResponse_GetCatalogAll&);
 
 /** @brief A helper metadata object for GetCatalogAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogAll
+struct Traits_GetCatalogAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogAll Request;
@@ -163,7 +163,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -173,26 +173,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Entitlement Sku
  * Get a specific Entitlement SKU.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSku : public FRequest
+struct FRequest_GetCatalogEntitlementSku : public FRequest
 {
-	FRequest_GetCatalogEntitlementSku();
+	RALLYHEREAPI_API FRequest_GetCatalogEntitlementSku();
 	virtual ~FRequest_GetCatalogEntitlementSku() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -205,19 +205,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSku : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogEntitlementSku */
-struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSku : public FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogEntitlementSku : public FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogEntitlementSku(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogEntitlementSku(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogEntitlementSku() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -253,9 +253,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSku : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformSKU& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformSKU& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -264,17 +264,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSku : public FResponseAcc
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -282,7 +282,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSku : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogEntitlementSku, const FResponse_GetCatalogEntitlementSku&);
 
 /** @brief A helper metadata object for GetCatalogEntitlementSku that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSku
+struct Traits_GetCatalogEntitlementSku
 {
 	/** The request type */
 	typedef FRequest_GetCatalogEntitlementSku Request;
@@ -293,7 +293,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSku
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -303,26 +303,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSku
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Entitlement Sku All
  * Get all Entitlement SKUs.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuAll : public FRequest
+struct FRequest_GetCatalogEntitlementSkuAll : public FRequest
 {
-	FRequest_GetCatalogEntitlementSkuAll();
+	RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuAll();
 	virtual ~FRequest_GetCatalogEntitlementSkuAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -333,19 +333,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogEntitlementSkuAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuAll : public FResponseAccessorTemplate<FRHAPI_PlatformSKUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogEntitlementSkuAll : public FResponseAccessorTemplate<FRHAPI_PlatformSKUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformSKUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogEntitlementSkuAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogEntitlementSkuAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -381,9 +381,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuAll : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformSKUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformSKUs& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -392,17 +392,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuAll : public FResponse
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -410,7 +410,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuAll : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogEntitlementSkuAll, const FResponse_GetCatalogEntitlementSkuAll&);
 
 /** @brief A helper metadata object for GetCatalogEntitlementSkuAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuAll
+struct Traits_GetCatalogEntitlementSkuAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogEntitlementSkuAll Request;
@@ -421,7 +421,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -431,26 +431,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Entitlement Sku By Platform
  * Get all Entitlement SKUs for a specific platform
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuByPlatform : public FRequest
+struct FRequest_GetCatalogEntitlementSkuByPlatform : public FRequest
 {
-	FRequest_GetCatalogEntitlementSkuByPlatform();
+	RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuByPlatform();
 	virtual ~FRequest_GetCatalogEntitlementSkuByPlatform() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -462,19 +462,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogEntitlementSkuByPlatform : public FRe
 };
 
 /** The response type for FRequest_GetCatalogEntitlementSkuByPlatform */
-struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuByPlatform : public FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogEntitlementSkuByPlatform : public FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformSKU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogEntitlementSkuByPlatform(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuByPlatform(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogEntitlementSkuByPlatform() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -510,9 +510,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuByPlatform : public FR
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformSKU& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformSKU& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -521,17 +521,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuByPlatform : public FR
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -539,7 +539,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogEntitlementSkuByPlatform : public FR
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogEntitlementSkuByPlatform, const FResponse_GetCatalogEntitlementSkuByPlatform&);
 
 /** @brief A helper metadata object for GetCatalogEntitlementSkuByPlatform that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuByPlatform
+struct Traits_GetCatalogEntitlementSkuByPlatform
 {
 	/** The request type */
 	typedef FRequest_GetCatalogEntitlementSkuByPlatform Request;
@@ -550,7 +550,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuByPlatform
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -560,26 +560,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogEntitlementSkuByPlatform
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Inventory Bucket Use Rule Set
  * Get a specific Inventory Bucket Use Rule Set.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSet : public FRequest
+struct FRequest_GetCatalogInventoryBucketUseRuleSet : public FRequest
 {
-	FRequest_GetCatalogInventoryBucketUseRuleSet();
+	RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSet();
 	virtual ~FRequest_GetCatalogInventoryBucketUseRuleSet() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -591,19 +591,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSet : public FR
 };
 
 /** The response type for FRequest_GetCatalogInventoryBucketUseRuleSet */
-struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSet : public FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSet, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogInventoryBucketUseRuleSet : public FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSet, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSet, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogInventoryBucketUseRuleSet(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSet(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogInventoryBucketUseRuleSet() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -639,9 +639,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSet : public F
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryBucketUseRuleSet& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryBucketUseRuleSet& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -650,17 +650,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSet : public F
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -668,7 +668,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSet : public F
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogInventoryBucketUseRuleSet, const FResponse_GetCatalogInventoryBucketUseRuleSet&);
 
 /** @brief A helper metadata object for GetCatalogInventoryBucketUseRuleSet that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSet
+struct Traits_GetCatalogInventoryBucketUseRuleSet
 {
 	/** The request type */
 	typedef FRequest_GetCatalogInventoryBucketUseRuleSet Request;
@@ -679,7 +679,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSet
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -689,26 +689,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSet
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Inventory Bucket Use Rule Sets All
  * Get all Inventory Bucket Use Rule Sets.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSetsAll : public FRequest
+struct FRequest_GetCatalogInventoryBucketUseRuleSetsAll : public FRequest
 {
-	FRequest_GetCatalogInventoryBucketUseRuleSetsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSetsAll();
 	virtual ~FRequest_GetCatalogInventoryBucketUseRuleSetsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -719,19 +719,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogInventoryBucketUseRuleSetsAll : publi
 };
 
 /** The response type for FRequest_GetCatalogInventoryBucketUseRuleSetsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSetsAll : public FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogInventoryBucketUseRuleSetsAll : public FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_InventoryBucketUseRuleSets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogInventoryBucketUseRuleSetsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSetsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogInventoryBucketUseRuleSetsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -767,9 +767,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSetsAll : publ
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_InventoryBucketUseRuleSets& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_InventoryBucketUseRuleSets& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -778,17 +778,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSetsAll : publ
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -796,7 +796,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogInventoryBucketUseRuleSetsAll : publ
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogInventoryBucketUseRuleSetsAll, const FResponse_GetCatalogInventoryBucketUseRuleSetsAll&);
 
 /** @brief A helper metadata object for GetCatalogInventoryBucketUseRuleSetsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSetsAll
+struct Traits_GetCatalogInventoryBucketUseRuleSetsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogInventoryBucketUseRuleSetsAll Request;
@@ -807,7 +807,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSetsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -817,26 +817,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogInventoryBucketUseRuleSetsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Item
  * Get a specific Item.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogItem : public FRequest
+struct FRequest_GetCatalogItem : public FRequest
 {
-	FRequest_GetCatalogItem();
+	RALLYHEREAPI_API FRequest_GetCatalogItem();
 	virtual ~FRequest_GetCatalogItem() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -848,19 +848,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogItem : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogItem */
-struct RALLYHEREAPI_API FResponse_GetCatalogItem : public FResponseAccessorTemplate<FRHAPI_Item, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogItem : public FResponseAccessorTemplate<FRHAPI_Item, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Item, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogItem(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogItem(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogItem() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -896,9 +896,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItem : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Item& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Item& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -907,17 +907,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItem : public FResponseAccessorTempl
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -925,7 +925,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItem : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogItem, const FResponse_GetCatalogItem&);
 
 /** @brief A helper metadata object for GetCatalogItem that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogItem
+struct Traits_GetCatalogItem
 {
 	/** The request type */
 	typedef FRequest_GetCatalogItem Request;
@@ -936,7 +936,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogItem
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -946,26 +946,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogItem
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Items All
  * Get all Items.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogItemsAll : public FRequest
+struct FRequest_GetCatalogItemsAll : public FRequest
 {
-	FRequest_GetCatalogItemsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogItemsAll();
 	virtual ~FRequest_GetCatalogItemsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -976,19 +976,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogItemsAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogItemsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogItemsAll : public FResponseAccessorTemplate<FRHAPI_Items, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogItemsAll : public FResponseAccessorTemplate<FRHAPI_Items, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Items, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogItemsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogItemsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogItemsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1024,9 +1024,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItemsAll : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Items& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Items& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1035,17 +1035,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItemsAll : public FResponseAccessorT
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1053,7 +1053,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogItemsAll : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogItemsAll, const FResponse_GetCatalogItemsAll&);
 
 /** @brief A helper metadata object for GetCatalogItemsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogItemsAll
+struct Traits_GetCatalogItemsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogItemsAll Request;
@@ -1064,7 +1064,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogItemsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1074,26 +1074,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogItemsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Loot
  * Get a specific Loot.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogLoot : public FRequest
+struct FRequest_GetCatalogLoot : public FRequest
 {
-	FRequest_GetCatalogLoot();
+	RALLYHEREAPI_API FRequest_GetCatalogLoot();
 	virtual ~FRequest_GetCatalogLoot() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1105,19 +1105,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogLoot : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogLoot */
-struct RALLYHEREAPI_API FResponse_GetCatalogLoot : public FResponseAccessorTemplate<FRHAPI_Loot, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogLoot : public FResponseAccessorTemplate<FRHAPI_Loot, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Loot, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogLoot(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogLoot(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogLoot() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1153,9 +1153,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLoot : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Loot& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Loot& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1164,17 +1164,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLoot : public FResponseAccessorTempl
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1182,7 +1182,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLoot : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogLoot, const FResponse_GetCatalogLoot&);
 
 /** @brief A helper metadata object for GetCatalogLoot that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogLoot
+struct Traits_GetCatalogLoot
 {
 	/** The request type */
 	typedef FRequest_GetCatalogLoot Request;
@@ -1193,7 +1193,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogLoot
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1203,26 +1203,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogLoot
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Loots All
  * Get all Loot.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogLootsAll : public FRequest
+struct FRequest_GetCatalogLootsAll : public FRequest
 {
-	FRequest_GetCatalogLootsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogLootsAll();
 	virtual ~FRequest_GetCatalogLootsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1233,19 +1233,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogLootsAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogLootsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogLootsAll : public FResponseAccessorTemplate<FRHAPI_Loots, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogLootsAll : public FResponseAccessorTemplate<FRHAPI_Loots, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Loots, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogLootsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogLootsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogLootsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1281,9 +1281,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLootsAll : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Loots& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Loots& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1292,17 +1292,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLootsAll : public FResponseAccessorT
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1310,7 +1310,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogLootsAll : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogLootsAll, const FResponse_GetCatalogLootsAll&);
 
 /** @brief A helper metadata object for GetCatalogLootsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogLootsAll
+struct Traits_GetCatalogLootsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogLootsAll Request;
@@ -1321,7 +1321,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogLootsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1331,26 +1331,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogLootsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Portal Use Ruleset
  * Get a specific Portal Use Ruleset.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogPortalUseRuleset : public FRequest
+struct FRequest_GetCatalogPortalUseRuleset : public FRequest
 {
-	FRequest_GetCatalogPortalUseRuleset();
+	RALLYHEREAPI_API FRequest_GetCatalogPortalUseRuleset();
 	virtual ~FRequest_GetCatalogPortalUseRuleset() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1362,19 +1362,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogPortalUseRuleset : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogPortalUseRuleset */
-struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRuleset : public FResponseAccessorTemplate<FRHAPI_PortalUseRuleset, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogPortalUseRuleset : public FResponseAccessorTemplate<FRHAPI_PortalUseRuleset, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PortalUseRuleset, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogPortalUseRuleset(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogPortalUseRuleset(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogPortalUseRuleset() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1410,9 +1410,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRuleset : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PortalUseRuleset& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PortalUseRuleset& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1421,17 +1421,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRuleset : public FResponseA
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1439,7 +1439,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRuleset : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogPortalUseRuleset, const FResponse_GetCatalogPortalUseRuleset&);
 
 /** @brief A helper metadata object for GetCatalogPortalUseRuleset that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRuleset
+struct Traits_GetCatalogPortalUseRuleset
 {
 	/** The request type */
 	typedef FRequest_GetCatalogPortalUseRuleset Request;
@@ -1450,7 +1450,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRuleset
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1460,26 +1460,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRuleset
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Portal Use Rulesets All
  * Get all Portal Use Rulesets.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogPortalUseRulesetsAll : public FRequest
+struct FRequest_GetCatalogPortalUseRulesetsAll : public FRequest
 {
-	FRequest_GetCatalogPortalUseRulesetsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogPortalUseRulesetsAll();
 	virtual ~FRequest_GetCatalogPortalUseRulesetsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1490,19 +1490,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogPortalUseRulesetsAll : public FReques
 };
 
 /** The response type for FRequest_GetCatalogPortalUseRulesetsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRulesetsAll : public FResponseAccessorTemplate<FRHAPI_PortalUseRulesets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogPortalUseRulesetsAll : public FResponseAccessorTemplate<FRHAPI_PortalUseRulesets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PortalUseRulesets, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogPortalUseRulesetsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogPortalUseRulesetsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogPortalUseRulesetsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1538,9 +1538,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRulesetsAll : public FRespo
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PortalUseRulesets& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PortalUseRulesets& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1549,17 +1549,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRulesetsAll : public FRespo
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1567,7 +1567,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPortalUseRulesetsAll : public FRespo
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogPortalUseRulesetsAll, const FResponse_GetCatalogPortalUseRulesetsAll&);
 
 /** @brief A helper metadata object for GetCatalogPortalUseRulesetsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRulesetsAll
+struct Traits_GetCatalogPortalUseRulesetsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogPortalUseRulesetsAll Request;
@@ -1578,7 +1578,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRulesetsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1588,26 +1588,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogPortalUseRulesetsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Price Point
  * Get a specific Price Point.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogPricePoint : public FRequest
+struct FRequest_GetCatalogPricePoint : public FRequest
 {
-	FRequest_GetCatalogPricePoint();
+	RALLYHEREAPI_API FRequest_GetCatalogPricePoint();
 	virtual ~FRequest_GetCatalogPricePoint() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1619,19 +1619,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogPricePoint : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogPricePoint */
-struct RALLYHEREAPI_API FResponse_GetCatalogPricePoint : public FResponseAccessorTemplate<FRHAPI_PricePoint, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogPricePoint : public FResponseAccessorTemplate<FRHAPI_PricePoint, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PricePoint, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogPricePoint(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogPricePoint(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogPricePoint() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1667,9 +1667,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePoint : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PricePoint& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PricePoint& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1678,17 +1678,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePoint : public FResponseAccesso
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1696,7 +1696,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePoint : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogPricePoint, const FResponse_GetCatalogPricePoint&);
 
 /** @brief A helper metadata object for GetCatalogPricePoint that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogPricePoint
+struct Traits_GetCatalogPricePoint
 {
 	/** The request type */
 	typedef FRequest_GetCatalogPricePoint Request;
@@ -1707,7 +1707,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogPricePoint
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1717,26 +1717,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogPricePoint
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Price Points All
  * Get all Price Points.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogPricePointsAll : public FRequest
+struct FRequest_GetCatalogPricePointsAll : public FRequest
 {
-	FRequest_GetCatalogPricePointsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogPricePointsAll();
 	virtual ~FRequest_GetCatalogPricePointsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1747,19 +1747,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogPricePointsAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogPricePointsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogPricePointsAll : public FResponseAccessorTemplate<FRHAPI_PricePoints, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogPricePointsAll : public FResponseAccessorTemplate<FRHAPI_PricePoints, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PricePoints, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogPricePointsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogPricePointsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogPricePointsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1795,9 +1795,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePointsAll : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PricePoints& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PricePoints& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1806,17 +1806,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePointsAll : public FResponseAcc
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1824,7 +1824,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogPricePointsAll : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogPricePointsAll, const FResponse_GetCatalogPricePointsAll&);
 
 /** @brief A helper metadata object for GetCatalogPricePointsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogPricePointsAll
+struct Traits_GetCatalogPricePointsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogPricePointsAll Request;
@@ -1835,7 +1835,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogPricePointsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1845,26 +1845,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogPricePointsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Time Frame
  * Get a specific Time Frame.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogTimeFrame : public FRequest
+struct FRequest_GetCatalogTimeFrame : public FRequest
 {
-	FRequest_GetCatalogTimeFrame();
+	RALLYHEREAPI_API FRequest_GetCatalogTimeFrame();
 	virtual ~FRequest_GetCatalogTimeFrame() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1876,19 +1876,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogTimeFrame : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogTimeFrame */
-struct RALLYHEREAPI_API FResponse_GetCatalogTimeFrame : public FResponseAccessorTemplate<FRHAPI_TimeFrame, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogTimeFrame : public FResponseAccessorTemplate<FRHAPI_TimeFrame, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_TimeFrame, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogTimeFrame(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogTimeFrame(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogTimeFrame() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1924,9 +1924,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFrame : public FResponseAccessor
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_TimeFrame& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_TimeFrame& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1935,17 +1935,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFrame : public FResponseAccessor
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1953,7 +1953,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFrame : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogTimeFrame, const FResponse_GetCatalogTimeFrame&);
 
 /** @brief A helper metadata object for GetCatalogTimeFrame that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogTimeFrame
+struct Traits_GetCatalogTimeFrame
 {
 	/** The request type */
 	typedef FRequest_GetCatalogTimeFrame Request;
@@ -1964,7 +1964,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogTimeFrame
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1974,26 +1974,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogTimeFrame
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Time Frames All
  * Get all Time Frames.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogTimeFramesAll : public FRequest
+struct FRequest_GetCatalogTimeFramesAll : public FRequest
 {
-	FRequest_GetCatalogTimeFramesAll();
+	RALLYHEREAPI_API FRequest_GetCatalogTimeFramesAll();
 	virtual ~FRequest_GetCatalogTimeFramesAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2004,19 +2004,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogTimeFramesAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogTimeFramesAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogTimeFramesAll : public FResponseAccessorTemplate<FRHAPI_TimeFrames, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogTimeFramesAll : public FResponseAccessorTemplate<FRHAPI_TimeFrames, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_TimeFrames, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogTimeFramesAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogTimeFramesAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogTimeFramesAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2052,9 +2052,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFramesAll : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_TimeFrames& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_TimeFrames& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -2063,17 +2063,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFramesAll : public FResponseAcce
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2081,7 +2081,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogTimeFramesAll : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogTimeFramesAll, const FResponse_GetCatalogTimeFramesAll&);
 
 /** @brief A helper metadata object for GetCatalogTimeFramesAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogTimeFramesAll
+struct Traits_GetCatalogTimeFramesAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogTimeFramesAll Request;
@@ -2092,7 +2092,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogTimeFramesAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2102,26 +2102,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogTimeFramesAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Vendor
  * Get a specific Vendor.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogVendor : public FRequest
+struct FRequest_GetCatalogVendor : public FRequest
 {
-	FRequest_GetCatalogVendor();
+	RALLYHEREAPI_API FRequest_GetCatalogVendor();
 	virtual ~FRequest_GetCatalogVendor() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2133,19 +2133,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogVendor : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogVendor */
-struct RALLYHEREAPI_API FResponse_GetCatalogVendor : public FResponseAccessorTemplate<FRHAPI_Vendor, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogVendor : public FResponseAccessorTemplate<FRHAPI_Vendor, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Vendor, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogVendor(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogVendor(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogVendor() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2181,9 +2181,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendor : public FResponseAccessorTem
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Vendor& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Vendor& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -2192,17 +2192,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendor : public FResponseAccessorTem
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2210,7 +2210,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendor : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogVendor, const FResponse_GetCatalogVendor&);
 
 /** @brief A helper metadata object for GetCatalogVendor that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogVendor
+struct Traits_GetCatalogVendor
 {
 	/** The request type */
 	typedef FRequest_GetCatalogVendor Request;
@@ -2221,7 +2221,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogVendor
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2231,26 +2231,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogVendor
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Vendors All
  * Get all Vendors.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogVendorsAll : public FRequest
+struct FRequest_GetCatalogVendorsAll : public FRequest
 {
-	FRequest_GetCatalogVendorsAll();
+	RALLYHEREAPI_API FRequest_GetCatalogVendorsAll();
 	virtual ~FRequest_GetCatalogVendorsAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2261,19 +2261,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogVendorsAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogVendorsAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogVendorsAll : public FResponseAccessorTemplate<FRHAPI_Vendors, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogVendorsAll : public FResponseAccessorTemplate<FRHAPI_Vendors, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Vendors, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogVendorsAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogVendorsAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogVendorsAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2309,9 +2309,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendorsAll : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Vendors& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Vendors& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -2320,17 +2320,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendorsAll : public FResponseAccesso
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2338,7 +2338,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogVendorsAll : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogVendorsAll, const FResponse_GetCatalogVendorsAll&);
 
 /** @brief A helper metadata object for GetCatalogVendorsAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogVendorsAll
+struct Traits_GetCatalogVendorsAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogVendorsAll Request;
@@ -2349,7 +2349,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogVendorsAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2359,26 +2359,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogVendorsAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Xp All
  * Get all XP Tables.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogXpAll : public FRequest
+struct FRequest_GetCatalogXpAll : public FRequest
 {
-	FRequest_GetCatalogXpAll();
+	RALLYHEREAPI_API FRequest_GetCatalogXpAll();
 	virtual ~FRequest_GetCatalogXpAll() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2389,19 +2389,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogXpAll : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogXpAll */
-struct RALLYHEREAPI_API FResponse_GetCatalogXpAll : public FResponseAccessorTemplate<FRHAPI_XpTables, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogXpAll : public FResponseAccessorTemplate<FRHAPI_XpTables, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_XpTables, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogXpAll(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogXpAll(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogXpAll() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2437,9 +2437,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpAll : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_XpTables& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_XpTables& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -2448,17 +2448,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpAll : public FResponseAccessorTemp
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2466,7 +2466,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpAll : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogXpAll, const FResponse_GetCatalogXpAll&);
 
 /** @brief A helper metadata object for GetCatalogXpAll that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogXpAll
+struct Traits_GetCatalogXpAll
 {
 	/** The request type */
 	typedef FRequest_GetCatalogXpAll Request;
@@ -2477,7 +2477,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogXpAll
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2487,26 +2487,26 @@ struct RALLYHEREAPI_API Traits_GetCatalogXpAll
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Catalog Xp Table
  * Get a specific XP Table.
 */
-struct RALLYHEREAPI_API FRequest_GetCatalogXpTable : public FRequest
+struct FRequest_GetCatalogXpTable : public FRequest
 {
-	FRequest_GetCatalogXpTable();
+	RALLYHEREAPI_API FRequest_GetCatalogXpTable();
 	virtual ~FRequest_GetCatalogXpTable() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2518,19 +2518,19 @@ struct RALLYHEREAPI_API FRequest_GetCatalogXpTable : public FRequest
 };
 
 /** The response type for FRequest_GetCatalogXpTable */
-struct RALLYHEREAPI_API FResponse_GetCatalogXpTable : public FResponseAccessorTemplate<FRHAPI_XpTable, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetCatalogXpTable : public FResponseAccessorTemplate<FRHAPI_XpTable, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_XpTable, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetCatalogXpTable(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetCatalogXpTable(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetCatalogXpTable() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2566,9 +2566,9 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpTable : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_XpTable& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_XpTable& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -2577,17 +2577,17 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpTable : public FResponseAccessorTe
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2595,7 +2595,7 @@ struct RALLYHEREAPI_API FResponse_GetCatalogXpTable : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetCatalogXpTable, const FResponse_GetCatalogXpTable&);
 
 /** @brief A helper metadata object for GetCatalogXpTable that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetCatalogXpTable
+struct Traits_GetCatalogXpTable
 {
 	/** The request type */
 	typedef FRequest_GetCatalogXpTable Request;
@@ -2606,7 +2606,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogXpTable
 	/** The API object that supports this API call */
 	typedef FCatalogAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2616,7 +2616,7 @@ struct RALLYHEREAPI_API Traits_GetCatalogXpTable
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

@@ -30,19 +30,19 @@ class FKeyClaimsAPI;
  * @brief Claim Player Uuid Unclaimed Key Claim
  * Claim the Key Claim by uuid for the given player. The external_key will be set to a value if any key matching the external_key_type is available.
 */
-struct RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaim : public FRequest
+struct FRequest_ClaimPlayerUuidUnclaimedKeyClaim : public FRequest
 {
-	FRequest_ClaimPlayerUuidUnclaimedKeyClaim();
+	RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaim();
 	virtual ~FRequest_ClaimPlayerUuidUnclaimedKeyClaim() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -54,19 +54,19 @@ struct RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaim : public FRequ
 };
 
 /** The response type for FRequest_ClaimPlayerUuidUnclaimedKeyClaim */
-struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ClaimPlayerUuidUnclaimedKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ClaimPlayerUuidUnclaimedKeyClaim(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaim(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClaimPlayerUuidUnclaimedKeyClaim() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -88,27 +88,27 @@ struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaim : public FRes
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -116,7 +116,7 @@ struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaim : public FRes
 DECLARE_DELEGATE_OneParam(FDelegate_ClaimPlayerUuidUnclaimedKeyClaim, const FResponse_ClaimPlayerUuidUnclaimedKeyClaim&);
 
 /** @brief A helper metadata object for ClaimPlayerUuidUnclaimedKeyClaim that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaim
+struct Traits_ClaimPlayerUuidUnclaimedKeyClaim
 {
 	/** The request type */
 	typedef FRequest_ClaimPlayerUuidUnclaimedKeyClaim Request;
@@ -127,7 +127,7 @@ struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaim
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -137,26 +137,26 @@ struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaim
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Claim Player Uuid Unclaimed Key Claim For Me
  * Claim the Key Claim by uuid for the current player. The external_key will be set to a value if any key matching the external_key_type is available.
 */
-struct RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe : public FRequest
+struct FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe : public FRequest
 {
-	FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe();
+	RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe();
 	virtual ~FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -167,19 +167,19 @@ struct RALLYHEREAPI_API FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe : public 
 };
 
 /** The response type for FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe */
-struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -201,27 +201,27 @@ struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe : public
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -229,7 +229,7 @@ struct RALLYHEREAPI_API FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe : public
 DECLARE_DELEGATE_OneParam(FDelegate_ClaimPlayerUuidUnclaimedKeyClaimForMe, const FResponse_ClaimPlayerUuidUnclaimedKeyClaimForMe&);
 
 /** @brief A helper metadata object for ClaimPlayerUuidUnclaimedKeyClaimForMe that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaimForMe
+struct Traits_ClaimPlayerUuidUnclaimedKeyClaimForMe
 {
 	/** The request type */
 	typedef FRequest_ClaimPlayerUuidUnclaimedKeyClaimForMe Request;
@@ -240,7 +240,7 @@ struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaimForMe
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -250,26 +250,26 @@ struct RALLYHEREAPI_API Traits_ClaimPlayerUuidUnclaimedKeyClaimForMe
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Claim Unclaimed Key Claim
  * Claim the Key Claim by uuid for the given player. The external_key will be set to a value if any key matching the external_key_type is available.
 */
-struct RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaim : public FRequest
+struct FRequest_ClaimUnclaimedKeyClaim : public FRequest
 {
-	FRequest_ClaimUnclaimedKeyClaim();
+	RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaim();
 	virtual ~FRequest_ClaimUnclaimedKeyClaim() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -281,19 +281,19 @@ struct RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaim : public FRequest
 };
 
 /** The response type for FRequest_ClaimUnclaimedKeyClaim */
-struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ClaimUnclaimedKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ClaimUnclaimedKeyClaim(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaim(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClaimUnclaimedKeyClaim() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -315,27 +315,27 @@ struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaim : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -343,7 +343,7 @@ struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaim : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_ClaimUnclaimedKeyClaim, const FResponse_ClaimUnclaimedKeyClaim&);
 
 /** @brief A helper metadata object for ClaimUnclaimedKeyClaim that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaim
+struct Traits_ClaimUnclaimedKeyClaim
 {
 	/** The request type */
 	typedef FRequest_ClaimUnclaimedKeyClaim Request;
@@ -354,7 +354,7 @@ struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaim
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -364,26 +364,26 @@ struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaim
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Claim Unclaimed Key Claim For Me
  * Claim the Key Claim by uuid for the current player. The external_key will be set to a value if any key matching the external_key_type is available.
 */
-struct RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaimForMe : public FRequest
+struct FRequest_ClaimUnclaimedKeyClaimForMe : public FRequest
 {
-	FRequest_ClaimUnclaimedKeyClaimForMe();
+	RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaimForMe();
 	virtual ~FRequest_ClaimUnclaimedKeyClaimForMe() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -394,19 +394,19 @@ struct RALLYHEREAPI_API FRequest_ClaimUnclaimedKeyClaimForMe : public FRequest
 };
 
 /** The response type for FRequest_ClaimUnclaimedKeyClaimForMe */
-struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ClaimUnclaimedKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ClaimUnclaimedKeyClaimForMe(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaimForMe(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ClaimUnclaimedKeyClaimForMe() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -428,27 +428,27 @@ struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaimForMe : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -456,7 +456,7 @@ struct RALLYHEREAPI_API FResponse_ClaimUnclaimedKeyClaimForMe : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_ClaimUnclaimedKeyClaimForMe, const FResponse_ClaimUnclaimedKeyClaimForMe&);
 
 /** @brief A helper metadata object for ClaimUnclaimedKeyClaimForMe that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaimForMe
+struct Traits_ClaimUnclaimedKeyClaimForMe
 {
 	/** The request type */
 	typedef FRequest_ClaimUnclaimedKeyClaimForMe Request;
@@ -467,7 +467,7 @@ struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaimForMe
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -477,26 +477,26 @@ struct RALLYHEREAPI_API Traits_ClaimUnclaimedKeyClaimForMe
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Key Claim
  * Get Key Claim by uuid for the given player.
 */
-struct RALLYHEREAPI_API FRequest_GetKeyClaim : public FRequest
+struct FRequest_GetKeyClaim : public FRequest
 {
-	FRequest_GetKeyClaim();
+	RALLYHEREAPI_API FRequest_GetKeyClaim();
 	virtual ~FRequest_GetKeyClaim() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -507,19 +507,19 @@ struct RALLYHEREAPI_API FRequest_GetKeyClaim : public FRequest
 };
 
 /** The response type for FRequest_GetKeyClaim */
-struct RALLYHEREAPI_API FResponse_GetKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetKeyClaim(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKeyClaim(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKeyClaim() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -541,27 +541,27 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaim : public FResponseAccessorTemplate
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -569,7 +569,7 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaim : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_GetKeyClaim, const FResponse_GetKeyClaim&);
 
 /** @brief A helper metadata object for GetKeyClaim that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKeyClaim
+struct Traits_GetKeyClaim
 {
 	/** The request type */
 	typedef FRequest_GetKeyClaim Request;
@@ -580,7 +580,7 @@ struct RALLYHEREAPI_API Traits_GetKeyClaim
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -590,26 +590,26 @@ struct RALLYHEREAPI_API Traits_GetKeyClaim
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Key Claim For Me
  * Get Key Claim by uuid for the current player.
 */
-struct RALLYHEREAPI_API FRequest_GetKeyClaimForMe : public FRequest
+struct FRequest_GetKeyClaimForMe : public FRequest
 {
-	FRequest_GetKeyClaimForMe();
+	RALLYHEREAPI_API FRequest_GetKeyClaimForMe();
 	virtual ~FRequest_GetKeyClaimForMe() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -619,19 +619,19 @@ struct RALLYHEREAPI_API FRequest_GetKeyClaimForMe : public FRequest
 };
 
 /** The response type for FRequest_GetKeyClaimForMe */
-struct RALLYHEREAPI_API FResponse_GetKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetKeyClaimForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetKeyClaimForMe(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKeyClaimForMe(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKeyClaimForMe() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -653,27 +653,27 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimForMe : public FResponseAccessorTem
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -681,7 +681,7 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimForMe : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_GetKeyClaimForMe, const FResponse_GetKeyClaimForMe&);
 
 /** @brief A helper metadata object for GetKeyClaimForMe that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKeyClaimForMe
+struct Traits_GetKeyClaimForMe
 {
 	/** The request type */
 	typedef FRequest_GetKeyClaimForMe Request;
@@ -692,7 +692,7 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimForMe
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -702,26 +702,26 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimForMe
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Key Claims
  * Get All Key Claims for all external Key campaigns for the given player.
 */
-struct RALLYHEREAPI_API FRequest_GetKeyClaims : public FRequest
+struct FRequest_GetKeyClaims : public FRequest
 {
-	FRequest_GetKeyClaims();
+	RALLYHEREAPI_API FRequest_GetKeyClaims();
 	virtual ~FRequest_GetKeyClaims() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -731,19 +731,19 @@ struct RALLYHEREAPI_API FRequest_GetKeyClaims : public FRequest
 };
 
 /** The response type for FRequest_GetKeyClaims */
-struct RALLYHEREAPI_API FResponse_GetKeyClaims : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetKeyClaims : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetKeyClaims(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKeyClaims(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKeyClaims() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -765,27 +765,27 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaims : public FResponseAccessorTemplat
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -793,7 +793,7 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaims : public FResponseAccessorTemplat
 DECLARE_DELEGATE_OneParam(FDelegate_GetKeyClaims, const FResponse_GetKeyClaims&);
 
 /** @brief A helper metadata object for GetKeyClaims that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKeyClaims
+struct Traits_GetKeyClaims
 {
 	/** The request type */
 	typedef FRequest_GetKeyClaims Request;
@@ -804,7 +804,7 @@ struct RALLYHEREAPI_API Traits_GetKeyClaims
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -814,26 +814,26 @@ struct RALLYHEREAPI_API Traits_GetKeyClaims
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Key Claims For Me
  * Get All Key Claims for all external Key campaigns for the current player.
 */
-struct RALLYHEREAPI_API FRequest_GetKeyClaimsForMe : public FRequest
+struct FRequest_GetKeyClaimsForMe : public FRequest
 {
-	FRequest_GetKeyClaimsForMe();
+	RALLYHEREAPI_API FRequest_GetKeyClaimsForMe();
 	virtual ~FRequest_GetKeyClaimsForMe() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -842,19 +842,19 @@ struct RALLYHEREAPI_API FRequest_GetKeyClaimsForMe : public FRequest
 };
 
 /** The response type for FRequest_GetKeyClaimsForMe */
-struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel>
+struct FResponse_GetKeyClaimsForMe : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetKeyClaimsForMe(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKeyClaimsForMe(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKeyClaimsForMe() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -876,22 +876,22 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMe : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -899,7 +899,7 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMe : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetKeyClaimsForMe, const FResponse_GetKeyClaimsForMe&);
 
 /** @brief A helper metadata object for GetKeyClaimsForMe that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKeyClaimsForMe
+struct Traits_GetKeyClaimsForMe
 {
 	/** The request type */
 	typedef FRequest_GetKeyClaimsForMe Request;
@@ -910,7 +910,7 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimsForMe
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -920,26 +920,26 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimsForMe
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Key Claims For My Uuid
  * Get All Key Claims for all external Key campaigns for the current player.
 */
-struct RALLYHEREAPI_API FRequest_GetKeyClaimsForMyUuid : public FRequest
+struct FRequest_GetKeyClaimsForMyUuid : public FRequest
 {
-	FRequest_GetKeyClaimsForMyUuid();
+	RALLYHEREAPI_API FRequest_GetKeyClaimsForMyUuid();
 	virtual ~FRequest_GetKeyClaimsForMyUuid() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -948,19 +948,19 @@ struct RALLYHEREAPI_API FRequest_GetKeyClaimsForMyUuid : public FRequest
 };
 
 /** The response type for FRequest_GetKeyClaimsForMyUuid */
-struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMyUuid : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel>
+struct FResponse_GetKeyClaimsForMyUuid : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetKeyClaimsForMyUuid(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetKeyClaimsForMyUuid(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetKeyClaimsForMyUuid() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -982,22 +982,22 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMyUuid : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1005,7 +1005,7 @@ struct RALLYHEREAPI_API FResponse_GetKeyClaimsForMyUuid : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetKeyClaimsForMyUuid, const FResponse_GetKeyClaimsForMyUuid&);
 
 /** @brief A helper metadata object for GetKeyClaimsForMyUuid that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetKeyClaimsForMyUuid
+struct Traits_GetKeyClaimsForMyUuid
 {
 	/** The request type */
 	typedef FRequest_GetKeyClaimsForMyUuid Request;
@@ -1016,7 +1016,7 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimsForMyUuid
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1026,26 +1026,26 @@ struct RALLYHEREAPI_API Traits_GetKeyClaimsForMyUuid
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Marketing Campaigns
  * Get all marketing campaigns. There is currently no way to add Market Campaigns via API. Reach out to your Rally Here representative to add a new campaign.
 */
-struct RALLYHEREAPI_API FRequest_GetMarketingCampaigns : public FRequest
+struct FRequest_GetMarketingCampaigns : public FRequest
 {
-	FRequest_GetMarketingCampaigns();
+	RALLYHEREAPI_API FRequest_GetMarketingCampaigns();
 	virtual ~FRequest_GetMarketingCampaigns() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1054,19 +1054,19 @@ struct RALLYHEREAPI_API FRequest_GetMarketingCampaigns : public FRequest
 };
 
 /** The response type for FRequest_GetMarketingCampaigns */
-struct RALLYHEREAPI_API FResponse_GetMarketingCampaigns : public FResponseAccessorTemplate<FRHAPI_MarketingCampaigns, FRHAPI_HzApiErrorModel>
+struct FResponse_GetMarketingCampaigns : public FResponseAccessorTemplate<FRHAPI_MarketingCampaigns, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_MarketingCampaigns, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_GetMarketingCampaigns(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetMarketingCampaigns(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetMarketingCampaigns() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1088,22 +1088,22 @@ struct RALLYHEREAPI_API FResponse_GetMarketingCampaigns : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_MarketingCampaigns& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_MarketingCampaigns& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1111,7 +1111,7 @@ struct RALLYHEREAPI_API FResponse_GetMarketingCampaigns : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetMarketingCampaigns, const FResponse_GetMarketingCampaigns&);
 
 /** @brief A helper metadata object for GetMarketingCampaigns that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetMarketingCampaigns
+struct Traits_GetMarketingCampaigns
 {
 	/** The request type */
 	typedef FRequest_GetMarketingCampaigns Request;
@@ -1122,7 +1122,7 @@ struct RALLYHEREAPI_API Traits_GetMarketingCampaigns
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1132,26 +1132,26 @@ struct RALLYHEREAPI_API Traits_GetMarketingCampaigns
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Key Claim
  * Get Key Claim by uuid for the given player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaim : public FRequest
+struct FRequest_GetPlayerUuidKeyClaim : public FRequest
 {
-	FRequest_GetPlayerUuidKeyClaim();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaim();
 	virtual ~FRequest_GetPlayerUuidKeyClaim() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1162,19 +1162,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaim : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidKeyClaim */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidKeyClaim : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidKeyClaim(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaim(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidKeyClaim() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1196,27 +1196,27 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaim : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1224,7 +1224,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaim : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidKeyClaim, const FResponse_GetPlayerUuidKeyClaim&);
 
 /** @brief A helper metadata object for GetPlayerUuidKeyClaim that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaim
+struct Traits_GetPlayerUuidKeyClaim
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidKeyClaim Request;
@@ -1235,7 +1235,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaim
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1245,26 +1245,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaim
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Key Claim Self
  * Get Key Claim by uuid for the current player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaimSelf : public FRequest
+struct FRequest_GetPlayerUuidKeyClaimSelf : public FRequest
 {
-	FRequest_GetPlayerUuidKeyClaimSelf();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaimSelf();
 	virtual ~FRequest_GetPlayerUuidKeyClaimSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1274,19 +1274,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaimSelf : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidKeyClaimSelf */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaimSelf : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidKeyClaimSelf : public FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaim, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidKeyClaimSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaimSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidKeyClaimSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1308,27 +1308,27 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaimSelf : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaim& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1336,7 +1336,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaimSelf : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidKeyClaimSelf, const FResponse_GetPlayerUuidKeyClaimSelf&);
 
 /** @brief A helper metadata object for GetPlayerUuidKeyClaimSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaimSelf
+struct Traits_GetPlayerUuidKeyClaimSelf
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidKeyClaimSelf Request;
@@ -1347,7 +1347,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaimSelf
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1357,26 +1357,26 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaimSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Player Uuid Key Claims
  * Get All Key Claims for all external Key campaigns for the given player.
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaims : public FRequest
+struct FRequest_GetPlayerUuidKeyClaims : public FRequest
 {
-	FRequest_GetPlayerUuidKeyClaims();
+	RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaims();
 	virtual ~FRequest_GetPlayerUuidKeyClaims() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1386,19 +1386,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerUuidKeyClaims : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerUuidKeyClaims */
-struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaims : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerUuidKeyClaims : public FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_KeyClaims, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerUuidKeyClaims(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaims(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerUuidKeyClaims() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1420,27 +1420,27 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaims : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_KeyClaims& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1448,7 +1448,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerUuidKeyClaims : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerUuidKeyClaims, const FResponse_GetPlayerUuidKeyClaims&);
 
 /** @brief A helper metadata object for GetPlayerUuidKeyClaims that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaims
+struct Traits_GetPlayerUuidKeyClaims
 {
 	/** The request type */
 	typedef FRequest_GetPlayerUuidKeyClaims Request;
@@ -1459,7 +1459,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaims
 	/** The API object that supports this API call */
 	typedef FKeyClaimsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1469,7 +1469,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerUuidKeyClaims
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

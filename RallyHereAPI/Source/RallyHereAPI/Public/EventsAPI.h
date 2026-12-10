@@ -31,36 +31,36 @@ class FEventsAPI;
  * @brief Get All Event Schema
  * get all rh standard event and custom event params schema
 */
-struct RALLYHEREAPI_API FRequest_GetAllEventSchema : public FRequest
+struct FRequest_GetAllEventSchema : public FRequest
 {
-	FRequest_GetAllEventSchema();
+	RALLYHEREAPI_API FRequest_GetAllEventSchema();
 	virtual ~FRequest_GetAllEventSchema() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 };
 
 /** The response type for FRequest_GetAllEventSchema */
-struct RALLYHEREAPI_API FResponse_GetAllEventSchema : public FResponseAccessorTemplate<FRHAPI_EventParamsSchemaResponse>
+struct FResponse_GetAllEventSchema : public FResponseAccessorTemplate<FRHAPI_EventParamsSchemaResponse>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_EventParamsSchemaResponse> Super;
 
-	FResponse_GetAllEventSchema(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllEventSchema(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllEventSchema() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -82,7 +82,7 @@ struct RALLYHEREAPI_API FResponse_GetAllEventSchema : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_EventParamsSchemaResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_EventParamsSchemaResponse& OutContent) const;
 
 };
 
@@ -90,7 +90,7 @@ struct RALLYHEREAPI_API FResponse_GetAllEventSchema : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllEventSchema, const FResponse_GetAllEventSchema&);
 
 /** @brief A helper metadata object for GetAllEventSchema that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllEventSchema
+struct Traits_GetAllEventSchema
 {
 	/** The request type */
 	typedef FRequest_GetAllEventSchema Request;
@@ -101,7 +101,7 @@ struct RALLYHEREAPI_API Traits_GetAllEventSchema
 	/** The API object that supports this API call */
 	typedef FEventsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -111,26 +111,26 @@ struct RALLYHEREAPI_API Traits_GetAllEventSchema
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Receive Events V1
  * Post game events, return number of events being posted to Event Hub
 */
-struct RALLYHEREAPI_API FRequest_ReceiveEventsV1 : public FRequest
+struct FRequest_ReceiveEventsV1 : public FRequest
 {
-	FRequest_ReceiveEventsV1();
+	RALLYHEREAPI_API FRequest_ReceiveEventsV1();
 	virtual ~FRequest_ReceiveEventsV1() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 	FRHAPI_EventList EventList;
 	/* IP Address hint */
@@ -138,19 +138,19 @@ struct RALLYHEREAPI_API FRequest_ReceiveEventsV1 : public FRequest
 };
 
 /** The response type for FRequest_ReceiveEventsV1 */
-struct RALLYHEREAPI_API FResponse_ReceiveEventsV1 : public FResponseAccessorTemplate<FRHAPI_PostGameEventsResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ReceiveEventsV1 : public FResponseAccessorTemplate<FRHAPI_PostGameEventsResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PostGameEventsResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ReceiveEventsV1(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ReceiveEventsV1(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ReceiveEventsV1() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -172,27 +172,27 @@ struct RALLYHEREAPI_API FResponse_ReceiveEventsV1 : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PostGameEventsResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PostGameEventsResponse& OutContent) const;
 
 	/* Response 207
 	 Error Codes: - `events_multi_results` - Some of the events from the request failed to process, and uploaded to deadletter blob storage 
 	*/
-	bool TryGetContentFor207(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor207(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `event_denied` - Events of that name are currently denied - `event_duplicated` - Event has the same event_uuid as an event already received - `event_lists_invalid` - The input eventLists is invalid, failed pydantic validation - `event_params_invalid` - The event_params failed validation against the jsonschema defined for the type/version.  See response description for more details.  - `event_unsupported` - Event name is not known - `events_all_failed` - All of events from the request failed to process, and uploaded to deadletter blob storage 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `event_schema_invalid` - event_params jsonschema is empty, failed to load from developer-api - `event_schema_not_found` - The jsonschema is invalid and could not be used to validate the event_params value.  See response description for more details. 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -200,7 +200,7 @@ struct RALLYHEREAPI_API FResponse_ReceiveEventsV1 : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_ReceiveEventsV1, const FResponse_ReceiveEventsV1&);
 
 /** @brief A helper metadata object for ReceiveEventsV1 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ReceiveEventsV1
+struct Traits_ReceiveEventsV1
 {
 	/** The request type */
 	typedef FRequest_ReceiveEventsV1 Request;
@@ -211,7 +211,7 @@ struct RALLYHEREAPI_API Traits_ReceiveEventsV1
 	/** The API object that supports this API call */
 	typedef FEventsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -221,26 +221,26 @@ struct RALLYHEREAPI_API Traits_ReceiveEventsV1
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Validate Event V1
  * Validate a single event, return validation result and the event json will be posted to Kafka
 */
-struct RALLYHEREAPI_API FRequest_ValidateEventV1 : public FRequest
+struct FRequest_ValidateEventV1 : public FRequest
 {
-	FRequest_ValidateEventV1();
+	RALLYHEREAPI_API FRequest_ValidateEventV1();
 	virtual ~FRequest_ValidateEventV1() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 	FRHAPI_RallyHereEvent RallyHereEvent;
 	/* IP Address hint */
@@ -248,19 +248,19 @@ struct RALLYHEREAPI_API FRequest_ValidateEventV1 : public FRequest
 };
 
 /** The response type for FRequest_ValidateEventV1 */
-struct RALLYHEREAPI_API FResponse_ValidateEventV1 : public FResponseAccessorTemplate<FRHAPI_ValidateEventResponse, FRHAPI_HTTPValidationError>
+struct FResponse_ValidateEventV1 : public FResponseAccessorTemplate<FRHAPI_ValidateEventResponse, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_ValidateEventResponse, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ValidateEventV1(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ValidateEventV1(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ValidateEventV1() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -282,12 +282,12 @@ struct RALLYHEREAPI_API FResponse_ValidateEventV1 : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_ValidateEventResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_ValidateEventResponse& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -295,7 +295,7 @@ struct RALLYHEREAPI_API FResponse_ValidateEventV1 : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_ValidateEventV1, const FResponse_ValidateEventV1&);
 
 /** @brief A helper metadata object for ValidateEventV1 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ValidateEventV1
+struct Traits_ValidateEventV1
 {
 	/** The request type */
 	typedef FRequest_ValidateEventV1 Request;
@@ -306,7 +306,7 @@ struct RALLYHEREAPI_API Traits_ValidateEventV1
 	/** The API object that supports this API call */
 	typedef FEventsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -316,7 +316,7 @@ struct RALLYHEREAPI_API Traits_ValidateEventV1
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 
