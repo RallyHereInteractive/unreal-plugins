@@ -148,12 +148,25 @@ void ImGuiDisplayModelData(const ModelType& Model)
 void RALLYHEREDEBUGTOOL_API ImGuiDisplayProperty(const FString& Key, FProperty const* Property, FProperty const* IsSetProperty, uint8 const* Data, uint8 const* IsSetData, const FString& IdentifierKey = FString(""));
 void RALLYHEREDEBUGTOOL_API ImGuiDisplayModelData(const FRHAPI_Model& Model, const UStruct& Struct);
 
+// Edit fields for every property of an API model. Optional fields get a checkbox that controls whether they are set. Returns true if anything changed.
+// Sets, and structs other than API models, FGuid and FDateTime, are shown as not editable.
+bool RALLYHEREDEBUGTOOL_API ImGuiEditModelData(FRHAPI_Model& Model, const UStruct& Struct);
+bool RALLYHEREDEBUGTOOL_API ImGuiEditProperty(const FString& Label, const FProperty& Property, uint8* Data);
+
+template<typename ModelType>
+bool ImGuiEditModelData(ModelType& Model)
+{
+	return ImGuiEditModelData(Model, *ModelType::StaticStruct());
+}
+
 void RALLYHEREDEBUGTOOL_API ImGuiCopyStringToTextInputBuffer(const FString& StringToCopy, TArray<ANSICHAR>& Buffer);
 
 FString RALLYHEREDEBUGTOOL_API ImGuiGetStringFromTextInputBuffer(TArray<ANSICHAR>& Buffer);
 
 // changes current value reference if changed, returns true if changed
 bool RALLYHEREDEBUGTOOL_API ImGuiDisplayCombo(const FString& ComboLabel, FString& CurrentValue, const TArray<FString>& PossibleValues, const TMap<FString, FString>* DisplayNames);
+// changes current value reference if changed, returns true if changed
+bool RALLYHEREDEBUGTOOL_API ImGuiDisplayEnumCombo(const FString& ComboLabel, int64& CurrentValue, const UEnum& Enum);
 // changes current value reference if changed, returns true if changed
 template<typename T>
 bool RALLYHEREDEBUGTOOL_API ImGuiDisplayEnumCombo(const FString& ComboLabel, T& CurrentValue)
@@ -163,39 +176,11 @@ bool RALLYHEREDEBUGTOOL_API ImGuiDisplayEnumCombo(const FString& ComboLabel, T& 
 	UEnum* EnumClass = StaticEnum<T>();
 	check(EnumClass != nullptr);
 	
-	// build value list
-	TArray<FString> Values;
-	TMap<FString, FString> DisplayNames;
-	Values.Reserve(EnumClass->NumEnums());
-	DisplayNames.Reserve(EnumClass->NumEnums());
-	for (int64 EnumIndex = 0; EnumIndex < EnumClass->NumEnums(); ++EnumIndex)
-	{
-		const auto ValueName = EnumClass->GetNameStringByIndex(EnumIndex);
-
-		// exclude the _MAX entry
-		bool bIndexIsMAXEntry = EnumClass->ContainsExistingMax() && (ValueName.EndsWith(TEXT("_MAX"), ESearchCase::CaseSensitive));
-		if (bIndexIsMAXEntry)
-		{
-			continue;
-		}
-
-		const auto ValueDisplayname = EnumClass->GetDisplayNameTextByIndex(EnumIndex).ToString();
-		Values.Add(ValueName);
-		DisplayNames.Add(ValueName, ValueDisplayname);
-	}
-
-	// look up current value
-	FString CurrentString = EnumClass->GetNameStringByValue((int64)CurrentValue);
-
-	// display combo
-	bool bChanged = ImGuiDisplayCombo(ComboLabel, CurrentString, Values, &DisplayNames);
+	int64 Value = (int64)CurrentValue;
+	const bool bChanged = ImGuiDisplayEnumCombo(ComboLabel, Value, *EnumClass);
 	if (bChanged)
 	{
-		int64 NewValueInt64 = EnumClass->GetValueByNameString(CurrentString);
-		if (NewValueInt64 != INDEX_NONE)
-		{
-			CurrentValue = (T)NewValueInt64;
-		}
+		CurrentValue = (T)Value;
 	}
 	return bChanged;
 }

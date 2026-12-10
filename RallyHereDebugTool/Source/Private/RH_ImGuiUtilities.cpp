@@ -342,6 +342,320 @@ void ImGuiDisplayModelData(const FRHAPI_Model& Model, const UStruct& Struct)
 	}
 }
 
+static bool ImGuiEditArrayProperty(const FString& Label, const FArrayProperty& Property, uint8* Data)
+{
+	bool bChanged = false;
+	FScriptArrayHelper ArrayHelper(&Property, Data);
+
+	if (ImGui::TreeNodeEx("##Array", RH_DefaultTreeFlags, "%s (%d)", TCHAR_TO_UTF8(*Label), ArrayHelper.Num()))
+	{
+		int32 IndexToRemove = INDEX_NONE;
+		for (int32 i = 0; i < ArrayHelper.Num(); ++i)
+		{
+			ImGui::PushID(i);
+			if (ImGui::SmallButton("Remove"))
+			{
+				IndexToRemove = i;
+			}
+			ImGui::SameLine();
+			bChanged |= ImGuiEditProperty(FString::Printf(TEXT("[%d]"), i), *Property.Inner, ArrayHelper.GetRawPtr(i));
+			ImGui::PopID();
+		}
+
+		if (IndexToRemove != INDEX_NONE)
+		{
+			ArrayHelper.RemoveValues(IndexToRemove);
+			bChanged = true;
+		}
+		if (ImGui::SmallButton("Add"))
+		{
+			ArrayHelper.AddValue();
+			bChanged = true;
+		}
+		ImGui::TreePop();
+	}
+	return bChanged;
+}
+
+static bool ImGuiEditMapProperty(const FString& Label, const FMapProperty& Property, uint8* Data)
+{
+	// keys in the API are always strings
+	const FStrProperty* KeyProperty = CastField<FStrProperty>(Property.KeyProp);
+	if (KeyProperty == nullptr)
+	{
+		ImGui::Text("%s: <NOT EDITABLE>", TCHAR_TO_UTF8(*Label));
+		return false;
+	}
+
+	bool bChanged = false;
+	FScriptMapHelper MapHelper(&Property, Data);
+
+	// map entries are sparse, so a valid entry can have an index higher than Num()
+	auto FindKey = [&](const FString& Key)
+		{
+			for (int32 i = 0; i < MapHelper.GetMaxIndex(); ++i)
+			{
+				if (MapHelper.IsValidIndex(i) && KeyProperty->GetPropertyValue(MapHelper.GetKeyPtr(i)).Equals(Key, ESearchCase::IgnoreCase))
+				{
+					return i;
+				}
+			}
+			return (int32)INDEX_NONE;
+		};
+
+	if (ImGui::TreeNodeEx("##Map", RH_DefaultTreeFlags, "%s (%d)", TCHAR_TO_UTF8(*Label), MapHelper.Num()))
+	{
+		int32 IndexToRemove = INDEX_NONE;
+		int32 IndexToRename = INDEX_NONE;
+		FString NewKey;
+		for (int32 i = 0; i < MapHelper.GetMaxIndex(); ++i)
+		{
+			if (!MapHelper.IsValidIndex(i))
+			{
+				continue;
+			}
+
+			ImGui::PushID(i);
+			if (ImGui::SmallButton("Remove"))
+			{
+				IndexToRemove = i;
+			}
+			ImGui::SameLine();
+
+			// only take the new key when editing ends, so that keys typed along the way cannot collide with other entries
+			FString Key = KeyProperty->GetPropertyValue(MapHelper.GetKeyPtr(i));
+			ImGui::InputText("Key", &Key);
+			if (ImGui::IsItemDeactivatedAfterEdit())
+			{
+				IndexToRename = i;
+				NewKey = Key;
+			}
+
+			bChanged |= ImGuiEditProperty(TEXT("Value"), *Property.ValueProp, MapHelper.GetValuePtr(i));
+			ImGui::PopID();
+		}
+
+		if (IndexToRename != INDEX_NONE)
+		{
+			const int32 ExistingIndex = FindKey(NewKey);
+			if (ExistingIndex == INDEX_NONE || ExistingIndex == IndexToRename)
+			{
+				KeyProperty->SetPropertyValue(MapHelper.GetKeyPtr(IndexToRename), NewKey);
+				MapHelper.Rehash();
+				bChanged = true;
+			}
+		}
+		if (IndexToRemove != INDEX_NONE)
+		{
+			MapHelper.RemoveAt(IndexToRemove);
+			bChanged = true;
+		}
+		// a new entry starts with an empty key, so only one can be pending at a time
+		if (ImGui::SmallButton("Add") && FindKey(FString()) == INDEX_NONE)
+		{
+			MapHelper.AddDefaultValue_Invalid_NeedsRehash();
+			MapHelper.Rehash();
+			bChanged = true;
+		}
+		ImGui::TreePop();
+	}
+	return bChanged;
+}
+
+static bool ImGuiEditStructProperty(const FString& Label, const FStructProperty& Property, uint8* Data)
+{
+	bool bChanged = false;
+	if (Property.Struct->IsChildOf(FRHAPI_Model::StaticStruct()))
+	{
+		if (ImGui::TreeNodeEx("##Struct", RH_DefaultTreeFlags, "%s", TCHAR_TO_UTF8(*Label)))
+		{
+			bChanged = ImGuiEditModelData(*reinterpret_cast<FRHAPI_Model*>(Data), *Property.Struct);
+			ImGui::TreePop();
+		}
+	}
+	// the text box keeps what is being typed, the value only changes when that text is valid
+	else if (Property.Struct == TBaseStructure<FGuid>::Get())
+	{
+		FGuid& Guid = *reinterpret_cast<FGuid*>(Data);
+		FString Text = Guid.ToString(EGuidFormats::DigitsWithHyphensLower);
+		FGuid NewGuid;
+		if (ImGui::InputText(TCHAR_TO_UTF8(*Label), &Text) && FGuid::Parse(Text, NewGuid))
+		{
+			Guid = NewGuid;
+			bChanged = true;
+		}
+	}
+	else if (Property.Struct == TBaseStructure<FDateTime>::Get())
+	{
+		FDateTime& DateTime = *reinterpret_cast<FDateTime*>(Data);
+		FString Text = DateTime.ToIso8601();
+		FDateTime NewDateTime;
+		if (ImGui::InputText(TCHAR_TO_UTF8(*Label), &Text) && FDateTime::ParseIso8601(*Text, NewDateTime))
+		{
+			DateTime = NewDateTime;
+			bChanged = true;
+		}
+	}
+	else
+	{
+		ImGui::Text("%s: <NOT EDITABLE>", TCHAR_TO_UTF8(*Label));
+	}
+	return bChanged;
+}
+
+bool ImGuiEditProperty(const FString& Label, const FProperty& Property, uint8* Data)
+{
+	bool bChanged = false;
+	FTCHARToUTF8 UTF8Label(*Label);
+
+	ImGui::PushID(UTF8Label.Get());
+	if (const FBoolProperty* BoolProperty = CastField<FBoolProperty>(&Property))
+	{
+		bool bValue = BoolProperty->GetPropertyValue(Data);
+		if (ImGui::Checkbox(UTF8Label.Get(), &bValue))
+		{
+			BoolProperty->SetPropertyValue(Data, bValue);
+			bChanged = true;
+		}
+	}
+	else if (const FEnumProperty* EnumProperty = CastField<FEnumProperty>(&Property))
+	{
+		int64 Value = EnumProperty->GetUnderlyingProperty()->GetSignedIntPropertyValue(Data);
+		if (ImGuiDisplayEnumCombo(Label, Value, *EnumProperty->GetEnum()))
+		{
+			EnumProperty->GetUnderlyingProperty()->SetIntPropertyValue(Data, Value);
+			bChanged = true;
+		}
+	}
+	else if (const FIntProperty* IntProperty = CastField<FIntProperty>(&Property))
+	{
+		int32 Value = IntProperty->GetPropertyValue(Data);
+		if (ImGui::InputInt(UTF8Label.Get(), &Value))
+		{
+			IntProperty->SetPropertyValue(Data, Value);
+			bChanged = true;
+		}
+	}
+	else if (const FNumericProperty* NumericProperty = CastField<FNumericProperty>(&Property))
+	{
+		if (NumericProperty->IsInteger())
+		{
+			int64 Value = NumericProperty->GetSignedIntPropertyValue(Data);
+			if (ImGui::InputScalar(UTF8Label.Get(), ImGuiDataType_S64, &Value))
+			{
+				NumericProperty->SetIntPropertyValue(Data, Value);
+				bChanged = true;
+			}
+		}
+		else
+		{
+			double Value = NumericProperty->GetFloatingPointPropertyValue(Data);
+			if (ImGui::InputDouble(UTF8Label.Get(), &Value))
+			{
+				NumericProperty->SetFloatingPointPropertyValue(Data, Value);
+				bChanged = true;
+			}
+		}
+	}
+	else if (const FStrProperty* StringProperty = CastField<FStrProperty>(&Property))
+	{
+		FString Value = StringProperty->GetPropertyValue(Data);
+		if (ImGui::InputText(UTF8Label.Get(), &Value))
+		{
+			StringProperty->SetPropertyValue(Data, Value);
+			bChanged = true;
+		}
+	}
+	else if (const FArrayProperty* ArrayProperty = CastField<FArrayProperty>(&Property))
+	{
+		bChanged = ImGuiEditArrayProperty(Label, *ArrayProperty, Data);
+	}
+	else if (const FMapProperty* MapProperty = CastField<FMapProperty>(&Property))
+	{
+		bChanged = ImGuiEditMapProperty(Label, *MapProperty, Data);
+	}
+	else if (const FStructProperty* StructProperty = CastField<FStructProperty>(&Property))
+	{
+		bChanged = ImGuiEditStructProperty(Label, *StructProperty, Data);
+	}
+	else
+	{
+		ImGui::Text("%s: <NOT EDITABLE>", UTF8Label.Get());
+	}
+	ImGui::PopID();
+
+	return bChanged;
+}
+
+// Finds the generated flag for an optional field, for example Foo_IsSet for Foo_Optional
+static const FBoolProperty* FindModelFlagProperty(const UStruct& Struct, const FString& FieldName, const TCHAR* Suffix)
+{
+	return CastField<FBoolProperty>(Struct.FindPropertyByName(FName(*(FieldName + Suffix))));
+}
+
+bool ImGuiEditModelData(FRHAPI_Model& Model, const UStruct& Struct)
+{
+	static const FString OptionalSuffix = TEXT("_Optional");
+
+	bool bChanged = false;
+	for (TFieldIterator<FProperty> It(&Struct); It; ++It)
+	{
+		const FProperty& Property = **It;
+		FString Name = Property.GetName();
+
+		// flags are edited together with the field they belong to
+		if (Name.EndsWith(TEXT("_IsSet")) || Name.EndsWith(TEXT("_IsNull")))
+		{
+			continue;
+		}
+
+		uint8* Data = Property.ContainerPtrToValuePtr<uint8>(&Model);
+		if (!Name.EndsWith(OptionalSuffix))
+		{
+			bChanged |= ImGuiEditProperty(Name, Property, Data);
+			continue;
+		}
+
+		Name.LeftChopInline(OptionalSuffix.Len());
+		const FBoolProperty* IsSetProperty = FindModelFlagProperty(Struct, Name, TEXT("_IsSet"));
+		const FBoolProperty* IsNullProperty = FindModelFlagProperty(Struct, Name, TEXT("_IsNull"));
+		if (IsSetProperty == nullptr)
+		{
+			bChanged |= ImGuiEditProperty(Name, Property, Data);
+			continue;
+		}
+
+		const bool bWasSet = IsSetProperty->GetPropertyValue_InContainer(&Model);
+		bool bIsSet = bWasSet;
+		ImGuiEditableOptionalValue(TCHAR_TO_UTF8(*(TEXT("##") + Name)), bIsSet,
+			[&]()
+			{
+				bool bIsNull = false;
+				if (IsNullProperty != nullptr)
+				{
+					bIsNull = IsNullProperty->GetPropertyValue_InContainer(&Model);
+					if (ImGui::Checkbox("null", &bIsNull))
+					{
+						IsNullProperty->SetPropertyValue_InContainer(&Model, bIsNull);
+						bChanged = true;
+					}
+					ImGui::SameLine();
+				}
+
+				ImGui::BeginDisabled(bIsNull);
+				bChanged |= ImGuiEditProperty(Name, Property, Data);
+				ImGui::EndDisabled();
+			});
+
+		if (bIsSet != bWasSet)
+		{
+			IsSetProperty->SetPropertyValue_InContainer(&Model, bIsSet);
+			bChanged = true;
+		}
+	}
+	return bChanged;
+}
+
 void ImGuiCopyStringToTextInputBuffer(const FString& StringToCopy, TArray<ANSICHAR>& Buffer)
 {
 	FTCHARToUTF8 UTF8StringToCopy(*StringToCopy);
@@ -527,6 +841,45 @@ bool ImGuiDisplayCombo(const FString& ComboLabel, FString& CurrentValue, const T
 	}
 	ImGui::PopID();
 
+	return bChanged;
+}
+
+bool ImGuiDisplayEnumCombo(const FString& ComboLabel, int64& CurrentValue, const UEnum& Enum)
+{
+	// build value list
+	TArray<FString> Values;
+	TMap<FString, FString> DisplayNames;
+	Values.Reserve(Enum.NumEnums());
+	DisplayNames.Reserve(Enum.NumEnums());
+	for (int64 EnumIndex = 0; EnumIndex < Enum.NumEnums(); ++EnumIndex)
+	{
+		const auto ValueName = Enum.GetNameStringByIndex(EnumIndex);
+
+		// exclude the _MAX entry
+		bool bIndexIsMAXEntry = Enum.ContainsExistingMax() && (ValueName.EndsWith(TEXT("_MAX"), ESearchCase::CaseSensitive));
+		if (bIndexIsMAXEntry)
+		{
+			continue;
+		}
+
+		const auto ValueDisplayname = Enum.GetDisplayNameTextByIndex(EnumIndex).ToString();
+		Values.Add(ValueName);
+		DisplayNames.Add(ValueName, ValueDisplayname);
+	}
+
+	// look up current value
+	FString CurrentString = Enum.GetNameStringByValue(CurrentValue);
+
+	// display combo
+	bool bChanged = ImGuiDisplayCombo(ComboLabel, CurrentString, Values, &DisplayNames);
+	if (bChanged)
+	{
+		int64 NewValueInt64 = Enum.GetValueByNameString(CurrentString);
+		if (NewValueInt64 != INDEX_NONE)
+		{
+			CurrentValue = NewValueInt64;
+		}
+	}
 	return bChanged;
 }
 
