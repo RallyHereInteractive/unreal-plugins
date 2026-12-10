@@ -31,11 +31,15 @@
  *     }
  *     RH::Then(RH::WhenAll(MoveTemp(Lookups)), this, [this](auto Results) { ... });
  *
+ * RH::CallAPI does the same for a call of the generated RallyHereAPI module, by its Traits_ type. RallyHereDeveloperAPI is
+ * not supported: its calls take the API object by reference and need the caller to keep it alive.
+ *
  * Rules:
  * - A future made by RH::Call completes when the block fires, or when the block is dropped without firing (for example
  *   when a subsystem is not initialized and drops the request). A dropped result has bDelivered = false and
  *   bSuccess = false; it is completed on the next core ticker tick after the last copy of the block is destroyed, never
  *   from inside the SDK's cleanup. A block that is kept and never fired does not complete its future: use RH::Timeout.
+ * - RH::CallAPI follows the same rules; a call that is dropped or cannot be started gives a null response.
  * - Continuations run inline on the thread that completes the future. Rally Here completes blocks on the game thread,
  *   and the ticker used here is the core ticker (game thread), so in practice continuations run on the game thread.
  * - UObject pointer payloads are held as TWeakObjectPtr in the result: the result can outlive the object. Pointers
@@ -117,6 +121,24 @@ namespace RH
 				return false;
 			}));
 		}
+
+		/**
+		 * Held by the delegate given to a call. The delegate completes the guard; if the last copy of the delegate goes
+		 * away without firing, the guard is completed with a default-constructed result on the next tick.
+		 */
+		template<typename ResultType>
+		struct TCallState
+		{
+			TSharedRef<TPromiseGuard<ResultType>> Guard = MakeShared<TPromiseGuard<ResultType>>();
+
+			~TCallState()
+			{
+				if (!Guard->bSet)
+				{
+					RunOnNextTick([Guard = Guard]() { Guard->Set(); });
+				}
+			}
+		};
 	}
 
 	/**
@@ -167,19 +189,7 @@ namespace RH
 			static_assert(std::is_same_v<std::decay_t<FLast>, FRH_ErrorInfo>,
 				"RH::Call needs a conforming block (bool bSuccess, Payload..., const FRH_ErrorInfo&); for FRH_GenericSuccessBlock use FRH_GenericSuccessWithErrorBlock");
 
-			/** Completes the result when fired; completes it as undelivered when the last copy of the delegate goes away */
-			struct FCallState
-			{
-				TSharedRef<TPromiseGuard<FResult>> Guard = MakeShared<TPromiseGuard<FResult>>();
-
-				~FCallState()
-				{
-					if (!Guard->bSet)
-					{
-						RunOnNextTick([Guard = Guard]() { Guard->Set(); });
-					}
-				}
-			};
+			using FCallState = TCallState<FResult>;
 
 			template<typename NativeDelegateType>
 			static NativeDelegateType Bind(const TSharedRef<FCallState>& State)
@@ -214,6 +224,42 @@ namespace RH
 		return Future;
 	}
 
+	/** The result type of RH::CallAPI: the response, or null if the call was dropped or could not be started */
+	template<typename TraitsType>
+	using TAPIResponse = TSharedPtr<const typename TraitsType::Response>;
+
+	/**
+	 * Makes a call of the generated RallyHereAPI module and returns a future of its response. TraitsType is the Traits_
+	 * type of the call, for example RallyHereAPI::Traits_BeginNewSession. Check that the response is valid, then
+	 * IsSuccessful(). Without a Priority the default of TraitsType::DoCall is used.
+	 * The response is a full copy owned by the result, parsed content included: for a very large response (such as a
+	 * catalog) prefer the delegate of TraitsType::DoCall.
+	 */
+	template<typename TraitsType>
+	TFuture<TAPIResponse<TraitsType>> CallAPI(const TSharedRef<typename TraitsType::API>& API, const typename TraitsType::Request& Request, TOptional<int32> Priority = TOptional<int32>())
+	{
+		using FResponse = typename TraitsType::Response;
+		using FCallState = FutureDetail::TCallState<TAPIResponse<TraitsType>>;
+		TSharedRef<FCallState> State = MakeShared<FCallState>();
+		TFuture<TAPIResponse<TraitsType>> Future = State->Guard->Promise.GetFuture();
+		typename TraitsType::Delegate Delegate = TraitsType::Delegate::CreateLambda([State](const FResponse& Response)
+		{
+			// responses can have deprecated members (ALLOW_LEGACY_RESPONSE_CONTENT), which the copy touches
+			PRAGMA_DISABLE_DEPRECATION_WARNINGS
+			State->Guard->Set(TAPIResponse<TraitsType>(MakeShared<FResponse>(Response)));
+			PRAGMA_ENABLE_DEPRECATION_WARNINGS
+		});
+		if (Priority.IsSet())
+		{
+			TraitsType::DoCall(API, Request, MoveTemp(Delegate), Priority.GetValue());
+		}
+		else
+		{
+			TraitsType::DoCall(API, Request, MoveTemp(Delegate));
+		}
+		return Future;
+	}
+
 	/** True if every result reports success */
 	template<typename ResultType>
 	bool AllSucceeded(const TArray<ResultType>& Results)
@@ -221,6 +267,20 @@ namespace RH
 		for (const ResultType& Result : Results)
 		{
 			if (!Result.bSuccess)
+			{
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** True if every API response was delivered and is successful */
+	template<typename ResponseType>
+	bool AllSucceeded(const TArray<TSharedPtr<const ResponseType>>& Responses)
+	{
+		for (const TSharedPtr<const ResponseType>& Response : Responses)
+		{
+			if (!Response.IsValid() || !Response->IsSuccessful())
 			{
 				return false;
 			}
@@ -263,6 +323,37 @@ namespace RH
 		return Future;
 	}
 
+	/** Completes when every future without a value has completed. An empty input completes at once. */
+	inline TFuture<void> WhenAll(TArray<TFuture<void>>&& Futures)
+	{
+		struct FState
+		{
+			FutureDetail::TPromiseGuard<void> Guard;
+			std::atomic<int32> Remaining { 0 };
+		};
+
+		TSharedRef<FState> State = MakeShared<FState>();
+		TFuture<void> Future = State->Guard.Promise.GetFuture();
+		State->Remaining = Futures.Num();
+		if (Futures.Num() == 0)
+		{
+			State->Guard.Set();
+			return Future;
+		}
+
+		for (TFuture<void>& Input : Futures)
+		{
+			Input.Then([State](auto Completed)
+			{
+				if (--State->Remaining == 0)
+				{
+					State->Guard.Set();
+				}
+			});
+		}
+		return Future;
+	}
+
 	/** Completes with the index and result of the first future to complete. An empty input completes at once with INDEX_NONE. */
 	template<typename ResultType>
 	TFuture<TPair<int32, ResultType>> WhenAny(TArray<TFuture<ResultType>>&& Futures)
@@ -289,6 +380,27 @@ namespace RH
 		return Future;
 	}
 
+	/** Completes with the index of the first future without a value to complete. An empty input completes at once with INDEX_NONE. */
+	inline TFuture<int32> WhenAny(TArray<TFuture<void>>&& Futures)
+	{
+		TSharedRef<FutureDetail::TPromiseGuard<int32>> Guard = MakeShared<FutureDetail::TPromiseGuard<int32>>();
+		TFuture<int32> Future = Guard->Promise.GetFuture();
+		if (Futures.Num() == 0)
+		{
+			Guard->Set(INDEX_NONE);
+			return Future;
+		}
+
+		for (int32 Index = 0; Index < Futures.Num(); ++Index)
+		{
+			Futures[Index].Then([Guard, Index](auto Completed)
+			{
+				Guard->Set(Index);
+			});
+		}
+		return Future;
+	}
+
 	/**
 	 * Completes with the future's result, or with a default-constructed result (for TResult: undelivered failure) if
 	 * it has not completed within Seconds of core ticker time. The original request is not cancelled.
@@ -309,6 +421,26 @@ namespace RH
 			{
 				Guard->Set(Completed.Consume());
 			}
+		});
+		return Result;
+	}
+
+	/**
+	 * For a future without a value: completes with true when it completes, or with false if it has not completed within
+	 * Seconds of core ticker time.
+	 */
+	inline TFuture<bool> Timeout(TFuture<void>&& Future, float Seconds)
+	{
+		TSharedRef<FutureDetail::TPromiseGuard<bool>> Guard = MakeShared<FutureDetail::TPromiseGuard<bool>>();
+		TFuture<bool> Result = Guard->Promise.GetFuture();
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Guard](float)
+		{
+			Guard->Set(false);
+			return false;
+		}), Seconds);
+		Future.Then([Guard](auto Completed)
+		{
+			Guard->Set(true);
 		});
 		return Result;
 	}
