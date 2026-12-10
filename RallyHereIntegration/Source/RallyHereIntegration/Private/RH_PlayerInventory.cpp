@@ -502,7 +502,7 @@ bool URH_PlayerInventory::IsAnyInventoryStale(const FTimespan& StaleThreshold) c
 	return IsBeyondStaleThreshold(*LastAnyInventoryTime, StaleThreshold);
 }
 
-void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, const FRH_OnInventoryUpdateDelegateBlock& Delegate)
+void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, TArray<FString> TagsToCount, TArray<int32> LevelItemIds, const FRH_OnInventoryUpdateDelegateBlock& Delegate)
 {
 	auto Request = RallyHereAPI::FRequest_GetPlayerInventoryUuid();
 
@@ -512,6 +512,16 @@ void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bFor
 	if (ItemIds.Num())
 	{
 		Request.ItemIds = ItemIds;
+	}
+
+	if (TagsToCount.Num())
+	{
+		Request.TagsToCount = MoveTemp(TagsToCount);
+	}
+
+	if (LevelItemIds.Num())
+	{
+		Request.LevelItemIds = MoveTemp(LevelItemIds);
 	}
 
 	const auto HttpPtr = RH_APIs::GetAPIs().GetInventory()->GetPlayerInventoryUuid(Request,
@@ -551,7 +561,29 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 			LastAnyInventoryTime = HeaderDateTime;
 		}
 	}
-	
+
+	if (const auto* TagCounts = Content->GetTagOwnCountOrNull())
+	{
+		for (const auto& TagCount : *TagCounts)
+		{
+			ItemTagOwnershipCountCache.FindOrAdd(TagCount.Key) = TagCount.Value;
+		}
+	}
+
+	if (const auto* Levels = Content->GetLevelsOrNull())
+	{
+		for (const auto& ItemLevel : *Levels)
+		{
+			const auto ItemId = ItemLevel.GetItemIdOrNull();
+			if (!ItemId)
+			{
+				continue;
+			}
+
+			ItemLevelCache.FindOrAdd(*ItemId) = ItemLevel;
+		}
+	}
+
 	// partial item updates
 	if (ItemIds.Num() > 0)
 	{
@@ -1191,6 +1223,19 @@ void URH_PlayerInventory::UpdateInventoryFromOrderDetails(const TArray<FRHAPI_Pl
 	{
 		BroadcastOnInventoryCacheUpdated(InventoryCacheUpdates);
 	}
+}
+
+int32 URH_PlayerInventory::GetCachedItemCount(const int32 ItemId) const
+{
+	for (const auto& ItemInventory : GetCachedInventoryForItem(ItemId))
+	{
+		if (ItemInventory.Count > 0)
+		{
+			return ItemInventory.Count;
+		}
+	}
+
+	return 0;
 }
 
 void URH_PlayerInventory::PopulateInstanceData(FRHAPI_PlayerOrderCreateInput& PlayerOrderCreate) const
