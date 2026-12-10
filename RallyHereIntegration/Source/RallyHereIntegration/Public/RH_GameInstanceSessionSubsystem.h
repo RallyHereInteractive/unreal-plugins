@@ -340,6 +340,20 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Session|Instance")
 	const FString& GetActiveMatchId() const { return ActiveSessionState.MatchId; }
+
+	/**
+	 * @brief Creates a match for a given session using the match subsystem, and makes it the active match (GetActiveMatchId).
+	 * The subsystem calls this itself when a hosted session becomes active. Call it on the host, with the active session,
+	 * to start a later match in the same session.
+	 * The previous match record is not closed: close it first (URH_MatchSubsystem::UpdateMatch with the Closed state).
+	 * The instance's MatchId is not changed here: MakeActiveSessionJoinable writes the active match id on the next host
+	 * map load; without a map load, update it through URH_JoinedSession::EnqueueUpdateInstanceInfo.
+	 * Player connected times, the PEX collector and the duration used to close the match automatically are tracked per
+	 * active session and do not start again for a later match.
+	 * @param [in] Session The session to create the match for
+	 * @param [in] InMatchId Match id to use, a new one is made when empty
+	 */
+	virtual void CreateMatchForSession(const URH_JoinedSession* Session, const FString& InMatchId = FString());
 	
 	// IRH_PEXOwnerInterface
 	// RUNTIME VALUES - called during collection
@@ -442,10 +456,6 @@ protected:
 	 */
 	virtual void GameModeLogoutEvent(class AGameModeBase* GameMode, AController* Exiting);
 
-	/**
-	 * @brief Creates a match for a given session using the match subsystem
-	 */
-	virtual void CreateMatchForSession(const URH_JoinedSession* Session, const FString& InMatchId = FString());
 	/**
 	 * @brief Creates a PlayerExperience (PEX) collector for the active session and match
 	 */
