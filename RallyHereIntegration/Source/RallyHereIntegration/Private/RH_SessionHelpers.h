@@ -918,7 +918,7 @@ protected:
 
 	virtual FString GetName() const override
 	{
-		static const FString Name(TEXT("FRH_SessionCreateOrJoinByTypeHelper"));
+		static const FString Name(TEXT("FRH_SessionJoinByIdHelper"));
 		return Name;
 	}
 	virtual void ExecuteCallback(bool bSuccess) const override
