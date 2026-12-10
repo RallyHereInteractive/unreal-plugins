@@ -32,19 +32,19 @@ class FRemoteFileAPI;
  * This endpoint will accept a multipart/form-data by default when the request's content-type is not provided. 
  * When a content-type is provided, the request body will be as raw bytes.
 */
-struct RALLYHEREAPI_API FRequest_CreateEntityDirectoryFile : public FRequest
+struct FRequest_CreateEntityDirectoryFile : public FRequest
 {
-	FRequest_CreateEntityDirectoryFile();
+	RALLYHEREAPI_API FRequest_CreateEntityDirectoryFile();
 	virtual ~FRequest_CreateEntityDirectoryFile() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -59,19 +59,19 @@ struct RALLYHEREAPI_API FRequest_CreateEntityDirectoryFile : public FRequest
 };
 
 /** The response type for FRequest_CreateEntityDirectoryFile */
-struct RALLYHEREAPI_API FResponse_CreateEntityDirectoryFile : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateEntityDirectoryFile : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateEntityDirectoryFile(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateEntityDirectoryFile(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateEntityDirectoryFile() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -86,12 +86,12 @@ struct RALLYHEREAPI_API FResponse_CreateEntityDirectoryFile : public FResponseAc
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -99,7 +99,7 @@ struct RALLYHEREAPI_API FResponse_CreateEntityDirectoryFile : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_CreateEntityDirectoryFile, const FResponse_CreateEntityDirectoryFile&);
 
 /** @brief A helper metadata object for CreateEntityDirectoryFile that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateEntityDirectoryFile
+struct Traits_CreateEntityDirectoryFile
 {
 	/** The request type */
 	typedef FRequest_CreateEntityDirectoryFile Request;
@@ -110,7 +110,7 @@ struct RALLYHEREAPI_API Traits_CreateEntityDirectoryFile
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -120,26 +120,26 @@ struct RALLYHEREAPI_API Traits_CreateEntityDirectoryFile
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Delete Entity Directory
 
 */
-struct RALLYHEREAPI_API FRequest_DeleteEntityDirectory : public FRequest
+struct FRequest_DeleteEntityDirectory : public FRequest
 {
-	FRequest_DeleteEntityDirectory();
+	RALLYHEREAPI_API FRequest_DeleteEntityDirectory();
 	virtual ~FRequest_DeleteEntityDirectory() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -150,19 +150,19 @@ struct RALLYHEREAPI_API FRequest_DeleteEntityDirectory : public FRequest
 };
 
 /** The response type for FRequest_DeleteEntityDirectory */
-struct RALLYHEREAPI_API FResponse_DeleteEntityDirectory : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteEntityDirectory : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteEntityDirectory(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteEntityDirectory(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteEntityDirectory() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -184,17 +184,17 @@ struct RALLYHEREAPI_API FResponse_DeleteEntityDirectory : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -202,7 +202,7 @@ struct RALLYHEREAPI_API FResponse_DeleteEntityDirectory : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteEntityDirectory, const FResponse_DeleteEntityDirectory&);
 
 /** @brief A helper metadata object for DeleteEntityDirectory that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteEntityDirectory
+struct Traits_DeleteEntityDirectory
 {
 	/** The request type */
 	typedef FRequest_DeleteEntityDirectory Request;
@@ -213,7 +213,7 @@ struct RALLYHEREAPI_API Traits_DeleteEntityDirectory
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -223,26 +223,26 @@ struct RALLYHEREAPI_API Traits_DeleteEntityDirectory
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Delete Entity Directory File
 
 */
-struct RALLYHEREAPI_API FRequest_DeleteEntityDirectoryFile : public FRequest
+struct FRequest_DeleteEntityDirectoryFile : public FRequest
 {
-	FRequest_DeleteEntityDirectoryFile();
+	RALLYHEREAPI_API FRequest_DeleteEntityDirectoryFile();
 	virtual ~FRequest_DeleteEntityDirectoryFile() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -255,19 +255,19 @@ struct RALLYHEREAPI_API FRequest_DeleteEntityDirectoryFile : public FRequest
 };
 
 /** The response type for FRequest_DeleteEntityDirectoryFile */
-struct RALLYHEREAPI_API FResponse_DeleteEntityDirectoryFile : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteEntityDirectoryFile : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteEntityDirectoryFile(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteEntityDirectoryFile(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteEntityDirectoryFile() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -282,12 +282,12 @@ struct RALLYHEREAPI_API FResponse_DeleteEntityDirectoryFile : public FResponseAc
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -295,7 +295,7 @@ struct RALLYHEREAPI_API FResponse_DeleteEntityDirectoryFile : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteEntityDirectoryFile, const FResponse_DeleteEntityDirectoryFile&);
 
 /** @brief A helper metadata object for DeleteEntityDirectoryFile that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteEntityDirectoryFile
+struct Traits_DeleteEntityDirectoryFile
 {
 	/** The request type */
 	typedef FRequest_DeleteEntityDirectoryFile Request;
@@ -306,7 +306,7 @@ struct RALLYHEREAPI_API Traits_DeleteEntityDirectoryFile
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -316,26 +316,26 @@ struct RALLYHEREAPI_API Traits_DeleteEntityDirectoryFile
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Download Entity Directory File
 
 */
-struct RALLYHEREAPI_API FRequest_DownloadEntityDirectoryFile : public FRequest
+struct FRequest_DownloadEntityDirectoryFile : public FRequest
 {
-	FRequest_DownloadEntityDirectoryFile();
+	RALLYHEREAPI_API FRequest_DownloadEntityDirectoryFile();
 	virtual ~FRequest_DownloadEntityDirectoryFile() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -348,19 +348,19 @@ struct RALLYHEREAPI_API FRequest_DownloadEntityDirectoryFile : public FRequest
 };
 
 /** The response type for FRequest_DownloadEntityDirectoryFile */
-struct RALLYHEREAPI_API FResponse_DownloadEntityDirectoryFile : public FResponseAccessorTemplate<FString, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DownloadEntityDirectoryFile : public FResponseAccessorTemplate<FString, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FString, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DownloadEntityDirectoryFile(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DownloadEntityDirectoryFile(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DownloadEntityDirectoryFile() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -382,22 +382,22 @@ struct RALLYHEREAPI_API FResponse_DownloadEntityDirectoryFile : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FString& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FString& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `file_not_found` - File not found. 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -405,7 +405,7 @@ struct RALLYHEREAPI_API FResponse_DownloadEntityDirectoryFile : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_DownloadEntityDirectoryFile, const FResponse_DownloadEntityDirectoryFile&);
 
 /** @brief A helper metadata object for DownloadEntityDirectoryFile that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DownloadEntityDirectoryFile
+struct Traits_DownloadEntityDirectoryFile
 {
 	/** The request type */
 	typedef FRequest_DownloadEntityDirectoryFile Request;
@@ -416,7 +416,7 @@ struct RALLYHEREAPI_API Traits_DownloadEntityDirectoryFile
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -426,26 +426,26 @@ struct RALLYHEREAPI_API Traits_DownloadEntityDirectoryFile
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Get Entity Directory Information
  * Get information about a entity types storage container. Very resource intensive, use sparingly.
 */
-struct RALLYHEREAPI_API FRequest_GetEntityDirectoryInformation : public FRequest
+struct FRequest_GetEntityDirectoryInformation : public FRequest
 {
-	FRequest_GetEntityDirectoryInformation();
+	RALLYHEREAPI_API FRequest_GetEntityDirectoryInformation();
 	virtual ~FRequest_GetEntityDirectoryInformation() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -456,19 +456,19 @@ struct RALLYHEREAPI_API FRequest_GetEntityDirectoryInformation : public FRequest
 };
 
 /** The response type for FRequest_GetEntityDirectoryInformation */
-struct RALLYHEREAPI_API FResponse_GetEntityDirectoryInformation : public FResponseAccessorTemplate<FRHAPI_StorageInformation, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetEntityDirectoryInformation : public FResponseAccessorTemplate<FRHAPI_StorageInformation, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_StorageInformation, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetEntityDirectoryInformation(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetEntityDirectoryInformation(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetEntityDirectoryInformation() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -490,17 +490,17 @@ struct RALLYHEREAPI_API FResponse_GetEntityDirectoryInformation : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_StorageInformation& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_StorageInformation& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -508,7 +508,7 @@ struct RALLYHEREAPI_API FResponse_GetEntityDirectoryInformation : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_GetEntityDirectoryInformation, const FResponse_GetEntityDirectoryInformation&);
 
 /** @brief A helper metadata object for GetEntityDirectoryInformation that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetEntityDirectoryInformation
+struct Traits_GetEntityDirectoryInformation
 {
 	/** The request type */
 	typedef FRequest_GetEntityDirectoryInformation Request;
@@ -519,7 +519,7 @@ struct RALLYHEREAPI_API Traits_GetEntityDirectoryInformation
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -529,26 +529,26 @@ struct RALLYHEREAPI_API Traits_GetEntityDirectoryInformation
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief List Entity Directory Files
 
 */
-struct RALLYHEREAPI_API FRequest_ListEntityDirectoryFiles : public FRequest
+struct FRequest_ListEntityDirectoryFiles : public FRequest
 {
-	FRequest_ListEntityDirectoryFiles();
+	RALLYHEREAPI_API FRequest_ListEntityDirectoryFiles();
 	virtual ~FRequest_ListEntityDirectoryFiles() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -560,19 +560,19 @@ struct RALLYHEREAPI_API FRequest_ListEntityDirectoryFiles : public FRequest
 };
 
 /** The response type for FRequest_ListEntityDirectoryFiles */
-struct RALLYHEREAPI_API FResponse_ListEntityDirectoryFiles : public FResponseAccessorTemplate<FRHAPI_FileListResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_ListEntityDirectoryFiles : public FResponseAccessorTemplate<FRHAPI_FileListResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FileListResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_ListEntityDirectoryFiles(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_ListEntityDirectoryFiles(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_ListEntityDirectoryFiles() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -594,17 +594,17 @@ struct RALLYHEREAPI_API FResponse_ListEntityDirectoryFiles : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FileListResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FileListResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -612,7 +612,7 @@ struct RALLYHEREAPI_API FResponse_ListEntityDirectoryFiles : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_ListEntityDirectoryFiles, const FResponse_ListEntityDirectoryFiles&);
 
 /** @brief A helper metadata object for ListEntityDirectoryFiles that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_ListEntityDirectoryFiles
+struct Traits_ListEntityDirectoryFiles
 {
 	/** The request type */
 	typedef FRequest_ListEntityDirectoryFiles Request;
@@ -623,7 +623,7 @@ struct RALLYHEREAPI_API Traits_ListEntityDirectoryFiles
 	/** The API object that supports this API call */
 	typedef FRemoteFileAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -633,7 +633,7 @@ struct RALLYHEREAPI_API Traits_ListEntityDirectoryFiles
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

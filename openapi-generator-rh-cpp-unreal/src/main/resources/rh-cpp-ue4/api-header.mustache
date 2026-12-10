@@ -34,25 +34,26 @@ using {{cppNamespaceDeclarations.0}}::TryGetJsonValue;
 // forward declaration
 class {{classname}};
 
+{{! Export only what is defined in the .cpp. Exporting the whole struct also exports every inline function, and a Windows DLL is limited to 65535 exports. }}
 {{#operations}}
 {{#operation}}
 /**
  * @brief {{summary}}
 {{#unescapedNotes}}{{#lambdaCommentDescription}}{{{.}}}{{/lambdaCommentDescription}}{{/unescapedNotes}}
 */
-struct {{dllapi}} FRequest_{{operationIdCamelCase}} : public FRequest
+struct FRequest_{{operationIdCamelCase}} : public FRequest
 {
-	FRequest_{{operationIdCamelCase}}();
+	{{dllapi}} FRequest_{{operationIdCamelCase}}();
 	virtual ~FRequest_{{operationIdCamelCase}}() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	{{dllapi}} bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	{{dllapi}} FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	{{dllapi}} FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	{{dllapi}} FName GetSimplifiedPathWithVerb() const override;
 	{{#authMethods.0}}
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
@@ -76,9 +77,9 @@ struct {{dllapi}} FRequest_{{operationIdCamelCase}} : public FRequest
 	{{/allowableValues}}
 
 	/** @brief Helper function to convert a {{{enumName}}} value to a string */
-	static FString EnumToString(const {{{enumName}}}& EnumValue);
+	{{dllapi}} static FString EnumToString(const {{{enumName}}}& EnumValue);
 	/** @brief Helper function to convert a string to a {{{enumName}}} value */
-	static bool EnumFromString(const FString& EnumAsString, {{{enumName}}}& EnumValue);
+	{{dllapi}} static bool EnumFromString(const FString& EnumAsString, {{{enumName}}}& EnumValue);
 	{{#description}}/* {{{.}}} */
 	{{/description}}{{^required}}TOptional<{{/required}}{{{datatypeWithEnum}}}{{^required}}>{{/required}} {{paramName}}{{#required}}{{#defaultValue}} = {{{.}}}{{/defaultValue}}{{/required}};
 	{{/isEnum}}
@@ -90,19 +91,19 @@ struct {{dllapi}} FRequest_{{operationIdCamelCase}} : public FRequest
 };
 
 /** The response type for FRequest_{{operationIdCamelCase}} */
-struct {{dllapi}} FResponse_{{operationIdCamelCase}} : public FResponseAccessorTemplate<{{#lambdaDedupTrimString}}{{#responses}}{{#dataType}}{{{.}}}{{/dataType}}, {{/responses}}{{/lambdaDedupTrimString}}>
+struct FResponse_{{operationIdCamelCase}} : public FResponseAccessorTemplate<{{#lambdaDedupTrimString}}{{#responses}}{{#dataType}}{{{.}}}{{/dataType}}, {{/responses}}{{/lambdaDedupTrimString}}>
 {
 	typedef FResponseAccessorTemplate<{{#lambdaDedupTrimString}}{{#responses}}{{#dataType}}{{{.}}}{{/dataType}}, {{/responses}}{{/lambdaDedupTrimString}}> Super;
 
-	FResponse_{{operationIdCamelCase}}(FRequestMetadata InRequestMetadata);
+	{{dllapi}} FResponse_{{operationIdCamelCase}}(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_{{operationIdCamelCase}}() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	{{dllapi}} virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	{{dllapi}} virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	{{dllapi}} virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 	{{#responses.0}}
 #if ALLOW_LEGACY_RESPONSE_CONTENT
@@ -149,11 +150,11 @@ struct {{dllapi}} FResponse_{{operationIdCamelCase}} : public FResponseAccessorT
 	{{{message}}}
 	*/
 	{{#dataType}}
-	bool TryGetContentFor{{{code}}}({{{.}}}& OutContent) const;
+	{{dllapi}} bool TryGetContentFor{{{code}}}({{{.}}}& OutContent) const;
 	{{/dataType}}
 	{{#headers}}
 	{{#description}}/* {{{.}}} */
-	{{/description}}{{^required}}TOptional<{{/required}}{{{dataType}}}{{^required}}>{{/required}} GetHeader{{code}}_{{name}}() const;
+	{{/description}}{{dllapi}} {{^required}}TOptional<{{/required}}{{{dataType}}}{{^required}}>{{/required}} GetHeader{{code}}_{{name}}() const;
 	{{/headers}}
 
 	{{/responses}}
@@ -163,7 +164,7 @@ struct {{dllapi}} FResponse_{{operationIdCamelCase}} : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_{{operationIdCamelCase}}, const FResponse_{{operationIdCamelCase}}&);
 
 /** @brief A helper metadata object for {{operationIdCamelCase}} that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct {{dllapi}} Traits_{{operationIdCamelCase}}
+struct Traits_{{operationIdCamelCase}}
 {
 	/** The request type */
 	typedef FRequest_{{operationIdCamelCase}} Request;
@@ -174,7 +175,7 @@ struct {{dllapi}} Traits_{{operationIdCamelCase}}
 	/** The API object that supports this API call */
 	typedef {{classname}} API;
 	/** A human readable name for this API call */
-	static FString Name;
+	{{dllapi}} static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -184,7 +185,7 @@ struct {{dllapi}} Traits_{{operationIdCamelCase}}
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = Default{{unrealModuleName}}Priority);
+	{{dllapi}} static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = Default{{unrealModuleName}}Priority);
 };
 
 {{/operation}}

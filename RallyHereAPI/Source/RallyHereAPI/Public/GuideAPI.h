@@ -44,19 +44,19 @@ class FGuideAPI;
  * 
  * - For the entity themselves : `guide:engage:write:self`
 */
-struct RALLYHEREAPI_API FRequest_AddEntityFavoriteGuide : public FRequest
+struct FRequest_AddEntityFavoriteGuide : public FRequest
 {
-	FRequest_AddEntityFavoriteGuide();
+	RALLYHEREAPI_API FRequest_AddEntityFavoriteGuide();
 	virtual ~FRequest_AddEntityFavoriteGuide() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -68,19 +68,19 @@ struct RALLYHEREAPI_API FRequest_AddEntityFavoriteGuide : public FRequest
 };
 
 /** The response type for FRequest_AddEntityFavoriteGuide */
-struct RALLYHEREAPI_API FResponse_AddEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_FavoriteGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AddEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_FavoriteGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FavoriteGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AddEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AddEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AddEntityFavoriteGuide() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -102,17 +102,17 @@ struct RALLYHEREAPI_API FResponse_AddEntityFavoriteGuide : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FavoriteGuideResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FavoriteGuideResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -120,7 +120,7 @@ struct RALLYHEREAPI_API FResponse_AddEntityFavoriteGuide : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_AddEntityFavoriteGuide, const FResponse_AddEntityFavoriteGuide&);
 
 /** @brief A helper metadata object for AddEntityFavoriteGuide that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AddEntityFavoriteGuide
+struct Traits_AddEntityFavoriteGuide
 {
 	/** The request type */
 	typedef FRequest_AddEntityFavoriteGuide Request;
@@ -131,7 +131,7 @@ struct RALLYHEREAPI_API Traits_AddEntityFavoriteGuide
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -141,7 +141,7 @@ struct RALLYHEREAPI_API Traits_AddEntityFavoriteGuide
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -154,19 +154,19 @@ struct RALLYHEREAPI_API Traits_AddEntityFavoriteGuide
  * 
  * - For the entity themselves : `guide:engage:write:self`
 */
-struct RALLYHEREAPI_API FRequest_AddEntityRatingForGuide : public FRequest
+struct FRequest_AddEntityRatingForGuide : public FRequest
 {
-	FRequest_AddEntityRatingForGuide();
+	RALLYHEREAPI_API FRequest_AddEntityRatingForGuide();
 	virtual ~FRequest_AddEntityRatingForGuide() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -178,19 +178,19 @@ struct RALLYHEREAPI_API FRequest_AddEntityRatingForGuide : public FRequest
 };
 
 /** The response type for FRequest_AddEntityRatingForGuide */
-struct RALLYHEREAPI_API FResponse_AddEntityRatingForGuide : public FResponseAccessorTemplate<FRHAPI_GuideRating, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AddEntityRatingForGuide : public FResponseAccessorTemplate<FRHAPI_GuideRating, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_GuideRating, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AddEntityRatingForGuide(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AddEntityRatingForGuide(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AddEntityRatingForGuide() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -212,17 +212,17 @@ struct RALLYHEREAPI_API FResponse_AddEntityRatingForGuide : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_GuideRating& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_GuideRating& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -230,7 +230,7 @@ struct RALLYHEREAPI_API FResponse_AddEntityRatingForGuide : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_AddEntityRatingForGuide, const FResponse_AddEntityRatingForGuide&);
 
 /** @brief A helper metadata object for AddEntityRatingForGuide that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AddEntityRatingForGuide
+struct Traits_AddEntityRatingForGuide
 {
 	/** The request type */
 	typedef FRequest_AddEntityRatingForGuide Request;
@@ -241,7 +241,7 @@ struct RALLYHEREAPI_API Traits_AddEntityRatingForGuide
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -251,7 +251,7 @@ struct RALLYHEREAPI_API Traits_AddEntityRatingForGuide
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -264,19 +264,19 @@ struct RALLYHEREAPI_API Traits_AddEntityRatingForGuide
  * 
  * - For the entity themselves : `guide:write:self`
 */
-struct RALLYHEREAPI_API FRequest_CreateGuide : public FRequest
+struct FRequest_CreateGuide : public FRequest
 {
-	FRequest_CreateGuide();
+	RALLYHEREAPI_API FRequest_CreateGuide();
 	virtual ~FRequest_CreateGuide() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -286,19 +286,19 @@ struct RALLYHEREAPI_API FRequest_CreateGuide : public FRequest
 };
 
 /** The response type for FRequest_CreateGuide */
-struct RALLYHEREAPI_API FResponse_CreateGuide : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateGuide : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateGuide(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateGuide(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateGuide() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -320,17 +320,17 @@ struct RALLYHEREAPI_API FResponse_CreateGuide : public FResponseAccessorTemplate
 	/* Response 201
 	Successful Response
 	*/
-	bool TryGetContentFor201(FRHAPI_GuideFull& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor201(FRHAPI_GuideFull& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -338,7 +338,7 @@ struct RALLYHEREAPI_API FResponse_CreateGuide : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_CreateGuide, const FResponse_CreateGuide&);
 
 /** @brief A helper metadata object for CreateGuide that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateGuide
+struct Traits_CreateGuide
 {
 	/** The request type */
 	typedef FRequest_CreateGuide Request;
@@ -349,7 +349,7 @@ struct RALLYHEREAPI_API Traits_CreateGuide
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -359,7 +359,7 @@ struct RALLYHEREAPI_API Traits_CreateGuide
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -372,19 +372,19 @@ struct RALLYHEREAPI_API Traits_CreateGuide
  * 
  * - For the entity themselves : `guide:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteGuideById : public FRequest
+struct FRequest_DeleteGuideById : public FRequest
 {
-	FRequest_DeleteGuideById();
+	RALLYHEREAPI_API FRequest_DeleteGuideById();
 	virtual ~FRequest_DeleteGuideById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -394,19 +394,19 @@ struct RALLYHEREAPI_API FRequest_DeleteGuideById : public FRequest
 };
 
 /** The response type for FRequest_DeleteGuideById */
-struct RALLYHEREAPI_API FResponse_DeleteGuideById : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteGuideById : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteGuideById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteGuideById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteGuideById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -421,17 +421,17 @@ struct RALLYHEREAPI_API FResponse_DeleteGuideById : public FResponseAccessorTemp
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `not_found` - Object was not found 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -439,7 +439,7 @@ struct RALLYHEREAPI_API FResponse_DeleteGuideById : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteGuideById, const FResponse_DeleteGuideById&);
 
 /** @brief A helper metadata object for DeleteGuideById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteGuideById
+struct Traits_DeleteGuideById
 {
 	/** The request type */
 	typedef FRequest_DeleteGuideById Request;
@@ -450,7 +450,7 @@ struct RALLYHEREAPI_API Traits_DeleteGuideById
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -460,7 +460,7 @@ struct RALLYHEREAPI_API Traits_DeleteGuideById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -473,19 +473,19 @@ struct RALLYHEREAPI_API Traits_DeleteGuideById
  * 
  * - For the entity themselves any of: `guide:engage:read:self`, `guide:engage:write:self`
 */
-struct RALLYHEREAPI_API FRequest_GetEntityFavoriteGuide : public FRequest
+struct FRequest_GetEntityFavoriteGuide : public FRequest
 {
-	FRequest_GetEntityFavoriteGuide();
+	RALLYHEREAPI_API FRequest_GetEntityFavoriteGuide();
 	virtual ~FRequest_GetEntityFavoriteGuide() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -538,19 +538,19 @@ struct RALLYHEREAPI_API FRequest_GetEntityFavoriteGuide : public FRequest
 };
 
 /** The response type for FRequest_GetEntityFavoriteGuide */
-struct RALLYHEREAPI_API FResponse_GetEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetEntityFavoriteGuide() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -572,17 +572,17 @@ struct RALLYHEREAPI_API FResponse_GetEntityFavoriteGuide : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SearchGuideResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SearchGuideResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -590,7 +590,7 @@ struct RALLYHEREAPI_API FResponse_GetEntityFavoriteGuide : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_GetEntityFavoriteGuide, const FResponse_GetEntityFavoriteGuide&);
 
 /** @brief A helper metadata object for GetEntityFavoriteGuide that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetEntityFavoriteGuide
+struct Traits_GetEntityFavoriteGuide
 {
 	/** The request type */
 	typedef FRequest_GetEntityFavoriteGuide Request;
@@ -601,7 +601,7 @@ struct RALLYHEREAPI_API Traits_GetEntityFavoriteGuide
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -611,7 +611,7 @@ struct RALLYHEREAPI_API Traits_GetEntityFavoriteGuide
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -624,19 +624,19 @@ struct RALLYHEREAPI_API Traits_GetEntityFavoriteGuide
  * 
  * - For the entity themselves any of: `guide:engage:read:self`, `guide:engage:write:self`
 */
-struct RALLYHEREAPI_API FRequest_GetEntityGuideEngagement : public FRequest
+struct FRequest_GetEntityGuideEngagement : public FRequest
 {
-	FRequest_GetEntityGuideEngagement();
+	RALLYHEREAPI_API FRequest_GetEntityGuideEngagement();
 	virtual ~FRequest_GetEntityGuideEngagement() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -648,19 +648,19 @@ struct RALLYHEREAPI_API FRequest_GetEntityGuideEngagement : public FRequest
 };
 
 /** The response type for FRequest_GetEntityGuideEngagement */
-struct RALLYHEREAPI_API FResponse_GetEntityGuideEngagement : public FResponseAccessorTemplate<FRHAPI_ManyEntityGuideEngagement, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetEntityGuideEngagement : public FResponseAccessorTemplate<FRHAPI_ManyEntityGuideEngagement, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_ManyEntityGuideEngagement, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetEntityGuideEngagement(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetEntityGuideEngagement(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetEntityGuideEngagement() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -682,17 +682,17 @@ struct RALLYHEREAPI_API FResponse_GetEntityGuideEngagement : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_ManyEntityGuideEngagement& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_ManyEntityGuideEngagement& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -700,7 +700,7 @@ struct RALLYHEREAPI_API FResponse_GetEntityGuideEngagement : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_GetEntityGuideEngagement, const FResponse_GetEntityGuideEngagement&);
 
 /** @brief A helper metadata object for GetEntityGuideEngagement that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetEntityGuideEngagement
+struct Traits_GetEntityGuideEngagement
 {
 	/** The request type */
 	typedef FRequest_GetEntityGuideEngagement Request;
@@ -711,7 +711,7 @@ struct RALLYHEREAPI_API Traits_GetEntityGuideEngagement
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -721,7 +721,7 @@ struct RALLYHEREAPI_API Traits_GetEntityGuideEngagement
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -732,19 +732,19 @@ struct RALLYHEREAPI_API Traits_GetEntityGuideEngagement
  * 
  * - For any entity (including themselves) any of: `guide:*`, `guide:read`
 */
-struct RALLYHEREAPI_API FRequest_GetGuideById : public FRequest
+struct FRequest_GetGuideById : public FRequest
 {
-	FRequest_GetGuideById();
+	RALLYHEREAPI_API FRequest_GetGuideById();
 	virtual ~FRequest_GetGuideById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -754,19 +754,19 @@ struct RALLYHEREAPI_API FRequest_GetGuideById : public FRequest
 };
 
 /** The response type for FRequest_GetGuideById */
-struct RALLYHEREAPI_API FResponse_GetGuideById : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetGuideById : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetGuideById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetGuideById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetGuideById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -788,22 +788,22 @@ struct RALLYHEREAPI_API FResponse_GetGuideById : public FResponseAccessorTemplat
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_GuideFull& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_GuideFull& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `not_found` - Object was not found 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -811,7 +811,7 @@ struct RALLYHEREAPI_API FResponse_GetGuideById : public FResponseAccessorTemplat
 DECLARE_DELEGATE_OneParam(FDelegate_GetGuideById, const FResponse_GetGuideById&);
 
 /** @brief A helper metadata object for GetGuideById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetGuideById
+struct Traits_GetGuideById
 {
 	/** The request type */
 	typedef FRequest_GetGuideById Request;
@@ -822,7 +822,7 @@ struct RALLYHEREAPI_API Traits_GetGuideById
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -832,7 +832,7 @@ struct RALLYHEREAPI_API Traits_GetGuideById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -845,19 +845,19 @@ struct RALLYHEREAPI_API Traits_GetGuideById
  * 
  * - For the entity themselves : `guide:engage:write:self`
 */
-struct RALLYHEREAPI_API FRequest_RemoveEntityFavoriteGuide : public FRequest
+struct FRequest_RemoveEntityFavoriteGuide : public FRequest
 {
-	FRequest_RemoveEntityFavoriteGuide();
+	RALLYHEREAPI_API FRequest_RemoveEntityFavoriteGuide();
 	virtual ~FRequest_RemoveEntityFavoriteGuide() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -869,19 +869,19 @@ struct RALLYHEREAPI_API FRequest_RemoveEntityFavoriteGuide : public FRequest
 };
 
 /** The response type for FRequest_RemoveEntityFavoriteGuide */
-struct RALLYHEREAPI_API FResponse_RemoveEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_RemoveEntityFavoriteGuide : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_RemoveEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_RemoveEntityFavoriteGuide(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_RemoveEntityFavoriteGuide() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -896,12 +896,12 @@ struct RALLYHEREAPI_API FResponse_RemoveEntityFavoriteGuide : public FResponseAc
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -909,7 +909,7 @@ struct RALLYHEREAPI_API FResponse_RemoveEntityFavoriteGuide : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_RemoveEntityFavoriteGuide, const FResponse_RemoveEntityFavoriteGuide&);
 
 /** @brief A helper metadata object for RemoveEntityFavoriteGuide that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_RemoveEntityFavoriteGuide
+struct Traits_RemoveEntityFavoriteGuide
 {
 	/** The request type */
 	typedef FRequest_RemoveEntityFavoriteGuide Request;
@@ -920,7 +920,7 @@ struct RALLYHEREAPI_API Traits_RemoveEntityFavoriteGuide
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -930,7 +930,7 @@ struct RALLYHEREAPI_API Traits_RemoveEntityFavoriteGuide
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -941,19 +941,19 @@ struct RALLYHEREAPI_API Traits_RemoveEntityFavoriteGuide
  * 
  * - For any entity (including themselves) any of: `guide:*`, `guide:read`
 */
-struct RALLYHEREAPI_API FRequest_SearchGuides : public FRequest
+struct FRequest_SearchGuides : public FRequest
 {
-	FRequest_SearchGuides();
+	RALLYHEREAPI_API FRequest_SearchGuides();
 	virtual ~FRequest_SearchGuides() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1004,19 +1004,19 @@ struct RALLYHEREAPI_API FRequest_SearchGuides : public FRequest
 };
 
 /** The response type for FRequest_SearchGuides */
-struct RALLYHEREAPI_API FResponse_SearchGuides : public FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_SearchGuides : public FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SearchGuideResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_SearchGuides(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_SearchGuides(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_SearchGuides() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1038,17 +1038,17 @@ struct RALLYHEREAPI_API FResponse_SearchGuides : public FResponseAccessorTemplat
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SearchGuideResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SearchGuideResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1056,7 +1056,7 @@ struct RALLYHEREAPI_API FResponse_SearchGuides : public FResponseAccessorTemplat
 DECLARE_DELEGATE_OneParam(FDelegate_SearchGuides, const FResponse_SearchGuides&);
 
 /** @brief A helper metadata object for SearchGuides that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_SearchGuides
+struct Traits_SearchGuides
 {
 	/** The request type */
 	typedef FRequest_SearchGuides Request;
@@ -1067,7 +1067,7 @@ struct RALLYHEREAPI_API Traits_SearchGuides
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1077,7 +1077,7 @@ struct RALLYHEREAPI_API Traits_SearchGuides
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1090,19 +1090,19 @@ struct RALLYHEREAPI_API Traits_SearchGuides
  * 
  * - For the entity themselves : `guide:write:self`
 */
-struct RALLYHEREAPI_API FRequest_UpdateGuideById : public FRequest
+struct FRequest_UpdateGuideById : public FRequest
 {
-	FRequest_UpdateGuideById();
+	RALLYHEREAPI_API FRequest_UpdateGuideById();
 	virtual ~FRequest_UpdateGuideById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1113,19 +1113,19 @@ struct RALLYHEREAPI_API FRequest_UpdateGuideById : public FRequest
 };
 
 /** The response type for FRequest_UpdateGuideById */
-struct RALLYHEREAPI_API FResponse_UpdateGuideById : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_UpdateGuideById : public FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_GuideFull, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UpdateGuideById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdateGuideById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdateGuideById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1147,17 +1147,17 @@ struct RALLYHEREAPI_API FResponse_UpdateGuideById : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_GuideFull& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_GuideFull& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1165,7 +1165,7 @@ struct RALLYHEREAPI_API FResponse_UpdateGuideById : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_UpdateGuideById, const FResponse_UpdateGuideById&);
 
 /** @brief A helper metadata object for UpdateGuideById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdateGuideById
+struct Traits_UpdateGuideById
 {
 	/** The request type */
 	typedef FRequest_UpdateGuideById Request;
@@ -1176,7 +1176,7 @@ struct RALLYHEREAPI_API Traits_UpdateGuideById
 	/** The API object that supports this API call */
 	typedef FGuideAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1186,7 +1186,7 @@ struct RALLYHEREAPI_API Traits_UpdateGuideById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

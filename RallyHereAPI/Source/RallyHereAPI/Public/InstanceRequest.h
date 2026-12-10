@@ -21,7 +21,7 @@
  * @brief A request body to create an instance resource in a session
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_InstanceRequest : public FRHAPI_Model
+struct FRHAPI_InstanceRequest : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -32,14 +32,14 @@ struct RALLYHEREAPI_API FRHAPI_InstanceRequest : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief Unique ID for the instance, a new one will be generated if not provided */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

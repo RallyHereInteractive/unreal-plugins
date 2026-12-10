@@ -53,10 +53,11 @@ enum class {{{classname}}} : uint8
 {{dllapi}} bool TryGetJsonValue(const TSharedPtr<FJsonValue>& JsonValue, {{classname}}& Value);
 {{/isEnum}}
 {{^isEnum}}
+{{! Export only what is defined in the .cpp. Exporting the whole struct also exports every inline function, and a Windows DLL is limited to 65535 exports. }}
 {{#isStripBlueprintCompatibility}}
 USTRUCT(BlueprintType)
 {{/isStripBlueprintCompatibility}}
-struct {{dllapi}} {{{classname}}} : public {{unrealModelPrefix}}Model
+struct {{{classname}}} : public {{unrealModelPrefix}}Model
 {
 {{#isStripBlueprintCompatibility}}
 	GENERATED_BODY()
@@ -69,14 +70,14 @@ struct {{dllapi}} {{{classname}}} : public {{unrealModelPrefix}}Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	{{dllapi}} virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	{{dllapi}} virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	{{#isString}}
 	FString Value{{#defaultValue}} = {{{.}}}{{/defaultValue}};
@@ -92,8 +93,8 @@ struct {{dllapi}} {{{classname}}} : public {{unrealModelPrefix}}Model
 	};
 	{{/allowableValues}}
 
-	static FString EnumToString(const {{{enumName}}}& EnumValue);
-	static bool EnumFromString(const FString& EnumAsString, {{{enumName}}}& EnumValue);
+	{{dllapi}} static FString EnumToString(const {{{enumName}}}& EnumValue);
+	{{dllapi}} static bool EnumFromString(const FString& EnumAsString, {{{enumName}}}& EnumValue);
 	{{/isEnum}}
 	{{#description}}
 	/** @brief {{{.}}} */

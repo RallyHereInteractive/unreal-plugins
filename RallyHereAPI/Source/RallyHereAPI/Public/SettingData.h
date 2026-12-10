@@ -19,7 +19,7 @@
  * @brief Setting version/value document from a specific setting type/key for a player
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_SettingData : public FRHAPI_Model
+struct FRHAPI_SettingData : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -30,14 +30,14 @@ struct RALLYHEREAPI_API FRHAPI_SettingData : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief Version of the Setting Type schema that was used to validate the value document. */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

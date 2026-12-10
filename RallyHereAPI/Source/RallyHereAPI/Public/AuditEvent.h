@@ -31,7 +31,7 @@
  * @brief 
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_AuditEvent : public FRHAPI_Model
+struct FRHAPI_AuditEvent : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -42,14 +42,14 @@ struct RALLYHEREAPI_API FRHAPI_AuditEvent : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief Name of the audit event you are creating. Customer created events will be prepended with 'customer.' */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

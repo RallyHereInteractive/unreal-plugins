@@ -20,7 +20,7 @@
  * @brief DEPRECATED Response to successfully requesting a player&#39;s rank
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_PlayerRankResponse : public FRHAPI_Model
+struct FRHAPI_PlayerRankResponse : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -31,14 +31,14 @@ struct RALLYHEREAPI_API FRHAPI_PlayerRankResponse : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief UUID for this specific player */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

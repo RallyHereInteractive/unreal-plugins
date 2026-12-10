@@ -35,19 +35,19 @@ class FPlayerExperienceAPI;
  * 
  * - For any pex host any of: `match:*`, `match:pex:host:write`
 */
-struct RALLYHEREAPI_API FRequest_CreatePexHost : public FRequest
+struct FRequest_CreatePexHost : public FRequest
 {
-	FRequest_CreatePexHost();
+	RALLYHEREAPI_API FRequest_CreatePexHost();
 	virtual ~FRequest_CreatePexHost() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -57,19 +57,19 @@ struct RALLYHEREAPI_API FRequest_CreatePexHost : public FRequest
 };
 
 /** The response type for FRequest_CreatePexHost */
-struct RALLYHEREAPI_API FResponse_CreatePexHost : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreatePexHost : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreatePexHost(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePexHost(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePexHost() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -84,12 +84,12 @@ struct RALLYHEREAPI_API FResponse_CreatePexHost : public FResponseAccessorTempla
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -97,7 +97,7 @@ struct RALLYHEREAPI_API FResponse_CreatePexHost : public FResponseAccessorTempla
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePexHost, const FResponse_CreatePexHost&);
 
 /** @brief A helper metadata object for CreatePexHost that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePexHost
+struct Traits_CreatePexHost
 {
 	/** The request type */
 	typedef FRequest_CreatePexHost Request;
@@ -108,7 +108,7 @@ struct RALLYHEREAPI_API Traits_CreatePexHost
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -118,7 +118,7 @@ struct RALLYHEREAPI_API Traits_CreatePexHost
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -129,19 +129,19 @@ struct RALLYHEREAPI_API Traits_CreatePexHost
  * 
  * - For any pex client any of: `match:*`, `match:pex:client:write`
 */
-struct RALLYHEREAPI_API FRequest_CreatePexPlayer : public FRequest
+struct FRequest_CreatePexPlayer : public FRequest
 {
-	FRequest_CreatePexPlayer();
+	RALLYHEREAPI_API FRequest_CreatePexPlayer();
 	virtual ~FRequest_CreatePexPlayer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -151,19 +151,19 @@ struct RALLYHEREAPI_API FRequest_CreatePexPlayer : public FRequest
 };
 
 /** The response type for FRequest_CreatePexPlayer */
-struct RALLYHEREAPI_API FResponse_CreatePexPlayer : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_CreatePexPlayer : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_CreatePexPlayer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreatePexPlayer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreatePexPlayer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -178,12 +178,12 @@ struct RALLYHEREAPI_API FResponse_CreatePexPlayer : public FResponseAccessorTemp
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -191,7 +191,7 @@ struct RALLYHEREAPI_API FResponse_CreatePexPlayer : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_CreatePexPlayer, const FResponse_CreatePexPlayer&);
 
 /** @brief A helper metadata object for CreatePexPlayer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreatePexPlayer
+struct Traits_CreatePexPlayer
 {
 	/** The request type */
 	typedef FRequest_CreatePexPlayer Request;
@@ -202,7 +202,7 @@ struct RALLYHEREAPI_API Traits_CreatePexPlayer
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -212,7 +212,7 @@ struct RALLYHEREAPI_API Traits_CreatePexPlayer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -223,19 +223,19 @@ struct RALLYHEREAPI_API Traits_CreatePexPlayer
  * 
  * - For any pex client any of: `match:*`, `match:pex:read`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPexClientRawByFilter : public FRequest
+struct FRequest_GetAllPexClientRawByFilter : public FRequest
 {
-	FRequest_GetAllPexClientRawByFilter();
+	RALLYHEREAPI_API FRequest_GetAllPexClientRawByFilter();
 	virtual ~FRequest_GetAllPexClientRawByFilter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -267,19 +267,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPexClientRawByFilter : public FRequest
 };
 
 /** The response type for FRequest_GetAllPexClientRawByFilter */
-struct RALLYHEREAPI_API FResponse_GetAllPexClientRawByFilter : public FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetAllPexClientRawByFilter : public FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetAllPexClientRawByFilter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPexClientRawByFilter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPexClientRawByFilter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -301,22 +301,22 @@ struct RALLYHEREAPI_API FResponse_GetAllPexClientRawByFilter : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PexClientPagedResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PexClientPagedResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -324,7 +324,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPexClientRawByFilter : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPexClientRawByFilter, const FResponse_GetAllPexClientRawByFilter&);
 
 /** @brief A helper metadata object for GetAllPexClientRawByFilter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPexClientRawByFilter
+struct Traits_GetAllPexClientRawByFilter
 {
 	/** The request type */
 	typedef FRequest_GetAllPexClientRawByFilter Request;
@@ -335,7 +335,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientRawByFilter
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -345,7 +345,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientRawByFilter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -356,19 +356,19 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientRawByFilter
  * 
  * - For any pex client any of: `match:*`, `match:pex:read`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPexClientScoresByFilter : public FRequest
+struct FRequest_GetAllPexClientScoresByFilter : public FRequest
 {
-	FRequest_GetAllPexClientScoresByFilter();
+	RALLYHEREAPI_API FRequest_GetAllPexClientScoresByFilter();
 	virtual ~FRequest_GetAllPexClientScoresByFilter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -400,19 +400,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPexClientScoresByFilter : public FRequest
 };
 
 /** The response type for FRequest_GetAllPexClientScoresByFilter */
-struct RALLYHEREAPI_API FResponse_GetAllPexClientScoresByFilter : public FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetAllPexClientScoresByFilter : public FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PexClientPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetAllPexClientScoresByFilter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPexClientScoresByFilter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPexClientScoresByFilter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -434,17 +434,17 @@ struct RALLYHEREAPI_API FResponse_GetAllPexClientScoresByFilter : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PexClientPagedResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PexClientPagedResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -452,7 +452,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPexClientScoresByFilter : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPexClientScoresByFilter, const FResponse_GetAllPexClientScoresByFilter&);
 
 /** @brief A helper metadata object for GetAllPexClientScoresByFilter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPexClientScoresByFilter
+struct Traits_GetAllPexClientScoresByFilter
 {
 	/** The request type */
 	typedef FRequest_GetAllPexClientScoresByFilter Request;
@@ -463,7 +463,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientScoresByFilter
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -473,7 +473,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientScoresByFilter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -484,19 +484,19 @@ struct RALLYHEREAPI_API Traits_GetAllPexClientScoresByFilter
  * 
  * - For any pex host any of: `match:*`, `match:pex:read`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPexHostRawByFilter : public FRequest
+struct FRequest_GetAllPexHostRawByFilter : public FRequest
 {
-	FRequest_GetAllPexHostRawByFilter();
+	RALLYHEREAPI_API FRequest_GetAllPexHostRawByFilter();
 	virtual ~FRequest_GetAllPexHostRawByFilter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -527,19 +527,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPexHostRawByFilter : public FRequest
 };
 
 /** The response type for FRequest_GetAllPexHostRawByFilter */
-struct RALLYHEREAPI_API FResponse_GetAllPexHostRawByFilter : public FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetAllPexHostRawByFilter : public FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetAllPexHostRawByFilter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPexHostRawByFilter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPexHostRawByFilter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -561,22 +561,22 @@ struct RALLYHEREAPI_API FResponse_GetAllPexHostRawByFilter : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PexHostPagedResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PexHostPagedResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -584,7 +584,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPexHostRawByFilter : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPexHostRawByFilter, const FResponse_GetAllPexHostRawByFilter&);
 
 /** @brief A helper metadata object for GetAllPexHostRawByFilter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPexHostRawByFilter
+struct Traits_GetAllPexHostRawByFilter
 {
 	/** The request type */
 	typedef FRequest_GetAllPexHostRawByFilter Request;
@@ -595,7 +595,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexHostRawByFilter
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -605,7 +605,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexHostRawByFilter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -616,19 +616,19 @@ struct RALLYHEREAPI_API Traits_GetAllPexHostRawByFilter
  * 
  * - For any pex client any of: `match:*`, `match:pex:read`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPexHostScoresByFilter : public FRequest
+struct FRequest_GetAllPexHostScoresByFilter : public FRequest
 {
-	FRequest_GetAllPexHostScoresByFilter();
+	RALLYHEREAPI_API FRequest_GetAllPexHostScoresByFilter();
 	virtual ~FRequest_GetAllPexHostScoresByFilter() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -659,19 +659,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPexHostScoresByFilter : public FRequest
 };
 
 /** The response type for FRequest_GetAllPexHostScoresByFilter */
-struct RALLYHEREAPI_API FResponse_GetAllPexHostScoresByFilter : public FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
+struct FResponse_GetAllPexHostScoresByFilter : public FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PexHostPagedResponse, FRHAPI_HzApiErrorModel, FRHAPI_MatchHTTPValidationError> Super;
 
-	FResponse_GetAllPexHostScoresByFilter(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPexHostScoresByFilter(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPexHostScoresByFilter() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -693,17 +693,17 @@ struct RALLYHEREAPI_API FResponse_GetAllPexHostScoresByFilter : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PexHostPagedResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PexHostPagedResponse& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_MatchHTTPValidationError& OutContent) const;
 
 };
 
@@ -711,7 +711,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPexHostScoresByFilter : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPexHostScoresByFilter, const FResponse_GetAllPexHostScoresByFilter&);
 
 /** @brief A helper metadata object for GetAllPexHostScoresByFilter that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPexHostScoresByFilter
+struct Traits_GetAllPexHostScoresByFilter
 {
 	/** The request type */
 	typedef FRequest_GetAllPexHostScoresByFilter Request;
@@ -722,7 +722,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexHostScoresByFilter
 	/** The API object that supports this API call */
 	typedef FPlayerExperienceAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -732,7 +732,7 @@ struct RALLYHEREAPI_API Traits_GetAllPexHostScoresByFilter
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

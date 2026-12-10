@@ -20,7 +20,7 @@
  * @brief Request to update entity mm bucket run stats with the info from a specific run.  NOTE:     - if &#x60;mmr_internal_exact&#x60; and &#x60;mmr_internal_delta&#x60; are not provided, the service will modify MMR using an internal algorithm.     - if &#x60;mmr_vis_exact&#x60; and &#x60;mmr_vis_delta&#x60; are not provided, the service will modify MMR using an internal algorithm.     - To not modify MMR at all, provide &#x60;mmr_XXX_delta&#x60; equal to &#x60;0&#x60;.  Placement matches will not allow the MMR value to be lowered, only increased.  For exact updates, it will take the higher of the current/update values.  If delta changes, only positive changes will be applied.
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_EntityRunCompleteRequest : public FRHAPI_Model
+struct FRHAPI_EntityRunCompleteRequest : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -31,14 +31,14 @@ struct RALLYHEREAPI_API FRHAPI_EntityRunCompleteRequest : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	FString Type1_Optional{  };

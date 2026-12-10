@@ -22,7 +22,7 @@
  * @brief A rule to determine which MatchMakingTemplate should be used on a session entering matchmaking
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_Rule : public FRHAPI_Model
+struct FRHAPI_Rule : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -33,14 +33,14 @@ struct RALLYHEREAPI_API FRHAPI_Rule : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief What type of rule this is */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
