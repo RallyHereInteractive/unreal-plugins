@@ -1413,6 +1413,32 @@ public:
 		JoinQueue(Request, Delegate);
 	}
 	/**
+	 * @brief Simplified version of queue join that also credits the session with time it has already waited, so that it is matched sooner at the
+	 *	expense of match quality.  Use it to restore a session's place in queue after a failed match.  The caller tracks the time to credit.
+	 *	The credited time is reported back to every session member by FRHAPI_MatchmakingInfo::GetPassedQueueTimeSeconds.
+	 * @param [in] QueueId The Id of the queue being joined.
+	 * @param [in] MatchmakingTags Specific data to be passed in as extra params for matchmaking.
+	 * @param [in] Delegate Callback delegate on the session being updated from joining matchmaking.
+	 * @param [in] PassedQueueTimeSeconds Time already waited, in seconds.  Values of 0 or less add no credit.
+	 */
+	void JoinQueue(const FString& QueueId, const TArray<FString>& MatchmakingTags, const FRH_OnSessionUpdatedDelegateBlock& Delegate, int32 PassedQueueTimeSeconds)
+	{
+		// no credit is a plain join, so go through the overload that subclasses may have overridden
+		if (PassedQueueTimeSeconds <= 0)
+		{
+			JoinQueue(QueueId, MatchmakingTags, Delegate);
+			return;
+		}
+
+		FRHAPI_QueueJoinRequest Request = {};
+		FRHAPI_AdditionalJoinParams AdditionalParams = {};
+		Request.SetQueueId(QueueId);
+		AdditionalParams.SetTags(MatchmakingTags);
+		Request.SetAdditionalJoinParams(AdditionalParams);
+		Request.SetPassedQueueTimeSeconds(PassedQueueTimeSeconds);
+		JoinQueue(Request, Delegate);
+	}
+	/**
 	 * @brief Blueprint compatible version of JoinQueue
 	 * @param [in] QueueId The Id of the queue being joined.
 	 * @param [in] MatchmakingTags Specific data to be passed in as extra params for matchmaking.

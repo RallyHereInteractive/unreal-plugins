@@ -735,6 +735,10 @@ void FRHDTW_Session::ImGuiDisplaySession(const FRH_APISessionWithETag& SessionWr
 				}
 
 				ImGuiDisplayCopyableValue(TEXT("TicketId"), MatchMaking->TicketId);
+				if (const int32* PassedQueueTimeSeconds = MatchMaking->GetPassedQueueTimeSecondsOrNull())
+				{
+					ImGui::Text("Passed Queue Time: %d seconds", *PassedQueueTimeSeconds);
+				}
 				ImGuiDisplayCustomData(MatchMaking->GetCustomData());
 			}
 			else if (RHOnlineSession != nullptr)
@@ -745,8 +749,13 @@ void FRHDTW_Session::ImGuiDisplaySession(const FRH_APISessionWithETag& SessionWr
 				{
 					FRHAPI_QueueJoinRequest JoinQueueRequest;
 					JoinQueueRequest.SetQueueId(ImGuiGetStringFromTextInputBuffer(JoinQueueByIdString));
+					if (JoinQueuePassedTimeSeconds > 0)
+					{
+						JoinQueueRequest.SetPassedQueueTimeSeconds(JoinQueuePassedTimeSeconds);
+					}
 					RHOnlineSession->JoinQueue(JoinQueueRequest);
 				}
+				ImGui::InputInt("Passed Queue Time (seconds)", &JoinQueuePassedTimeSeconds);
 			}
 
 			ImGui::TreePop();

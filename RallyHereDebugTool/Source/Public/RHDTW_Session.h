@@ -42,6 +42,7 @@ public:
 	TArray<ANSICHAR> InviteSessionString;
 	TArray<ANSICHAR> JoinSessionString;
 	TArray<ANSICHAR> JoinQueueByIdString;
+	int32 JoinQueuePassedTimeSeconds = 0;
 	
 	struct FInstanceLaunchParamsDisplay
 	{
