@@ -20,6 +20,8 @@
 #include "Misc/Parse.h"
 #include "OnlineSubsystemTypes.h"
 
+#include "Common/RH_Future.h"
+#include "ConfigAPI.h"
 #include "RH_ConfigSubsystem.h"
 #include "RH_GameInstanceSubsystem.h"
 #include "RH_LocalPlayerLoginSubsystem.h"
@@ -260,6 +262,46 @@ void FRH_AgentBridgeLiveSpec::Define()
 				}
 				Done.Execute();
 			}));
+		});
+	});
+
+	Describe("Futures", [this, Timeout]()
+	{
+		LatentIt("makes several API calls at once with RH::CallAPI and RH::WhenAll", Timeout, [this](const FDoneDelegate& Done)
+		{
+			using FTraits = RallyHereAPI::Traits_GetUtcTime;
+			using FResponse = RH::TAPIResponse<FTraits>;
+
+			static constexpr int32 NumCalls = 3;
+			TArray<TFuture<FResponse>> Calls;
+			for (int32 Index = 0; Index < NumCalls; ++Index)
+			{
+				Calls.Add(RH::CallAPI<FTraits>(RH_APIs::GetConfigAPI(), FTraits::Request()));
+			}
+
+			RH::WhenAll(MoveTemp(Calls)).Next([this, Done](TArray<FResponse> Responses)
+			{
+				TestEqual(TEXT("Number of responses"), Responses.Num(), NumCalls);
+				TestTrue(TEXT("Every call succeeded"), RH::AllSucceeded(Responses));
+				for (const FResponse& Response : Responses)
+				{
+					if (!Response.IsValid())
+					{
+						AddError(TEXT("A call was dropped or could not be started"));
+						continue;
+					}
+
+					FDateTime ServerTime;
+					if (!Response->TryGetDefaultContent(ServerTime))
+					{
+						AddError(RH_AgentBridgeLiveTests::DescribeError(FRH_ErrorInfo(*Response)));
+						continue;
+					}
+					AddInfo(FString::Printf(TEXT("Server time %s"), *ServerTime.ToIso8601()));
+					TestTrue(TEXT("Server time is within an hour of the local UTC clock"), FMath::Abs((ServerTime - FDateTime::UtcNow()).GetTotalSeconds()) < 3600.0);
+				}
+				Done.Execute();
+			});
 		});
 	});
 
