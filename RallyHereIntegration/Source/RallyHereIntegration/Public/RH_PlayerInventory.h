@@ -821,6 +821,12 @@ public:
 	const TArray<FRH_ItemInventory> GetAllCachedInventory() const;
 
 	/**
+	* @brief Gets the cached inventory for the player without copying it: item id to the records of that item.
+	* @return The cache map. The reference is valid until the cache is next updated; do not hold it.
+	*/
+	const TMap<int32, TArray<FRH_ItemInventory>>& GetCachedInventoryMap() const { return InventoryCache; }
+
+	/**
 	* @brief Gets the cached inventory records for an item id for the player.
 	* @param [in] ItemId The id of the item requesting inventory records for.
 	* @return Array of inventory records.
@@ -886,11 +892,17 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Item Levels (Cached)"))
 	virtual const TMap<int32, FRHAPI_InventoryLevel>& GetCachedItemLevels() const { return ItemLevelCache;}
+
+	/**
+	 * @brief Gets the cached ownership counts by item tag, for the tags requested with GetInventory.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Item Tag Ownership Counts (Cached)"))
+	virtual const TMap<FString, int32>& GetCachedItemTagOwnershipCounts() const { return ItemTagOwnershipCountCache; }
 	
 	/**
 	* @brief Clears all cached inventory for the player.
 	*/
-	void ClearCachedInventory() { InventoryCache.Empty(); ItemLevelCache.Empty(); }
+	void ClearCachedInventory() { InventoryCache.Empty(); ItemLevelCache.Empty(); ItemTagOwnershipCountCache.Empty(); }
 
 	/**
 	* @brief Clears all cached order results for the player.
@@ -929,10 +941,23 @@ public:
 	* @param [in] ItemIds The Item Ids of inventory requested, if empty all inventory will be returned.
 	* @param [in] Delegate Callback delegate for getting the inventory.
 	*/
-	void GetInventory(const FTimespan& StaleThresold = FTimespan(), bool bForce = false, TArray<int32> ItemIds = TArray<int32>(), const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock());
+	void GetInventory(const FTimespan& StaleThresold = FTimespan(), bool bForce = false, TArray<int32> ItemIds = TArray<int32>(), const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock())
+	{
+		GetInventory(StaleThresold, bForce, MoveTemp(ItemIds), TArray<FString>(), TArray<int32>(), Delegate);
+	}
+	/**
+	* @brief Gets inventory for the player, along with tag ownership counts and item levels. A request is always sent.
+	* @param [in] StaleThresold Not used.
+	* @param [in] bForce Not used.
+	* @param [in] ItemIds The Item Ids of inventory requested, if empty all inventory will be returned.
+	* @param [in] TagsToCount Item tags to count the total ownership of, if empty no counts are returned. Read them with GetCachedItemTagOwnershipCounts.
+	* @param [in] LevelItemIds The Item Ids to return level data for, if empty no level data is returned. Read it with GetCachedItemLevels.
+	* @param [in] Delegate Callback delegate for getting the inventory.
+	*/
+	void GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, TArray<FString> TagsToCount, TArray<int32> LevelItemIds, const FRH_OnInventoryUpdateDelegateBlock& Delegate = FRH_OnInventoryUpdateDelegateBlock());
 	/** @private */
-	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Inventory", AutoCreateRefTerm = "ItemIds,Delegate"))
-	void BLUEPRINT_GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, const FRH_OnInventoryUpdateDynamicDelegate& Delegate) { return GetInventory(StaleThresold, bForce, ItemIds, Delegate); };
+	UFUNCTION(BlueprintCallable, Category = "Inventory Subsystem", meta = (DisplayName = "Get Inventory", AutoCreateRefTerm = "ItemIds,TagsToCount,LevelItemIds,Delegate"))
+	void BLUEPRINT_GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, TArray<FString> TagsToCount, TArray<int32> LevelItemIds, const FRH_OnInventoryUpdateDynamicDelegate& Delegate) { return GetInventory(StaleThresold, bForce, MoveTemp(ItemIds), MoveTemp(TagsToCount), MoveTemp(LevelItemIds), Delegate); };
 	
 	bool IsAnyInventoryStale(const FTimespan& StaleThreshold) const;
 
@@ -1112,6 +1137,14 @@ public:
 	bool HasRecievedPlayerInventory() const { return LastAnyInventoryTime.IsSet(); }
 
 	/**
+	* @brief Gets the count of the first cached inventory record of an item that has a positive count, without a request.
+	*        It does not add up several records, and does not check expiration or inventory buckets: use GetInventoryCount for that.
+	* @param [in] ItemId The id of the item.
+	* @return The count, or 0 if the cache has no record with a positive count.
+	*/
+	int32 GetCachedItemCount(const int32 ItemId) const;
+
+	/**
 	* @brief Delegate to listen to changes to the players cached inventory.
 	*/
 	FRH_InventoryUpdatedDelegate OnInventoryCacheUpdated;
@@ -1125,6 +1158,8 @@ protected:
 	TOptional<FDateTime> LastFullInventoryTime;
 	/** @brief Map of Item Id to Inventory Level. */
 	TMap<int32, FRHAPI_InventoryLevel> ItemLevelCache;
+	/** @brief Map of item tag to ownership count. */
+	TMap<FString, int32> ItemTagOwnershipCountCache;
 	/** @brief Array of inventory orders that have recently been parsed to prevent double parsing orders through normal polling. */
 	TArray<FString> ParsedInventoryOrders;
 	/** @brief Poller for inventory updates. */
