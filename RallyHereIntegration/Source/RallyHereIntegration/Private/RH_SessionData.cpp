@@ -686,20 +686,58 @@ FRHAPI_InstanceInfoUpdate& URH_JoinedSession::GetInstanceUpdateInfo()
 
 	if (!UpdateInstanceInfoTimerHandle.IsValid())
 	{
-		if (const URH_GameInstanceServerBootstrapper* pGISB = Cast<URH_GameInstanceServerBootstrapper>(GetSessionOwner().GetObject()))
+		// Schedule the send on the game instance of whichever owner the session has: the server bootstrapper for a
+		// dedicated server, or the local player's game instance for a player-hosted session (listen host, offline session).
+		// The update to send is copied and the pending update reset before sending, because an offline session completes
+		// inside UpdateInstanceInfo and an edit queued from its listeners must survive. Custom data is carried over only
+		// when a queued edit set it. A failed send is logged and not retried.
+		FTimerManager* TimerManager = nullptr;
+		const TScriptInterface<IRH_SessionOwnerInterface> Owner = GetSessionOwner();
+		if (const URH_GameInstanceServerBootstrapper* pGISB = Cast<URH_GameInstanceServerBootstrapper>(Owner.GetObject()))
 		{
-			if (const auto GameInstance = pGISB->GetWorld())
+			if (const auto World = pGISB->GetWorld())
 			{
-				UpdateInstanceInfoTimerHandle = GameInstance->GetTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]()
-					{
-						UpdateInstanceInfoTimerHandle.Invalidate();
-						UpdateInstanceInfo(PendingUpdate);
-
-						TMap<FString, FString> CustomData = PendingUpdate.GetCustomData(TMap<FString, FString>());
-						PendingUpdate = FRHAPI_InstanceInfoUpdate();
-						PendingUpdate.SetCustomData(CustomData);
-					}));
+				TimerManager = &World->GetTimerManager();
 			}
+		}
+		else if (const URH_LocalPlayerSubsystem* LPSubsystem = Owner.GetInterface() != nullptr ? Owner->GetLocalPlayerSubsystem() : nullptr)
+		{
+			const ULocalPlayer* LocalPlayer = LPSubsystem->GetLocalPlayer();
+			if (const UGameInstance* GameInstance = LocalPlayer != nullptr ? LocalPlayer->GetGameInstance() : nullptr)
+			{
+				// the game instance's timer manager (the one UWorld::GetTimerManager returns), so a map travel does not drop it
+				TimerManager = &GameInstance->GetTimerManager();
+			}
+		}
+
+		if (TimerManager != nullptr)
+		{
+			UpdateInstanceInfoTimerHandle = TimerManager->SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(this, [this]()
+				{
+					UpdateInstanceInfoTimerHandle.Invalidate();
+
+					const FRHAPI_InstanceInfoUpdate UpdateToSend = PendingUpdate;
+					PendingUpdate = FRHAPI_InstanceInfoUpdate();
+					if (UpdateToSend.CustomData_IsSet)
+					{
+						PendingUpdate.SetCustomData(UpdateToSend.GetCustomData(TMap<FString, FString>()));
+					}
+
+					UE_LOG(LogRHSession, Log, TEXT("[URH_JoinedSession::GetInstanceUpdateInfo] - %s sending queued instance update (JoinStatus set %d, CustomData set %d (%d keys), MatchId set %d, JoinParams set %d)"),
+						*GetSessionId(), UpdateToSend.JoinStatus_IsSet, UpdateToSend.CustomData_IsSet, UpdateToSend.GetCustomData(TMap<FString, FString>()).Num(), UpdateToSend.MatchId_IsSet, UpdateToSend.JoinParams_IsSet);
+
+					UpdateInstanceInfo(UpdateToSend, FRH_OnSessionUpdatedDelegate::CreateWeakLambda(this, [this](bool bSuccess, URH_SessionView* SessionView, const FRH_ErrorInfo& ErrorInfo)
+						{
+							if (!bSuccess)
+							{
+								UE_LOG(LogRHSession, Warning, TEXT("[URH_JoinedSession::GetInstanceUpdateInfo] - %s queued instance update failed (response code %d); it is not retried"), *GetSessionId(), ErrorInfo.ResponseCode);
+							}
+						}));
+				}));
+		}
+		else
+		{
+			UE_LOG(LogRHSession, Warning, TEXT("[URH_JoinedSession::GetInstanceUpdateInfo] - %s has no owner with a game instance to schedule the send; the pending instance update waits for the next edit"), *GetSessionId());
 		}
 	}
 
