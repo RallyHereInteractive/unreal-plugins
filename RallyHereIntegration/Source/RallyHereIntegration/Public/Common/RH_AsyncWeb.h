@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Misc/ScopeLock.h"
 #include "UObject/WeakInterfacePtr.h"
 #include "RallyHereAPIHelpers.h"
 #include "HzApiErrorModel.h"
@@ -56,6 +57,7 @@ protected:
 
 		StartedTime = FDateTime::Now();
 
+		FScopeLock Lock(&OngoingRequestsLock);
 		OngoingRequests.Add(AsShared());
 	}
 
@@ -84,7 +86,12 @@ protected:
 	{
 		UE_LOG(LogRallyHereIntegration, Verbose, TEXT("%s completed with status [%d]"), *GetName(), bSuccess ? 1 : 0);
 		TSharedRef<FRH_AsyncTaskHelper> SelfRef = AsShared();
-		int32 Removed = OngoingRequests.Remove(SelfRef);
+		int32 Removed = 0;
+		{
+			// only the list is locked, not the callbacks below: they can start or cancel other requests
+			FScopeLock Lock(&OngoingRequestsLock);
+			Removed = OngoingRequests.Remove(SelfRef);
+		}
 		if (Removed != 1)
 		{
 			UE_LOG(LogRallyHereIntegration, Error, TEXT("%s completed but with mismatch in Started() count [%d]!"), *GetName(), Removed);
@@ -106,7 +113,7 @@ protected:
 
 public:
 	/** @brief Returns whether or not the task is currently executing. */
-	FORCEINLINE bool IsRunning() const { return OngoingRequests.Contains(AsShared()); }
+	FORCEINLINE bool IsRunning() const { FScopeLock Lock(&OngoingRequestsLock); return OngoingRequests.Contains(AsShared()); }
 
 	/** @brief Abstract function for fetching the name of the asynchronous task. */
 	virtual FString GetName() const = 0;
@@ -117,11 +124,14 @@ public:
 	/** @brief Gets the Duration the task has been running for */
 	FORCEINLINE FTimespan GetDuration() const { return IsRunning() ? (FDateTime::Now() - StartedTime) : StartedTime - EndedTime; }
 
-	static const TArray<TSharedRef<FRH_AsyncTaskHelper>>& GetOngoingRequests() { return OngoingRequests; }
+	/** @brief Gets a copy of the list of requests that are currently running */
+	static TArray<TSharedRef<FRH_AsyncTaskHelper>> GetOngoingRequests() { FScopeLock Lock(&OngoingRequestsLock); return OngoingRequests; }
 
 protected:
 
+	/** @brief Requests that are currently running. Guarded by OngoingRequestsLock: requests can start on any thread. */
 	static TArray<TSharedRef<FRH_AsyncTaskHelper>> OngoingRequests;
+	static FCriticalSection OngoingRequestsLock;
 	static bool bInitialized;
 	static void Initialize()
 	{
@@ -134,7 +144,7 @@ protected:
 		bInitialized = false;
 
 		// copy list of requests, so we can iterate over them and cancel them (cancel should remove from the global list)
-		TArray<TSharedRef<FRH_AsyncTaskHelper>> Requests = OngoingRequests;
+		TArray<TSharedRef<FRH_AsyncTaskHelper>> Requests = GetOngoingRequests();
 		for (TSharedRef<FRH_AsyncTaskHelper> Request : Requests)
 		{
 			Request->Cancel(TEXT("Uninitialize"));
@@ -142,7 +152,7 @@ protected:
 		Requests.Empty();
 
 		// validate all requests are now cleaned up
-		check(OngoingRequests.Num() == 0);
+		check(GetOngoingRequests().Num() == 0);
 	}
 
 	int32 TaskPriority;

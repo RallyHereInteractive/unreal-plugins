@@ -7,6 +7,7 @@
 #include "UObject/UnrealNames.h"
 
 TArray<TSharedRef<FRH_AsyncTaskHelper>> FRH_AsyncTaskHelper::OngoingRequests = TArray<TSharedRef<FRH_AsyncTaskHelper>>();
+FCriticalSection FRH_AsyncTaskHelper::OngoingRequestsLock;
 bool FRH_AsyncTaskHelper::bInitialized = false;
 
 
