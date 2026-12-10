@@ -186,6 +186,7 @@ extern "C"
     /// Multiplay reliies on the A2S socket connection.
     /// @public @memberof RallyHereGameInstanceAdapter
     RH_EXPORT RallyHereStatusCode rallyhere_healthy(RallyHereGameInstanceAdapterPtr adapter);
+
     ///@}
 
     ///@name State request and callbacks
@@ -276,7 +277,7 @@ extern "C"
     ///@name Soft Stop
     /// There are times when the game hosting system would like your instance to shut down, but it does not need to
     /// happen immediately. In these situations a soft-stop will be requested so that your instance can finish any
-    /// currently running games and then stop gracefully. Currently only used by SIC and i3D.
+    /// currently running games and then stop gracefully. Currently only used by SIC, i3D, and Agones.
     ///@{
 
     /// @brief The callback to trigger when the game host wants to stop the game instance. This callback should be
@@ -286,6 +287,9 @@ extern "C"
     ///
     /// In SIC this is expected to come from the SIGTERM handler.
     /// In i3D this is expected to come from the Arcus commands
+    /// In Agones this comes from the SIGTERM handler, and also from the adapter itself when
+    /// it detects before allocation that the GameServer has been condemned (deletion
+    /// requested, or Shutdown state).
     /// @public @memberof RallyHereGameInstanceAdapter
     RH_EXPORT void rallyhere_on_soft_stop_callback(RallyHereGameInstanceAdapterPtr adapter,
                                                    void (*callback)(const RallyHereStatusCode& code, void* user_data),

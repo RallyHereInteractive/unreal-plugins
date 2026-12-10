@@ -31,7 +31,7 @@ template<> struct fmt::formatter<http::response<rallyhere::string_body>>
     }
 
     template<typename FormatContext>
-    auto format(const http::response<rallyhere::string_body>& response, FormatContext& ctx)
+    auto format(const http::response<rallyhere::string_body>& response, FormatContext& ctx) const
     {
         rallyhere::stringstream sstr;
         sstr << response;
@@ -47,7 +47,7 @@ constexpr auto parse(format_parse_context& ctx)
 }
 
 template<typename FormatContext>
-auto format(const http::request<rallyhere::string_body>& response, FormatContext& ctx)
+auto format(const http::request<rallyhere::string_body>& response, FormatContext& ctx) const
 {
     rallyhere::stringstream sstr;
     sstr << response;
@@ -63,7 +63,7 @@ template<> struct fmt::formatter<boost::system::error_code>
     }
 
     template<typename FormatContext>
-    auto format(const boost::system::error_code& ec, FormatContext& ctx)
+    auto format(const boost::system::error_code& ec, FormatContext& ctx) const
     {
         rallyhere::stringstream sstr;
         sstr << ec;
