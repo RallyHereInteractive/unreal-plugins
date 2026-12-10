@@ -51,7 +51,7 @@ bool FRHAPI_SessionPlayerUpdateResponse::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStatusField = (*Object)->TryGetField(TEXT("status"));
 	const bool Status_IsValid = JsonStatusField.IsValid() && (!JsonStatusField->IsNull() && TryGetJsonValue(JsonStatusField, Status));
@@ -63,7 +63,7 @@ bool FRHAPI_SessionPlayerUpdateResponse::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

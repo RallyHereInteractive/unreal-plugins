@@ -52,13 +52,13 @@ bool FRHAPI_BodyUpdateOpportunityById::FromJson(const TSharedPtr<FJsonValue>& Js
 	if (JsonAbortReasonField.IsValid())
 	{
 		AbortReason_IsSet = TryGetJsonValue(JsonAbortReasonField, AbortReason_Optional);
-		ParseSuccess &= AbortReason_IsSet;
+		ParseSuccess &= AbortReason_IsSet || JsonAbortReasonField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAbortSecondsField = (*Object)->TryGetField(TEXT("abort_seconds"));
 	if (JsonAbortSecondsField.IsValid())
 	{
 		AbortSeconds_IsSet = TryGetJsonValue(JsonAbortSecondsField, AbortSeconds_Optional);
-		ParseSuccess &= AbortSeconds_IsSet;
+		ParseSuccess &= AbortSeconds_IsSet || JsonAbortSecondsField->IsNull();
 	}
 
 	return ParseSuccess;

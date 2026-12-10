@@ -51,7 +51,7 @@ bool FRHAPI_MatchMakingTemplateV2::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonMatchMakingTemplateIdField.IsValid())
 	{
 		MatchMakingTemplateId_IsSet = TryGetJsonValue(JsonMatchMakingTemplateIdField, MatchMakingTemplateId_Optional);
-		ParseSuccess &= MatchMakingTemplateId_IsSet;
+		ParseSuccess &= MatchMakingTemplateId_IsSet || JsonMatchMakingTemplateIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMmrGroupingMethodField = (*Object)->TryGetField(TEXT("mmr_grouping_method"));
 	const bool MmrGroupingMethod_IsValid = JsonMmrGroupingMethodField.IsValid() && (!JsonMmrGroupingMethodField->IsNull() && TryGetJsonValue(JsonMmrGroupingMethodField, MmrGroupingMethod));
@@ -60,7 +60,7 @@ bool FRHAPI_MatchMakingTemplateV2::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonRulesetField.IsValid())
 	{
 		Ruleset_IsSet = TryGetJsonValue(JsonRulesetField, Ruleset_Optional);
-		ParseSuccess &= Ruleset_IsSet;
+		ParseSuccess &= Ruleset_IsSet || JsonRulesetField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonProfilesField = (*Object)->TryGetField(TEXT("profiles"));
 	const bool Profiles_IsValid = JsonProfilesField.IsValid() && (!JsonProfilesField->IsNull() && TryGetJsonValue(JsonProfilesField, Profiles));

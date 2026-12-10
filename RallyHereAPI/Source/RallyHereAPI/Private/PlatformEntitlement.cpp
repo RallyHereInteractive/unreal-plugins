@@ -67,25 +67,25 @@ bool FRHAPI_PlatformEntitlement::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonQuantityField.IsValid())
 	{
 		Quantity_IsSet = TryGetJsonValue(JsonQuantityField, Quantity_Optional);
-		ParseSuccess &= Quantity_IsSet;
+		ParseSuccess &= Quantity_IsSet || JsonQuantityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStatusField = (*Object)->TryGetField(TEXT("status"));
 	if (JsonStatusField.IsValid())
 	{
 		Status_IsSet = TryGetJsonValue(JsonStatusField, Status_Optional);
-		ParseSuccess &= Status_IsSet;
+		ParseSuccess &= Status_IsSet || JsonStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorCodeField = (*Object)->TryGetField(TEXT("error_code"));
 	if (JsonErrorCodeField.IsValid())
 	{
 		ErrorCode_IsSet = TryGetJsonValue(JsonErrorCodeField, ErrorCode_Optional);
-		ParseSuccess &= ErrorCode_IsSet;
+		ParseSuccess &= ErrorCode_IsSet || JsonErrorCodeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonOrderIdField = (*Object)->TryGetField(TEXT("order_id"));
 	if (JsonOrderIdField.IsValid())
 	{
 		OrderId_IsSet = TryGetJsonValue(JsonOrderIdField, OrderId_Optional);
-		ParseSuccess &= OrderId_IsSet;
+		ParseSuccess &= OrderId_IsSet || JsonOrderIdField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -42,7 +42,7 @@ bool FRHAPI_EntityMMBucketRunStatsMulti::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonDataField.IsValid())
 	{
 		Data_IsSet = TryGetJsonValue(JsonDataField, Data_Optional);
-		ParseSuccess &= Data_IsSet;
+		ParseSuccess &= Data_IsSet || JsonDataField->IsNull();
 	}
 
 	return ParseSuccess;

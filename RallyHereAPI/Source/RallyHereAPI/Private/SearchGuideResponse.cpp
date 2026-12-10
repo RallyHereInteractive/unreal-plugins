@@ -50,7 +50,7 @@ bool FRHAPI_SearchGuideResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonResultsField.IsValid())
 	{
 		Results_IsSet = TryGetJsonValue(JsonResultsField, Results_Optional);
-		ParseSuccess &= Results_IsSet;
+		ParseSuccess &= Results_IsSet || JsonResultsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	if (JsonCursorField.IsValid())

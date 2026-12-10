@@ -47,7 +47,7 @@ bool FRHAPI_UserLinkHistory::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonContinuationTokenField.IsValid())
 	{
 		ContinuationToken_IsSet = TryGetJsonValue(JsonContinuationTokenField, ContinuationToken_Optional);
-		ParseSuccess &= ContinuationToken_IsSet;
+		ParseSuccess &= ContinuationToken_IsSet || JsonContinuationTokenField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -42,7 +42,7 @@ bool FRHAPI_Notes::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonNotesField.IsValid())
 	{
 		Notes_IsSet = TryGetJsonValue(JsonNotesField, Notes_Optional);
-		ParseSuccess &= Notes_IsSet;
+		ParseSuccess &= Notes_IsSet || JsonNotesField->IsNull();
 	}
 
 	return ParseSuccess;

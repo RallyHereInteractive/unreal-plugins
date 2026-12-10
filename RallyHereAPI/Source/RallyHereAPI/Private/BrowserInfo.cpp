@@ -47,13 +47,13 @@ bool FRHAPI_BrowserInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCreatedTimestampField = (*Object)->TryGetField(TEXT("created_timestamp"));
 	if (JsonCreatedTimestampField.IsValid())
 	{
 		CreatedTimestamp_IsSet = TryGetJsonValue(JsonCreatedTimestampField, CreatedTimestamp_Optional);
-		ParseSuccess &= CreatedTimestamp_IsSet;
+		ParseSuccess &= CreatedTimestamp_IsSet || JsonCreatedTimestampField->IsNull();
 	}
 
 	return ParseSuccess;

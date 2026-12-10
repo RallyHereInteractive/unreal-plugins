@@ -72,31 +72,31 @@ bool FRHAPI_PublicKey::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonNField.IsValid())
 	{
 		N_IsSet = TryGetJsonValue(JsonNField, N_Optional);
-		ParseSuccess &= N_IsSet;
+		ParseSuccess &= N_IsSet || JsonNField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEField = (*Object)->TryGetField(TEXT("e"));
 	if (JsonEField.IsValid())
 	{
 		E_IsSet = TryGetJsonValue(JsonEField, E_Optional);
-		ParseSuccess &= E_IsSet;
+		ParseSuccess &= E_IsSet || JsonEField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCrvField = (*Object)->TryGetField(TEXT("crv"));
 	if (JsonCrvField.IsValid())
 	{
 		Crv_IsSet = TryGetJsonValue(JsonCrvField, Crv_Optional);
-		ParseSuccess &= Crv_IsSet;
+		ParseSuccess &= Crv_IsSet || JsonCrvField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonXField = (*Object)->TryGetField(TEXT("x"));
 	if (JsonXField.IsValid())
 	{
 		X_IsSet = TryGetJsonValue(JsonXField, X_Optional);
-		ParseSuccess &= X_IsSet;
+		ParseSuccess &= X_IsSet || JsonXField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonYField = (*Object)->TryGetField(TEXT("y"));
 	if (JsonYField.IsValid())
 	{
 		Y_IsSet = TryGetJsonValue(JsonYField, Y_Optional);
-		ParseSuccess &= Y_IsSet;
+		ParseSuccess &= Y_IsSet || JsonYField->IsNull();
 	}
 
 	return ParseSuccess;

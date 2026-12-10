@@ -42,7 +42,7 @@ bool FRHAPI_ManyEntityGuideEngagement::FromJson(const TSharedPtr<FJsonValue>& Js
 	if (JsonResultsField.IsValid())
 	{
 		Results_IsSet = TryGetJsonValue(JsonResultsField, Results_Optional);
-		ParseSuccess &= Results_IsSet;
+		ParseSuccess &= Results_IsSet || JsonResultsField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -63,7 +63,7 @@ bool FRHAPI_XpTable::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonXpUuidField = (*Object)->TryGetField(TEXT("xp_uuid"));
 	if (JsonXpUuidField.IsValid())
@@ -76,7 +76,7 @@ bool FRHAPI_XpTable::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonXpEntriesField.IsValid())
 	{
 		XpEntries_IsSet = TryGetJsonValue(JsonXpEntriesField, XpEntries_Optional);
-		ParseSuccess &= XpEntries_IsSet;
+		ParseSuccess &= XpEntries_IsSet || JsonXpEntriesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

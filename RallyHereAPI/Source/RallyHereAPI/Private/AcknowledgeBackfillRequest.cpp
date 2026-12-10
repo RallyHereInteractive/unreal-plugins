@@ -57,19 +57,19 @@ bool FRHAPI_AcknowledgeBackfillRequest::FromJson(const TSharedPtr<FJsonValue>& J
 	if (JsonExtensionsField.IsValid())
 	{
 		Extensions_IsSet = TryGetJsonValue(JsonExtensionsField, Extensions_Optional);
-		ParseSuccess &= Extensions_IsSet;
+		ParseSuccess &= Extensions_IsSet || JsonExtensionsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonOverflowActionField = (*Object)->TryGetField(TEXT("overflow_action"));
 	if (JsonOverflowActionField.IsValid())
 	{
 		OverflowAction_IsSet = TryGetJsonValue(JsonOverflowActionField, OverflowAction_Optional);
-		ParseSuccess &= OverflowAction_IsSet;
+		ParseSuccess &= OverflowAction_IsSet || JsonOverflowActionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStylesField = (*Object)->TryGetField(TEXT("styles"));
 	if (JsonStylesField.IsValid())
 	{
 		Styles_IsSet = TryGetJsonValue(JsonStylesField, Styles_Optional);
-		ParseSuccess &= Styles_IsSet;
+		ParseSuccess &= Styles_IsSet || JsonStylesField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -55,13 +55,13 @@ bool FRHAPI_KVsResponseV2::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonKvsField.IsValid())
 	{
 		Kvs_IsSet = TryGetJsonValue(JsonKvsField, Kvs_Optional);
-		ParseSuccess &= Kvs_IsSet;
+		ParseSuccess &= Kvs_IsSet || JsonKvsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSecretKvsField = (*Object)->TryGetField(TEXT("secret_kvs"));
 	if (JsonSecretKvsField.IsValid())
 	{
 		SecretKvs_IsSet = TryGetJsonValue(JsonSecretKvsField, SecretKvs_Optional);
-		ParseSuccess &= SecretKvs_IsSet;
+		ParseSuccess &= SecretKvs_IsSet || JsonSecretKvsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonKickBeforeHintField = (*Object)->TryGetField(TEXT("kick_before_hint"));
 	if (JsonKickBeforeHintField.IsValid())

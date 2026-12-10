@@ -67,37 +67,37 @@ bool FRHAPI_SessionUpdate::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRegionIdField.IsValid())
 	{
 		RegionId_IsSet = TryGetJsonValue(JsonRegionIdField, RegionId_Optional);
-		ParseSuccess &= RegionId_IsSet;
+		ParseSuccess &= RegionId_IsSet || JsonRegionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinableField = (*Object)->TryGetField(TEXT("joinable"));
 	if (JsonJoinableField.IsValid())
 	{
 		Joinable_IsSet = TryGetJsonValue(JsonJoinableField, Joinable_Optional);
-		ParseSuccess &= Joinable_IsSet;
+		ParseSuccess &= Joinable_IsSet || JsonJoinableField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinabilityField = (*Object)->TryGetField(TEXT("joinability"));
 	if (JsonJoinabilityField.IsValid())
 	{
 		Joinability_IsSet = TryGetJsonValue(JsonJoinabilityField, Joinability_Optional);
-		ParseSuccess &= Joinability_IsSet;
+		ParseSuccess &= Joinability_IsSet || JsonJoinabilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamsField = (*Object)->TryGetField(TEXT("teams"));
 	if (JsonTeamsField.IsValid())
 	{
 		Teams_IsSet = TryGetJsonValue(JsonTeamsField, Teams_Optional);
-		ParseSuccess &= Teams_IsSet;
+		ParseSuccess &= Teams_IsSet || JsonTeamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPasswordField = (*Object)->TryGetField(TEXT("password"));
 	if (JsonPasswordField.IsValid())
 	{
 		Password_IsSet = TryGetJsonValue(JsonPasswordField, Password_Optional);
-		ParseSuccess &= Password_IsSet;
+		ParseSuccess &= Password_IsSet || JsonPasswordField->IsNull();
 	}
 
 	return ParseSuccess;

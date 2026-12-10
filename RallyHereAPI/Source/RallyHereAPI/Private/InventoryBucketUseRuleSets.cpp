@@ -50,7 +50,7 @@ bool FRHAPI_InventoryBucketUseRuleSets::FromJson(const TSharedPtr<FJsonValue>& J
 	if (JsonRuleSetsField.IsValid())
 	{
 		RuleSets_IsSet = TryGetJsonValue(JsonRuleSetsField, RuleSets_Optional);
-		ParseSuccess &= RuleSets_IsSet;
+		ParseSuccess &= RuleSets_IsSet || JsonRuleSetsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

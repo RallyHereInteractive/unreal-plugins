@@ -124,19 +124,19 @@ bool FRHAPI_MatchPlayerResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonLastModifiedTimestampField.IsValid())
 	{
 		LastModifiedTimestamp_IsSet = TryGetJsonValue(JsonLastModifiedTimestampField, LastModifiedTimestamp_Optional);
-		ParseSuccess &= LastModifiedTimestamp_IsSet;
+		ParseSuccess &= LastModifiedTimestamp_IsSet || JsonLastModifiedTimestampField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCreatedTimestampField = (*Object)->TryGetField(TEXT("created_timestamp"));
 	if (JsonCreatedTimestampField.IsValid())
 	{
 		CreatedTimestamp_IsSet = TryGetJsonValue(JsonCreatedTimestampField, CreatedTimestamp_Optional);
-		ParseSuccess &= CreatedTimestamp_IsSet;
+		ParseSuccess &= CreatedTimestamp_IsSet || JsonCreatedTimestampField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerUuidField = (*Object)->TryGetField(TEXT("player_uuid"));
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamIdField = (*Object)->TryGetField(TEXT("team_id"));
 	if (JsonTeamIdField.IsValid())

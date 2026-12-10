@@ -47,13 +47,13 @@ bool FRHAPI_LootPriceBreakpoint::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonQuantityField.IsValid())
 	{
 		Quantity_IsSet = TryGetJsonValue(JsonQuantityField, Quantity_Optional);
-		ParseSuccess &= Quantity_IsSet;
+		ParseSuccess &= Quantity_IsSet || JsonQuantityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPricesField = (*Object)->TryGetField(TEXT("prices"));
 	if (JsonPricesField.IsValid())
 	{
 		Prices_IsSet = TryGetJsonValue(JsonPricesField, Prices_Optional);
-		ParseSuccess &= Prices_IsSet;
+		ParseSuccess &= Prices_IsSet || JsonPricesField->IsNull();
 	}
 
 	return ParseSuccess;

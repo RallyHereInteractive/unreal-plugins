@@ -52,19 +52,19 @@ bool FRHAPI_LookupResults::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonDisplayNamesField.IsValid())
 	{
 		DisplayNames_IsSet = TryGetJsonValue(JsonDisplayNamesField, DisplayNames_Optional);
-		ParseSuccess &= DisplayNames_IsSet;
+		ParseSuccess &= DisplayNames_IsSet || JsonDisplayNamesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIdentityPlatformsField = (*Object)->TryGetField(TEXT("identity_platforms"));
 	if (JsonIdentityPlatformsField.IsValid())
 	{
 		IdentityPlatforms_IsSet = TryGetJsonValue(JsonIdentityPlatformsField, IdentityPlatforms_Optional);
-		ParseSuccess &= IdentityPlatforms_IsSet;
+		ParseSuccess &= IdentityPlatforms_IsSet || JsonIdentityPlatformsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIdentityPlatformsByPlatformField = (*Object)->TryGetField(TEXT("identity_platforms_by_platform"));
 	if (JsonIdentityPlatformsByPlatformField.IsValid())
 	{
 		IdentityPlatformsByPlatform_IsSet = TryGetJsonValue(JsonIdentityPlatformsByPlatformField, IdentityPlatformsByPlatform_Optional);
-		ParseSuccess &= IdentityPlatformsByPlatform_IsSet;
+		ParseSuccess &= IdentityPlatformsByPlatform_IsSet || JsonIdentityPlatformsByPlatformField->IsNull();
 	}
 
 	return ParseSuccess;

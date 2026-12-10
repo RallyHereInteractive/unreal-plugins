@@ -84,7 +84,7 @@ bool FRHAPI_UpdateInventoryRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonSourceField.IsValid())
 	{
 		Source_IsSet = TryGetJsonValue(JsonSourceField, Source_Optional);
-		ParseSuccess &= Source_IsSet;
+		ParseSuccess &= Source_IsSet || JsonSourceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientOrderRefIdField = (*Object)->TryGetField(TEXT("client_order_ref_id"));
 	if (JsonClientOrderRefIdField.IsValid())
@@ -97,13 +97,13 @@ bool FRHAPI_UpdateInventoryRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonBucketField.IsValid())
 	{
 		Bucket_IsSet = TryGetJsonValue(JsonBucketField, Bucket_Optional);
-		ParseSuccess &= Bucket_IsSet;
+		ParseSuccess &= Bucket_IsSet || JsonBucketField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCountField = (*Object)->TryGetField(TEXT("count"));
 	if (JsonCountField.IsValid())
 	{
 		Count_IsSet = TryGetJsonValue(JsonCountField, Count_Optional);
-		ParseSuccess &= Count_IsSet;
+		ParseSuccess &= Count_IsSet || JsonCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExpiresField = (*Object)->TryGetField(TEXT("expires"));
 	if (JsonExpiresField.IsValid())

@@ -48,7 +48,7 @@ bool FRHAPI_RankUpdateRequestV2::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonInstanceIdField.IsValid())
 	{
 		InstanceId_IsSet = TryGetJsonValue(JsonInstanceIdField, InstanceId_Optional);
-		ParseSuccess &= InstanceId_IsSet;
+		ParseSuccess &= InstanceId_IsSet || JsonInstanceIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRankIdField = (*Object)->TryGetField(TEXT("rank_id"));
 	const bool RankId_IsValid = JsonRankIdField.IsValid() && (!JsonRankIdField->IsNull() && TryGetJsonValue(JsonRankIdField, RankId));

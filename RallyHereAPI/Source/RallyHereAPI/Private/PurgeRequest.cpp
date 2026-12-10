@@ -42,7 +42,7 @@ bool FRHAPI_PurgeRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonSuggestedPurgeTimeField.IsValid())
 	{
 		SuggestedPurgeTime_IsSet = TryGetJsonValue(JsonSuggestedPurgeTimeField, SuggestedPurgeTime_Optional);
-		ParseSuccess &= SuggestedPurgeTime_IsSet;
+		ParseSuccess &= SuggestedPurgeTime_IsSet || JsonSuggestedPurgeTimeField->IsNull();
 	}
 
 	return ParseSuccess;

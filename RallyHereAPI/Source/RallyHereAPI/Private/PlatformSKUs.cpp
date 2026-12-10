@@ -50,7 +50,7 @@ bool FRHAPI_PlatformSKUs::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonSkusField.IsValid())
 	{
 		Skus_IsSet = TryGetJsonValue(JsonSkusField, Skus_Optional);
-		ParseSuccess &= Skus_IsSet;
+		ParseSuccess &= Skus_IsSet || JsonSkusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

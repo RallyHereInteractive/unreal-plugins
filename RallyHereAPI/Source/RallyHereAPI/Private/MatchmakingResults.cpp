@@ -77,37 +77,37 @@ bool FRHAPI_MatchmakingResults::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketIdsField = (*Object)->TryGetField(TEXT("ticket_ids"));
 	if (JsonTicketIdsField.IsValid())
 	{
 		TicketIds_IsSet = TryGetJsonValue(JsonTicketIdsField, TicketIds_Optional);
-		ParseSuccess &= TicketIds_IsSet;
+		ParseSuccess &= TicketIds_IsSet || JsonTicketIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketDataField = (*Object)->TryGetField(TEXT("ticket_data"));
 	if (JsonTicketDataField.IsValid())
 	{
 		TicketData_IsSet = TryGetJsonValue(JsonTicketDataField, TicketData_Optional);
-		ParseSuccess &= TicketData_IsSet;
+		ParseSuccess &= TicketData_IsSet || JsonTicketDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketsAssignedField = (*Object)->TryGetField(TEXT("tickets_assigned"));
 	if (JsonTicketsAssignedField.IsValid())
 	{
 		TicketsAssigned_IsSet = TryGetJsonValue(JsonTicketsAssignedField, TicketsAssigned_Optional);
-		ParseSuccess &= TicketsAssigned_IsSet;
+		ParseSuccess &= TicketsAssigned_IsSet || JsonTicketsAssignedField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonProfileField = (*Object)->TryGetField(TEXT("profile"));
 	if (JsonProfileField.IsValid())
 	{
 		Profile_IsSet = TryGetJsonValue(JsonProfileField, Profile_Optional);
-		ParseSuccess &= Profile_IsSet;
+		ParseSuccess &= Profile_IsSet || JsonProfileField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketWaitSecondsField = (*Object)->TryGetField(TEXT("ticket_wait_seconds"));
 	if (JsonTicketWaitSecondsField.IsValid())
 	{
 		TicketWaitSeconds_IsSet = TryGetJsonValue(JsonTicketWaitSecondsField, TicketWaitSeconds_Optional);
-		ParseSuccess &= TicketWaitSeconds_IsSet;
+		ParseSuccess &= TicketWaitSeconds_IsSet || JsonTicketWaitSecondsField->IsNull();
 	}
 
 	return ParseSuccess;

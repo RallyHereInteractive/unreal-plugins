@@ -52,7 +52,7 @@ bool FRHAPI_UpdateInventoryRequests::FromJson(const TSharedPtr<FJsonValue>& Json
 	if (JsonSourceField.IsValid())
 	{
 		Source_IsSet = TryGetJsonValue(JsonSourceField, Source_Optional);
-		ParseSuccess &= Source_IsSet;
+		ParseSuccess &= Source_IsSet || JsonSourceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientOrderRefIdField = (*Object)->TryGetField(TEXT("client_order_ref_id"));
 	if (JsonClientOrderRefIdField.IsValid())

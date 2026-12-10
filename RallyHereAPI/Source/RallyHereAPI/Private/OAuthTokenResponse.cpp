@@ -77,49 +77,49 @@ bool FRHAPI_OAuthTokenResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonAccessTokenField.IsValid())
 	{
 		AccessToken_IsSet = TryGetJsonValue(JsonAccessTokenField, AccessToken_Optional);
-		ParseSuccess &= AccessToken_IsSet;
+		ParseSuccess &= AccessToken_IsSet || JsonAccessTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRefreshTokenField = (*Object)->TryGetField(TEXT("refresh_token"));
 	if (JsonRefreshTokenField.IsValid())
 	{
 		RefreshToken_IsSet = TryGetJsonValue(JsonRefreshTokenField, RefreshToken_Optional);
-		ParseSuccess &= RefreshToken_IsSet;
+		ParseSuccess &= RefreshToken_IsSet || JsonRefreshTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNeedsEulaField = (*Object)->TryGetField(TEXT("needs_eula"));
 	if (JsonNeedsEulaField.IsValid())
 	{
 		NeedsEula_IsSet = TryGetJsonValue(JsonNeedsEulaField, NeedsEula_Optional);
-		ParseSuccess &= NeedsEula_IsSet;
+		ParseSuccess &= NeedsEula_IsSet || JsonNeedsEulaField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNeedsTosField = (*Object)->TryGetField(TEXT("needs_tos"));
 	if (JsonNeedsTosField.IsValid())
 	{
 		NeedsTos_IsSet = TryGetJsonValue(JsonNeedsTosField, NeedsTos_Optional);
-		ParseSuccess &= NeedsTos_IsSet;
+		ParseSuccess &= NeedsTos_IsSet || JsonNeedsTosField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNeedsPrivacyPolicyField = (*Object)->TryGetField(TEXT("needs_privacy_policy"));
 	if (JsonNeedsPrivacyPolicyField.IsValid())
 	{
 		NeedsPrivacyPolicy_IsSet = TryGetJsonValue(JsonNeedsPrivacyPolicyField, NeedsPrivacyPolicy_Optional);
-		ParseSuccess &= NeedsPrivacyPolicy_IsSet;
+		ParseSuccess &= NeedsPrivacyPolicy_IsSet || JsonNeedsPrivacyPolicyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRegeneratedCodeField = (*Object)->TryGetField(TEXT("regenerated_code"));
 	if (JsonRegeneratedCodeField.IsValid())
 	{
 		RegeneratedCode_IsSet = TryGetJsonValue(JsonRegeneratedCodeField, RegeneratedCode_Optional);
-		ParseSuccess &= RegeneratedCode_IsSet;
+		ParseSuccess &= RegeneratedCode_IsSet || JsonRegeneratedCodeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorMessageField = (*Object)->TryGetField(TEXT("error_message"));
 	if (JsonErrorMessageField.IsValid())
 	{
 		ErrorMessage_IsSet = TryGetJsonValue(JsonErrorMessageField, ErrorMessage_Optional);
-		ParseSuccess &= ErrorMessage_IsSet;
+		ParseSuccess &= ErrorMessage_IsSet || JsonErrorMessageField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRestrictionsField = (*Object)->TryGetField(TEXT("restrictions"));
 	if (JsonRestrictionsField.IsValid())
 	{
 		Restrictions_IsSet = TryGetJsonValue(JsonRestrictionsField, Restrictions_Optional);
-		ParseSuccess &= Restrictions_IsSet;
+		ParseSuccess &= Restrictions_IsSet || JsonRestrictionsField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -78,25 +78,25 @@ bool FRHAPI_SupportLogEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerUuidField = (*Object)->TryGetField(TEXT("player_uuid"));
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformUserIdField = (*Object)->TryGetField(TEXT("platform_user_id"));
 	if (JsonPlatformUserIdField.IsValid())
 	{
 		PlatformUserId_IsSet = TryGetJsonValue(JsonPlatformUserIdField, PlatformUserId_Optional);
-		ParseSuccess &= PlatformUserId_IsSet;
+		ParseSuccess &= PlatformUserId_IsSet || JsonPlatformUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEventNameField = (*Object)->TryGetField(TEXT("event_name"));
 	const bool EventName_IsValid = JsonEventNameField.IsValid() && (!JsonEventNameField->IsNull() && TryGetJsonValue(JsonEventNameField, EventName));
@@ -108,13 +108,13 @@ bool FRHAPI_SupportLogEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonIpField.IsValid())
 	{
 		Ip_IsSet = TryGetJsonValue(JsonIpField, Ip_Optional);
-		ParseSuccess &= Ip_IsSet;
+		ParseSuccess &= Ip_IsSet || JsonIpField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSupportUsernameField = (*Object)->TryGetField(TEXT("support_username"));
 	if (JsonSupportUsernameField.IsValid())
 	{
 		SupportUsername_IsSet = TryGetJsonValue(JsonSupportUsernameField, SupportUsername_Optional);
-		ParseSuccess &= SupportUsername_IsSet;
+		ParseSuccess &= SupportUsername_IsSet || JsonSupportUsernameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCreatedField = (*Object)->TryGetField(TEXT("created"));
 	const bool Created_IsValid = JsonCreatedField.IsValid() && (!JsonCreatedField->IsNull() && TryGetJsonValue(JsonCreatedField, Created));

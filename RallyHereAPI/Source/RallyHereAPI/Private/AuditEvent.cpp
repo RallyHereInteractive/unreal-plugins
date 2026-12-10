@@ -234,223 +234,223 @@ bool FRHAPI_AuditEvent::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonReasonField.IsValid())
 	{
 		Reason_IsSet = TryGetJsonValue(JsonReasonField, Reason_Optional);
-		ParseSuccess &= Reason_IsSet;
+		ParseSuccess &= Reason_IsSet || JsonReasonField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSessionTypeField = (*Object)->TryGetField(TEXT("session_type"));
 	if (JsonSessionTypeField.IsValid())
 	{
 		SessionType_IsSet = TryGetJsonValue(JsonSessionTypeField, SessionType_Optional);
-		ParseSuccess &= SessionType_IsSet;
+		ParseSuccess &= SessionType_IsSet || JsonSessionTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRegionIdField = (*Object)->TryGetField(TEXT("region_id"));
 	if (JsonRegionIdField.IsValid())
 	{
 		RegionId_IsSet = TryGetJsonValue(JsonRegionIdField, RegionId_Optional);
-		ParseSuccess &= RegionId_IsSet;
+		ParseSuccess &= RegionId_IsSet || JsonRegionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinableField = (*Object)->TryGetField(TEXT("joinable"));
 	if (JsonJoinableField.IsValid())
 	{
 		Joinable_IsSet = TryGetJsonValue(JsonJoinableField, Joinable_Optional);
-		ParseSuccess &= Joinable_IsSet;
+		ParseSuccess &= Joinable_IsSet || JsonJoinableField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinabilityField = (*Object)->TryGetField(TEXT("joinability"));
 	if (JsonJoinabilityField.IsValid())
 	{
 		Joinability_IsSet = TryGetJsonValue(JsonJoinabilityField, Joinability_Optional);
-		ParseSuccess &= Joinability_IsSet;
+		ParseSuccess &= Joinability_IsSet || JsonJoinabilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonUpdatedTeamsField = (*Object)->TryGetField(TEXT("updated_teams"));
 	if (JsonUpdatedTeamsField.IsValid())
 	{
 		UpdatedTeams_IsSet = TryGetJsonValue(JsonUpdatedTeamsField, UpdatedTeams_Optional);
-		ParseSuccess &= UpdatedTeams_IsSet;
+		ParseSuccess &= UpdatedTeams_IsSet || JsonUpdatedTeamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSourceField = (*Object)->TryGetField(TEXT("source"));
 	if (JsonSourceField.IsValid())
 	{
 		Source_IsSet = TryGetJsonValue(JsonSourceField, Source_Optional);
-		ParseSuccess &= Source_IsSet;
+		ParseSuccess &= Source_IsSet || JsonSourceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerUuidField = (*Object)->TryGetField(TEXT("player_uuid"));
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamIdField = (*Object)->TryGetField(TEXT("team_id"));
 	if (JsonTeamIdField.IsValid())
 	{
 		TeamId_IsSet = TryGetJsonValue(JsonTeamIdField, TeamId_Optional);
-		ParseSuccess &= TeamId_IsSet;
+		ParseSuccess &= TeamId_IsSet || JsonTeamIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInvitedSessionIdField = (*Object)->TryGetField(TEXT("invited_session_id"));
 	if (JsonInvitedSessionIdField.IsValid())
 	{
 		InvitedSessionId_IsSet = TryGetJsonValue(JsonInvitedSessionIdField, InvitedSessionId_Optional);
-		ParseSuccess &= InvitedSessionId_IsSet;
+		ParseSuccess &= InvitedSessionId_IsSet || JsonInvitedSessionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRemovedSessionIdField = (*Object)->TryGetField(TEXT("removed_session_id"));
 	if (JsonRemovedSessionIdField.IsValid())
 	{
 		RemovedSessionId_IsSet = TryGetJsonValue(JsonRemovedSessionIdField, RemovedSessionId_Optional);
-		ParseSuccess &= RemovedSessionId_IsSet;
+		ParseSuccess &= RemovedSessionId_IsSet || JsonRemovedSessionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonVersionField = (*Object)->TryGetField(TEXT("version"));
 	if (JsonVersionField.IsValid())
 	{
 		Version_IsSet = TryGetJsonValue(JsonVersionField, Version_Optional);
-		ParseSuccess &= Version_IsSet;
+		ParseSuccess &= Version_IsSet || JsonVersionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientSettingsField = (*Object)->TryGetField(TEXT("client_settings"));
 	if (JsonClientSettingsField.IsValid())
 	{
 		ClientSettings_IsSet = TryGetJsonValue(JsonClientSettingsField, ClientSettings_Optional);
-		ParseSuccess &= ClientSettings_IsSet;
+		ParseSuccess &= ClientSettings_IsSet || JsonClientSettingsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCrossplayPreferencesField = (*Object)->TryGetField(TEXT("crossplay_preferences"));
 	if (JsonCrossplayPreferencesField.IsValid())
 	{
 		CrossplayPreferences_IsSet = TryGetJsonValue(JsonCrossplayPreferencesField, CrossplayPreferences_Optional);
-		ParseSuccess &= CrossplayPreferences_IsSet;
+		ParseSuccess &= CrossplayPreferences_IsSet || JsonCrossplayPreferencesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerStatusField = (*Object)->TryGetField(TEXT("player_status"));
 	if (JsonPlayerStatusField.IsValid())
 	{
 		PlayerStatus_IsSet = TryGetJsonValue(JsonPlayerStatusField, PlayerStatus_Optional);
-		ParseSuccess &= PlayerStatus_IsSet;
+		ParseSuccess &= PlayerStatus_IsSet || JsonPlayerStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformSessionIdField = (*Object)->TryGetField(TEXT("platform_session_id"));
 	if (JsonPlatformSessionIdField.IsValid())
 	{
 		PlatformSessionId_IsSet = TryGetJsonValue(JsonPlatformSessionIdField, PlatformSessionId_Optional);
-		ParseSuccess &= PlatformSessionId_IsSet;
+		ParseSuccess &= PlatformSessionId_IsSet || JsonPlatformSessionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceIdField = (*Object)->TryGetField(TEXT("instance_id"));
 	if (JsonInstanceIdField.IsValid())
 	{
 		InstanceId_IsSet = TryGetJsonValue(JsonInstanceIdField, InstanceId_Optional);
-		ParseSuccess &= InstanceId_IsSet;
+		ParseSuccess &= InstanceId_IsSet || JsonInstanceIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHostTypeField = (*Object)->TryGetField(TEXT("host_type"));
 	if (JsonHostTypeField.IsValid())
 	{
 		HostType_IsSet = TryGetJsonValue(JsonHostTypeField, HostType_Optional);
-		ParseSuccess &= HostType_IsSet;
+		ParseSuccess &= HostType_IsSet || JsonHostTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHostPlayerUuidField = (*Object)->TryGetField(TEXT("host_player_uuid"));
 	if (JsonHostPlayerUuidField.IsValid())
 	{
 		HostPlayerUuid_IsSet = TryGetJsonValue(JsonHostPlayerUuidField, HostPlayerUuid_Optional);
-		ParseSuccess &= HostPlayerUuid_IsSet;
+		ParseSuccess &= HostPlayerUuid_IsSet || JsonHostPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceRequestTemplateField = (*Object)->TryGetField(TEXT("instance_request_template"));
 	if (JsonInstanceRequestTemplateField.IsValid())
 	{
 		InstanceRequestTemplate_IsSet = TryGetJsonValue(JsonInstanceRequestTemplateField, InstanceRequestTemplate_Optional);
-		ParseSuccess &= InstanceRequestTemplate_IsSet;
+		ParseSuccess &= InstanceRequestTemplate_IsSet || JsonInstanceRequestTemplateField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMapField = (*Object)->TryGetField(TEXT("map"));
 	if (JsonMapField.IsValid())
 	{
 		Map_IsSet = TryGetJsonValue(JsonMapField, Map_Optional);
-		ParseSuccess &= Map_IsSet;
+		ParseSuccess &= Map_IsSet || JsonMapField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonModeField = (*Object)->TryGetField(TEXT("mode"));
 	if (JsonModeField.IsValid())
 	{
 		Mode_IsSet = TryGetJsonValue(JsonModeField, Mode_Optional);
-		ParseSuccess &= Mode_IsSet;
+		ParseSuccess &= Mode_IsSet || JsonModeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAllocationIdField = (*Object)->TryGetField(TEXT("allocation_id"));
 	if (JsonAllocationIdField.IsValid())
 	{
 		AllocationId_IsSet = TryGetJsonValue(JsonAllocationIdField, AllocationId_Optional);
-		ParseSuccess &= AllocationId_IsSet;
+		ParseSuccess &= AllocationId_IsSet || JsonAllocationIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinStatusField = (*Object)->TryGetField(TEXT("join_status"));
 	if (JsonJoinStatusField.IsValid())
 	{
 		JoinStatus_IsSet = TryGetJsonValue(JsonJoinStatusField, JoinStatus_Optional);
-		ParseSuccess &= JoinStatus_IsSet;
+		ParseSuccess &= JoinStatus_IsSet || JsonJoinStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinParamsField = (*Object)->TryGetField(TEXT("join_params"));
 	if (JsonJoinParamsField.IsValid())
 	{
 		JoinParams_IsSet = TryGetJsonValue(JsonJoinParamsField, JoinParams_Optional);
-		ParseSuccess &= JoinParams_IsSet;
+		ParseSuccess &= JoinParams_IsSet || JsonJoinParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceHealthField = (*Object)->TryGetField(TEXT("instance_health"));
 	if (JsonInstanceHealthField.IsValid())
 	{
 		InstanceHealth_IsSet = TryGetJsonValue(JsonInstanceHealthField, InstanceHealth_Optional);
-		ParseSuccess &= InstanceHealth_IsSet;
+		ParseSuccess &= InstanceHealth_IsSet || JsonInstanceHealthField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueueIdField = (*Object)->TryGetField(TEXT("queue_id"));
 	if (JsonQueueIdField.IsValid())
 	{
 		QueueId_IsSet = TryGetJsonValue(JsonQueueIdField, QueueId_Optional);
-		ParseSuccess &= QueueId_IsSet;
+		ParseSuccess &= QueueId_IsSet || JsonQueueIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketIdField = (*Object)->TryGetField(TEXT("ticket_id"));
 	if (JsonTicketIdField.IsValid())
 	{
 		TicketId_IsSet = TryGetJsonValue(JsonTicketIdField, TicketId_Optional);
-		ParseSuccess &= TicketId_IsSet;
+		ParseSuccess &= TicketId_IsSet || JsonTicketIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAdditionalParamsField = (*Object)->TryGetField(TEXT("additional_params"));
 	if (JsonAdditionalParamsField.IsValid())
 	{
 		AdditionalParams_IsSet = TryGetJsonValue(JsonAdditionalParamsField, AdditionalParams_Optional);
-		ParseSuccess &= AdditionalParams_IsSet;
+		ParseSuccess &= AdditionalParams_IsSet || JsonAdditionalParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMapPreferencesField = (*Object)->TryGetField(TEXT("map_preferences"));
 	if (JsonMapPreferencesField.IsValid())
 	{
 		MapPreferences_IsSet = TryGetJsonValue(JsonMapPreferencesField, MapPreferences_Optional);
-		ParseSuccess &= MapPreferences_IsSet;
+		ParseSuccess &= MapPreferences_IsSet || JsonMapPreferencesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueuedSessionIdField = (*Object)->TryGetField(TEXT("queued_session_id"));
 	if (JsonQueuedSessionIdField.IsValid())
 	{
 		QueuedSessionId_IsSet = TryGetJsonValue(JsonQueuedSessionIdField, QueuedSessionId_Optional);
-		ParseSuccess &= QueuedSessionId_IsSet;
+		ParseSuccess &= QueuedSessionId_IsSet || JsonQueuedSessionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchIdField = (*Object)->TryGetField(TEXT("match_id"));
 	if (JsonMatchIdField.IsValid())
 	{
 		MatchId_IsSet = TryGetJsonValue(JsonMatchIdField, MatchId_Optional);
-		ParseSuccess &= MatchId_IsSet;
+		ParseSuccess &= MatchId_IsSet || JsonMatchIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketWaitSecondsField = (*Object)->TryGetField(TEXT("ticket_wait_seconds"));
 	if (JsonTicketWaitSecondsField.IsValid())
 	{
 		TicketWaitSeconds_IsSet = TryGetJsonValue(JsonTicketWaitSecondsField, TicketWaitSeconds_Optional);
-		ParseSuccess &= TicketWaitSeconds_IsSet;
+		ParseSuccess &= TicketWaitSeconds_IsSet || JsonTicketWaitSecondsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchMakingProfileIdField = (*Object)->TryGetField(TEXT("match_making_profile_id"));
 	if (JsonMatchMakingProfileIdField.IsValid())
 	{
 		MatchMakingProfileId_IsSet = TryGetJsonValue(JsonMatchMakingProfileIdField, MatchMakingProfileId_Optional);
-		ParseSuccess &= MatchMakingProfileId_IsSet;
+		ParseSuccess &= MatchMakingProfileId_IsSet || JsonMatchMakingProfileIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRequestingUserUuidField = (*Object)->TryGetField(TEXT("requesting_user_uuid"));
 	if (JsonRequestingUserUuidField.IsValid())
 	{
 		RequestingUserUuid_IsSet = TryGetJsonValue(JsonRequestingUserUuidField, RequestingUserUuid_Optional);
-		ParseSuccess &= RequestingUserUuid_IsSet;
+		ParseSuccess &= RequestingUserUuid_IsSet || JsonRequestingUserUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEventDatetimeField = (*Object)->TryGetField(TEXT("event_datetime"));
 	const bool EventDatetime_IsValid = JsonEventDatetimeField.IsValid() && (!JsonEventDatetimeField->IsNull() && TryGetJsonValue(JsonEventDatetimeField, EventDatetime));

@@ -57,7 +57,7 @@ bool FRHAPI_VoipTokenResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonChannelNameField.IsValid())
 	{
 		ChannelName_IsSet = TryGetJsonValue(JsonChannelNameField, ChannelName_Optional);
-		ParseSuccess &= ChannelName_IsSet;
+		ParseSuccess &= ChannelName_IsSet || JsonChannelNameField->IsNull();
 	}
 
 	return ParseSuccess;

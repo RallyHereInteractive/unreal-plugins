@@ -92,61 +92,61 @@ bool FRHAPI_MatchMakingProfileV2::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonJoinModeField.IsValid())
 	{
 		JoinMode_IsSet = TryGetJsonValue(JsonJoinModeField, JoinMode_Optional);
-		ParseSuccess &= JoinMode_IsSet;
+		ParseSuccess &= JoinMode_IsSet || JsonJoinModeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceRequestTemplateIdField = (*Object)->TryGetField(TEXT("instance_request_template_id"));
 	if (JsonInstanceRequestTemplateIdField.IsValid())
 	{
 		InstanceRequestTemplateId_IsSet = TryGetJsonValue(JsonInstanceRequestTemplateIdField, InstanceRequestTemplateId_Optional);
-		ParseSuccess &= InstanceRequestTemplateId_IsSet;
+		ParseSuccess &= InstanceRequestTemplateId_IsSet || JsonInstanceRequestTemplateIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRankIdField = (*Object)->TryGetField(TEXT("rank_id"));
 	if (JsonRankIdField.IsValid())
 	{
 		RankId_IsSet = TryGetJsonValue(JsonRankIdField, RankId_Optional);
-		ParseSuccess &= RankId_IsSet;
+		ParseSuccess &= RankId_IsSet || JsonRankIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNumSidesField = (*Object)->TryGetField(TEXT("num_sides"));
 	if (JsonNumSidesField.IsValid())
 	{
 		NumSides_IsSet = TryGetJsonValue(JsonNumSidesField, NumSides_Optional);
-		ParseSuccess &= NumSides_IsSet;
+		ParseSuccess &= NumSides_IsSet || JsonNumSidesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMaxPlayersPerSideField = (*Object)->TryGetField(TEXT("max_players_per_side"));
 	if (JsonMaxPlayersPerSideField.IsValid())
 	{
 		MaxPlayersPerSide_IsSet = TryGetJsonValue(JsonMaxPlayersPerSideField, MaxPlayersPerSide_Optional);
-		ParseSuccess &= MaxPlayersPerSide_IsSet;
+		ParseSuccess &= MaxPlayersPerSide_IsSet || JsonMaxPlayersPerSideField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMinPlayersPerSideField = (*Object)->TryGetField(TEXT("min_players_per_side"));
 	if (JsonMinPlayersPerSideField.IsValid())
 	{
 		MinPlayersPerSide_IsSet = TryGetJsonValue(JsonMinPlayersPerSideField, MinPlayersPerSide_Optional);
-		ParseSuccess &= MinPlayersPerSide_IsSet;
+		ParseSuccess &= MinPlayersPerSide_IsSet || JsonMinPlayersPerSideField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacyConfigField = (*Object)->TryGetField(TEXT("legacy_config"));
 	if (JsonLegacyConfigField.IsValid())
 	{
 		LegacyConfig_IsSet = TryGetJsonValue(JsonLegacyConfigField, LegacyConfig_Optional);
-		ParseSuccess &= LegacyConfig_IsSet;
+		ParseSuccess &= LegacyConfig_IsSet || JsonLegacyConfigField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDeserterIdField = (*Object)->TryGetField(TEXT("deserter_id"));
 	if (JsonDeserterIdField.IsValid())
 	{
 		DeserterId_IsSet = TryGetJsonValue(JsonDeserterIdField, DeserterId_Optional);
-		ParseSuccess &= DeserterId_IsSet;
+		ParseSuccess &= DeserterId_IsSet || JsonDeserterIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSessionTemplateIdField = (*Object)->TryGetField(TEXT("session_template_id"));
 	if (JsonSessionTemplateIdField.IsValid())
 	{
 		SessionTemplateId_IsSet = TryGetJsonValue(JsonSessionTemplateIdField, SessionTemplateId_Optional);
-		ParseSuccess &= SessionTemplateId_IsSet;
+		ParseSuccess &= SessionTemplateId_IsSet || JsonSessionTemplateIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

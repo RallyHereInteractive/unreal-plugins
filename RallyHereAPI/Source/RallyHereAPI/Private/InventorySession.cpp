@@ -62,7 +62,7 @@ bool FRHAPI_InventorySession::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonAppliedDurableLootField.IsValid())
 	{
 		AppliedDurableLoot_IsSet = TryGetJsonValue(JsonAppliedDurableLootField, AppliedDurableLoot_Optional);
-		ParseSuccess &= AppliedDurableLoot_IsSet;
+		ParseSuccess &= AppliedDurableLoot_IsSet || JsonAppliedDurableLootField->IsNull();
 	}
 
 	return ParseSuccess;

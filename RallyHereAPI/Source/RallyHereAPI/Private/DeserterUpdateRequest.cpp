@@ -54,7 +54,7 @@ bool FRHAPI_DeserterUpdateRequest::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonDeserterResetField.IsValid())
 	{
 		DeserterReset_IsSet = TryGetJsonValue(JsonDeserterResetField, DeserterReset_Optional);
-		ParseSuccess &= DeserterReset_IsSet;
+		ParseSuccess &= DeserterReset_IsSet || JsonDeserterResetField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDeserterCountField = (*Object)->TryGetField(TEXT("deserter_count"));
 	const bool DeserterCount_IsValid = JsonDeserterCountField.IsValid() && (!JsonDeserterCountField->IsNull() && TryGetJsonValue(JsonDeserterCountField, DeserterCount));
@@ -63,7 +63,7 @@ bool FRHAPI_DeserterUpdateRequest::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

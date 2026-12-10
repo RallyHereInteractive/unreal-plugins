@@ -54,7 +54,7 @@ bool FRHAPI_InstanceStartupParams::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonModeField.IsValid())
 	{
 		Mode_IsSet = TryGetJsonValue(JsonModeField, Mode_Optional);
-		ParseSuccess &= Mode_IsSet;
+		ParseSuccess &= Mode_IsSet || JsonModeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMiscParamsField = (*Object)->TryGetField(TEXT("misc_params"));
 	const bool MiscParams_IsValid = JsonMiscParamsField.IsValid() && (!JsonMiscParamsField->IsNull() && TryGetJsonValue(JsonMiscParamsField, MiscParams));
@@ -63,7 +63,7 @@ bool FRHAPI_InstanceStartupParams::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -79,7 +79,7 @@ bool FRHAPI_PlatformEntitlementProcessRequest::FromJson(const TSharedPtr<FJsonVa
 	if (JsonTransactionIdField.IsValid())
 	{
 		TransactionId_IsSet = TryGetJsonValue(JsonTransactionIdField, TransactionId_Optional);
-		ParseSuccess &= TransactionId_IsSet;
+		ParseSuccess &= TransactionId_IsSet || JsonTransactionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformTokenField = (*Object)->TryGetField(TEXT("platform_token"));
 	const bool PlatformToken_IsValid = JsonPlatformTokenField.IsValid() && (!JsonPlatformTokenField->IsNull() && TryGetJsonValue(JsonPlatformTokenField, PlatformToken));
@@ -98,31 +98,31 @@ bool FRHAPI_PlatformEntitlementProcessRequest::FromJson(const TSharedPtr<FJsonVa
 	if (JsonPlatformRegionField.IsValid())
 	{
 		PlatformRegion_IsSet = TryGetJsonValue(JsonPlatformRegionField, PlatformRegion_Optional);
-		ParseSuccess &= PlatformRegion_IsSet;
+		ParseSuccess &= PlatformRegion_IsSet || JsonPlatformRegionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientTypeField = (*Object)->TryGetField(TEXT("client_type"));
 	if (JsonClientTypeField.IsValid())
 	{
 		ClientType_IsSet = TryGetJsonValue(JsonClientTypeField, ClientType_Optional);
-		ParseSuccess &= ClientType_IsSet;
+		ParseSuccess &= ClientType_IsSet || JsonClientTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEntitlementsField = (*Object)->TryGetField(TEXT("entitlements"));
 	if (JsonEntitlementsField.IsValid())
 	{
 		Entitlements_IsSet = TryGetJsonValue(JsonEntitlementsField, Entitlements_Optional);
-		ParseSuccess &= Entitlements_IsSet;
+		ParseSuccess &= Entitlements_IsSet || JsonEntitlementsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCheckDurablesField = (*Object)->TryGetField(TEXT("check_durables"));
 	if (JsonCheckDurablesField.IsValid())
 	{
 		CheckDurables_IsSet = TryGetJsonValue(JsonCheckDurablesField, CheckDurables_Optional);
-		ParseSuccess &= CheckDurables_IsSet;
+		ParseSuccess &= CheckDurables_IsSet || JsonCheckDurablesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCheckConsumablesField = (*Object)->TryGetField(TEXT("check_consumables"));
 	if (JsonCheckConsumablesField.IsValid())
 	{
 		CheckConsumables_IsSet = TryGetJsonValue(JsonCheckConsumablesField, CheckConsumables_Optional);
-		ParseSuccess &= CheckConsumables_IsSet;
+		ParseSuccess &= CheckConsumables_IsSet || JsonCheckConsumablesField->IsNull();
 	}
 
 	return ParseSuccess;

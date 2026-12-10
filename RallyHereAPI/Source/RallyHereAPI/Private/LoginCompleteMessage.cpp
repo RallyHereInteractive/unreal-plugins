@@ -66,7 +66,7 @@ bool FRHAPI_LoginCompleteMessage::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonAuthSuccessField.IsValid())
 	{
 		AuthSuccess_IsSet = TryGetJsonValue(JsonAuthSuccessField, AuthSuccess_Optional);
-		ParseSuccess &= AuthSuccess_IsSet;
+		ParseSuccess &= AuthSuccess_IsSet || JsonAuthSuccessField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorCodeField = (*Object)->TryGetField(TEXT("error_code"));
 	const bool ErrorCode_IsValid = JsonErrorCodeField.IsValid() && (!JsonErrorCodeField->IsNull() && TryGetJsonValue(JsonErrorCodeField, ErrorCode));
@@ -78,25 +78,25 @@ bool FRHAPI_LoginCompleteMessage::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonNeedsEulaField.IsValid())
 	{
 		NeedsEula_IsSet = TryGetJsonValue(JsonNeedsEulaField, NeedsEula_Optional);
-		ParseSuccess &= NeedsEula_IsSet;
+		ParseSuccess &= NeedsEula_IsSet || JsonNeedsEulaField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNeedsTosField = (*Object)->TryGetField(TEXT("needs_tos"));
 	if (JsonNeedsTosField.IsValid())
 	{
 		NeedsTos_IsSet = TryGetJsonValue(JsonNeedsTosField, NeedsTos_Optional);
-		ParseSuccess &= NeedsTos_IsSet;
+		ParseSuccess &= NeedsTos_IsSet || JsonNeedsTosField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNeedsPrivacyPolicyField = (*Object)->TryGetField(TEXT("needs_privacy_policy"));
 	if (JsonNeedsPrivacyPolicyField.IsValid())
 	{
 		NeedsPrivacyPolicy_IsSet = TryGetJsonValue(JsonNeedsPrivacyPolicyField, NeedsPrivacyPolicy_Optional);
-		ParseSuccess &= NeedsPrivacyPolicy_IsSet;
+		ParseSuccess &= NeedsPrivacyPolicy_IsSet || JsonNeedsPrivacyPolicyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRestrictionsField = (*Object)->TryGetField(TEXT("restrictions"));
 	if (JsonRestrictionsField.IsValid())
 	{
 		Restrictions_IsSet = TryGetJsonValue(JsonRestrictionsField, Restrictions_Optional);
-		ParseSuccess &= Restrictions_IsSet;
+		ParseSuccess &= Restrictions_IsSet || JsonRestrictionsField->IsNull();
 	}
 
 	return ParseSuccess;

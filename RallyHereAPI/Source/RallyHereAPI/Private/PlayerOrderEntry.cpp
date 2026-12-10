@@ -301,7 +301,7 @@ bool FRHAPI_PlayerOrderEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonXpQuantityTransformTypeField.IsValid())
 	{
 		XpQuantityTransformType_IsSet = TryGetJsonValue(JsonXpQuantityTransformTypeField, XpQuantityTransformType_Optional);
-		ParseSuccess &= XpQuantityTransformType_IsSet;
+		ParseSuccess &= XpQuantityTransformType_IsSet || JsonXpQuantityTransformTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHardQuantityMaximumField = (*Object)->TryGetField(TEXT("hard_quantity_maximum"));
 	if (JsonHardQuantityMaximumField.IsValid())
@@ -314,13 +314,13 @@ bool FRHAPI_PlayerOrderEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonInventoryOperationField.IsValid())
 	{
 		InventoryOperation_IsSet = TryGetJsonValue(JsonInventoryOperationField, InventoryOperation_Optional);
-		ParseSuccess &= InventoryOperation_IsSet;
+		ParseSuccess &= InventoryOperation_IsSet || JsonInventoryOperationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInventorySelectorTypeField = (*Object)->TryGetField(TEXT("inventory_selector_type"));
 	if (JsonInventorySelectorTypeField.IsValid())
 	{
 		InventorySelectorType_IsSet = TryGetJsonValue(JsonInventorySelectorTypeField, InventorySelectorType_Optional);
-		ParseSuccess &= InventorySelectorType_IsSet;
+		ParseSuccess &= InventorySelectorType_IsSet || JsonInventorySelectorTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQuantityMultInventoryItemIdField = (*Object)->TryGetField(TEXT("quantity_mult_inventory_item_id"));
 	if (JsonQuantityMultInventoryItemIdField.IsValid())
@@ -350,13 +350,13 @@ bool FRHAPI_PlayerOrderEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonResultField.IsValid())
 	{
 		Result_IsSet = TryGetJsonValue(JsonResultField, Result_Optional);
-		ParseSuccess &= Result_IsSet;
+		ParseSuccess &= Result_IsSet || JsonResultField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDetailsField = (*Object)->TryGetField(TEXT("details"));
 	if (JsonDetailsField.IsValid())
 	{
 		Details_IsSet = TryGetJsonValue(JsonDetailsField, Details_Optional);
-		ParseSuccess &= Details_IsSet;
+		ParseSuccess &= Details_IsSet || JsonDetailsField->IsNull();
 	}
 
 	return ParseSuccess;

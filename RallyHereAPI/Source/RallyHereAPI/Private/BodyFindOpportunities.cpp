@@ -56,13 +56,13 @@ bool FRHAPI_BodyFindOpportunities::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonScreenPixelWidthField.IsValid())
 	{
 		ScreenPixelWidth_IsSet = TryGetJsonValue(JsonScreenPixelWidthField, ScreenPixelWidth_Optional);
-		ParseSuccess &= ScreenPixelWidth_IsSet;
+		ParseSuccess &= ScreenPixelWidth_IsSet || JsonScreenPixelWidthField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonScreenPixelHeightField = (*Object)->TryGetField(TEXT("screen_pixel_height"));
 	if (JsonScreenPixelHeightField.IsValid())
 	{
 		ScreenPixelHeight_IsSet = TryGetJsonValue(JsonScreenPixelHeightField, ScreenPixelHeight_Optional);
-		ParseSuccess &= ScreenPixelHeight_IsSet;
+		ParseSuccess &= ScreenPixelHeight_IsSet || JsonScreenPixelHeightField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCountryCodeField = (*Object)->TryGetField(TEXT("country_code"));
 	const bool CountryCode_IsValid = JsonCountryCodeField.IsValid() && (!JsonCountryCodeField->IsNull() && TryGetJsonValue(JsonCountryCodeField, CountryCode));
@@ -74,7 +74,7 @@ bool FRHAPI_BodyFindOpportunities::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonDeviceIdField.IsValid())
 	{
 		DeviceId_IsSet = TryGetJsonValue(JsonDeviceIdField, DeviceId_Optional);
-		ParseSuccess &= DeviceId_IsSet;
+		ParseSuccess &= DeviceId_IsSet || JsonDeviceIdField->IsNull();
 	}
 
 	return ParseSuccess;

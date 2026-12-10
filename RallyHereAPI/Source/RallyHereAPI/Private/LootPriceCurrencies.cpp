@@ -42,7 +42,7 @@ bool FRHAPI_LootPriceCurrencies::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonCurrenciesField.IsValid())
 	{
 		Currencies_IsSet = TryGetJsonValue(JsonCurrenciesField, Currencies_Optional);
-		ParseSuccess &= Currencies_IsSet;
+		ParseSuccess &= Currencies_IsSet || JsonCurrenciesField->IsNull();
 	}
 
 	return ParseSuccess;

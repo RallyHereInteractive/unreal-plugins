@@ -78,7 +78,7 @@ bool FRHAPI_PricePoint::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNameField = (*Object)->TryGetField(TEXT("name"));
 	if (JsonNameField.IsValid())
@@ -91,25 +91,25 @@ bool FRHAPI_PricePoint::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonStrictFlagField.IsValid())
 	{
 		StrictFlag_IsSet = TryGetJsonValue(JsonStrictFlagField, StrictFlag_Optional);
-		ParseSuccess &= StrictFlag_IsSet;
+		ParseSuccess &= StrictFlag_IsSet || JsonStrictFlagField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCapFlagField = (*Object)->TryGetField(TEXT("cap_flag"));
 	if (JsonCapFlagField.IsValid())
 	{
 		CapFlag_IsSet = TryGetJsonValue(JsonCapFlagField, CapFlag_Optional);
-		ParseSuccess &= CapFlag_IsSet;
+		ParseSuccess &= CapFlag_IsSet || JsonCapFlagField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCurrentBreakpointsField = (*Object)->TryGetField(TEXT("current_breakpoints"));
 	if (JsonCurrentBreakpointsField.IsValid())
 	{
 		CurrentBreakpoints_IsSet = TryGetJsonValue(JsonCurrentBreakpointsField, CurrentBreakpoints_Optional);
-		ParseSuccess &= CurrentBreakpoints_IsSet;
+		ParseSuccess &= CurrentBreakpoints_IsSet || JsonCurrentBreakpointsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPreSaleBreakpointsField = (*Object)->TryGetField(TEXT("pre_sale_breakpoints"));
 	if (JsonPreSaleBreakpointsField.IsValid())
 	{
 		PreSaleBreakpoints_IsSet = TryGetJsonValue(JsonPreSaleBreakpointsField, PreSaleBreakpoints_Optional);
-		ParseSuccess &= PreSaleBreakpoints_IsSet;
+		ParseSuccess &= PreSaleBreakpoints_IsSet || JsonPreSaleBreakpointsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

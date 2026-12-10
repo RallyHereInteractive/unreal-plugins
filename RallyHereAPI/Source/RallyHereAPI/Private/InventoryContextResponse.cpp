@@ -52,19 +52,19 @@ bool FRHAPI_InventoryContextResponse::FromJson(const TSharedPtr<FJsonValue>& Jso
 	if (JsonInventoryField.IsValid())
 	{
 		Inventory_IsSet = TryGetJsonValue(JsonInventoryField, Inventory_Optional);
-		ParseSuccess &= Inventory_IsSet;
+		ParseSuccess &= Inventory_IsSet || JsonInventoryField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTagOwnCountField = (*Object)->TryGetField(TEXT("tag_own_count"));
 	if (JsonTagOwnCountField.IsValid())
 	{
 		TagOwnCount_IsSet = TryGetJsonValue(JsonTagOwnCountField, TagOwnCount_Optional);
-		ParseSuccess &= TagOwnCount_IsSet;
+		ParseSuccess &= TagOwnCount_IsSet || JsonTagOwnCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLevelsField = (*Object)->TryGetField(TEXT("levels"));
 	if (JsonLevelsField.IsValid())
 	{
 		Levels_IsSet = TryGetJsonValue(JsonLevelsField, Levels_Optional);
-		ParseSuccess &= Levels_IsSet;
+		ParseSuccess &= Levels_IsSet || JsonLevelsField->IsNull();
 	}
 
 	return ParseSuccess;

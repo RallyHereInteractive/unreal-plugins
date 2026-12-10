@@ -52,19 +52,19 @@ bool FRHAPI_PlayerInviteRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonTeamIdField.IsValid())
 	{
 		TeamId_IsSet = TryGetJsonValue(JsonTeamIdField, TeamId_Optional);
-		ParseSuccess &= TeamId_IsSet;
+		ParseSuccess &= TeamId_IsSet || JsonTeamIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonOverflowActionField = (*Object)->TryGetField(TEXT("overflow_action"));
 	if (JsonOverflowActionField.IsValid())
 	{
 		OverflowAction_IsSet = TryGetJsonValue(JsonOverflowActionField, OverflowAction_Optional);
-		ParseSuccess &= OverflowAction_IsSet;
+		ParseSuccess &= OverflowAction_IsSet || JsonOverflowActionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

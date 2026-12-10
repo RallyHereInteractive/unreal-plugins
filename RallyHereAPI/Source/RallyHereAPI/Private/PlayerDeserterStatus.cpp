@@ -72,31 +72,31 @@ bool FRHAPI_PlayerDeserterStatus::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonDeserterExpirationField.IsValid())
 	{
 		DeserterExpiration_IsSet = TryGetJsonValue(JsonDeserterExpirationField, DeserterExpiration_Optional);
-		ParseSuccess &= DeserterExpiration_IsSet;
+		ParseSuccess &= DeserterExpiration_IsSet || JsonDeserterExpirationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDeserterResetField = (*Object)->TryGetField(TEXT("deserter_reset"));
 	if (JsonDeserterResetField.IsValid())
 	{
 		DeserterReset_IsSet = TryGetJsonValue(JsonDeserterResetField, DeserterReset_Optional);
-		ParseSuccess &= DeserterReset_IsSet;
+		ParseSuccess &= DeserterReset_IsSet || JsonDeserterResetField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDeserterCountField = (*Object)->TryGetField(TEXT("deserter_count"));
 	if (JsonDeserterCountField.IsValid())
 	{
 		DeserterCount_IsSet = TryGetJsonValue(JsonDeserterCountField, DeserterCount_Optional);
-		ParseSuccess &= DeserterCount_IsSet;
+		ParseSuccess &= DeserterCount_IsSet || JsonDeserterCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLastUpdatedField = (*Object)->TryGetField(TEXT("last_updated"));
 	if (JsonLastUpdatedField.IsValid())
 	{
 		LastUpdated_IsSet = TryGetJsonValue(JsonLastUpdatedField, LastUpdated_Optional);
-		ParseSuccess &= LastUpdated_IsSet;
+		ParseSuccess &= LastUpdated_IsSet || JsonLastUpdatedField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

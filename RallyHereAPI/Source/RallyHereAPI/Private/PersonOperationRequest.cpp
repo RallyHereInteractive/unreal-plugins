@@ -52,19 +52,19 @@ bool FRHAPI_PersonOperationRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformUserIdField = (*Object)->TryGetField(TEXT("platform_user_id"));
 	if (JsonPlatformUserIdField.IsValid())
 	{
 		PlatformUserId_IsSet = TryGetJsonValue(JsonPlatformUserIdField, PlatformUserId_Optional);
-		ParseSuccess &= PlatformUserId_IsSet;
+		ParseSuccess &= PlatformUserId_IsSet || JsonPlatformUserIdField->IsNull();
 	}
 
 	return ParseSuccess;

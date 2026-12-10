@@ -62,19 +62,19 @@ bool FRHAPI_Rule::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonComparisonValueField.IsValid())
 	{
 		ComparisonValue_IsSet = TryGetJsonValue(JsonComparisonValueField, ComparisonValue_Optional);
-		ParseSuccess &= ComparisonValue_IsSet;
+		ParseSuccess &= ComparisonValue_IsSet || JsonComparisonValueField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonComparisonValueSetField = (*Object)->TryGetField(TEXT("comparison_value_set"));
 	if (JsonComparisonValueSetField.IsValid())
 	{
 		ComparisonValueSet_IsSet = TryGetJsonValue(JsonComparisonValueSetField, ComparisonValueSet_Optional);
-		ParseSuccess &= ComparisonValueSet_IsSet;
+		ParseSuccess &= ComparisonValueSet_IsSet || JsonComparisonValueSetField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonItemIdField = (*Object)->TryGetField(TEXT("item_id"));
 	if (JsonItemIdField.IsValid())
 	{
 		ItemId_IsSet = TryGetJsonValue(JsonItemIdField, ItemId_Optional);
-		ParseSuccess &= ItemId_IsSet;
+		ParseSuccess &= ItemId_IsSet || JsonItemIdField->IsNull();
 	}
 
 	return ParseSuccess;

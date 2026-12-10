@@ -50,7 +50,7 @@ bool FRHAPI_MatchTimelinePage::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonEventsField.IsValid())
 	{
 		Events_IsSet = TryGetJsonValue(JsonEventsField, Events_Optional);
-		ParseSuccess &= Events_IsSet;
+		ParseSuccess &= Events_IsSet || JsonEventsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	if (JsonCursorField.IsValid())

@@ -47,13 +47,13 @@ bool FRHAPI_ManyPlayerOrderResponse::FromJson(const TSharedPtr<FJsonValue>& Json
 	if (JsonOrderIdsField.IsValid())
 	{
 		OrderIds_IsSet = TryGetJsonValue(JsonOrderIdsField, OrderIds_Optional);
-		ParseSuccess &= OrderIds_IsSet;
+		ParseSuccess &= OrderIds_IsSet || JsonOrderIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFailedOrdersField = (*Object)->TryGetField(TEXT("failed_orders"));
 	if (JsonFailedOrdersField.IsValid())
 	{
 		FailedOrders_IsSet = TryGetJsonValue(JsonFailedOrdersField, FailedOrders_Optional);
-		ParseSuccess &= FailedOrders_IsSet;
+		ParseSuccess &= FailedOrders_IsSet || JsonFailedOrdersField->IsNull();
 	}
 
 	return ParseSuccess;

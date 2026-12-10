@@ -56,7 +56,7 @@ bool FRHAPI_DiscordProvisionalTokenResponse::FromJson(const TSharedPtr<FJsonValu
 	if (JsonIdTokenField.IsValid())
 	{
 		IdToken_IsSet = TryGetJsonValue(JsonIdTokenField, IdToken_Optional);
-		ParseSuccess &= IdToken_IsSet;
+		ParseSuccess &= IdToken_IsSet || JsonIdTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTokenTypeField = (*Object)->TryGetField(TEXT("token_type"));
 	const bool TokenType_IsValid = JsonTokenTypeField.IsValid() && (!JsonTokenTypeField->IsNull() && TryGetJsonValue(JsonTokenTypeField, TokenType));
@@ -68,7 +68,7 @@ bool FRHAPI_DiscordProvisionalTokenResponse::FromJson(const TSharedPtr<FJsonValu
 	if (JsonScopeField.IsValid())
 	{
 		Scope_IsSet = TryGetJsonValue(JsonScopeField, Scope_Optional);
-		ParseSuccess &= Scope_IsSet;
+		ParseSuccess &= Scope_IsSet || JsonScopeField->IsNull();
 	}
 
 	return ParseSuccess;

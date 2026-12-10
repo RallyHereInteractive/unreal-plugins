@@ -44,7 +44,7 @@ bool FRHAPI_PagedPlayersResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonTeamsField.IsValid())
 	{
 		Teams_IsSet = TryGetJsonValue(JsonTeamsField, Teams_Optional);
-		ParseSuccess &= Teams_IsSet;
+		ParseSuccess &= Teams_IsSet || JsonTeamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	const bool Cursor_IsValid = JsonCursorField.IsValid() && (!JsonCursorField->IsNull() && TryGetJsonValue(JsonCursorField, Cursor));

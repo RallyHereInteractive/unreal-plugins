@@ -42,7 +42,7 @@ bool FRHAPI_PersonEmailListRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonEmailListIdsField.IsValid())
 	{
 		EmailListIds_IsSet = TryGetJsonValue(JsonEmailListIdsField, EmailListIds_Optional);
-		ParseSuccess &= EmailListIds_IsSet;
+		ParseSuccess &= EmailListIds_IsSet || JsonEmailListIdsField->IsNull();
 	}
 
 	return ParseSuccess;

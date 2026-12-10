@@ -67,31 +67,31 @@ bool FRHAPI_MatchmakingInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueueIdField = (*Object)->TryGetField(TEXT("queue_id"));
 	if (JsonQueueIdField.IsValid())
 	{
 		QueueId_IsSet = TryGetJsonValue(JsonQueueIdField, QueueId_Optional);
-		ParseSuccess &= QueueId_IsSet;
+		ParseSuccess &= QueueId_IsSet || JsonQueueIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueueIdsField = (*Object)->TryGetField(TEXT("queue_ids"));
 	if (JsonQueueIdsField.IsValid())
 	{
 		QueueIds_IsSet = TryGetJsonValue(JsonQueueIdsField, QueueIds_Optional);
-		ParseSuccess &= QueueIds_IsSet;
+		ParseSuccess &= QueueIds_IsSet || JsonQueueIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonProfileIdsField = (*Object)->TryGetField(TEXT("profile_ids"));
 	if (JsonProfileIdsField.IsValid())
 	{
 		ProfileIds_IsSet = TryGetJsonValue(JsonProfileIdsField, ProfileIds_Optional);
-		ParseSuccess &= ProfileIds_IsSet;
+		ParseSuccess &= ProfileIds_IsSet || JsonProfileIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPassedQueueTimeSecondsField = (*Object)->TryGetField(TEXT("passed_queue_time_seconds"));
 	if (JsonPassedQueueTimeSecondsField.IsValid())
 	{
 		PassedQueueTimeSeconds_IsSet = TryGetJsonValue(JsonPassedQueueTimeSecondsField, PassedQueueTimeSeconds_Optional);
-		ParseSuccess &= PassedQueueTimeSeconds_IsSet;
+		ParseSuccess &= PassedQueueTimeSeconds_IsSet || JsonPassedQueueTimeSecondsField->IsNull();
 	}
 
 	return ParseSuccess;

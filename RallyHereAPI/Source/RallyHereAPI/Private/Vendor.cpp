@@ -78,7 +78,7 @@ bool FRHAPI_Vendor::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonVendorUuidField = (*Object)->TryGetField(TEXT("vendor_uuid"));
 	if (JsonVendorUuidField.IsValid())
@@ -91,25 +91,25 @@ bool FRHAPI_Vendor::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTypeField.IsValid())
 	{
 		Type_IsSet = TryGetJsonValue(JsonTypeField, Type_Optional);
-		ParseSuccess &= Type_IsSet;
+		ParseSuccess &= Type_IsSet || JsonTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacyTypeField = (*Object)->TryGetField(TEXT("legacy_type"));
 	if (JsonLegacyTypeField.IsValid())
 	{
 		LegacyType_IsSet = TryGetJsonValue(JsonLegacyTypeField, LegacyType_Optional);
-		ParseSuccess &= LegacyType_IsSet;
+		ParseSuccess &= LegacyType_IsSet || JsonLegacyTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacyConfigVersionField = (*Object)->TryGetField(TEXT("legacy_config_version"));
 	if (JsonLegacyConfigVersionField.IsValid())
 	{
 		LegacyConfigVersion_IsSet = TryGetJsonValue(JsonLegacyConfigVersionField, LegacyConfigVersion_Optional);
-		ParseSuccess &= LegacyConfigVersion_IsSet;
+		ParseSuccess &= LegacyConfigVersion_IsSet || JsonLegacyConfigVersionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLootField = (*Object)->TryGetField(TEXT("loot"));
 	if (JsonLootField.IsValid())
 	{
 		Loot_IsSet = TryGetJsonValue(JsonLootField, Loot_Optional);
-		ParseSuccess &= Loot_IsSet;
+		ParseSuccess &= Loot_IsSet || JsonLootField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

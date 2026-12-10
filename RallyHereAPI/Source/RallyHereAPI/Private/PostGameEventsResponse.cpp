@@ -47,7 +47,7 @@ bool FRHAPI_PostGameEventsResponse::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonErrorsField.IsValid())
 	{
 		Errors_IsSet = TryGetJsonValue(JsonErrorsField, Errors_Optional);
-		ParseSuccess &= Errors_IsSet;
+		ParseSuccess &= Errors_IsSet || JsonErrorsField->IsNull();
 	}
 
 	return ParseSuccess;

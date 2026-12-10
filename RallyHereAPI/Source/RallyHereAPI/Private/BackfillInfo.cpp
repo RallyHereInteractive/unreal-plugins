@@ -47,7 +47,7 @@ bool FRHAPI_BackfillInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonExtensionsField.IsValid())
 	{
 		Extensions_IsSet = TryGetJsonValue(JsonExtensionsField, Extensions_Optional);
-		ParseSuccess &= Extensions_IsSet;
+		ParseSuccess &= Extensions_IsSet || JsonExtensionsField->IsNull();
 	}
 
 	return ParseSuccess;

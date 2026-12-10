@@ -47,13 +47,13 @@ bool FRHAPI_PlayerReferralSetPayload::FromJson(const TSharedPtr<FJsonValue>& Jso
 	if (JsonReferrerPlayerUuidField.IsValid())
 	{
 		ReferrerPlayerUuid_IsSet = TryGetJsonValue(JsonReferrerPlayerUuidField, ReferrerPlayerUuid_Optional);
-		ParseSuccess &= ReferrerPlayerUuid_IsSet;
+		ParseSuccess &= ReferrerPlayerUuid_IsSet || JsonReferrerPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonReferralCodeField = (*Object)->TryGetField(TEXT("referral_code"));
 	if (JsonReferralCodeField.IsValid())
 	{
 		ReferralCode_IsSet = TryGetJsonValue(JsonReferralCodeField, ReferralCode_Optional);
-		ParseSuccess &= ReferralCode_IsSet;
+		ParseSuccess &= ReferralCode_IsSet || JsonReferralCodeField->IsNull();
 	}
 
 	return ParseSuccess;

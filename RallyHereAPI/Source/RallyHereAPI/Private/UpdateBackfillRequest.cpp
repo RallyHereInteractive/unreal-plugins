@@ -52,13 +52,13 @@ bool FRHAPI_UpdateBackfillRequest::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonAdditionalJoinParamsField.IsValid())
 	{
 		AdditionalJoinParams_IsSet = TryGetJsonValue(JsonAdditionalJoinParamsField, AdditionalJoinParams_Optional);
-		ParseSuccess &= AdditionalJoinParams_IsSet;
+		ParseSuccess &= AdditionalJoinParams_IsSet || JsonAdditionalJoinParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamsField = (*Object)->TryGetField(TEXT("teams"));
 	if (JsonTeamsField.IsValid())
 	{
 		Teams_IsSet = TryGetJsonValue(JsonTeamsField, Teams_Optional);
-		ParseSuccess &= Teams_IsSet;
+		ParseSuccess &= Teams_IsSet || JsonTeamsField->IsNull();
 	}
 
 	return ParseSuccess;

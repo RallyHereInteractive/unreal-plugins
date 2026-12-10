@@ -50,7 +50,7 @@ bool FRHAPI_XpTables::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonXpTablesField.IsValid())
 	{
 		XpTables_IsSet = TryGetJsonValue(JsonXpTablesField, XpTables_Optional);
-		ParseSuccess &= XpTables_IsSet;
+		ParseSuccess &= XpTables_IsSet || JsonXpTablesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

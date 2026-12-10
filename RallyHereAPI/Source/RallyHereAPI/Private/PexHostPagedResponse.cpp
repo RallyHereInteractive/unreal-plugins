@@ -55,7 +55,7 @@ bool FRHAPI_PexHostPagedResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonResultsField.IsValid())
 	{
 		Results_IsSet = TryGetJsonValue(JsonResultsField, Results_Optional);
-		ParseSuccess &= Results_IsSet;
+		ParseSuccess &= Results_IsSet || JsonResultsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	if (JsonCursorField.IsValid())
@@ -68,7 +68,7 @@ bool FRHAPI_PexHostPagedResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonFiltersField.IsValid())
 	{
 		Filters_IsSet = TryGetJsonValue(JsonFiltersField, Filters_Optional);
-		ParseSuccess &= Filters_IsSet;
+		ParseSuccess &= Filters_IsSet || JsonFiltersField->IsNull();
 	}
 
 	return ParseSuccess;

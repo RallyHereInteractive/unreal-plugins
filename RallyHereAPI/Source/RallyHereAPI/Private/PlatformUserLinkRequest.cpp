@@ -72,43 +72,43 @@ bool FRHAPI_PlatformUserLinkRequest::FromJson(const TSharedPtr<FJsonValue>& Json
 	if (JsonLeaderPersonIdField.IsValid())
 	{
 		LeaderPersonId_IsSet = TryGetJsonValue(JsonLeaderPersonIdField, LeaderPersonId_Optional);
-		ParseSuccess &= LeaderPersonId_IsSet;
+		ParseSuccess &= LeaderPersonId_IsSet || JsonLeaderPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLeaderPlatformField = (*Object)->TryGetField(TEXT("leader_platform"));
 	if (JsonLeaderPlatformField.IsValid())
 	{
 		LeaderPlatform_IsSet = TryGetJsonValue(JsonLeaderPlatformField, LeaderPlatform_Optional);
-		ParseSuccess &= LeaderPlatform_IsSet;
+		ParseSuccess &= LeaderPlatform_IsSet || JsonLeaderPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLeaderPlatformUserIdField = (*Object)->TryGetField(TEXT("leader_platform_user_id"));
 	if (JsonLeaderPlatformUserIdField.IsValid())
 	{
 		LeaderPlatformUserId_IsSet = TryGetJsonValue(JsonLeaderPlatformUserIdField, LeaderPlatformUserId_Optional);
-		ParseSuccess &= LeaderPlatformUserId_IsSet;
+		ParseSuccess &= LeaderPlatformUserId_IsSet || JsonLeaderPlatformUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFollowerPlatformField = (*Object)->TryGetField(TEXT("follower_platform"));
 	if (JsonFollowerPlatformField.IsValid())
 	{
 		FollowerPlatform_IsSet = TryGetJsonValue(JsonFollowerPlatformField, FollowerPlatform_Optional);
-		ParseSuccess &= FollowerPlatform_IsSet;
+		ParseSuccess &= FollowerPlatform_IsSet || JsonFollowerPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFollowerPlatformUserIdField = (*Object)->TryGetField(TEXT("follower_platform_user_id"));
 	if (JsonFollowerPlatformUserIdField.IsValid())
 	{
 		FollowerPlatformUserId_IsSet = TryGetJsonValue(JsonFollowerPlatformUserIdField, FollowerPlatformUserId_Optional);
-		ParseSuccess &= FollowerPlatformUserId_IsSet;
+		ParseSuccess &= FollowerPlatformUserId_IsSet || JsonFollowerPlatformUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSchemeField = (*Object)->TryGetField(TEXT("scheme"));
 	if (JsonSchemeField.IsValid())
 	{
 		Scheme_IsSet = TryGetJsonValue(JsonSchemeField, Scheme_Optional);
-		ParseSuccess &= Scheme_IsSet;
+		ParseSuccess &= Scheme_IsSet || JsonSchemeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCredentialsField = (*Object)->TryGetField(TEXT("credentials"));
 	if (JsonCredentialsField.IsValid())
 	{
 		Credentials_IsSet = TryGetJsonValue(JsonCredentialsField, Credentials_Optional);
-		ParseSuccess &= Credentials_IsSet;
+		ParseSuccess &= Credentials_IsSet || JsonCredentialsField->IsNull();
 	}
 
 	return ParseSuccess;

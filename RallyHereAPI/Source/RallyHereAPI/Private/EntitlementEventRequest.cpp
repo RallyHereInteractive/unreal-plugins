@@ -102,7 +102,7 @@ bool FRHAPI_EntitlementEventRequest::FromJson(const TSharedPtr<FJsonValue>& Json
 	if (JsonQuantityField.IsValid())
 	{
 		Quantity_IsSet = TryGetJsonValue(JsonQuantityField, Quantity_Optional);
-		ParseSuccess &= Quantity_IsSet;
+		ParseSuccess &= Quantity_IsSet || JsonQuantityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformTransactionIdField = (*Object)->TryGetField(TEXT("platform_transaction_id"));
 	const bool PlatformTransactionId_IsValid = JsonPlatformTransactionIdField.IsValid() && (!JsonPlatformTransactionIdField->IsNull() && TryGetJsonValue(JsonPlatformTransactionIdField, PlatformTransactionId));

@@ -54,13 +54,13 @@ bool FRHAPI_ClientSettings::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPlatformIdField.IsValid())
 	{
 		PlatformId_IsSet = TryGetJsonValue(JsonPlatformIdField, PlatformId_Optional);
-		ParseSuccess &= PlatformId_IsSet;
+		ParseSuccess &= PlatformId_IsSet || JsonPlatformIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInputField = (*Object)->TryGetField(TEXT("input"));
 	const bool Input_IsValid = JsonInputField.IsValid() && (!JsonInputField->IsNull() && TryGetJsonValue(JsonInputField, Input));
@@ -69,7 +69,7 @@ bool FRHAPI_ClientSettings::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonDeviceTypeField.IsValid())
 	{
 		DeviceType_IsSet = TryGetJsonValue(JsonDeviceTypeField, DeviceType_Optional);
-		ParseSuccess &= DeviceType_IsSet;
+		ParseSuccess &= DeviceType_IsSet || JsonDeviceTypeField->IsNull();
 	}
 
 	return ParseSuccess;

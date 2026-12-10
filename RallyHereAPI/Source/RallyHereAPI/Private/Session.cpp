@@ -123,37 +123,37 @@ bool FRHAPI_Session::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonInstanceField.IsValid())
 	{
 		Instance_IsSet = TryGetJsonValue(JsonInstanceField, Instance_Optional);
-		ParseSuccess &= Instance_IsSet;
+		ParseSuccess &= Instance_IsSet || JsonInstanceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchField = (*Object)->TryGetField(TEXT("match"));
 	if (JsonMatchField.IsValid())
 	{
 		Match_IsSet = TryGetJsonValue(JsonMatchField, Match_Optional);
-		ParseSuccess &= Match_IsSet;
+		ParseSuccess &= Match_IsSet || JsonMatchField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchmakingResultsField = (*Object)->TryGetField(TEXT("matchmaking_results"));
 	if (JsonMatchmakingResultsField.IsValid())
 	{
 		MatchmakingResults_IsSet = TryGetJsonValue(JsonMatchmakingResultsField, MatchmakingResults_Optional);
-		ParseSuccess &= MatchmakingResults_IsSet;
+		ParseSuccess &= MatchmakingResults_IsSet || JsonMatchmakingResultsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchmakingField = (*Object)->TryGetField(TEXT("matchmaking"));
 	if (JsonMatchmakingField.IsValid())
 	{
 		Matchmaking_IsSet = TryGetJsonValue(JsonMatchmakingField, Matchmaking_Optional);
-		ParseSuccess &= Matchmaking_IsSet;
+		ParseSuccess &= Matchmaking_IsSet || JsonMatchmakingField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonBackfillField = (*Object)->TryGetField(TEXT("backfill"));
 	if (JsonBackfillField.IsValid())
 	{
 		Backfill_IsSet = TryGetJsonValue(JsonBackfillField, Backfill_Optional);
-		ParseSuccess &= Backfill_IsSet;
+		ParseSuccess &= Backfill_IsSet || JsonBackfillField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonBrowserField = (*Object)->TryGetField(TEXT("browser"));
 	if (JsonBrowserField.IsValid())
 	{
 		Browser_IsSet = TryGetJsonValue(JsonBrowserField, Browser_Optional);
-		ParseSuccess &= Browser_IsSet;
+		ParseSuccess &= Browser_IsSet || JsonBrowserField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinableField = (*Object)->TryGetField(TEXT("joinable"));
 	const bool Joinable_IsValid = JsonJoinableField.IsValid() && (!JsonJoinableField->IsNull() && TryGetJsonValue(JsonJoinableField, Joinable));
@@ -162,7 +162,7 @@ bool FRHAPI_Session::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonJoinabilityField.IsValid())
 	{
 		Joinability_IsSet = TryGetJsonValue(JsonJoinabilityField, Joinability_Optional);
-		ParseSuccess &= Joinability_IsSet;
+		ParseSuccess &= Joinability_IsSet || JsonJoinabilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamsField = (*Object)->TryGetField(TEXT("teams"));
 	const bool Teams_IsValid = JsonTeamsField.IsValid() && (!JsonTeamsField->IsNull() && TryGetJsonValue(JsonTeamsField, Teams));
@@ -171,25 +171,25 @@ bool FRHAPI_Session::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTeamsSuppressedField.IsValid())
 	{
 		TeamsSuppressed_IsSet = TryGetJsonValue(JsonTeamsSuppressedField, TeamsSuppressed_Optional);
-		ParseSuccess &= TeamsSuppressed_IsSet;
+		ParseSuccess &= TeamsSuppressed_IsSet || JsonTeamsSuppressedField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformSessionField = (*Object)->TryGetField(TEXT("platform_session"));
 	if (JsonPlatformSessionField.IsValid())
 	{
 		PlatformSession_IsSet = TryGetJsonValue(JsonPlatformSessionField, PlatformSession_Optional);
-		ParseSuccess &= PlatformSession_IsSet;
+		ParseSuccess &= PlatformSession_IsSet || JsonPlatformSessionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformScoutsField = (*Object)->TryGetField(TEXT("platform_scouts"));
 	if (JsonPlatformScoutsField.IsValid())
 	{
 		PlatformScouts_IsSet = TryGetJsonValue(JsonPlatformScoutsField, PlatformScouts_Optional);
-		ParseSuccess &= PlatformScouts_IsSet;
+		ParseSuccess &= PlatformScouts_IsSet || JsonPlatformScoutsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCreatedField = (*Object)->TryGetField(TEXT("created"));
 	const bool Created_IsValid = JsonCreatedField.IsValid() && (!JsonCreatedField->IsNull() && TryGetJsonValue(JsonCreatedField, Created));
@@ -198,19 +198,19 @@ bool FRHAPI_Session::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRegionIdField.IsValid())
 	{
 		RegionId_IsSet = TryGetJsonValue(JsonRegionIdField, RegionId_Optional);
-		ParseSuccess &= RegionId_IsSet;
+		ParseSuccess &= RegionId_IsSet || JsonRegionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCreatedByMatchmakingField = (*Object)->TryGetField(TEXT("created_by_matchmaking"));
 	if (JsonCreatedByMatchmakingField.IsValid())
 	{
 		CreatedByMatchmaking_IsSet = TryGetJsonValue(JsonCreatedByMatchmakingField, CreatedByMatchmaking_Optional);
-		ParseSuccess &= CreatedByMatchmaking_IsSet;
+		ParseSuccess &= CreatedByMatchmaking_IsSet || JsonCreatedByMatchmakingField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonShortCodeField = (*Object)->TryGetField(TEXT("short_code"));
 	if (JsonShortCodeField.IsValid())
 	{
 		ShortCode_IsSet = TryGetJsonValue(JsonShortCodeField, ShortCode_Optional);
-		ParseSuccess &= ShortCode_IsSet;
+		ParseSuccess &= ShortCode_IsSet || JsonShortCodeField->IsNull();
 	}
 
 	return ParseSuccess;

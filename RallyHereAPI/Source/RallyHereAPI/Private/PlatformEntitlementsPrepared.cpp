@@ -50,7 +50,7 @@ bool FRHAPI_PlatformEntitlementsPrepared::FromJson(const TSharedPtr<FJsonValue>&
 	if (JsonEntitlementsField.IsValid())
 	{
 		Entitlements_IsSet = TryGetJsonValue(JsonEntitlementsField, Entitlements_Optional);
-		ParseSuccess &= Entitlements_IsSet;
+		ParseSuccess &= Entitlements_IsSet || JsonEntitlementsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorCodeField = (*Object)->TryGetField(TEXT("error_code"));
 	if (JsonErrorCodeField.IsValid())

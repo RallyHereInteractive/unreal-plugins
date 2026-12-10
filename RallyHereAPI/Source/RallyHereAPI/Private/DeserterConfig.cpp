@@ -47,7 +47,7 @@ bool FRHAPI_DeserterConfig::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLastClearedTimestampField.IsValid())
 	{
 		LastClearedTimestamp_IsSet = TryGetJsonValue(JsonLastClearedTimestampField, LastClearedTimestamp_Optional);
-		ParseSuccess &= LastClearedTimestamp_IsSet;
+		ParseSuccess &= LastClearedTimestamp_IsSet || JsonLastClearedTimestampField->IsNull();
 	}
 
 	return ParseSuccess;

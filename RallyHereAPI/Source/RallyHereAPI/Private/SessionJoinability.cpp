@@ -52,19 +52,19 @@ bool FRHAPI_SessionJoinability::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonOpenField.IsValid())
 	{
 		Open_IsSet = TryGetJsonValue(JsonOpenField, Open_Optional);
-		ParseSuccess &= Open_IsSet;
+		ParseSuccess &= Open_IsSet || JsonOpenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFriendsField = (*Object)->TryGetField(TEXT("friends"));
 	if (JsonFriendsField.IsValid())
 	{
 		Friends_IsSet = TryGetJsonValue(JsonFriendsField, Friends_Optional);
-		ParseSuccess &= Friends_IsSet;
+		ParseSuccess &= Friends_IsSet || JsonFriendsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 
 	return ParseSuccess;

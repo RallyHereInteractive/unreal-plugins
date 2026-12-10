@@ -83,7 +83,7 @@ bool FRHAPI_PlatformEntitlementPrepared::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonQuantityField.IsValid())
 	{
 		Quantity_IsSet = TryGetJsonValue(JsonQuantityField, Quantity_Optional);
-		ParseSuccess &= Quantity_IsSet;
+		ParseSuccess &= Quantity_IsSet || JsonQuantityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonReceivedTypeField = (*Object)->TryGetField(TEXT("received_type"));
 	if (JsonReceivedTypeField.IsValid())
@@ -103,7 +103,7 @@ bool FRHAPI_PlatformEntitlementPrepared::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonPlatformMetadataField.IsValid())
 	{
 		PlatformMetadata_IsSet = TryGetJsonValue(JsonPlatformMetadataField, PlatformMetadata_Optional);
-		ParseSuccess &= PlatformMetadata_IsSet;
+		ParseSuccess &= PlatformMetadata_IsSet || JsonPlatformMetadataField->IsNull();
 	}
 
 	return ParseSuccess;

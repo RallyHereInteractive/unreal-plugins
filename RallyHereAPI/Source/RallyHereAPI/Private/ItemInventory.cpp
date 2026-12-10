@@ -50,7 +50,7 @@ bool FRHAPI_ItemInventory::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRecordsField.IsValid())
 	{
 		Records_IsSet = TryGetJsonValue(JsonRecordsField, Records_Optional);
-		ParseSuccess &= Records_IsSet;
+		ParseSuccess &= Records_IsSet || JsonRecordsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

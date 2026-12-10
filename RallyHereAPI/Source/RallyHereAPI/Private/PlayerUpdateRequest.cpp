@@ -42,7 +42,7 @@ bool FRHAPI_PlayerUpdateRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

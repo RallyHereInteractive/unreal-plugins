@@ -194,7 +194,7 @@ bool FRHAPI_Stage::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonBlobField.IsValid())
 	{
 		Blob_IsSet = TryGetJsonValue(JsonBlobField, Blob_Optional);
-		ParseSuccess &= Blob_IsSet;
+		ParseSuccess &= Blob_IsSet || JsonBlobField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonGameVersionField = (*Object)->TryGetField(TEXT("game_version"));
 	if (JsonGameVersionField.IsValid())
@@ -242,7 +242,7 @@ bool FRHAPI_Stage::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonIndexField.IsValid())
 	{
 		Index_IsSet = TryGetJsonValue(JsonIndexField, Index_Optional);
-		ParseSuccess &= Index_IsSet;
+		ParseSuccess &= Index_IsSet || JsonIndexField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMatchIdField = (*Object)->TryGetField(TEXT("match_id"));
 	if (JsonMatchIdField.IsValid())
@@ -314,7 +314,7 @@ bool FRHAPI_Stage::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonMmCountField.IsValid())
 	{
 		MmCount_IsSet = TryGetJsonValue(JsonMmCountField, MmCount_Optional);
-		ParseSuccess &= MmCount_IsSet;
+		ParseSuccess &= MmCount_IsSet || JsonMmCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMmrRangeMinField = (*Object)->TryGetField(TEXT("mmr_range_min"));
 	if (JsonMmrRangeMinField.IsValid())

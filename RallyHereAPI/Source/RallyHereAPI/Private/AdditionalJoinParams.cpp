@@ -57,25 +57,25 @@ bool FRHAPI_AdditionalJoinParams::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonDoubleArgsField.IsValid())
 	{
 		DoubleArgs_IsSet = TryGetJsonValue(JsonDoubleArgsField, DoubleArgs_Optional);
-		ParseSuccess &= DoubleArgs_IsSet;
+		ParseSuccess &= DoubleArgs_IsSet || JsonDoubleArgsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStringArgsField = (*Object)->TryGetField(TEXT("string_args"));
 	if (JsonStringArgsField.IsValid())
 	{
 		StringArgs_IsSet = TryGetJsonValue(JsonStringArgsField, StringArgs_Optional);
-		ParseSuccess &= StringArgs_IsSet;
+		ParseSuccess &= StringArgs_IsSet || JsonStringArgsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTagsField = (*Object)->TryGetField(TEXT("tags"));
 	if (JsonTagsField.IsValid())
 	{
 		Tags_IsSet = TryGetJsonValue(JsonTagsField, Tags_Optional);
-		ParseSuccess &= Tags_IsSet;
+		ParseSuccess &= Tags_IsSet || JsonTagsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExtensionsField = (*Object)->TryGetField(TEXT("extensions"));
 	if (JsonExtensionsField.IsValid())
 	{
 		Extensions_IsSet = TryGetJsonValue(JsonExtensionsField, Extensions_Optional);
-		ParseSuccess &= Extensions_IsSet;
+		ParseSuccess &= Extensions_IsSet || JsonExtensionsField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -47,7 +47,7 @@ bool FRHAPI_PlayerSessionInvite::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonInvitingPlayerUuidField.IsValid())
 	{
 		InvitingPlayerUuid_IsSet = TryGetJsonValue(JsonInvitingPlayerUuidField, InvitingPlayerUuid_Optional);
-		ParseSuccess &= InvitingPlayerUuid_IsSet;
+		ParseSuccess &= InvitingPlayerUuid_IsSet || JsonInvitingPlayerUuidField->IsNull();
 	}
 
 	return ParseSuccess;

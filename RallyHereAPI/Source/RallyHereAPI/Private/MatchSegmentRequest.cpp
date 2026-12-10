@@ -167,25 +167,25 @@ bool FRHAPI_MatchSegmentRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonSessionsField.IsValid())
 	{
 		Sessions_IsSet = TryGetJsonValue(JsonSessionsField, Sessions_Optional);
-		ParseSuccess &= Sessions_IsSet;
+		ParseSuccess &= Sessions_IsSet || JsonSessionsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstancesField = (*Object)->TryGetField(TEXT("instances"));
 	if (JsonInstancesField.IsValid())
 	{
 		Instances_IsSet = TryGetJsonValue(JsonInstancesField, Instances_Optional);
-		ParseSuccess &= Instances_IsSet;
+		ParseSuccess &= Instances_IsSet || JsonInstancesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAllocationsField = (*Object)->TryGetField(TEXT("allocations"));
 	if (JsonAllocationsField.IsValid())
 	{
 		Allocations_IsSet = TryGetJsonValue(JsonAllocationsField, Allocations_Optional);
-		ParseSuccess &= Allocations_IsSet;
+		ParseSuccess &= Allocations_IsSet || JsonAllocationsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayersField = (*Object)->TryGetField(TEXT("players"));
 	if (JsonPlayersField.IsValid())
 	{
 		Players_IsSet = TryGetJsonValue(JsonPlayersField, Players_Optional);
-		ParseSuccess &= Players_IsSet;
+		ParseSuccess &= Players_IsSet || JsonPlayersField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -42,7 +42,7 @@ bool FRHAPI_MatchHTTPValidationError::FromJson(const TSharedPtr<FJsonValue>& Jso
 	if (JsonDetailField.IsValid())
 	{
 		Detail_IsSet = TryGetJsonValue(JsonDetailField, Detail_Optional);
-		ParseSuccess &= Detail_IsSet;
+		ParseSuccess &= Detail_IsSet || JsonDetailField->IsNull();
 	}
 
 	return ParseSuccess;

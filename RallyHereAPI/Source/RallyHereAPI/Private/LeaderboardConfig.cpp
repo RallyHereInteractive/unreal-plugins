@@ -125,7 +125,7 @@ bool FRHAPI_LeaderboardConfig::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRemoveRestrictedField.IsValid())
 	{
 		RemoveRestricted_IsSet = TryGetJsonValue(JsonRemoveRestrictedField, RemoveRestricted_Optional);
-		ParseSuccess &= RemoveRestricted_IsSet;
+		ParseSuccess &= RemoveRestricted_IsSet || JsonRemoveRestrictedField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRequiredRecentLoginDaysField = (*Object)->TryGetField(TEXT("required_recent_login_days"));
 	if (JsonRequiredRecentLoginDaysField.IsValid())
@@ -141,13 +141,13 @@ bool FRHAPI_LeaderboardConfig::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonExposeStatField.IsValid())
 	{
 		ExposeStat_IsSet = TryGetJsonValue(JsonExposeStatField, ExposeStat_Optional);
-		ParseSuccess &= ExposeStat_IsSet;
+		ParseSuccess &= ExposeStat_IsSet || JsonExposeStatField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExposePlayersField = (*Object)->TryGetField(TEXT("expose_players"));
 	if (JsonExposePlayersField.IsValid())
 	{
 		ExposePlayers_IsSet = TryGetJsonValue(JsonExposePlayersField, ExposePlayers_Optional);
-		ParseSuccess &= ExposePlayers_IsSet;
+		ParseSuccess &= ExposePlayers_IsSet || JsonExposePlayersField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonValidItemIdsField = (*Object)->TryGetField(TEXT("valid_item_ids"));
 	if (JsonValidItemIdsField.IsValid())

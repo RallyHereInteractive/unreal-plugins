@@ -47,7 +47,7 @@ bool FRHAPI_SessionPermissions::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonPermissionsField.IsValid())
 	{
 		Permissions_IsSet = TryGetJsonValue(JsonPermissionsField, Permissions_Optional);
-		ParseSuccess &= Permissions_IsSet;
+		ParseSuccess &= Permissions_IsSet || JsonPermissionsField->IsNull();
 	}
 
 	return ParseSuccess;

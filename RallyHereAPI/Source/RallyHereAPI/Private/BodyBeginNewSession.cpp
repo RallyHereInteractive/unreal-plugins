@@ -47,7 +47,7 @@ bool FRHAPI_BodyBeginNewSession::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonDeviceIdField.IsValid())
 	{
 		DeviceId_IsSet = TryGetJsonValue(JsonDeviceIdField, DeviceId_Optional);
-		ParseSuccess &= DeviceId_IsSet;
+		ParseSuccess &= DeviceId_IsSet || JsonDeviceIdField->IsNull();
 	}
 
 	return ParseSuccess;

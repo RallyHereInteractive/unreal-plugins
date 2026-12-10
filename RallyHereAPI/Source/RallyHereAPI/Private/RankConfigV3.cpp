@@ -79,19 +79,19 @@ bool FRHAPI_RankConfigV3::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonNameField.IsValid())
 	{
 		Name_IsSet = TryGetJsonValue(JsonNameField, Name_Optional);
-		ParseSuccess &= Name_IsSet;
+		ParseSuccess &= Name_IsSet || JsonNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDescriptionField = (*Object)->TryGetField(TEXT("description"));
 	if (JsonDescriptionField.IsValid())
 	{
 		Description_IsSet = TryGetJsonValue(JsonDescriptionField, Description_Optional);
-		ParseSuccess &= Description_IsSet;
+		ParseSuccess &= Description_IsSet || JsonDescriptionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMaxMuField = (*Object)->TryGetField(TEXT("max_mu"));
 	const bool MaxMu_IsValid = JsonMaxMuField.IsValid() && (!JsonMaxMuField->IsNull() && TryGetJsonValue(JsonMaxMuField, MaxMu));
@@ -106,7 +106,7 @@ bool FRHAPI_RankConfigV3::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonBetaField.IsValid())
 	{
 		Beta_IsSet = TryGetJsonValue(JsonBetaField, Beta_Optional);
-		ParseSuccess &= Beta_IsSet;
+		ParseSuccess &= Beta_IsSet || JsonBetaField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDefaultMuField = (*Object)->TryGetField(TEXT("default_mu"));
 	const bool DefaultMu_IsValid = JsonDefaultMuField.IsValid() && (!JsonDefaultMuField->IsNull() && TryGetJsonValue(JsonDefaultMuField, DefaultMu));
@@ -118,13 +118,13 @@ bool FRHAPI_RankConfigV3::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonDrawProbabilityField.IsValid())
 	{
 		DrawProbability_IsSet = TryGetJsonValue(JsonDrawProbabilityField, DrawProbability_Optional);
-		ParseSuccess &= DrawProbability_IsSet;
+		ParseSuccess &= DrawProbability_IsSet || JsonDrawProbabilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTauField = (*Object)->TryGetField(TEXT("tau"));
 	if (JsonTauField.IsValid())
 	{
 		Tau_IsSet = TryGetJsonValue(JsonTauField, Tau_Optional);
-		ParseSuccess &= Tau_IsSet;
+		ParseSuccess &= Tau_IsSet || JsonTauField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRankIdField = (*Object)->TryGetField(TEXT("rank_id"));
 	const bool RankId_IsValid = JsonRankIdField.IsValid() && (!JsonRankIdField->IsNull() && TryGetJsonValue(JsonRankIdField, RankId));

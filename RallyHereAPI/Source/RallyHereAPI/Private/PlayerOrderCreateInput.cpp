@@ -97,7 +97,7 @@ bool FRHAPI_PlayerOrderCreateInput::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonSourceField.IsValid())
 	{
 		Source_IsSet = TryGetJsonValue(JsonSourceField, Source_Optional);
-		ParseSuccess &= Source_IsSet;
+		ParseSuccess &= Source_IsSet || JsonSourceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientOrderRefIdField = (*Object)->TryGetField(TEXT("client_order_ref_id"));
 	if (JsonClientOrderRefIdField.IsValid())
@@ -138,7 +138,7 @@ bool FRHAPI_PlayerOrderCreateInput::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonIsTransactionField.IsValid())
 	{
 		IsTransaction_IsSet = TryGetJsonValue(JsonIsTransactionField, IsTransaction_Optional);
-		ParseSuccess &= IsTransaction_IsSet;
+		ParseSuccess &= IsTransaction_IsSet || JsonIsTransactionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonOrderIdField = (*Object)->TryGetField(TEXT("order_id"));
 	if (JsonOrderIdField.IsValid())

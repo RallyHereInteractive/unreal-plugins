@@ -44,7 +44,7 @@ bool FRHAPI_PlayerOrdersResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonDataField.IsValid())
 	{
 		Data_IsSet = TryGetJsonValue(JsonDataField, Data_Optional);
-		ParseSuccess &= Data_IsSet;
+		ParseSuccess &= Data_IsSet || JsonDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPageField = (*Object)->TryGetField(TEXT("page"));
 	const bool Page_IsValid = JsonPageField.IsValid() && (!JsonPageField->IsNull() && TryGetJsonValue(JsonPageField, Page));
