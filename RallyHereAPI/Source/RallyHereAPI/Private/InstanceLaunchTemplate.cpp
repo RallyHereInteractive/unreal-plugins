@@ -57,7 +57,7 @@ bool FRHAPI_InstanceLaunchTemplate::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

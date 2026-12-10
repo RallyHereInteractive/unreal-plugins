@@ -89,7 +89,7 @@ bool FRHAPI_PlatformEntitlementProcessResult::FromJson(const TSharedPtr<FJsonVal
 	if (JsonStatusField.IsValid())
 	{
 		Status_IsSet = TryGetJsonValue(JsonStatusField, Status_Optional);
-		ParseSuccess &= Status_IsSet;
+		ParseSuccess &= Status_IsSet || JsonStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorCodeField = (*Object)->TryGetField(TEXT("error_code"));
 	if (JsonErrorCodeField.IsValid())
@@ -102,13 +102,13 @@ bool FRHAPI_PlatformEntitlementProcessResult::FromJson(const TSharedPtr<FJsonVal
 	if (JsonClientEntitlementsField.IsValid())
 	{
 		ClientEntitlements_IsSet = TryGetJsonValue(JsonClientEntitlementsField, ClientEntitlements_Optional);
-		ParseSuccess &= ClientEntitlements_IsSet;
+		ParseSuccess &= ClientEntitlements_IsSet || JsonClientEntitlementsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonServerEntitlementsField = (*Object)->TryGetField(TEXT("server_entitlements"));
 	if (JsonServerEntitlementsField.IsValid())
 	{
 		ServerEntitlements_IsSet = TryGetJsonValue(JsonServerEntitlementsField, ServerEntitlements_Optional);
-		ParseSuccess &= ServerEntitlements_IsSet;
+		ParseSuccess &= ServerEntitlements_IsSet || JsonServerEntitlementsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformIdField = (*Object)->TryGetField(TEXT("platform_id"));
 	const bool PlatformId_IsValid = JsonPlatformIdField.IsValid() && (!JsonPlatformIdField->IsNull() && TryGetJsonValue(JsonPlatformIdField, PlatformId));
@@ -120,7 +120,7 @@ bool FRHAPI_PlatformEntitlementProcessResult::FromJson(const TSharedPtr<FJsonVal
 	if (JsonSkippedServerEntitlementsField.IsValid())
 	{
 		SkippedServerEntitlements_IsSet = TryGetJsonValue(JsonSkippedServerEntitlementsField, SkippedServerEntitlements_Optional);
-		ParseSuccess &= SkippedServerEntitlements_IsSet;
+		ParseSuccess &= SkippedServerEntitlements_IsSet || JsonSkippedServerEntitlementsField->IsNull();
 	}
 
 	return ParseSuccess;

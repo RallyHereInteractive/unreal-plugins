@@ -42,7 +42,7 @@ bool FRHAPI_AcknowledgeBackfillResponse::FromJson(const TSharedPtr<FJsonValue>& 
 	if (JsonBackfilledPlayersField.IsValid())
 	{
 		BackfilledPlayers_IsSet = TryGetJsonValue(JsonBackfilledPlayersField, BackfilledPlayers_Optional);
-		ParseSuccess &= BackfilledPlayers_IsSet;
+		ParseSuccess &= BackfilledPlayers_IsSet || JsonBackfilledPlayersField->IsNull();
 	}
 
 	return ParseSuccess;

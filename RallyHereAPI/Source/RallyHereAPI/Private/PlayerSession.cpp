@@ -57,19 +57,19 @@ bool FRHAPI_PlayerSession::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonSessionIdsField.IsValid())
 	{
 		SessionIds_IsSet = TryGetJsonValue(JsonSessionIdsField, SessionIds_Optional);
-		ParseSuccess &= SessionIds_IsSet;
+		ParseSuccess &= SessionIds_IsSet || JsonSessionIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPendingInvitesField = (*Object)->TryGetField(TEXT("pending_invites"));
 	if (JsonPendingInvitesField.IsValid())
 	{
 		PendingInvites_IsSet = TryGetJsonValue(JsonPendingInvitesField, PendingInvites_Optional);
-		ParseSuccess &= PendingInvites_IsSet;
+		ParseSuccess &= PendingInvites_IsSet || JsonPendingInvitesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonReservedSessionsField = (*Object)->TryGetField(TEXT("reserved_sessions"));
 	if (JsonReservedSessionsField.IsValid())
 	{
 		ReservedSessions_IsSet = TryGetJsonValue(JsonReservedSessionsField, ReservedSessions_Optional);
-		ParseSuccess &= ReservedSessions_IsSet;
+		ParseSuccess &= ReservedSessions_IsSet || JsonReservedSessionsField->IsNull();
 	}
 
 	return ParseSuccess;

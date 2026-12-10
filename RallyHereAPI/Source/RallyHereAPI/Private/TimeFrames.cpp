@@ -50,7 +50,7 @@ bool FRHAPI_TimeFrames::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTimeFramesField.IsValid())
 	{
 		TimeFrames_IsSet = TryGetJsonValue(JsonTimeFramesField, TimeFrames_Optional);
-		ParseSuccess &= TimeFrames_IsSet;
+		ParseSuccess &= TimeFrames_IsSet || JsonTimeFramesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

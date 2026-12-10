@@ -42,7 +42,7 @@ bool FRHAPI_InventoryLevels::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLevelsField.IsValid())
 	{
 		Levels_IsSet = TryGetJsonValue(JsonLevelsField, Levels_Optional);
-		ParseSuccess &= Levels_IsSet;
+		ParseSuccess &= Levels_IsSet || JsonLevelsField->IsNull();
 	}
 
 	return ParseSuccess;

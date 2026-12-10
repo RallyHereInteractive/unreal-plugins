@@ -82,49 +82,49 @@ bool FRHAPI_LoginRequestV1::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPortalAccessTokenField.IsValid())
 	{
 		PortalAccessToken_IsSet = TryGetJsonValue(JsonPortalAccessTokenField, PortalAccessToken_Optional);
-		ParseSuccess &= PortalAccessToken_IsSet;
+		ParseSuccess &= PortalAccessToken_IsSet || JsonPortalAccessTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalDisplayNameField = (*Object)->TryGetField(TEXT("portal_display_name"));
 	if (JsonPortalDisplayNameField.IsValid())
 	{
 		PortalDisplayName_IsSet = TryGetJsonValue(JsonPortalDisplayNameField, PortalDisplayName_Optional);
-		ParseSuccess &= PortalDisplayName_IsSet;
+		ParseSuccess &= PortalDisplayName_IsSet || JsonPortalDisplayNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalParentAccessTokenField = (*Object)->TryGetField(TEXT("portal_parent_access_token"));
 	if (JsonPortalParentAccessTokenField.IsValid())
 	{
 		PortalParentAccessToken_IsSet = TryGetJsonValue(JsonPortalParentAccessTokenField, PortalParentAccessToken_Optional);
-		ParseSuccess &= PortalParentAccessToken_IsSet;
+		ParseSuccess &= PortalParentAccessToken_IsSet || JsonPortalParentAccessTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalParentDisplayNameField = (*Object)->TryGetField(TEXT("portal_parent_display_name"));
 	if (JsonPortalParentDisplayNameField.IsValid())
 	{
 		PortalParentDisplayName_IsSet = TryGetJsonValue(JsonPortalParentDisplayNameField, PortalParentDisplayName_Optional);
-		ParseSuccess &= PortalParentDisplayName_IsSet;
+		ParseSuccess &= PortalParentDisplayName_IsSet || JsonPortalParentDisplayNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIncludeRefreshField = (*Object)->TryGetField(TEXT("include_refresh"));
 	if (JsonIncludeRefreshField.IsValid())
 	{
 		IncludeRefresh_IsSet = TryGetJsonValue(JsonIncludeRefreshField, IncludeRefresh_Optional);
-		ParseSuccess &= IncludeRefresh_IsSet;
+		ParseSuccess &= IncludeRefresh_IsSet || JsonIncludeRefreshField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAcceptEulaField = (*Object)->TryGetField(TEXT("accept_eula"));
 	if (JsonAcceptEulaField.IsValid())
 	{
 		AcceptEula_IsSet = TryGetJsonValue(JsonAcceptEulaField, AcceptEula_Optional);
-		ParseSuccess &= AcceptEula_IsSet;
+		ParseSuccess &= AcceptEula_IsSet || JsonAcceptEulaField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAcceptTosField = (*Object)->TryGetField(TEXT("accept_tos"));
 	if (JsonAcceptTosField.IsValid())
 	{
 		AcceptTos_IsSet = TryGetJsonValue(JsonAcceptTosField, AcceptTos_Optional);
-		ParseSuccess &= AcceptTos_IsSet;
+		ParseSuccess &= AcceptTos_IsSet || JsonAcceptTosField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAcceptPrivacyPolicyField = (*Object)->TryGetField(TEXT("accept_privacy_policy"));
 	if (JsonAcceptPrivacyPolicyField.IsValid())
 	{
 		AcceptPrivacyPolicy_IsSet = TryGetJsonValue(JsonAcceptPrivacyPolicyField, AcceptPrivacyPolicy_Optional);
-		ParseSuccess &= AcceptPrivacyPolicy_IsSet;
+		ParseSuccess &= AcceptPrivacyPolicy_IsSet || JsonAcceptPrivacyPolicyField->IsNull();
 	}
 
 	return ParseSuccess;

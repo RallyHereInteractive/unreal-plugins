@@ -47,13 +47,13 @@ bool FRHAPI_ClientVisibleSettings::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonSelfPingIntervalSecondsField.IsValid())
 	{
 		SelfPingIntervalSeconds_IsSet = TryGetJsonValue(JsonSelfPingIntervalSecondsField, SelfPingIntervalSeconds_Optional);
-		ParseSuccess &= SelfPingIntervalSeconds_IsSet;
+		ParseSuccess &= SelfPingIntervalSeconds_IsSet || JsonSelfPingIntervalSecondsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLastSeenAgeConsideredOfflineSecondsField = (*Object)->TryGetField(TEXT("last_seen_age_considered_offline_seconds"));
 	if (JsonLastSeenAgeConsideredOfflineSecondsField.IsValid())
 	{
 		LastSeenAgeConsideredOfflineSeconds_IsSet = TryGetJsonValue(JsonLastSeenAgeConsideredOfflineSecondsField, LastSeenAgeConsideredOfflineSeconds_Optional);
-		ParseSuccess &= LastSeenAgeConsideredOfflineSeconds_IsSet;
+		ParseSuccess &= LastSeenAgeConsideredOfflineSeconds_IsSet || JsonLastSeenAgeConsideredOfflineSecondsField->IsNull();
 	}
 
 	return ParseSuccess;

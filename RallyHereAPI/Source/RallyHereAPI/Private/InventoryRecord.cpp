@@ -87,7 +87,7 @@ bool FRHAPI_InventoryRecord::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonBucketField.IsValid())
 	{
 		Bucket_IsSet = TryGetJsonValue(JsonBucketField, Bucket_Optional);
-		ParseSuccess &= Bucket_IsSet;
+		ParseSuccess &= Bucket_IsSet || JsonBucketField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCountField = (*Object)->TryGetField(TEXT("count"));
 	const bool Count_IsValid = JsonCountField.IsValid() && (!JsonCountField->IsNull() && TryGetJsonValue(JsonCountField, Count));

@@ -69,7 +69,7 @@ bool FRHAPI_CreateOrJoinRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonCrossplayPreferencesField.IsValid())
 	{
 		CrossplayPreferences_IsSet = TryGetJsonValue(JsonCrossplayPreferencesField, CrossplayPreferences_Optional);
-		ParseSuccess &= CrossplayPreferences_IsSet;
+		ParseSuccess &= CrossplayPreferences_IsSet || JsonCrossplayPreferencesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSessionTypeField = (*Object)->TryGetField(TEXT("session_type"));
 	const bool SessionType_IsValid = JsonSessionTypeField.IsValid() && (!JsonSessionTypeField->IsNull() && TryGetJsonValue(JsonSessionTypeField, SessionType));
@@ -78,19 +78,19 @@ bool FRHAPI_CreateOrJoinRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonPasswordField.IsValid())
 	{
 		Password_IsSet = TryGetJsonValue(JsonPasswordField, Password_Optional);
-		ParseSuccess &= Password_IsSet;
+		ParseSuccess &= Password_IsSet || JsonPasswordField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRegionIdField = (*Object)->TryGetField(TEXT("region_id"));
 	if (JsonRegionIdField.IsValid())
 	{
 		RegionId_IsSet = TryGetJsonValue(JsonRegionIdField, RegionId_Optional);
-		ParseSuccess &= RegionId_IsSet;
+		ParseSuccess &= RegionId_IsSet || JsonRegionIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerField = (*Object)->TryGetField(TEXT("player"));
 	if (JsonPlayerField.IsValid())
 	{
 		Player_IsSet = TryGetJsonValue(JsonPlayerField, Player_Optional);
-		ParseSuccess &= Player_IsSet;
+		ParseSuccess &= Player_IsSet || JsonPlayerField->IsNull();
 	}
 
 	return ParseSuccess;

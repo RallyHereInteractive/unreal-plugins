@@ -62,7 +62,7 @@ bool FRHAPI_QueueConfigV2::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLegacyConfigField.IsValid())
 	{
 		LegacyConfig_IsSet = TryGetJsonValue(JsonLegacyConfigField, LegacyConfig_Optional);
-		ParseSuccess &= LegacyConfig_IsSet;
+		ParseSuccess &= LegacyConfig_IsSet || JsonLegacyConfigField->IsNull();
 	}
 
 	return ParseSuccess;

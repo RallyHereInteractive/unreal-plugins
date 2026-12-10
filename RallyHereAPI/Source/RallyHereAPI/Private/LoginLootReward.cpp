@@ -44,7 +44,7 @@ bool FRHAPI_LoginLootReward::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLootIdField.IsValid())
 	{
 		LootId_IsSet = TryGetJsonValue(JsonLootIdField, LootId_Optional);
-		ParseSuccess &= LootId_IsSet;
+		ParseSuccess &= LootId_IsSet || JsonLootIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacyLootIdField = (*Object)->TryGetField(TEXT("legacy_loot_id"));
 	const bool LegacyLootId_IsValid = JsonLegacyLootIdField.IsValid() && (!JsonLegacyLootIdField->IsNull() && TryGetJsonValue(JsonLegacyLootIdField, LegacyLootId));

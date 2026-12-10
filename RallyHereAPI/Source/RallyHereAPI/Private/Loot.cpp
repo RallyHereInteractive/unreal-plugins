@@ -265,7 +265,7 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLootUuidField = (*Object)->TryGetField(TEXT("loot_uuid"));
 	if (JsonLootUuidField.IsValid())
@@ -326,49 +326,49 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonQuantityField.IsValid())
 	{
 		Quantity_IsSet = TryGetJsonValue(JsonQuantityField, Quantity_Optional);
-		ParseSuccess &= Quantity_IsSet;
+		ParseSuccess &= Quantity_IsSet || JsonQuantityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInventorySelectorTypeField = (*Object)->TryGetField(TEXT("inventory_selector_type"));
 	if (JsonInventorySelectorTypeField.IsValid())
 	{
 		InventorySelectorType_IsSet = TryGetJsonValue(JsonInventorySelectorTypeField, InventorySelectorType_Optional);
-		ParseSuccess &= InventorySelectorType_IsSet;
+		ParseSuccess &= InventorySelectorType_IsSet || JsonInventorySelectorTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInventoryOperationField = (*Object)->TryGetField(TEXT("inventory_operation"));
 	if (JsonInventoryOperationField.IsValid())
 	{
 		InventoryOperation_IsSet = TryGetJsonValue(JsonInventoryOperationField, InventoryOperation_Optional);
-		ParseSuccess &= InventoryOperation_IsSet;
+		ParseSuccess &= InventoryOperation_IsSet || JsonInventoryOperationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActiveField = (*Object)->TryGetField(TEXT("active"));
 	if (JsonActiveField.IsValid())
 	{
 		Active_IsSet = TryGetJsonValue(JsonActiveField, Active_Optional);
-		ParseSuccess &= Active_IsSet;
+		ParseSuccess &= Active_IsSet || JsonActiveField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSortOrderField = (*Object)->TryGetField(TEXT("sort_order"));
 	if (JsonSortOrderField.IsValid())
 	{
 		SortOrder_IsSet = TryGetJsonValue(JsonSortOrderField, SortOrder_Optional);
-		ParseSuccess &= SortOrder_IsSet;
+		ParseSuccess &= SortOrder_IsSet || JsonSortOrderField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDropWeightField = (*Object)->TryGetField(TEXT("drop_weight"));
 	if (JsonDropWeightField.IsValid())
 	{
 		DropWeight_IsSet = TryGetJsonValue(JsonDropWeightField, DropWeight_Optional);
-		ParseSuccess &= DropWeight_IsSet;
+		ParseSuccess &= DropWeight_IsSet || JsonDropWeightField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFillInNewOrderField = (*Object)->TryGetField(TEXT("fill_in_new_order"));
 	if (JsonFillInNewOrderField.IsValid())
 	{
 		FillInNewOrder_IsSet = TryGetJsonValue(JsonFillInNewOrderField, FillInNewOrder_Optional);
-		ParseSuccess &= FillInNewOrder_IsSet;
+		ParseSuccess &= FillInNewOrder_IsSet || JsonFillInNewOrderField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAllowPartialBundlesField = (*Object)->TryGetField(TEXT("allow_partial_bundles"));
 	if (JsonAllowPartialBundlesField.IsValid())
 	{
 		AllowPartialBundles_IsSet = TryGetJsonValue(JsonAllowPartialBundlesField, AllowPartialBundles_Optional);
-		ParseSuccess &= AllowPartialBundles_IsSet;
+		ParseSuccess &= AllowPartialBundles_IsSet || JsonAllowPartialBundlesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRequiredItemIdField = (*Object)->TryGetField(TEXT("required_item_id"));
 	if (JsonRequiredItemIdField.IsValid())
@@ -388,19 +388,19 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRequiredItemCountField.IsValid())
 	{
 		RequiredItemCount_IsSet = TryGetJsonValue(JsonRequiredItemCountField, RequiredItemCount_Optional);
-		ParseSuccess &= RequiredItemCount_IsSet;
+		ParseSuccess &= RequiredItemCount_IsSet || JsonRequiredItemCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStackLimitField = (*Object)->TryGetField(TEXT("stack_limit"));
 	if (JsonStackLimitField.IsValid())
 	{
 		StackLimit_IsSet = TryGetJsonValue(JsonStackLimitField, StackLimit_Optional);
-		ParseSuccess &= StackLimit_IsSet;
+		ParseSuccess &= StackLimit_IsSet || JsonStackLimitField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonUiHintField = (*Object)->TryGetField(TEXT("ui_hint"));
 	if (JsonUiHintField.IsValid())
 	{
 		UiHint_IsSet = TryGetJsonValue(JsonUiHintField, UiHint_Optional);
-		ParseSuccess &= UiHint_IsSet;
+		ParseSuccess &= UiHint_IsSet || JsonUiHintField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEffectiveFromField = (*Object)->TryGetField(TEXT("effective_from"));
 	if (JsonEffectiveFromField.IsValid())
@@ -413,7 +413,7 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonQuantityTypeField.IsValid())
 	{
 		QuantityType_IsSet = TryGetJsonValue(JsonQuantityTypeField, QuantityType_Optional);
-		ParseSuccess &= QuantityType_IsSet;
+		ParseSuccess &= QuantityType_IsSet || JsonQuantityTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQuantityMultInventoryItemIdField = (*Object)->TryGetField(TEXT("quantity_mult_inventory_item_id"));
 	if (JsonQuantityMultInventoryItemIdField.IsValid())
@@ -433,7 +433,7 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonIsClaimableByClientField.IsValid())
 	{
 		IsClaimableByClient_IsSet = TryGetJsonValue(JsonIsClaimableByClientField, IsClaimableByClient_Optional);
-		ParseSuccess &= IsClaimableByClient_IsSet;
+		ParseSuccess &= IsClaimableByClient_IsSet || JsonIsClaimableByClientField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTimeFrameIdField = (*Object)->TryGetField(TEXT("time_frame_id"));
 	if (JsonTimeFrameIdField.IsValid())
@@ -453,7 +453,7 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonXpQuantityTransformTypeField.IsValid())
 	{
 		XpQuantityTransformType_IsSet = TryGetJsonValue(JsonXpQuantityTransformTypeField, XpQuantityTransformType_Optional);
-		ParseSuccess &= XpQuantityTransformType_IsSet;
+		ParseSuccess &= XpQuantityTransformType_IsSet || JsonXpQuantityTransformTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCurrentPricePointGuidField = (*Object)->TryGetField(TEXT("current_price_point_guid"));
 	if (JsonCurrentPricePointGuidField.IsValid())
@@ -480,7 +480,7 @@ bool FRHAPI_Loot::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonHardQuantityMaximumField.IsValid())
 	{
 		HardQuantityMaximum_IsSet = TryGetJsonValue(JsonHardQuantityMaximumField, HardQuantityMaximum_Optional);
-		ParseSuccess &= HardQuantityMaximum_IsSet;
+		ParseSuccess &= HardQuantityMaximum_IsSet || JsonHardQuantityMaximumField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPriceField = (*Object)->TryGetField(TEXT("price"));
 	if (JsonPriceField.IsValid())

@@ -68,7 +68,7 @@ bool FRHAPI_SelfSessionPlayerUpdateRequest::FromJson(const TSharedPtr<FJsonValue
 	if (JsonStatusField.IsValid())
 	{
 		Status_IsSet = TryGetJsonValue(JsonStatusField, Status_Optional);
-		ParseSuccess &= Status_IsSet;
+		ParseSuccess &= Status_IsSet || JsonStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientVersionField = (*Object)->TryGetField(TEXT("client_version"));
 	const bool ClientVersion_IsValid = JsonClientVersionField.IsValid() && (!JsonClientVersionField->IsNull() && TryGetJsonValue(JsonClientVersionField, ClientVersion));
@@ -83,25 +83,25 @@ bool FRHAPI_SelfSessionPlayerUpdateRequest::FromJson(const TSharedPtr<FJsonValue
 	if (JsonCrossplayPreferencesField.IsValid())
 	{
 		CrossplayPreferences_IsSet = TryGetJsonValue(JsonCrossplayPreferencesField, CrossplayPreferences_Optional);
-		ParseSuccess &= CrossplayPreferences_IsSet;
+		ParseSuccess &= CrossplayPreferences_IsSet || JsonCrossplayPreferencesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPasswordField = (*Object)->TryGetField(TEXT("password"));
 	if (JsonPasswordField.IsValid())
 	{
 		Password_IsSet = TryGetJsonValue(JsonPasswordField, Password_Optional);
-		ParseSuccess &= Password_IsSet;
+		ParseSuccess &= Password_IsSet || JsonPasswordField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFriendUuidField = (*Object)->TryGetField(TEXT("friend_uuid"));
 	if (JsonFriendUuidField.IsValid())
 	{
 		FriendUuid_IsSet = TryGetJsonValue(JsonFriendUuidField, FriendUuid_Optional);
-		ParseSuccess &= FriendUuid_IsSet;
+		ParseSuccess &= FriendUuid_IsSet || JsonFriendUuidField->IsNull();
 	}
 
 	return ParseSuccess;

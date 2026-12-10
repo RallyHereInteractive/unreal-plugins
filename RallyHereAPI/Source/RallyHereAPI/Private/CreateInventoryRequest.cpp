@@ -70,13 +70,13 @@ bool FRHAPI_CreateInventoryRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonBucketField.IsValid())
 	{
 		Bucket_IsSet = TryGetJsonValue(JsonBucketField, Bucket_Optional);
-		ParseSuccess &= Bucket_IsSet;
+		ParseSuccess &= Bucket_IsSet || JsonBucketField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCountField = (*Object)->TryGetField(TEXT("count"));
 	if (JsonCountField.IsValid())
 	{
 		Count_IsSet = TryGetJsonValue(JsonCountField, Count_Optional);
-		ParseSuccess &= Count_IsSet;
+		ParseSuccess &= Count_IsSet || JsonCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExpiresField = (*Object)->TryGetField(TEXT("expires"));
 	if (JsonExpiresField.IsValid())
@@ -99,7 +99,7 @@ bool FRHAPI_CreateInventoryRequest::FromJson(const TSharedPtr<FJsonValue>& JsonV
 	if (JsonTypeField.IsValid())
 	{
 		Type_IsSet = TryGetJsonValue(JsonTypeField, Type_Optional);
-		ParseSuccess &= Type_IsSet;
+		ParseSuccess &= Type_IsSet || JsonTypeField->IsNull();
 	}
 
 	return ParseSuccess;

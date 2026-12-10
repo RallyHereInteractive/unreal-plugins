@@ -52,19 +52,19 @@ bool FRHAPI_LootPrice::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonBreakpointsField.IsValid())
 	{
 		Breakpoints_IsSet = TryGetJsonValue(JsonBreakpointsField, Breakpoints_Optional);
-		ParseSuccess &= Breakpoints_IsSet;
+		ParseSuccess &= Breakpoints_IsSet || JsonBreakpointsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStrictFlagField = (*Object)->TryGetField(TEXT("strict_flag"));
 	if (JsonStrictFlagField.IsValid())
 	{
 		StrictFlag_IsSet = TryGetJsonValue(JsonStrictFlagField, StrictFlag_Optional);
-		ParseSuccess &= StrictFlag_IsSet;
+		ParseSuccess &= StrictFlag_IsSet || JsonStrictFlagField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCapFlagField = (*Object)->TryGetField(TEXT("cap_flag"));
 	if (JsonCapFlagField.IsValid())
 	{
 		CapFlag_IsSet = TryGetJsonValue(JsonCapFlagField, CapFlag_Optional);
-		ParseSuccess &= CapFlag_IsSet;
+		ParseSuccess &= CapFlag_IsSet || JsonCapFlagField->IsNull();
 	}
 
 	return ParseSuccess;

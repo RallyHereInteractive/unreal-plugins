@@ -233,7 +233,13 @@ bool {{classname}}::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 		{{name}}_IsNull = Json{{name}}Field->IsNull();
 		{{/isNullable}}
 		{{name}}_IsSet = {{#isNullable}}{{name}}_IsNull || {{/isNullable}}TryGetJsonValue(Json{{name}}Field, {{name}}_Optional);
+		{{^isNullable}}
+		{{! null means unset here: some services send null for optional fields that their spec cannot mark as nullable }}
+		ParseSuccess &= {{name}}_IsSet || Json{{name}}Field->IsNull();
+		{{/isNullable}}
+		{{#isNullable}}
 		ParseSuccess &= {{name}}_IsSet;
+		{{/isNullable}}
 	}
 	{{/required}}
 	{{/vars}}

@@ -54,7 +54,7 @@ bool FRHAPI_TokenResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRefreshTokenField.IsValid())
 	{
 		RefreshToken_IsSet = TryGetJsonValue(JsonRefreshTokenField, RefreshToken_Optional);
-		ParseSuccess &= RefreshToken_IsSet;
+		ParseSuccess &= RefreshToken_IsSet || JsonRefreshTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExpiresInField = (*Object)->TryGetField(TEXT("expires_in"));
 	const bool ExpiresIn_IsValid = JsonExpiresInField.IsValid() && (!JsonExpiresInField->IsNull() && TryGetJsonValue(JsonExpiresInField, ExpiresIn));

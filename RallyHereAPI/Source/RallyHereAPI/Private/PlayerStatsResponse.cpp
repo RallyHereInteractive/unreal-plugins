@@ -42,7 +42,7 @@ bool FRHAPI_PlayerStatsResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValu
 	if (JsonTotalMatchesPlayedField.IsValid())
 	{
 		TotalMatchesPlayed_IsSet = TryGetJsonValue(JsonTotalMatchesPlayedField, TotalMatchesPlayed_Optional);
-		ParseSuccess &= TotalMatchesPlayed_IsSet;
+		ParseSuccess &= TotalMatchesPlayed_IsSet || JsonTotalMatchesPlayedField->IsNull();
 	}
 
 	return ParseSuccess;

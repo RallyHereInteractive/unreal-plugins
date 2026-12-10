@@ -44,7 +44,7 @@ bool FRHAPI_Notifications::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonNotificationsField.IsValid())
 	{
 		Notifications_IsSet = TryGetJsonValue(JsonNotificationsField, Notifications_Optional);
-		ParseSuccess &= Notifications_IsSet;
+		ParseSuccess &= Notifications_IsSet || JsonNotificationsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	const bool Cursor_IsValid = JsonCursorField.IsValid() && (!JsonCursorField->IsNull() && TryGetJsonValue(JsonCursorField, Cursor));

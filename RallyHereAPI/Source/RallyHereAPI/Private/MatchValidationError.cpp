@@ -72,7 +72,7 @@ bool FRHAPI_MatchValidationError::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonCtxField.IsValid())
 	{
 		Ctx_IsSet = TryGetJsonValue(JsonCtxField, Ctx_Optional);
-		ParseSuccess &= Ctx_IsSet;
+		ParseSuccess &= Ctx_IsSet || JsonCtxField->IsNull();
 	}
 
 	return ParseSuccess;

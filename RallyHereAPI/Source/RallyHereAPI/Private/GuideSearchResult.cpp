@@ -365,13 +365,13 @@ bool FRHAPI_GuideSearchResult::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonVField.IsValid())
 	{
 		V_IsSet = TryGetJsonValue(JsonVField, V_Optional);
-		ParseSuccess &= V_IsSet;
+		ParseSuccess &= V_IsSet || JsonVField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPromotionPriorityField = (*Object)->TryGetField(TEXT("promotion_priority"));
 	if (JsonPromotionPriorityField.IsValid())
 	{
 		PromotionPriority_IsSet = TryGetJsonValue(JsonPromotionPriorityField, PromotionPriority_Optional);
-		ParseSuccess &= PromotionPriority_IsSet;
+		ParseSuccess &= PromotionPriority_IsSet || JsonPromotionPriorityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRef1Field = (*Object)->TryGetField(TEXT("ref_1"));
 	if (JsonRef1Field.IsValid())
@@ -616,19 +616,19 @@ bool FRHAPI_GuideSearchResult::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonFavoritesField.IsValid())
 	{
 		Favorites_IsSet = TryGetJsonValue(JsonFavoritesField, Favorites_Optional);
-		ParseSuccess &= Favorites_IsSet;
+		ParseSuccess &= Favorites_IsSet || JsonFavoritesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonUpvotesField = (*Object)->TryGetField(TEXT("upvotes"));
 	if (JsonUpvotesField.IsValid())
 	{
 		Upvotes_IsSet = TryGetJsonValue(JsonUpvotesField, Upvotes_Optional);
-		ParseSuccess &= Upvotes_IsSet;
+		ParseSuccess &= Upvotes_IsSet || JsonUpvotesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDownvotesField = (*Object)->TryGetField(TEXT("downvotes"));
 	if (JsonDownvotesField.IsValid())
 	{
 		Downvotes_IsSet = TryGetJsonValue(JsonDownvotesField, Downvotes_Optional);
-		ParseSuccess &= Downvotes_IsSet;
+		ParseSuccess &= Downvotes_IsSet || JsonDownvotesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEtagField = (*Object)->TryGetField(TEXT("etag"));
 	const bool Etag_IsValid = JsonEtagField.IsValid() && (!JsonEtagField->IsNull() && TryGetJsonValue(JsonEtagField, Etag));

@@ -67,37 +67,37 @@ bool FRHAPI_InstanceRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonInstanceIdField.IsValid())
 	{
 		InstanceId_IsSet = TryGetJsonValue(JsonInstanceIdField, InstanceId_Optional);
-		ParseSuccess &= InstanceId_IsSet;
+		ParseSuccess &= InstanceId_IsSet || JsonInstanceIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceStartupParamsField = (*Object)->TryGetField(TEXT("instance_startup_params"));
 	if (JsonInstanceStartupParamsField.IsValid())
 	{
 		InstanceStartupParams_IsSet = TryGetJsonValue(JsonInstanceStartupParamsField, InstanceStartupParams_Optional);
-		ParseSuccess &= InstanceStartupParams_IsSet;
+		ParseSuccess &= InstanceStartupParams_IsSet || JsonInstanceStartupParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHostTypeField = (*Object)->TryGetField(TEXT("host_type"));
 	if (JsonHostTypeField.IsValid())
 	{
 		HostType_IsSet = TryGetJsonValue(JsonHostTypeField, HostType_Optional);
-		ParseSuccess &= HostType_IsSet;
+		ParseSuccess &= HostType_IsSet || JsonHostTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInstanceRequestTemplateIdField = (*Object)->TryGetField(TEXT("instance_request_template_id"));
 	if (JsonInstanceRequestTemplateIdField.IsValid())
 	{
 		InstanceRequestTemplateId_IsSet = TryGetJsonValue(JsonInstanceRequestTemplateIdField, InstanceRequestTemplateId_Optional);
-		ParseSuccess &= InstanceRequestTemplateId_IsSet;
+		ParseSuccess &= InstanceRequestTemplateId_IsSet || JsonInstanceRequestTemplateIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHostPlayerUuidField = (*Object)->TryGetField(TEXT("host_player_uuid"));
 	if (JsonHostPlayerUuidField.IsValid())
 	{
 		HostPlayerUuid_IsSet = TryGetJsonValue(JsonHostPlayerUuidField, HostPlayerUuid_Optional);
-		ParseSuccess &= HostPlayerUuid_IsSet;
+		ParseSuccess &= HostPlayerUuid_IsSet || JsonHostPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

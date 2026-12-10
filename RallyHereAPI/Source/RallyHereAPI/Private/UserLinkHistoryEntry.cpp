@@ -74,37 +74,37 @@ bool FRHAPI_UserLinkHistoryEntry::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonEntryIdField.IsValid())
 	{
 		EntryId_IsSet = TryGetJsonValue(JsonEntryIdField, EntryId_Optional);
-		ParseSuccess &= EntryId_IsSet;
+		ParseSuccess &= EntryId_IsSet || JsonEntryIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerUuidField = (*Object)->TryGetField(TEXT("player_uuid"));
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformUserIdField = (*Object)->TryGetField(TEXT("platform_user_id"));
 	if (JsonPlatformUserIdField.IsValid())
 	{
 		PlatformUserId_IsSet = TryGetJsonValue(JsonPlatformUserIdField, PlatformUserId_Optional);
-		ParseSuccess &= PlatformUserId_IsSet;
+		ParseSuccess &= PlatformUserId_IsSet || JsonPlatformUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPersonIdField = (*Object)->TryGetField(TEXT("person_id"));
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActivePlayerUuidField = (*Object)->TryGetField(TEXT("active_player_uuid"));
 	if (JsonActivePlayerUuidField.IsValid())
 	{
 		ActivePlayerUuid_IsSet = TryGetJsonValue(JsonActivePlayerUuidField, ActivePlayerUuid_Optional);
-		ParseSuccess &= ActivePlayerUuid_IsSet;
+		ParseSuccess &= ActivePlayerUuid_IsSet || JsonActivePlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActionField = (*Object)->TryGetField(TEXT("action"));
 	const bool Action_IsValid = JsonActionField.IsValid() && (!JsonActionField->IsNull() && TryGetJsonValue(JsonActionField, Action));
@@ -113,7 +113,7 @@ bool FRHAPI_UserLinkHistoryEntry::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonTimestampField.IsValid())
 	{
 		Timestamp_IsSet = TryGetJsonValue(JsonTimestampField, Timestamp_Optional);
-		ParseSuccess &= Timestamp_IsSet;
+		ParseSuccess &= Timestamp_IsSet || JsonTimestampField->IsNull();
 	}
 
 	return ParseSuccess;

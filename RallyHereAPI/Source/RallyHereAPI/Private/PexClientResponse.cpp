@@ -382,7 +382,7 @@ bool FRHAPI_PexClientResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCreatedTimestampField.IsValid())
 	{
 		CreatedTimestamp_IsSet = TryGetJsonValue(JsonCreatedTimestampField, CreatedTimestamp_Optional);
-		ParseSuccess &= CreatedTimestamp_IsSet;
+		ParseSuccess &= CreatedTimestamp_IsSet || JsonCreatedTimestampField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFrameTimeField = (*Object)->TryGetField(TEXT("frame_time"));
 	if (JsonFrameTimeField.IsValid())

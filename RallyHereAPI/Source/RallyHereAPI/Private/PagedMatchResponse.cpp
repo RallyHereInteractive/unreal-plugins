@@ -50,7 +50,7 @@ bool FRHAPI_PagedMatchResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonMatchesField.IsValid())
 	{
 		Matches_IsSet = TryGetJsonValue(JsonMatchesField, Matches_Optional);
-		ParseSuccess &= Matches_IsSet;
+		ParseSuccess &= Matches_IsSet || JsonMatchesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	if (JsonCursorField.IsValid())

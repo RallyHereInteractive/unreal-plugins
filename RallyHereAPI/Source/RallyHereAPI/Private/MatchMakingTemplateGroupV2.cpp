@@ -62,19 +62,19 @@ bool FRHAPI_MatchMakingTemplateGroupV2::FromJson(const TSharedPtr<FJsonValue>& J
 	if (JsonRequiredItemIdsField.IsValid())
 	{
 		RequiredItemIds_IsSet = TryGetJsonValue(JsonRequiredItemIdsField, RequiredItemIds_Optional);
-		ParseSuccess &= RequiredItemIds_IsSet;
+		ParseSuccess &= RequiredItemIds_IsSet || JsonRequiredItemIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRequiresAllPlayersItemsField = (*Object)->TryGetField(TEXT("requires_all_players_items"));
 	if (JsonRequiresAllPlayersItemsField.IsValid())
 	{
 		RequiresAllPlayersItems_IsSet = TryGetJsonValue(JsonRequiresAllPlayersItemsField, RequiresAllPlayersItems_Optional);
-		ParseSuccess &= RequiresAllPlayersItems_IsSet;
+		ParseSuccess &= RequiresAllPlayersItems_IsSet || JsonRequiresAllPlayersItemsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIncludesSessionRuleField = (*Object)->TryGetField(TEXT("includes_session_rule"));
 	if (JsonIncludesSessionRuleField.IsValid())
 	{
 		IncludesSessionRule_IsSet = TryGetJsonValue(JsonIncludesSessionRuleField, IncludesSessionRule_Optional);
-		ParseSuccess &= IncludesSessionRule_IsSet;
+		ParseSuccess &= IncludesSessionRule_IsSet || JsonIncludesSessionRuleField->IsNull();
 	}
 
 	return ParseSuccess;

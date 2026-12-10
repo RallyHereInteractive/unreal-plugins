@@ -75,7 +75,7 @@ bool FRHAPI_TicketData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPlayerUuidsField.IsValid())
 	{
 		PlayerUuids_IsSet = TryGetJsonValue(JsonPlayerUuidsField, PlayerUuids_Optional);
-		ParseSuccess &= PlayerUuids_IsSet;
+		ParseSuccess &= PlayerUuids_IsSet || JsonPlayerUuidsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueueJoinDatetimeField = (*Object)->TryGetField(TEXT("queue_join_datetime"));
 	const bool QueueJoinDatetime_IsValid = JsonQueueJoinDatetimeField.IsValid() && (!JsonQueueJoinDatetimeField->IsNull() && TryGetJsonValue(JsonQueueJoinDatetimeField, QueueJoinDatetime));
@@ -90,7 +90,7 @@ bool FRHAPI_TicketData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonQueueIdsField.IsValid())
 	{
 		QueueIds_IsSet = TryGetJsonValue(JsonQueueIdsField, QueueIds_Optional);
-		ParseSuccess &= QueueIds_IsSet;
+		ParseSuccess &= QueueIds_IsSet || JsonQueueIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonProfileIdsField = (*Object)->TryGetField(TEXT("profile_ids"));
 	const bool ProfileIds_IsValid = JsonProfileIdsField.IsValid() && (!JsonProfileIdsField->IsNull() && TryGetJsonValue(JsonProfileIdsField, ProfileIds));
@@ -99,19 +99,19 @@ bool FRHAPI_TicketData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonAdditionalJoinParamsField.IsValid())
 	{
 		AdditionalJoinParams_IsSet = TryGetJsonValue(JsonAdditionalJoinParamsField, AdditionalJoinParams_Optional);
-		ParseSuccess &= AdditionalJoinParams_IsSet;
+		ParseSuccess &= AdditionalJoinParams_IsSet || JsonAdditionalJoinParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRankDataField = (*Object)->TryGetField(TEXT("rank_data"));
 	if (JsonRankDataField.IsValid())
 	{
 		RankData_IsSet = TryGetJsonValue(JsonRankDataField, RankData_Optional);
-		ParseSuccess &= RankData_IsSet;
+		ParseSuccess &= RankData_IsSet || JsonRankDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueuedSessionIdField = (*Object)->TryGetField(TEXT("queued_session_id"));
 	if (JsonQueuedSessionIdField.IsValid())
 	{
 		QueuedSessionId_IsSet = TryGetJsonValue(JsonQueuedSessionIdField, QueuedSessionId_Optional);
-		ParseSuccess &= QueuedSessionId_IsSet;
+		ParseSuccess &= QueuedSessionId_IsSet || JsonQueuedSessionIdField->IsNull();
 	}
 
 	return ParseSuccess;

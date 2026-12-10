@@ -129,91 +129,91 @@ bool FRHAPI_LoginResult::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPortalParentAuthResultField.IsValid())
 	{
 		PortalParentAuthResult_IsSet = TryGetJsonValue(JsonPortalParentAuthResultField, PortalParentAuthResult_Optional);
-		ParseSuccess &= PortalParentAuthResult_IsSet;
+		ParseSuccess &= PortalParentAuthResult_IsSet || JsonPortalParentAuthResultField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPermissionsField = (*Object)->TryGetField(TEXT("permissions"));
 	if (JsonPermissionsField.IsValid())
 	{
 		Permissions_IsSet = TryGetJsonValue(JsonPermissionsField, Permissions_Optional);
-		ParseSuccess &= Permissions_IsSet;
+		ParseSuccess &= Permissions_IsSet || JsonPermissionsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRestrictionsField = (*Object)->TryGetField(TEXT("restrictions"));
 	if (JsonRestrictionsField.IsValid())
 	{
 		Restrictions_IsSet = TryGetJsonValue(JsonRestrictionsField, Restrictions_Optional);
-		ParseSuccess &= Restrictions_IsSet;
+		ParseSuccess &= Restrictions_IsSet || JsonRestrictionsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActivePlayerIdField = (*Object)->TryGetField(TEXT("active_player_id"));
 	if (JsonActivePlayerIdField.IsValid())
 	{
 		ActivePlayerId_IsSet = TryGetJsonValue(JsonActivePlayerIdField, ActivePlayerId_Optional);
-		ParseSuccess &= ActivePlayerId_IsSet;
+		ParseSuccess &= ActivePlayerId_IsSet || JsonActivePlayerIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActivePlayerUuidField = (*Object)->TryGetField(TEXT("active_player_uuid"));
 	if (JsonActivePlayerUuidField.IsValid())
 	{
 		ActivePlayerUuid_IsSet = TryGetJsonValue(JsonActivePlayerUuidField, ActivePlayerUuid_Optional);
-		ParseSuccess &= ActivePlayerUuid_IsSet;
+		ParseSuccess &= ActivePlayerUuid_IsSet || JsonActivePlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalIdField = (*Object)->TryGetField(TEXT("portal_id"));
 	if (JsonPortalIdField.IsValid())
 	{
 		PortalId_IsSet = TryGetJsonValue(JsonPortalIdField, PortalId_Optional);
-		ParseSuccess &= PortalId_IsSet;
+		ParseSuccess &= PortalId_IsSet || JsonPortalIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalUserIdField = (*Object)->TryGetField(TEXT("portal_user_id"));
 	if (JsonPortalUserIdField.IsValid())
 	{
 		PortalUserId_IsSet = TryGetJsonValue(JsonPortalUserIdField, PortalUserId_Optional);
-		ParseSuccess &= PortalUserId_IsSet;
+		ParseSuccess &= PortalUserId_IsSet || JsonPortalUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformEnvironmentField = (*Object)->TryGetField(TEXT("platform_environment"));
 	if (JsonPlatformEnvironmentField.IsValid())
 	{
 		PlatformEnvironment_IsSet = TryGetJsonValue(JsonPlatformEnvironmentField, PlatformEnvironment_Optional);
-		ParseSuccess &= PlatformEnvironment_IsSet;
+		ParseSuccess &= PlatformEnvironment_IsSet || JsonPlatformEnvironmentField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDisplayNameField = (*Object)->TryGetField(TEXT("display_name"));
 	if (JsonDisplayNameField.IsValid())
 	{
 		DisplayName_IsSet = TryGetJsonValue(JsonDisplayNameField, DisplayName_Optional);
-		ParseSuccess &= DisplayName_IsSet;
+		ParseSuccess &= DisplayName_IsSet || JsonDisplayNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRoleIdField = (*Object)->TryGetField(TEXT("role_id"));
 	if (JsonRoleIdField.IsValid())
 	{
 		RoleId_IsSet = TryGetJsonValue(JsonRoleIdField, RoleId_Optional);
-		ParseSuccess &= RoleId_IsSet;
+		ParseSuccess &= RoleId_IsSet || JsonRoleIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRoleCustomDataField = (*Object)->TryGetField(TEXT("role_custom_data"));
 	if (JsonRoleCustomDataField.IsValid())
 	{
 		RoleCustomData_IsSet = TryGetJsonValue(JsonRoleCustomDataField, RoleCustomData_Optional);
-		ParseSuccess &= RoleCustomData_IsSet;
+		ParseSuccess &= RoleCustomData_IsSet || JsonRoleCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPersonIdField = (*Object)->TryGetField(TEXT("person_id"));
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAccessTokenField = (*Object)->TryGetField(TEXT("access_token"));
 	if (JsonAccessTokenField.IsValid())
 	{
 		AccessToken_IsSet = TryGetJsonValue(JsonAccessTokenField, AccessToken_Optional);
-		ParseSuccess &= AccessToken_IsSet;
+		ParseSuccess &= AccessToken_IsSet || JsonAccessTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRefreshTokenField = (*Object)->TryGetField(TEXT("refresh_token"));
 	if (JsonRefreshTokenField.IsValid())
 	{
 		RefreshToken_IsSet = TryGetJsonValue(JsonRefreshTokenField, RefreshToken_Optional);
-		ParseSuccess &= RefreshToken_IsSet;
+		ParseSuccess &= RefreshToken_IsSet || JsonRefreshTokenField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPublisherUuidField = (*Object)->TryGetField(TEXT("publisher_uuid"));
 	const bool PublisherUuid_IsValid = JsonPublisherUuidField.IsValid() && (!JsonPublisherUuidField->IsNull() && TryGetJsonValue(JsonPublisherUuidField, PublisherUuid));
@@ -237,7 +237,7 @@ bool FRHAPI_LoginResult::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonExpiresInField.IsValid())
 	{
 		ExpiresIn_IsSet = TryGetJsonValue(JsonExpiresInField, ExpiresIn_Optional);
-		ParseSuccess &= ExpiresIn_IsSet;
+		ParseSuccess &= ExpiresIn_IsSet || JsonExpiresInField->IsNull();
 	}
 
 	return ParseSuccess;

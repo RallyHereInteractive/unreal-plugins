@@ -46,7 +46,7 @@ bool FRHAPI_HzApiErrorModel::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonAuthSuccessField.IsValid())
 	{
 		AuthSuccess_IsSet = TryGetJsonValue(JsonAuthSuccessField, AuthSuccess_Optional);
-		ParseSuccess &= AuthSuccess_IsSet;
+		ParseSuccess &= AuthSuccess_IsSet || JsonAuthSuccessField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonErrorCodeField = (*Object)->TryGetField(TEXT("error_code"));
 	const bool ErrorCode_IsValid = JsonErrorCodeField.IsValid() && (!JsonErrorCodeField->IsNull() && TryGetJsonValue(JsonErrorCodeField, ErrorCode));

@@ -82,13 +82,13 @@ bool FRHAPI_PlayerPresence::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonStatusField.IsValid())
 	{
 		Status_IsSet = TryGetJsonValue(JsonStatusField, Status_Optional);
-		ParseSuccess &= Status_IsSet;
+		ParseSuccess &= Status_IsSet || JsonStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMessageField = (*Object)->TryGetField(TEXT("message"));
 	if (JsonMessageField.IsValid())
 	{
 		Message_IsSet = TryGetJsonValue(JsonMessageField, Message_Optional);
-		ParseSuccess &= Message_IsSet;
+		ParseSuccess &= Message_IsSet || JsonMessageField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	const bool Platform_IsValid = JsonPlatformField.IsValid() && (!JsonPlatformField->IsNull() && TryGetJsonValue(JsonPlatformField, Platform));
@@ -100,7 +100,7 @@ bool FRHAPI_PlayerPresence::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerIdField = (*Object)->TryGetField(TEXT("player_id"));
 	if (JsonPlayerIdField.IsValid())

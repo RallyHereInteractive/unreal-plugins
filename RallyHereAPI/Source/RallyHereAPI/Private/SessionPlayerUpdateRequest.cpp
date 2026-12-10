@@ -57,25 +57,25 @@ bool FRHAPI_SessionPlayerUpdateRequest::FromJson(const TSharedPtr<FJsonValue>& J
 	if (JsonStatusField.IsValid())
 	{
 		Status_IsSet = TryGetJsonValue(JsonStatusField, Status_Optional);
-		ParseSuccess &= Status_IsSet;
+		ParseSuccess &= Status_IsSet || JsonStatusField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTeamIdField = (*Object)->TryGetField(TEXT("team_id"));
 	if (JsonTeamIdField.IsValid())
 	{
 		TeamId_IsSet = TryGetJsonValue(JsonTeamIdField, TeamId_Optional);
-		ParseSuccess &= TeamId_IsSet;
+		ParseSuccess &= TeamId_IsSet || JsonTeamIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonOverflowActionField = (*Object)->TryGetField(TEXT("overflow_action"));
 	if (JsonOverflowActionField.IsValid())
 	{
 		OverflowAction_IsSet = TryGetJsonValue(JsonOverflowActionField, OverflowAction_Optional);
-		ParseSuccess &= OverflowAction_IsSet;
+		ParseSuccess &= OverflowAction_IsSet || JsonOverflowActionField->IsNull();
 	}
 
 	return ParseSuccess;

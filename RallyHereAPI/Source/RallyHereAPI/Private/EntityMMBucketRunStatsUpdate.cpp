@@ -152,55 +152,55 @@ bool FRHAPI_EntityMMBucketRunStatsUpdate::FromJson(const TSharedPtr<FJsonValue>&
 	if (JsonStageWinsField.IsValid())
 	{
 		StageWins_IsSet = TryGetJsonValue(JsonStageWinsField, StageWins_Optional);
-		ParseSuccess &= StageWins_IsSet;
+		ParseSuccess &= StageWins_IsSet || JsonStageWinsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStageLossesField = (*Object)->TryGetField(TEXT("stage_losses"));
 	if (JsonStageLossesField.IsValid())
 	{
 		StageLosses_IsSet = TryGetJsonValue(JsonStageLossesField, StageLosses_Optional);
-		ParseSuccess &= StageLosses_IsSet;
+		ParseSuccess &= StageLosses_IsSet || JsonStageLossesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStageIncompletesField = (*Object)->TryGetField(TEXT("stage_incompletes"));
 	if (JsonStageIncompletesField.IsValid())
 	{
 		StageIncompletes_IsSet = TryGetJsonValue(JsonStageIncompletesField, StageIncompletes_Optional);
-		ParseSuccess &= StageIncompletes_IsSet;
+		ParseSuccess &= StageIncompletes_IsSet || JsonStageIncompletesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRunWinsField = (*Object)->TryGetField(TEXT("run_wins"));
 	if (JsonRunWinsField.IsValid())
 	{
 		RunWins_IsSet = TryGetJsonValue(JsonRunWinsField, RunWins_Optional);
-		ParseSuccess &= RunWins_IsSet;
+		ParseSuccess &= RunWins_IsSet || JsonRunWinsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRunLossesField = (*Object)->TryGetField(TEXT("run_losses"));
 	if (JsonRunLossesField.IsValid())
 	{
 		RunLosses_IsSet = TryGetJsonValue(JsonRunLossesField, RunLosses_Optional);
-		ParseSuccess &= RunLosses_IsSet;
+		ParseSuccess &= RunLosses_IsSet || JsonRunLossesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRunCountField = (*Object)->TryGetField(TEXT("run_count"));
 	if (JsonRunCountField.IsValid())
 	{
 		RunCount_IsSet = TryGetJsonValue(JsonRunCountField, RunCount_Optional);
-		ParseSuccess &= RunCount_IsSet;
+		ParseSuccess &= RunCount_IsSet || JsonRunCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlacementsCompleteField = (*Object)->TryGetField(TEXT("placements_complete"));
 	if (JsonPlacementsCompleteField.IsValid())
 	{
 		PlacementsComplete_IsSet = TryGetJsonValue(JsonPlacementsCompleteField, PlacementsComplete_Optional);
-		ParseSuccess &= PlacementsComplete_IsSet;
+		ParseSuccess &= PlacementsComplete_IsSet || JsonPlacementsCompleteField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMmrInternalField = (*Object)->TryGetField(TEXT("mmr_internal"));
 	if (JsonMmrInternalField.IsValid())
 	{
 		MmrInternal_IsSet = TryGetJsonValue(JsonMmrInternalField, MmrInternal_Optional);
-		ParseSuccess &= MmrInternal_IsSet;
+		ParseSuccess &= MmrInternal_IsSet || JsonMmrInternalField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMmrVisField = (*Object)->TryGetField(TEXT("mmr_vis"));
 	if (JsonMmrVisField.IsValid())
 	{
 		MmrVis_IsSet = TryGetJsonValue(JsonMmrVisField, MmrVis_Optional);
-		ParseSuccess &= MmrVis_IsSet;
+		ParseSuccess &= MmrVis_IsSet || JsonMmrVisField->IsNull();
 	}
 
 	return ParseSuccess;

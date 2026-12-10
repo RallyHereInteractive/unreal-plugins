@@ -178,19 +178,19 @@ bool FRHAPI_EntityRunCompleteRequest::FromJson(const TSharedPtr<FJsonValue>& Jso
 	if (JsonStageWinsField.IsValid())
 	{
 		StageWins_IsSet = TryGetJsonValue(JsonStageWinsField, StageWins_Optional);
-		ParseSuccess &= StageWins_IsSet;
+		ParseSuccess &= StageWins_IsSet || JsonStageWinsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStageLossesField = (*Object)->TryGetField(TEXT("stage_losses"));
 	if (JsonStageLossesField.IsValid())
 	{
 		StageLosses_IsSet = TryGetJsonValue(JsonStageLossesField, StageLosses_Optional);
-		ParseSuccess &= StageLosses_IsSet;
+		ParseSuccess &= StageLosses_IsSet || JsonStageLossesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStageIncompletesField = (*Object)->TryGetField(TEXT("stage_incompletes"));
 	if (JsonStageIncompletesField.IsValid())
 	{
 		StageIncompletes_IsSet = TryGetJsonValue(JsonStageIncompletesField, StageIncompletes_Optional);
-		ParseSuccess &= StageIncompletes_IsSet;
+		ParseSuccess &= StageIncompletes_IsSet || JsonStageIncompletesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRunWinField = (*Object)->TryGetField(TEXT("run_win"));
 	if (JsonRunWinField.IsValid())

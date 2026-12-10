@@ -47,13 +47,13 @@ bool FRHAPI_PlayerIterateResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonPlayersField.IsValid())
 	{
 		Players_IsSet = TryGetJsonValue(JsonPlayersField, Players_Optional);
-		ParseSuccess &= Players_IsSet;
+		ParseSuccess &= Players_IsSet || JsonPlayersField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCursorField = (*Object)->TryGetField(TEXT("cursor"));
 	if (JsonCursorField.IsValid())
 	{
 		Cursor_IsSet = TryGetJsonValue(JsonCursorField, Cursor_Optional);
-		ParseSuccess &= Cursor_IsSet;
+		ParseSuccess &= Cursor_IsSet || JsonCursorField->IsNull();
 	}
 
 	return ParseSuccess;

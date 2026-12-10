@@ -178,7 +178,7 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonItemUuidField = (*Object)->TryGetField(TEXT("item_uuid"));
 	if (JsonItemUuidField.IsValid())
@@ -191,31 +191,31 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTypeField.IsValid())
 	{
 		Type_IsSet = TryGetJsonValue(JsonTypeField, Type_Optional);
-		ParseSuccess &= Type_IsSet;
+		ParseSuccess &= Type_IsSet || JsonTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacyTypeField = (*Object)->TryGetField(TEXT("legacy_type"));
 	if (JsonLegacyTypeField.IsValid())
 	{
 		LegacyType_IsSet = TryGetJsonValue(JsonLegacyTypeField, LegacyType_Optional);
-		ParseSuccess &= LegacyType_IsSet;
+		ParseSuccess &= LegacyType_IsSet || JsonLegacyTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLegacySubtypeField = (*Object)->TryGetField(TEXT("legacy_subtype"));
 	if (JsonLegacySubtypeField.IsValid())
 	{
 		LegacySubtype_IsSet = TryGetJsonValue(JsonLegacySubtypeField, LegacySubtype_Optional);
-		ParseSuccess &= LegacySubtype_IsSet;
+		ParseSuccess &= LegacySubtype_IsSet || JsonLegacySubtypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRefItemIdField = (*Object)->TryGetField(TEXT("ref_item_id"));
 	if (JsonRefItemIdField.IsValid())
 	{
 		RefItemId_IsSet = TryGetJsonValue(JsonRefItemIdField, RefItemId_Optional);
-		ParseSuccess &= RefItemId_IsSet;
+		ParseSuccess &= RefItemId_IsSet || JsonRefItemIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAvailabilityFlagsField = (*Object)->TryGetField(TEXT("availability_flags"));
 	if (JsonAvailabilityFlagsField.IsValid())
 	{
 		AvailabilityFlags_IsSet = TryGetJsonValue(JsonAvailabilityFlagsField, AvailabilityFlags_Optional);
-		ParseSuccess &= AvailabilityFlags_IsSet;
+		ParseSuccess &= AvailabilityFlags_IsSet || JsonAvailabilityFlagsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEntitledLootUuidField = (*Object)->TryGetField(TEXT("entitled_loot_uuid"));
 	if (JsonEntitledLootUuidField.IsValid())
@@ -228,7 +228,7 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonEntitledLootIdField.IsValid())
 	{
 		EntitledLootId_IsSet = TryGetJsonValue(JsonEntitledLootIdField, EntitledLootId_Optional);
-		ParseSuccess &= EntitledLootId_IsSet;
+		ParseSuccess &= EntitledLootId_IsSet || JsonEntitledLootIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLevelXpTableUuidField = (*Object)->TryGetField(TEXT("level_xp_table_uuid"));
 	if (JsonLevelXpTableUuidField.IsValid())
@@ -241,7 +241,7 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLevelXpTableIdField.IsValid())
 	{
 		LevelXpTableId_IsSet = TryGetJsonValue(JsonLevelXpTableIdField, LevelXpTableId_Optional);
-		ParseSuccess &= LevelXpTableId_IsSet;
+		ParseSuccess &= LevelXpTableId_IsSet || JsonLevelXpTableIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLevelVendorUuidField = (*Object)->TryGetField(TEXT("level_vendor_uuid"));
 	if (JsonLevelVendorUuidField.IsValid())
@@ -254,7 +254,7 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLevelVendorIdField.IsValid())
 	{
 		LevelVendorId_IsSet = TryGetJsonValue(JsonLevelVendorIdField, LevelVendorId_Optional);
-		ParseSuccess &= LevelVendorId_IsSet;
+		ParseSuccess &= LevelVendorId_IsSet || JsonLevelVendorIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCouponDiscountCurrencyItemUuidField = (*Object)->TryGetField(TEXT("coupon_discount_currency_item_uuid"));
 	if (JsonCouponDiscountCurrencyItemUuidField.IsValid())
@@ -267,25 +267,25 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCouponDiscountCurrencyItemIdField.IsValid())
 	{
 		CouponDiscountCurrencyItemId_IsSet = TryGetJsonValue(JsonCouponDiscountCurrencyItemIdField, CouponDiscountCurrencyItemId_Optional);
-		ParseSuccess &= CouponDiscountCurrencyItemId_IsSet;
+		ParseSuccess &= CouponDiscountCurrencyItemId_IsSet || JsonCouponDiscountCurrencyItemIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCouponDiscountPercentageField = (*Object)->TryGetField(TEXT("coupon_discount_percentage"));
 	if (JsonCouponDiscountPercentageField.IsValid())
 	{
 		CouponDiscountPercentage_IsSet = TryGetJsonValue(JsonCouponDiscountPercentageField, CouponDiscountPercentage_Optional);
-		ParseSuccess &= CouponDiscountPercentage_IsSet;
+		ParseSuccess &= CouponDiscountPercentage_IsSet || JsonCouponDiscountPercentageField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCouponConsumeOnUseField = (*Object)->TryGetField(TEXT("coupon_consume_on_use"));
 	if (JsonCouponConsumeOnUseField.IsValid())
 	{
 		CouponConsumeOnUse_IsSet = TryGetJsonValue(JsonCouponConsumeOnUseField, CouponConsumeOnUse_Optional);
-		ParseSuccess &= CouponConsumeOnUse_IsSet;
+		ParseSuccess &= CouponConsumeOnUse_IsSet || JsonCouponConsumeOnUseField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonItemPortalUseRulesetIdField = (*Object)->TryGetField(TEXT("item_portal_use_ruleset_id"));
 	if (JsonItemPortalUseRulesetIdField.IsValid())
 	{
 		ItemPortalUseRulesetId_IsSet = TryGetJsonValue(JsonItemPortalUseRulesetIdField, ItemPortalUseRulesetId_Optional);
-		ParseSuccess &= ItemPortalUseRulesetId_IsSet;
+		ParseSuccess &= ItemPortalUseRulesetId_IsSet || JsonItemPortalUseRulesetIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInventoryBucketUseRuleSetIdField = (*Object)->TryGetField(TEXT("inventory_bucket_use_rule_set_id"));
 	if (JsonInventoryBucketUseRuleSetIdField.IsValid())
@@ -298,25 +298,25 @@ bool FRHAPI_Item::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTotalOwnershipMaxField.IsValid())
 	{
 		TotalOwnershipMax_IsSet = TryGetJsonValue(JsonTotalOwnershipMaxField, TotalOwnershipMax_Optional);
-		ParseSuccess &= TotalOwnershipMax_IsSet;
+		ParseSuccess &= TotalOwnershipMax_IsSet || JsonTotalOwnershipMaxField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCouponDiscountLootField = (*Object)->TryGetField(TEXT("coupon_discount_loot"));
 	if (JsonCouponDiscountLootField.IsValid())
 	{
 		CouponDiscountLoot_IsSet = TryGetJsonValue(JsonCouponDiscountLootField, CouponDiscountLoot_Optional);
-		ParseSuccess &= CouponDiscountLoot_IsSet;
+		ParseSuccess &= CouponDiscountLoot_IsSet || JsonCouponDiscountLootField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCouponDiscountLootUuidField = (*Object)->TryGetField(TEXT("coupon_discount_loot_uuid"));
 	if (JsonCouponDiscountLootUuidField.IsValid())
 	{
 		CouponDiscountLootUuid_IsSet = TryGetJsonValue(JsonCouponDiscountLootUuidField, CouponDiscountLootUuid_Optional);
-		ParseSuccess &= CouponDiscountLootUuid_IsSet;
+		ParseSuccess &= CouponDiscountLootUuid_IsSet || JsonCouponDiscountLootUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTagsField = (*Object)->TryGetField(TEXT("tags"));
 	if (JsonTagsField.IsValid())
 	{
 		Tags_IsSet = TryGetJsonValue(JsonTagsField, Tags_Optional);
-		ParseSuccess &= Tags_IsSet;
+		ParseSuccess &= Tags_IsSet || JsonTagsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

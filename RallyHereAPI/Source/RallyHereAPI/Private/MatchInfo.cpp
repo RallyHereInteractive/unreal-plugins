@@ -57,13 +57,13 @@ bool FRHAPI_MatchInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTicketIdsField = (*Object)->TryGetField(TEXT("ticket_ids"));
 	if (JsonTicketIdsField.IsValid())
 	{
 		TicketIds_IsSet = TryGetJsonValue(JsonTicketIdsField, TicketIds_Optional);
-		ParseSuccess &= TicketIds_IsSet;
+		ParseSuccess &= TicketIds_IsSet || JsonTicketIdsField->IsNull();
 	}
 
 	return ParseSuccess;

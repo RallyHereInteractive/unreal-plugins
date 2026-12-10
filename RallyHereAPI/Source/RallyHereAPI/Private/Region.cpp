@@ -57,7 +57,7 @@ bool FRHAPI_Region::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonDescriptionField.IsValid())
 	{
 		Description_IsSet = TryGetJsonValue(JsonDescriptionField, Description_Optional);
-		ParseSuccess &= Description_IsSet;
+		ParseSuccess &= Description_IsSet || JsonDescriptionField->IsNull();
 	}
 
 	return ParseSuccess;

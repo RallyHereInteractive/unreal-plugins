@@ -350,7 +350,7 @@ bool FRHAPI_MatchTimelineEvent::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonPropertiesField.IsValid())
 	{
 		Properties_IsSet = TryGetJsonValue(JsonPropertiesField, Properties_Optional);
-		ParseSuccess &= Properties_IsSet;
+		ParseSuccess &= Properties_IsSet || JsonPropertiesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())

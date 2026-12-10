@@ -42,7 +42,7 @@ bool FRHAPI_ClaimKeyRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonExternalKeyTypeField.IsValid())
 	{
 		ExternalKeyType_IsSet = TryGetJsonValue(JsonExternalKeyTypeField, ExternalKeyType_Optional);
-		ParseSuccess &= ExternalKeyType_IsSet;
+		ParseSuccess &= ExternalKeyType_IsSet || JsonExternalKeyTypeField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -62,25 +62,25 @@ bool FRHAPI_BrowserSessionInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonInstanceHealthField.IsValid())
 	{
 		InstanceHealth_IsSet = TryGetJsonValue(JsonInstanceHealthField, InstanceHealth_Optional);
-		ParseSuccess &= InstanceHealth_IsSet;
+		ParseSuccess &= InstanceHealth_IsSet || JsonInstanceHealthField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerCountField = (*Object)->TryGetField(TEXT("player_count"));
 	if (JsonPlayerCountField.IsValid())
 	{
 		PlayerCount_IsSet = TryGetJsonValue(JsonPlayerCountField, PlayerCount_Optional);
-		ParseSuccess &= PlayerCount_IsSet;
+		ParseSuccess &= PlayerCount_IsSet || JsonPlayerCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMaxPlayerCountField = (*Object)->TryGetField(TEXT("max_player_count"));
 	if (JsonMaxPlayerCountField.IsValid())
 	{
 		MaxPlayerCount_IsSet = TryGetJsonValue(JsonMaxPlayerCountField, MaxPlayerCount_Optional);
-		ParseSuccess &= MaxPlayerCount_IsSet;
+		ParseSuccess &= MaxPlayerCount_IsSet || JsonMaxPlayerCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

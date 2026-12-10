@@ -77,49 +77,49 @@ bool FRHAPI_LoginHistoryEntry::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPlayerUuidField.IsValid())
 	{
 		PlayerUuid_IsSet = TryGetJsonValue(JsonPlayerUuidField, PlayerUuid_Optional);
-		ParseSuccess &= PlayerUuid_IsSet;
+		ParseSuccess &= PlayerUuid_IsSet || JsonPlayerUuidField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformField = (*Object)->TryGetField(TEXT("platform"));
 	if (JsonPlatformField.IsValid())
 	{
 		Platform_IsSet = TryGetJsonValue(JsonPlatformField, Platform_Optional);
-		ParseSuccess &= Platform_IsSet;
+		ParseSuccess &= Platform_IsSet || JsonPlatformField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformUserIdField = (*Object)->TryGetField(TEXT("platform_user_id"));
 	if (JsonPlatformUserIdField.IsValid())
 	{
 		PlatformUserId_IsSet = TryGetJsonValue(JsonPlatformUserIdField, PlatformUserId_Optional);
-		ParseSuccess &= PlatformUserId_IsSet;
+		ParseSuccess &= PlatformUserId_IsSet || JsonPlatformUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPersonIdField = (*Object)->TryGetField(TEXT("person_id"));
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonUserAgentField = (*Object)->TryGetField(TEXT("user_agent"));
 	if (JsonUserAgentField.IsValid())
 	{
 		UserAgent_IsSet = TryGetJsonValue(JsonUserAgentField, UserAgent_Optional);
-		ParseSuccess &= UserAgent_IsSet;
+		ParseSuccess &= UserAgent_IsSet || JsonUserAgentField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIpField = (*Object)->TryGetField(TEXT("ip"));
 	if (JsonIpField.IsValid())
 	{
 		Ip_IsSet = TryGetJsonValue(JsonIpField, Ip_Optional);
-		ParseSuccess &= Ip_IsSet;
+		ParseSuccess &= Ip_IsSet || JsonIpField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonClientIdField = (*Object)->TryGetField(TEXT("client_id"));
 	if (JsonClientIdField.IsValid())
 	{
 		ClientId_IsSet = TryGetJsonValue(JsonClientIdField, ClientId_Optional);
-		ParseSuccess &= ClientId_IsSet;
+		ParseSuccess &= ClientId_IsSet || JsonClientIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTimestampField = (*Object)->TryGetField(TEXT("timestamp"));
 	if (JsonTimestampField.IsValid())
 	{
 		Timestamp_IsSet = TryGetJsonValue(JsonTimestampField, Timestamp_Optional);
-		ParseSuccess &= Timestamp_IsSet;
+		ParseSuccess &= Timestamp_IsSet || JsonTimestampField->IsNull();
 	}
 
 	return ParseSuccess;

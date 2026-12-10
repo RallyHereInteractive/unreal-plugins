@@ -59,7 +59,7 @@ bool FRHAPI_MapConfig::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonMapGameIdField.IsValid())
 	{
 		MapGameId_IsSet = TryGetJsonValue(JsonMapGameIdField, MapGameId_Optional);
-		ParseSuccess &= MapGameId_IsSet;
+		ParseSuccess &= MapGameId_IsSet || JsonMapGameIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMapNameField = (*Object)->TryGetField(TEXT("map_name"));
 	const bool MapName_IsValid = JsonMapNameField.IsValid() && (!JsonMapNameField->IsNull() && TryGetJsonValue(JsonMapNameField, MapName));
@@ -68,19 +68,19 @@ bool FRHAPI_MapConfig::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonModeField.IsValid())
 	{
 		Mode_IsSet = TryGetJsonValue(JsonModeField, Mode_Optional);
-		ParseSuccess &= Mode_IsSet;
+		ParseSuccess &= Mode_IsSet || JsonModeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonSelectionChanceField = (*Object)->TryGetField(TEXT("selection_chance"));
 	if (JsonSelectionChanceField.IsValid())
 	{
 		SelectionChance_IsSet = TryGetJsonValue(JsonSelectionChanceField, SelectionChance_Optional);
-		ParseSuccess &= SelectionChance_IsSet;
+		ParseSuccess &= SelectionChance_IsSet || JsonSelectionChanceField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

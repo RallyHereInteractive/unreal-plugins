@@ -42,7 +42,7 @@ bool FRHAPI_PlayerMoveRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTeamIdField.IsValid())
 	{
 		TeamId_IsSet = TryGetJsonValue(JsonTeamIdField, TeamId_Optional);
-		ParseSuccess &= TeamId_IsSet;
+		ParseSuccess &= TeamId_IsSet || JsonTeamIdField->IsNull();
 	}
 
 	return ParseSuccess;

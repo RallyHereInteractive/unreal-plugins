@@ -57,13 +57,13 @@ bool FRHAPI_RankRankData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLastUpdatedDatetimeField = (*Object)->TryGetField(TEXT("last_updated_datetime"));
 	if (JsonLastUpdatedDatetimeField.IsValid())
 	{
 		LastUpdatedDatetime_IsSet = TryGetJsonValue(JsonLastUpdatedDatetimeField, LastUpdatedDatetime_Optional);
-		ParseSuccess &= LastUpdatedDatetime_IsSet;
+		ParseSuccess &= LastUpdatedDatetime_IsSet || JsonLastUpdatedDatetimeField->IsNull();
 	}
 
 	return ParseSuccess;

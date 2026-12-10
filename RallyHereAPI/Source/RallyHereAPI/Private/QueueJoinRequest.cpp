@@ -62,31 +62,31 @@ bool FRHAPI_QueueJoinRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonQueueIdField.IsValid())
 	{
 		QueueId_IsSet = TryGetJsonValue(JsonQueueIdField, QueueId_Optional);
-		ParseSuccess &= QueueId_IsSet;
+		ParseSuccess &= QueueId_IsSet || JsonQueueIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQueueIdsField = (*Object)->TryGetField(TEXT("queue_ids"));
 	if (JsonQueueIdsField.IsValid())
 	{
 		QueueIds_IsSet = TryGetJsonValue(JsonQueueIdsField, QueueIds_Optional);
-		ParseSuccess &= QueueIds_IsSet;
+		ParseSuccess &= QueueIds_IsSet || JsonQueueIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAdditionalJoinParamsField = (*Object)->TryGetField(TEXT("additional_join_params"));
 	if (JsonAdditionalJoinParamsField.IsValid())
 	{
 		AdditionalJoinParams_IsSet = TryGetJsonValue(JsonAdditionalJoinParamsField, AdditionalJoinParams_Optional);
-		ParseSuccess &= AdditionalJoinParams_IsSet;
+		ParseSuccess &= AdditionalJoinParams_IsSet || JsonAdditionalJoinParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMapPreferencesField = (*Object)->TryGetField(TEXT("map_preferences"));
 	if (JsonMapPreferencesField.IsValid())
 	{
 		MapPreferences_IsSet = TryGetJsonValue(JsonMapPreferencesField, MapPreferences_Optional);
-		ParseSuccess &= MapPreferences_IsSet;
+		ParseSuccess &= MapPreferences_IsSet || JsonMapPreferencesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPassedQueueTimeSecondsField = (*Object)->TryGetField(TEXT("passed_queue_time_seconds"));
 	if (JsonPassedQueueTimeSecondsField.IsValid())
 	{
 		PassedQueueTimeSeconds_IsSet = TryGetJsonValue(JsonPassedQueueTimeSecondsField, PassedQueueTimeSeconds_Optional);
-		ParseSuccess &= PassedQueueTimeSeconds_IsSet;
+		ParseSuccess &= PassedQueueTimeSeconds_IsSet || JsonPassedQueueTimeSecondsField->IsNull();
 	}
 
 	return ParseSuccess;

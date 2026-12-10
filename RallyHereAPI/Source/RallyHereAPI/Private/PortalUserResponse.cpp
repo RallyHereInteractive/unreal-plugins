@@ -55,7 +55,7 @@ bool FRHAPI_PortalUserResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonPortalUserIdField.IsValid())
 	{
 		PortalUserId_IsSet = TryGetJsonValue(JsonPortalUserIdField, PortalUserId_Optional);
-		ParseSuccess &= PortalUserId_IsSet;
+		ParseSuccess &= PortalUserId_IsSet || JsonPortalUserIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalIdField = (*Object)->TryGetField(TEXT("portal_id"));
 	const bool PortalId_IsValid = JsonPortalIdField.IsValid() && (!JsonPortalIdField->IsNull() && TryGetJsonValue(JsonPortalIdField, PortalId));
@@ -67,7 +67,7 @@ bool FRHAPI_PortalUserResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonDisplayNameField.IsValid())
 	{
 		DisplayName_IsSet = TryGetJsonValue(JsonDisplayNameField, DisplayName_Optional);
-		ParseSuccess &= DisplayName_IsSet;
+		ParseSuccess &= DisplayName_IsSet || JsonDisplayNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerIdField = (*Object)->TryGetField(TEXT("player_id"));
 	const bool PlayerId_IsValid = JsonPlayerIdField.IsValid() && (!JsonPlayerIdField->IsNull() && TryGetJsonValue(JsonPlayerIdField, PlayerId));

@@ -50,7 +50,7 @@ bool FRHAPI_Loots::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLootField.IsValid())
 	{
 		Loot_IsSet = TryGetJsonValue(JsonLootField, Loot_Optional);
-		ParseSuccess &= Loot_IsSet;
+		ParseSuccess &= Loot_IsSet || JsonLootField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

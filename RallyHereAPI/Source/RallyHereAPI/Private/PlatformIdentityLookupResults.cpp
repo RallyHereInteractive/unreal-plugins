@@ -42,7 +42,7 @@ bool FRHAPI_PlatformIdentityLookupResults::FromJson(const TSharedPtr<FJsonValue>
 	if (JsonIdentityField.IsValid())
 	{
 		Identity_IsSet = TryGetJsonValue(JsonIdentityField, Identity_Optional);
-		ParseSuccess &= Identity_IsSet;
+		ParseSuccess &= Identity_IsSet || JsonIdentityField->IsNull();
 	}
 
 	return ParseSuccess;

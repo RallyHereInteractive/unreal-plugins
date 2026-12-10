@@ -297,7 +297,7 @@ bool FRHAPI_PlayerOrderEntryCreateOutput::FromJson(const TSharedPtr<FJsonValue>&
 	if (JsonXpQuantityTransformTypeField.IsValid())
 	{
 		XpQuantityTransformType_IsSet = TryGetJsonValue(JsonXpQuantityTransformTypeField, XpQuantityTransformType_Optional);
-		ParseSuccess &= XpQuantityTransformType_IsSet;
+		ParseSuccess &= XpQuantityTransformType_IsSet || JsonXpQuantityTransformTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHardQuantityMaximumField = (*Object)->TryGetField(TEXT("hard_quantity_maximum"));
 	if (JsonHardQuantityMaximumField.IsValid())
@@ -310,13 +310,13 @@ bool FRHAPI_PlayerOrderEntryCreateOutput::FromJson(const TSharedPtr<FJsonValue>&
 	if (JsonInventoryOperationField.IsValid())
 	{
 		InventoryOperation_IsSet = TryGetJsonValue(JsonInventoryOperationField, InventoryOperation_Optional);
-		ParseSuccess &= InventoryOperation_IsSet;
+		ParseSuccess &= InventoryOperation_IsSet || JsonInventoryOperationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonInventorySelectorTypeField = (*Object)->TryGetField(TEXT("inventory_selector_type"));
 	if (JsonInventorySelectorTypeField.IsValid())
 	{
 		InventorySelectorType_IsSet = TryGetJsonValue(JsonInventorySelectorTypeField, InventorySelectorType_Optional);
-		ParseSuccess &= InventorySelectorType_IsSet;
+		ParseSuccess &= InventorySelectorType_IsSet || JsonInventorySelectorTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonQuantityMultInventoryItemIdField = (*Object)->TryGetField(TEXT("quantity_mult_inventory_item_id"));
 	if (JsonQuantityMultInventoryItemIdField.IsValid())

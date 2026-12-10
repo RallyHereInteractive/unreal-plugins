@@ -62,13 +62,13 @@ bool FRHAPI_PlatformSessionTemplate::FromJson(const TSharedPtr<FJsonValue>& Json
 	if (JsonMaxPlayersField.IsValid())
 	{
 		MaxPlayers_IsSet = TryGetJsonValue(JsonMaxPlayersField, MaxPlayers_Optional);
-		ParseSuccess &= MaxPlayers_IsSet;
+		ParseSuccess &= MaxPlayers_IsSet || JsonMaxPlayersField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

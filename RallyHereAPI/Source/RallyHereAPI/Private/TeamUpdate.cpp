@@ -47,13 +47,13 @@ bool FRHAPI_TeamUpdate::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonMaxSizeField.IsValid())
 	{
 		MaxSize_IsSet = TryGetJsonValue(JsonMaxSizeField, MaxSize_Optional);
-		ParseSuccess &= MaxSize_IsSet;
+		ParseSuccess &= MaxSize_IsSet || JsonMaxSizeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

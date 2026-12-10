@@ -61,7 +61,7 @@ bool FRHAPI_PortalUserInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPlatformEnvironmentField.IsValid())
 	{
 		PlatformEnvironment_IsSet = TryGetJsonValue(JsonPlatformEnvironmentField, PlatformEnvironment_Optional);
-		ParseSuccess &= PlatformEnvironment_IsSet;
+		ParseSuccess &= PlatformEnvironment_IsSet || JsonPlatformEnvironmentField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPortalUserIdField = (*Object)->TryGetField(TEXT("portal_user_id"));
 	const bool PortalUserId_IsValid = JsonPortalUserIdField.IsValid() && (!JsonPortalUserIdField->IsNull() && TryGetJsonValue(JsonPortalUserIdField, PortalUserId));
@@ -73,7 +73,7 @@ bool FRHAPI_PortalUserInfo::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonDeviceTypeField.IsValid())
 	{
 		DeviceType_IsSet = TryGetJsonValue(JsonDeviceTypeField, DeviceType_Optional);
-		ParseSuccess &= DeviceType_IsSet;
+		ParseSuccess &= DeviceType_IsSet || JsonDeviceTypeField->IsNull();
 	}
 
 	return ParseSuccess;

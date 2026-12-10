@@ -68,7 +68,7 @@ bool FRHAPI_PlatformUserResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonDisplayNameField.IsValid())
 	{
 		DisplayName_IsSet = TryGetJsonValue(JsonDisplayNameField, DisplayName_Optional);
-		ParseSuccess &= DisplayName_IsSet;
+		ParseSuccess &= DisplayName_IsSet || JsonDisplayNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerIdField = (*Object)->TryGetField(TEXT("player_id"));
 	const bool PlayerId_IsValid = JsonPlayerIdField.IsValid() && (!JsonPlayerIdField->IsNull() && TryGetJsonValue(JsonPlayerIdField, PlayerId));
@@ -83,13 +83,13 @@ bool FRHAPI_PlatformUserResponse::FromJson(const TSharedPtr<FJsonValue>& JsonVal
 	if (JsonActivePlayerIdField.IsValid())
 	{
 		ActivePlayerId_IsSet = TryGetJsonValue(JsonActivePlayerIdField, ActivePlayerId_Optional);
-		ParseSuccess &= ActivePlayerId_IsSet;
+		ParseSuccess &= ActivePlayerId_IsSet || JsonActivePlayerIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActivePlayerUuidField = (*Object)->TryGetField(TEXT("active_player_uuid"));
 	if (JsonActivePlayerUuidField.IsValid())
 	{
 		ActivePlayerUuid_IsSet = TryGetJsonValue(JsonActivePlayerUuidField, ActivePlayerUuid_Optional);
-		ParseSuccess &= ActivePlayerUuid_IsSet;
+		ParseSuccess &= ActivePlayerUuid_IsSet || JsonActivePlayerUuidField->IsNull();
 	}
 
 	return ParseSuccess;

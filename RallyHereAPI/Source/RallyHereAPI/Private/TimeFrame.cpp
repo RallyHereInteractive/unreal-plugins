@@ -84,25 +84,25 @@ bool FRHAPI_TimeFrame::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonActiveField.IsValid())
 	{
 		Active_IsSet = TryGetJsonValue(JsonActiveField, Active_Optional);
-		ParseSuccess &= Active_IsSet;
+		ParseSuccess &= Active_IsSet || JsonActiveField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEpisodeField = (*Object)->TryGetField(TEXT("episode"));
 	if (JsonEpisodeField.IsValid())
 	{
 		Episode_IsSet = TryGetJsonValue(JsonEpisodeField, Episode_Optional);
-		ParseSuccess &= Episode_IsSet;
+		ParseSuccess &= Episode_IsSet || JsonEpisodeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEpisodeTypeField = (*Object)->TryGetField(TEXT("episode_type"));
 	if (JsonEpisodeTypeField.IsValid())
 	{
 		EpisodeType_IsSet = TryGetJsonValue(JsonEpisodeTypeField, EpisodeType_Optional);
-		ParseSuccess &= EpisodeType_IsSet;
+		ParseSuccess &= EpisodeType_IsSet || JsonEpisodeTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonHourIntervalField = (*Object)->TryGetField(TEXT("hour_interval"));
 	if (JsonHourIntervalField.IsValid())
 	{
 		HourInterval_IsSet = TryGetJsonValue(JsonHourIntervalField, HourInterval_Optional);
-		ParseSuccess &= HourInterval_IsSet;
+		ParseSuccess &= HourInterval_IsSet || JsonHourIntervalField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonStartField = (*Object)->TryGetField(TEXT("start"));
 	const bool Start_IsValid = JsonStartField.IsValid() && (!JsonStartField->IsNull() && TryGetJsonValue(JsonStartField, Start));

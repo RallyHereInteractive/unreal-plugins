@@ -52,19 +52,19 @@ bool FRHAPI_StorageInformation::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonTotalFilesField.IsValid())
 	{
 		TotalFiles_IsSet = TryGetJsonValue(JsonTotalFilesField, TotalFiles_Optional);
-		ParseSuccess &= TotalFiles_IsSet;
+		ParseSuccess &= TotalFiles_IsSet || JsonTotalFilesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTotalSizeBytesField = (*Object)->TryGetField(TEXT("total_size_bytes"));
 	if (JsonTotalSizeBytesField.IsValid())
 	{
 		TotalSizeBytes_IsSet = TryGetJsonValue(JsonTotalSizeBytesField, TotalSizeBytes_Optional);
-		ParseSuccess &= TotalSizeBytes_IsSet;
+		ParseSuccess &= TotalSizeBytes_IsSet || JsonTotalSizeBytesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonTotalSizeMbField = (*Object)->TryGetField(TEXT("total_size_mb"));
 	if (JsonTotalSizeMbField.IsValid())
 	{
 		TotalSizeMb_IsSet = TryGetJsonValue(JsonTotalSizeMbField, TotalSizeMb_Optional);
-		ParseSuccess &= TotalSizeMb_IsSet;
+		ParseSuccess &= TotalSizeMb_IsSet || JsonTotalSizeMbField->IsNull();
 	}
 
 	return ParseSuccess;

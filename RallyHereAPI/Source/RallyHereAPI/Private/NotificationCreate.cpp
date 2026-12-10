@@ -57,19 +57,19 @@ bool FRHAPI_NotificationCreate::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonRhUrlField.IsValid())
 	{
 		RhUrl_IsSet = TryGetJsonValue(JsonRhUrlField, RhUrl_Optional);
-		ParseSuccess &= RhUrl_IsSet;
+		ParseSuccess &= RhUrl_IsSet || JsonRhUrlField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEtagField = (*Object)->TryGetField(TEXT("etag"));
 	if (JsonEtagField.IsValid())
 	{
 		Etag_IsSet = TryGetJsonValue(JsonEtagField, Etag_Optional);
-		ParseSuccess &= Etag_IsSet;
+		ParseSuccess &= Etag_IsSet || JsonEtagField->IsNull();
 	}
 
 	return ParseSuccess;

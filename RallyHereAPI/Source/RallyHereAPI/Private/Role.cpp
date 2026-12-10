@@ -62,25 +62,25 @@ bool FRHAPI_Role::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLegacyRoleIdField.IsValid())
 	{
 		LegacyRoleId_IsSet = TryGetJsonValue(JsonLegacyRoleIdField, LegacyRoleId_Optional);
-		ParseSuccess &= LegacyRoleId_IsSet;
+		ParseSuccess &= LegacyRoleId_IsSet || JsonLegacyRoleIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAuthBypassField = (*Object)->TryGetField(TEXT("auth_bypass"));
 	if (JsonAuthBypassField.IsValid())
 	{
 		AuthBypass_IsSet = TryGetJsonValue(JsonAuthBypassField, AuthBypass_Optional);
-		ParseSuccess &= AuthBypass_IsSet;
+		ParseSuccess &= AuthBypass_IsSet || JsonAuthBypassField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLoginLootRewardsField = (*Object)->TryGetField(TEXT("login_loot_rewards"));
 	if (JsonLoginLootRewardsField.IsValid())
 	{
 		LoginLootRewards_IsSet = TryGetJsonValue(JsonLoginLootRewardsField, LoginLootRewards_Optional);
-		ParseSuccess &= LoginLootRewards_IsSet;
+		ParseSuccess &= LoginLootRewards_IsSet || JsonLoginLootRewardsField->IsNull();
 	}
 
 	return ParseSuccess;

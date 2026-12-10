@@ -367,13 +367,13 @@ bool FRHAPI_GuideCreateRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonVField.IsValid())
 	{
 		V_IsSet = TryGetJsonValue(JsonVField, V_Optional);
-		ParseSuccess &= V_IsSet;
+		ParseSuccess &= V_IsSet || JsonVField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPromotionPriorityField = (*Object)->TryGetField(TEXT("promotion_priority"));
 	if (JsonPromotionPriorityField.IsValid())
 	{
 		PromotionPriority_IsSet = TryGetJsonValue(JsonPromotionPriorityField, PromotionPriority_Optional);
-		ParseSuccess &= PromotionPriority_IsSet;
+		ParseSuccess &= PromotionPriority_IsSet || JsonPromotionPriorityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRef1Field = (*Object)->TryGetField(TEXT("ref_1"));
 	if (JsonRef1Field.IsValid())
@@ -624,7 +624,7 @@ bool FRHAPI_GuideCreateRequest::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonSectionsField.IsValid())
 	{
 		Sections_IsSet = TryGetJsonValue(JsonSectionsField, Sections_Optional);
-		ParseSuccess &= Sections_IsSet;
+		ParseSuccess &= Sections_IsSet || JsonSectionsField->IsNull();
 	}
 
 	return ParseSuccess;

@@ -62,7 +62,7 @@ bool FRHAPI_SettingTypeVersion::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonAllowUpdateField.IsValid())
 	{
 		AllowUpdate_IsSet = TryGetJsonValue(JsonAllowUpdateField, AllowUpdate_Optional);
-		ParseSuccess &= AllowUpdate_IsSet;
+		ParseSuccess &= AllowUpdate_IsSet || JsonAllowUpdateField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIsInternalField = (*Object)->TryGetField(TEXT("is_internal"));
 	if (JsonIsInternalField.IsValid())
@@ -75,7 +75,7 @@ bool FRHAPI_SettingTypeVersion::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonKeyRegexField.IsValid())
 	{
 		KeyRegex_IsSet = TryGetJsonValue(JsonKeyRegexField, KeyRegex_Optional);
-		ParseSuccess &= KeyRegex_IsSet;
+		ParseSuccess &= KeyRegex_IsSet || JsonKeyRegexField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonValueJsonschemaField = (*Object)->TryGetField(TEXT("value_jsonschema"));
 	const bool ValueJsonschema_IsValid = JsonValueJsonschemaField.IsValid() && (!JsonValueJsonschemaField->IsNull() && TryGetJsonValue(JsonValueJsonschemaField, ValueJsonschema));
@@ -84,7 +84,7 @@ bool FRHAPI_SettingTypeVersion::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 
 	return ParseSuccess;

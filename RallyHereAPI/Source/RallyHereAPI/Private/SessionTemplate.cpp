@@ -162,145 +162,145 @@ bool FRHAPI_SessionTemplate::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonEngineSessionTypeField.IsValid())
 	{
 		EngineSessionType_IsSet = TryGetJsonValue(JsonEngineSessionTypeField, EngineSessionType_Optional);
-		ParseSuccess &= EngineSessionType_IsSet;
+		ParseSuccess &= EngineSessionType_IsSet || JsonEngineSessionTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCanJoinMatchmakingField = (*Object)->TryGetField(TEXT("can_join_matchmaking"));
 	if (JsonCanJoinMatchmakingField.IsValid())
 	{
 		CanJoinMatchmaking_IsSet = TryGetJsonValue(JsonCanJoinMatchmakingField, CanJoinMatchmaking_Optional);
-		ParseSuccess &= CanJoinMatchmaking_IsSet;
+		ParseSuccess &= CanJoinMatchmaking_IsSet || JsonCanJoinMatchmakingField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCanBeCreatedByPlayersDirectlyField = (*Object)->TryGetField(TEXT("can_be_created_by_players_directly"));
 	if (JsonCanBeCreatedByPlayersDirectlyField.IsValid())
 	{
 		CanBeCreatedByPlayersDirectly_IsSet = TryGetJsonValue(JsonCanBeCreatedByPlayersDirectlyField, CanBeCreatedByPlayersDirectly_Optional);
-		ParseSuccess &= CanBeCreatedByPlayersDirectly_IsSet;
+		ParseSuccess &= CanBeCreatedByPlayersDirectly_IsSet || JsonCanBeCreatedByPlayersDirectlyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonJoinableField = (*Object)->TryGetField(TEXT("joinable"));
 	if (JsonJoinableField.IsValid())
 	{
 		Joinable_IsSet = TryGetJsonValue(JsonJoinableField, Joinable_Optional);
-		ParseSuccess &= Joinable_IsSet;
+		ParseSuccess &= Joinable_IsSet || JsonJoinableField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAttemptAutoJoinField = (*Object)->TryGetField(TEXT("attempt_auto_join"));
 	if (JsonAttemptAutoJoinField.IsValid())
 	{
 		AttemptAutoJoin_IsSet = TryGetJsonValue(JsonAttemptAutoJoinField, AttemptAutoJoin_Optional);
-		ParseSuccess &= AttemptAutoJoin_IsSet;
+		ParseSuccess &= AttemptAutoJoin_IsSet || JsonAttemptAutoJoinField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDefaultPublicField = (*Object)->TryGetField(TEXT("default_public"));
 	if (JsonDefaultPublicField.IsValid())
 	{
 		DefaultPublic_IsSet = TryGetJsonValue(JsonDefaultPublicField, DefaultPublic_Optional);
-		ParseSuccess &= DefaultPublic_IsSet;
+		ParseSuccess &= DefaultPublic_IsSet || JsonDefaultPublicField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAutoAddToBrowserField = (*Object)->TryGetField(TEXT("auto_add_to_browser"));
 	if (JsonAutoAddToBrowserField.IsValid())
 	{
 		AutoAddToBrowser_IsSet = TryGetJsonValue(JsonAutoAddToBrowserField, AutoAddToBrowser_Optional);
-		ParseSuccess &= AutoAddToBrowser_IsSet;
+		ParseSuccess &= AutoAddToBrowser_IsSet || JsonAutoAddToBrowserField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAutoBrowserParamsField = (*Object)->TryGetField(TEXT("auto_browser_params"));
 	if (JsonAutoBrowserParamsField.IsValid())
 	{
 		AutoBrowserParams_IsSet = TryGetJsonValue(JsonAutoBrowserParamsField, AutoBrowserParams_Optional);
-		ParseSuccess &= AutoBrowserParams_IsSet;
+		ParseSuccess &= AutoBrowserParams_IsSet || JsonAutoBrowserParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCanBeAddedToServerBrowserField = (*Object)->TryGetField(TEXT("can_be_added_to_server_browser"));
 	if (JsonCanBeAddedToServerBrowserField.IsValid())
 	{
 		CanBeAddedToServerBrowser_IsSet = TryGetJsonValue(JsonCanBeAddedToServerBrowserField, CanBeAddedToServerBrowser_Optional);
-		ParseSuccess &= CanBeAddedToServerBrowser_IsSet;
+		ParseSuccess &= CanBeAddedToServerBrowser_IsSet || JsonCanBeAddedToServerBrowserField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonKeepAliveOnEmptyField = (*Object)->TryGetField(TEXT("keep_alive_on_empty"));
 	if (JsonKeepAliveOnEmptyField.IsValid())
 	{
 		KeepAliveOnEmpty_IsSet = TryGetJsonValue(JsonKeepAliveOnEmptyField, KeepAliveOnEmpty_Optional);
-		ParseSuccess &= KeepAliveOnEmpty_IsSet;
+		ParseSuccess &= KeepAliveOnEmpty_IsSet || JsonKeepAliveOnEmptyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlatformTemplatesField = (*Object)->TryGetField(TEXT("platform_templates"));
 	if (JsonPlatformTemplatesField.IsValid())
 	{
 		PlatformTemplates_IsSet = TryGetJsonValue(JsonPlatformTemplatesField, PlatformTemplates_Optional);
-		ParseSuccess &= PlatformTemplates_IsSet;
+		ParseSuccess &= PlatformTemplates_IsSet || JsonPlatformTemplatesField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAutoStartupParamsField = (*Object)->TryGetField(TEXT("auto_startup_params"));
 	if (JsonAutoStartupParamsField.IsValid())
 	{
 		AutoStartupParams_IsSet = TryGetJsonValue(JsonAutoStartupParamsField, AutoStartupParams_Optional);
-		ParseSuccess &= AutoStartupParams_IsSet;
+		ParseSuccess &= AutoStartupParams_IsSet || JsonAutoStartupParamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAutoStartupInstanceTemplateIdField = (*Object)->TryGetField(TEXT("auto_startup_instance_template_id"));
 	if (JsonAutoStartupInstanceTemplateIdField.IsValid())
 	{
 		AutoStartupInstanceTemplateId_IsSet = TryGetJsonValue(JsonAutoStartupInstanceTemplateIdField, AutoStartupInstanceTemplateId_Optional);
-		ParseSuccess &= AutoStartupInstanceTemplateId_IsSet;
+		ParseSuccess &= AutoStartupInstanceTemplateId_IsSet || JsonAutoStartupInstanceTemplateIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMinSessionCountField = (*Object)->TryGetField(TEXT("min_session_count"));
 	if (JsonMinSessionCountField.IsValid())
 	{
 		MinSessionCount_IsSet = TryGetJsonValue(JsonMinSessionCountField, MinSessionCount_Optional);
-		ParseSuccess &= MinSessionCount_IsSet;
+		ParseSuccess &= MinSessionCount_IsSet || JsonMinSessionCountField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCustomDataField = (*Object)->TryGetField(TEXT("custom_data"));
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNumTeamsField = (*Object)->TryGetField(TEXT("num_teams"));
 	if (JsonNumTeamsField.IsValid())
 	{
 		NumTeams_IsSet = TryGetJsonValue(JsonNumTeamsField, NumTeams_Optional);
-		ParseSuccess &= NumTeams_IsSet;
+		ParseSuccess &= NumTeams_IsSet || JsonNumTeamsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayersPerTeamField = (*Object)->TryGetField(TEXT("players_per_team"));
 	if (JsonPlayersPerTeamField.IsValid())
 	{
 		PlayersPerTeam_IsSet = TryGetJsonValue(JsonPlayersPerTeamField, PlayersPerTeam_Optional);
-		ParseSuccess &= PlayersPerTeam_IsSet;
+		ParseSuccess &= PlayersPerTeam_IsSet || JsonPlayersPerTeamField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCanChangeOwnTeamField = (*Object)->TryGetField(TEXT("can_change_own_team"));
 	if (JsonCanChangeOwnTeamField.IsValid())
 	{
 		CanChangeOwnTeam_IsSet = TryGetJsonValue(JsonCanChangeOwnTeamField, CanChangeOwnTeam_Optional);
-		ParseSuccess &= CanChangeOwnTeam_IsSet;
+		ParseSuccess &= CanChangeOwnTeam_IsSet || JsonCanChangeOwnTeamField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNotifyOnReservationField = (*Object)->TryGetField(TEXT("notify_on_reservation"));
 	if (JsonNotifyOnReservationField.IsValid())
 	{
 		NotifyOnReservation_IsSet = TryGetJsonValue(JsonNotifyOnReservationField, NotifyOnReservation_Optional);
-		ParseSuccess &= NotifyOnReservation_IsSet;
+		ParseSuccess &= NotifyOnReservation_IsSet || JsonNotifyOnReservationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerVisibilityField = (*Object)->TryGetField(TEXT("player_visibility"));
 	if (JsonPlayerVisibilityField.IsValid())
 	{
 		PlayerVisibility_IsSet = TryGetJsonValue(JsonPlayerVisibilityField, PlayerVisibility_Optional);
-		ParseSuccess &= PlayerVisibility_IsSet;
+		ParseSuccess &= PlayerVisibility_IsSet || JsonPlayerVisibilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAdminPlayerVisibilityField = (*Object)->TryGetField(TEXT("admin_player_visibility"));
 	if (JsonAdminPlayerVisibilityField.IsValid())
 	{
 		AdminPlayerVisibility_IsSet = TryGetJsonValue(JsonAdminPlayerVisibilityField, AdminPlayerVisibility_Optional);
-		ParseSuccess &= AdminPlayerVisibility_IsSet;
+		ParseSuccess &= AdminPlayerVisibility_IsSet || JsonAdminPlayerVisibilityField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerNotificationFrequencyField = (*Object)->TryGetField(TEXT("player_notification_frequency"));
 	if (JsonPlayerNotificationFrequencyField.IsValid())
 	{
 		PlayerNotificationFrequency_IsSet = TryGetJsonValue(JsonPlayerNotificationFrequencyField, PlayerNotificationFrequency_Optional);
-		ParseSuccess &= PlayerNotificationFrequency_IsSet;
+		ParseSuccess &= PlayerNotificationFrequency_IsSet || JsonPlayerNotificationFrequencyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAdminPlayerNotificationFrequencyField = (*Object)->TryGetField(TEXT("admin_player_notification_frequency"));
 	if (JsonAdminPlayerNotificationFrequencyField.IsValid())
 	{
 		AdminPlayerNotificationFrequency_IsSet = TryGetJsonValue(JsonAdminPlayerNotificationFrequencyField, AdminPlayerNotificationFrequency_Optional);
-		ParseSuccess &= AdminPlayerNotificationFrequency_IsSet;
+		ParseSuccess &= AdminPlayerNotificationFrequency_IsSet || JsonAdminPlayerNotificationFrequencyField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonPlayerCullingTimeoutField = (*Object)->TryGetField(TEXT("player_culling_timeout"));
 	if (JsonPlayerCullingTimeoutField.IsValid())
 	{
 		PlayerCullingTimeout_IsSet = TryGetJsonValue(JsonPlayerCullingTimeoutField, PlayerCullingTimeout_Optional);
-		ParseSuccess &= PlayerCullingTimeout_IsSet;
+		ParseSuccess &= PlayerCullingTimeout_IsSet || JsonPlayerCullingTimeoutField->IsNull();
 	}
 
 	return ParseSuccess;

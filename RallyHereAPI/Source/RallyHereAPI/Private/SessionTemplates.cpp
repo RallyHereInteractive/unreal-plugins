@@ -42,7 +42,7 @@ bool FRHAPI_SessionTemplates::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTemplatesField.IsValid())
 	{
 		Templates_IsSet = TryGetJsonValue(JsonTemplatesField, Templates_Optional);
-		ParseSuccess &= Templates_IsSet;
+		ParseSuccess &= Templates_IsSet || JsonTemplatesField->IsNull();
 	}
 
 	return ParseSuccess;

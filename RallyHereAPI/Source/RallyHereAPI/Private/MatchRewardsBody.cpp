@@ -42,7 +42,7 @@ bool FRHAPI_MatchRewardsBody::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonPlayerRewardsField.IsValid())
 	{
 		PlayerRewards_IsSet = TryGetJsonValue(JsonPlayerRewardsField, PlayerRewards_Optional);
-		ParseSuccess &= PlayerRewards_IsSet;
+		ParseSuccess &= PlayerRewards_IsSet || JsonPlayerRewardsField->IsNull();
 	}
 
 	return ParseSuccess;

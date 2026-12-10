@@ -50,7 +50,7 @@ bool FRHAPI_Vendors::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonVendorsField.IsValid())
 	{
 		Vendors_IsSet = TryGetJsonValue(JsonVendorsField, Vendors_Optional);
-		ParseSuccess &= Vendors_IsSet;
+		ParseSuccess &= Vendors_IsSet || JsonVendorsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

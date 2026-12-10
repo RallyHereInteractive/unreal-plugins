@@ -67,19 +67,19 @@ bool FRHAPI_RestrictionEvent::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonTypeField.IsValid())
 	{
 		Type_IsSet = TryGetJsonValue(JsonTypeField, Type_Optional);
-		ParseSuccess &= Type_IsSet;
+		ParseSuccess &= Type_IsSet || JsonTypeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonReasonField = (*Object)->TryGetField(TEXT("reason"));
 	if (JsonReasonField.IsValid())
 	{
 		Reason_IsSet = TryGetJsonValue(JsonReasonField, Reason_Optional);
-		ParseSuccess &= Reason_IsSet;
+		ParseSuccess &= Reason_IsSet || JsonReasonField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExpirationField = (*Object)->TryGetField(TEXT("expiration"));
 	if (JsonExpirationField.IsValid())
 	{
 		Expiration_IsSet = TryGetJsonValue(JsonExpirationField, Expiration_Optional);
-		ParseSuccess &= Expiration_IsSet;
+		ParseSuccess &= Expiration_IsSet || JsonExpirationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIssuerTypeField = (*Object)->TryGetField(TEXT("issuer_type"));
 	const bool IssuerType_IsValid = JsonIssuerTypeField.IsValid() && (!JsonIssuerTypeField->IsNull() && TryGetJsonValue(JsonIssuerTypeField, IssuerType));
@@ -91,7 +91,7 @@ bool FRHAPI_RestrictionEvent::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonReasonDetailField.IsValid())
 	{
 		ReasonDetail_IsSet = TryGetJsonValue(JsonReasonDetailField, ReasonDetail_Optional);
-		ParseSuccess &= ReasonDetail_IsSet;
+		ParseSuccess &= ReasonDetail_IsSet || JsonReasonDetailField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRestrictionEventIdField = (*Object)->TryGetField(TEXT("restriction_event_id"));
 	const bool RestrictionEventId_IsValid = JsonRestrictionEventIdField.IsValid() && (!JsonRestrictionEventIdField->IsNull() && TryGetJsonValue(JsonRestrictionEventIdField, RestrictionEventId));

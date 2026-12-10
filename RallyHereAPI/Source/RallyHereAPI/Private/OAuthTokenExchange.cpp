@@ -62,19 +62,19 @@ bool FRHAPI_OAuthTokenExchange::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonAcceptedEulaField.IsValid())
 	{
 		AcceptedEula_IsSet = TryGetJsonValue(JsonAcceptedEulaField, AcceptedEula_Optional);
-		ParseSuccess &= AcceptedEula_IsSet;
+		ParseSuccess &= AcceptedEula_IsSet || JsonAcceptedEulaField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAcceptedTosField = (*Object)->TryGetField(TEXT("accepted_tos"));
 	if (JsonAcceptedTosField.IsValid())
 	{
 		AcceptedTos_IsSet = TryGetJsonValue(JsonAcceptedTosField, AcceptedTos_Optional);
-		ParseSuccess &= AcceptedTos_IsSet;
+		ParseSuccess &= AcceptedTos_IsSet || JsonAcceptedTosField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonAcceptedPrivacyPolicyField = (*Object)->TryGetField(TEXT("accepted_privacy_policy"));
 	if (JsonAcceptedPrivacyPolicyField.IsValid())
 	{
 		AcceptedPrivacyPolicy_IsSet = TryGetJsonValue(JsonAcceptedPrivacyPolicyField, AcceptedPrivacyPolicy_Optional);
-		ParseSuccess &= AcceptedPrivacyPolicy_IsSet;
+		ParseSuccess &= AcceptedPrivacyPolicy_IsSet || JsonAcceptedPrivacyPolicyField->IsNull();
 	}
 
 	return ParseSuccess;

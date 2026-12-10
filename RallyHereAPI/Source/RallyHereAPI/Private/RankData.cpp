@@ -52,13 +52,13 @@ bool FRHAPI_RankData::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonMuField.IsValid())
 	{
 		Mu_IsSet = TryGetJsonValue(JsonMuField, Mu_Optional);
-		ParseSuccess &= Mu_IsSet;
+		ParseSuccess &= Mu_IsSet || JsonMuField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMembersField = (*Object)->TryGetField(TEXT("members"));
 	if (JsonMembersField.IsValid())
 	{
 		Members_IsSet = TryGetJsonValue(JsonMembersField, Members_Optional);
-		ParseSuccess &= Members_IsSet;
+		ParseSuccess &= Members_IsSet || JsonMembersField->IsNull();
 	}
 
 	return ParseSuccess;

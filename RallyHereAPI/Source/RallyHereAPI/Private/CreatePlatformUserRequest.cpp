@@ -52,7 +52,7 @@ bool FRHAPI_CreatePlatformUserRequest::FromJson(const TSharedPtr<FJsonValue>& Js
 	if (JsonDisplayNameField.IsValid())
 	{
 		DisplayName_IsSet = TryGetJsonValue(JsonDisplayNameField, DisplayName_Optional);
-		ParseSuccess &= DisplayName_IsSet;
+		ParseSuccess &= DisplayName_IsSet || JsonDisplayNameField->IsNull();
 	}
 
 	return ParseSuccess;

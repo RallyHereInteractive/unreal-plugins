@@ -74,7 +74,7 @@ bool FRHAPI_MapConfigV2::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonModeField.IsValid())
 	{
 		Mode_IsSet = TryGetJsonValue(JsonModeField, Mode_Optional);
-		ParseSuccess &= Mode_IsSet;
+		ParseSuccess &= Mode_IsSet || JsonModeField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMapWeightField = (*Object)->TryGetField(TEXT("map_weight"));
 	const bool MapWeight_IsValid = JsonMapWeightField.IsValid() && (!JsonMapWeightField->IsNull() && TryGetJsonValue(JsonMapWeightField, MapWeight));
@@ -83,25 +83,25 @@ bool FRHAPI_MapConfigV2::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonNameField = (*Object)->TryGetField(TEXT("name"));
 	if (JsonNameField.IsValid())
 	{
 		Name_IsSet = TryGetJsonValue(JsonNameField, Name_Optional);
-		ParseSuccess &= Name_IsSet;
+		ParseSuccess &= Name_IsSet || JsonNameField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonDescriptionField = (*Object)->TryGetField(TEXT("description"));
 	if (JsonDescriptionField.IsValid())
 	{
 		Description_IsSet = TryGetJsonValue(JsonDescriptionField, Description_Optional);
-		ParseSuccess &= Description_IsSet;
+		ParseSuccess &= Description_IsSet || JsonDescriptionField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonMiscParamsField = (*Object)->TryGetField(TEXT("misc_params"));
 	if (JsonMiscParamsField.IsValid())
 	{
 		MiscParams_IsSet = TryGetJsonValue(JsonMiscParamsField, MiscParams_Optional);
-		ParseSuccess &= MiscParams_IsSet;
+		ParseSuccess &= MiscParams_IsSet || JsonMiscParamsField->IsNull();
 	}
 
 	return ParseSuccess;

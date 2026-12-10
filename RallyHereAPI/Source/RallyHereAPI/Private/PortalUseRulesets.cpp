@@ -55,13 +55,13 @@ bool FRHAPI_PortalUseRulesets::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonCustomDataField.IsValid())
 	{
 		CustomData_IsSet = TryGetJsonValue(JsonCustomDataField, CustomData_Optional);
-		ParseSuccess &= CustomData_IsSet;
+		ParseSuccess &= CustomData_IsSet || JsonCustomDataField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonRulesetsField = (*Object)->TryGetField(TEXT("rulesets"));
 	if (JsonRulesetsField.IsValid())
 	{
 		Rulesets_IsSet = TryGetJsonValue(JsonRulesetsField, Rulesets_Optional);
-		ParseSuccess &= Rulesets_IsSet;
+		ParseSuccess &= Rulesets_IsSet || JsonRulesetsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

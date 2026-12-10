@@ -55,7 +55,7 @@ bool FRHAPI_EntityGuideEngagement::FromJson(const TSharedPtr<FJsonValue>& JsonVa
 	if (JsonRatingField.IsValid())
 	{
 		Rating_IsSet = TryGetJsonValue(JsonRatingField, Rating_Optional);
-		ParseSuccess &= Rating_IsSet;
+		ParseSuccess &= Rating_IsSet || JsonRatingField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonFavoritedAtField = (*Object)->TryGetField(TEXT("favorited_at"));
 	if (JsonFavoritedAtField.IsValid())

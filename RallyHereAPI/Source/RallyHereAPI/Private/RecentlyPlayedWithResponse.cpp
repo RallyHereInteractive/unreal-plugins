@@ -42,7 +42,7 @@ bool FRHAPI_RecentlyPlayedWithResponse::FromJson(const TSharedPtr<FJsonValue>& J
 	if (JsonPlayersField.IsValid())
 	{
 		Players_IsSet = TryGetJsonValue(JsonPlayersField, Players_Optional);
-		ParseSuccess &= Players_IsSet;
+		ParseSuccess &= Players_IsSet || JsonPlayersField->IsNull();
 	}
 
 	return ParseSuccess;

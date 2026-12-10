@@ -52,7 +52,7 @@ bool FRHAPI_MatchMakingTemplateGroup::FromJson(const TSharedPtr<FJsonValue>& Jso
 	if (JsonRequiredItemIdsField.IsValid())
 	{
 		RequiredItemIds_IsSet = TryGetJsonValue(JsonRequiredItemIdsField, RequiredItemIds_Optional);
-		ParseSuccess &= RequiredItemIds_IsSet;
+		ParseSuccess &= RequiredItemIds_IsSet || JsonRequiredItemIdsField->IsNull();
 	}
 
 	return ParseSuccess;

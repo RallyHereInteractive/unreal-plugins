@@ -87,7 +87,7 @@ bool FRHAPI_InventoryPageMeta::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonLimitField.IsValid())
 	{
 		Limit_IsSet = TryGetJsonValue(JsonLimitField, Limit_Optional);
-		ParseSuccess &= Limit_IsSet;
+		ParseSuccess &= Limit_IsSet || JsonLimitField->IsNull();
 	}
 
 	return ParseSuccess;

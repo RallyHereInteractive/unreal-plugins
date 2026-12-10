@@ -47,13 +47,13 @@ bool FRHAPI_PlayerSessions::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonSessionsField.IsValid())
 	{
 		Sessions_IsSet = TryGetJsonValue(JsonSessionsField, Sessions_Optional);
-		ParseSuccess &= Sessions_IsSet;
+		ParseSuccess &= Sessions_IsSet || JsonSessionsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonLastUpdatedTimestampField = (*Object)->TryGetField(TEXT("last_updated_timestamp"));
 	if (JsonLastUpdatedTimestampField.IsValid())
 	{
 		LastUpdatedTimestamp_IsSet = TryGetJsonValue(JsonLastUpdatedTimestampField, LastUpdatedTimestamp_Optional);
-		ParseSuccess &= LastUpdatedTimestamp_IsSet;
+		ParseSuccess &= LastUpdatedTimestamp_IsSet || JsonLastUpdatedTimestampField->IsNull();
 	}
 
 	return ParseSuccess;

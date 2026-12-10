@@ -60,13 +60,13 @@ bool FRHAPI_ItemTag::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonItemIdsField.IsValid())
 	{
 		ItemIds_IsSet = TryGetJsonValue(JsonItemIdsField, ItemIds_Optional);
-		ParseSuccess &= ItemIds_IsSet;
+		ParseSuccess &= ItemIds_IsSet || JsonItemIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonItemUuidsField = (*Object)->TryGetField(TEXT("item_uuids"));
 	if (JsonItemUuidsField.IsValid())
 	{
 		ItemUuids_IsSet = TryGetJsonValue(JsonItemUuidsField, ItemUuids_Optional);
-		ParseSuccess &= ItemUuids_IsSet;
+		ParseSuccess &= ItemUuids_IsSet || JsonItemUuidsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonCacheInfoField = (*Object)->TryGetField(TEXT("cache_info"));
 	if (JsonCacheInfoField.IsValid())

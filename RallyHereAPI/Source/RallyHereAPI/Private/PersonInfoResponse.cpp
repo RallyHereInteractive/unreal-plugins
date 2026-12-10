@@ -52,19 +52,19 @@ bool FRHAPI_PersonInfoResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue
 	if (JsonPersonIdField.IsValid())
 	{
 		PersonId_IsSet = TryGetJsonValue(JsonPersonIdField, PersonId_Optional);
-		ParseSuccess &= PersonId_IsSet;
+		ParseSuccess &= PersonId_IsSet || JsonPersonIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonActivePlayerIdField = (*Object)->TryGetField(TEXT("active_player_id"));
 	if (JsonActivePlayerIdField.IsValid())
 	{
 		ActivePlayerId_IsSet = TryGetJsonValue(JsonActivePlayerIdField, ActivePlayerId_Optional);
-		ParseSuccess &= ActivePlayerId_IsSet;
+		ParseSuccess &= ActivePlayerId_IsSet || JsonActivePlayerIdField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonEmailField = (*Object)->TryGetField(TEXT("email"));
 	if (JsonEmailField.IsValid())
 	{
 		Email_IsSet = TryGetJsonValue(JsonEmailField, Email_Optional);
-		ParseSuccess &= Email_IsSet;
+		ParseSuccess &= Email_IsSet || JsonEmailField->IsNull();
 	}
 
 	return ParseSuccess;

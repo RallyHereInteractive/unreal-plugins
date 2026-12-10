@@ -52,13 +52,13 @@ bool FRHAPI_QueueJoinResponse::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonQueueIdsField.IsValid())
 	{
 		QueueIds_IsSet = TryGetJsonValue(JsonQueueIdsField, QueueIds_Optional);
-		ParseSuccess &= QueueIds_IsSet;
+		ParseSuccess &= QueueIds_IsSet || JsonQueueIdsField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonProfileIdsField = (*Object)->TryGetField(TEXT("profile_ids"));
 	if (JsonProfileIdsField.IsValid())
 	{
 		ProfileIds_IsSet = TryGetJsonValue(JsonProfileIdsField, ProfileIds_Optional);
-		ParseSuccess &= ProfileIds_IsSet;
+		ParseSuccess &= ProfileIds_IsSet || JsonProfileIdsField->IsNull();
 	}
 
 	return ParseSuccess;

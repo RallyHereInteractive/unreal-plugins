@@ -42,7 +42,7 @@ bool FRHAPI_Restrictions::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonRestrictionsField.IsValid())
 	{
 		Restrictions_IsSet = TryGetJsonValue(JsonRestrictionsField, Restrictions_Optional);
-		ParseSuccess &= Restrictions_IsSet;
+		ParseSuccess &= Restrictions_IsSet || JsonRestrictionsField->IsNull();
 	}
 
 	return ParseSuccess;

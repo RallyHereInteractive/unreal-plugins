@@ -61,13 +61,13 @@ bool FRHAPI_RestrictionCreate::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonReasonField.IsValid())
 	{
 		Reason_IsSet = TryGetJsonValue(JsonReasonField, Reason_Optional);
-		ParseSuccess &= Reason_IsSet;
+		ParseSuccess &= Reason_IsSet || JsonReasonField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonExpirationField = (*Object)->TryGetField(TEXT("expiration"));
 	if (JsonExpirationField.IsValid())
 	{
 		Expiration_IsSet = TryGetJsonValue(JsonExpirationField, Expiration_Optional);
-		ParseSuccess &= Expiration_IsSet;
+		ParseSuccess &= Expiration_IsSet || JsonExpirationField->IsNull();
 	}
 	const TSharedPtr<FJsonValue> JsonIssuerTypeField = (*Object)->TryGetField(TEXT("issuer_type"));
 	const bool IssuerType_IsValid = JsonIssuerTypeField.IsValid() && (!JsonIssuerTypeField->IsNull() && TryGetJsonValue(JsonIssuerTypeField, IssuerType));
@@ -79,7 +79,7 @@ bool FRHAPI_RestrictionCreate::FromJson(const TSharedPtr<FJsonValue>& JsonValue)
 	if (JsonReasonDetailField.IsValid())
 	{
 		ReasonDetail_IsSet = TryGetJsonValue(JsonReasonDetailField, ReasonDetail_Optional);
-		ParseSuccess &= ReasonDetail_IsSet;
+		ParseSuccess &= ReasonDetail_IsSet || JsonReasonDetailField->IsNull();
 	}
 
 	return ParseSuccess;
