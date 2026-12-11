@@ -597,6 +597,15 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 	const auto* Settings = GetDefault<URH_IntegrationSettings>();
 	auto* MatchSubsystem = GetGameInstanceSubsystem()->GetMatchSubsystem();
 
+	// A join token is for one instance: drop it once the active session no longer has that instance (left, or another session)
+	const FRHAPI_InstanceInfo* NewInstance = JoinedSession != nullptr ? JoinedSession->GetInstanceData() : nullptr;
+	if (NewInstance == nullptr || NewInstance->GetInstanceId() != PendingJoinTokenInstanceId)
+	{
+		PendingJoinToken.Empty();
+		PendingJoinTokenInstanceId.Empty();
+		PendingJoinTokenPlayerUuid.Invalidate();
+	}
+
 	auto OldSession = GetActiveSession();
 	if (OldSession != nullptr)
 	{
@@ -1287,11 +1296,19 @@ FString URH_GameInstanceSessionSubsystem::GetJoinTokenForServerAuth(const FGuid&
 {
 	const URH_JoinedSession* pSession = GetActiveSession();
 	const FRHAPI_InstanceInfo* pInstance = pSession != nullptr ? pSession->GetInstanceData() : nullptr;
-	if (pInstance != nullptr && PendingJoinToken.Len() > 0 && PendingJoinTokenInstanceId == pInstance->GetInstanceId() && PendingJoinTokenPlayerUuid == PlayerUuid)
+	if (pInstance == nullptr || PendingJoinToken.Len() == 0 || PendingJoinTokenInstanceId != pInstance->GetInstanceId() || PendingJoinTokenPlayerUuid != PlayerUuid)
 	{
-		return PendingJoinToken;
+		return FString();
 	}
-	return FString();
+
+	// A session the player has left stays active until the leave flow runs, but its owner no longer has it. A token sent then would
+	// let the player back in until it expires.
+	const TScriptInterface<IRH_SessionOwnerInterface> Owner = pSession->GetSessionOwner();
+	if (Owner.GetInterface() == nullptr || Owner->GetSessionById(pSession->GetSessionId()) != pSession)
+	{
+		return FString();
+	}
+	return PendingJoinToken;
 }
 
 void URH_GameInstanceSessionSubsystem::GameModePreloginEvent(class AGameModeBase* GameMode, const FUniqueNetIdRepl& NewPlayer, FString& ErrorMessage)
