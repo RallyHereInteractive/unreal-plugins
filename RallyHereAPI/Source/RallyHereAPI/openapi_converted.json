@@ -17637,6 +17637,201 @@
         ]
       }
     },
+    "/session/v1/session/{session_id}/player/me/instance/join-token": {
+      "post": {
+        "tags": [
+          "Sessions"
+        ],
+        "summary": "Create Instance Join Token",
+        "description": "Get a short-lived, signed token for connecting to the session's current instance. The host of the instance verifies it with the\npublic keys from `/v1/publickeys`, and reads the player, session, instance and team from it.\n\nRequest one right before connecting, and a new one for every attempt to join.\n\nRequired Permissions: none, but the requesting player must be a leader or member of the session",
+        "operationId": "create_instance_join_token",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 128,
+              "minLength": 1,
+              "title": "Session Id"
+            },
+            "name": "session_id",
+            "in": "path"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Refresh Ttl",
+              "default": true
+            },
+            "name": "refresh_ttl",
+            "in": "query"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InstanceJoinTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstanceJoinTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "HTTPBearerHeadersOrCookie": []
+          }
+        ]
+      }
+    },
+    "/session/v1/publickeys": {
+      "get": {
+        "tags": [
+          "Sessions"
+        ],
+        "summary": "Get All Join Token Public Keys",
+        "description": "Get all public keys that instance join tokens can currently be verified with. The list is empty when join tokens are not configured.\n\nThere can be several keys, for example while the signing key is being replaced. Accept a token signed by any of them, using the\nkey whose `kid` is in the token's header.\n\nThese are not the keys for access tokens.",
+        "operationId": "get_all_join_token_public_keys",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinTokenPublicKeyList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/session/v1/publickeys/{key_id}": {
+      "get": {
+        "tags": [
+          "Sessions"
+        ],
+        "summary": "Get Join Token Public Key By Id",
+        "description": "Get a current public key for verifying instance join tokens by `key_id`.",
+        "operationId": "get_join_token_public_key_by_id",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Key Id"
+            },
+            "name": "key_id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinTokenPublicKey"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HzApiErrorModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/session/v1/platform/{platform}/platform-session/{platform_session_id_base64}/session/{session_id}": {
       "post": {
         "tags": [
@@ -19383,7 +19578,7 @@
           "Sessions"
         ],
         "summary": "Promote Player By Uuid V2",
-        "description": "Invite a player to the session\n\nRequired Permissions:\n\n- For any player (including themselves) any of: `session:*`, `session:promote:any`, `session:promote:self`\n\n\n\nRequired Session Permissions: `session_admin` for users that do not have the `session:promote:any` auth permission",
+        "description": "Promote a player in the session to leader. The current leader, if any, becomes a member\n\nRequired Permissions:\n\n- For any player (including themselves) any of: `session:*`, `session:promote:any`, `session:promote:self`\n\n\n\nRequired Session Permissions: `session_admin` (the session's current leader) for users that do not have the `session:promote:any` or `session:*` auth permission",
         "operationId": "promote_player_by_uuid_v2",
         "parameters": [
           {
@@ -46402,6 +46597,45 @@
         "title": "InstanceInfoUpdate",
         "description": "A request body to update the instance resource in a session"
       },
+      "InstanceJoinTokenRequest": {
+        "properties": {
+          "instance_id": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Instance Id",
+            "description": "The instance that the player is about to join. Must be the session's current instance"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instance_id"
+        ],
+        "title": "InstanceJoinTokenRequest",
+        "description": "Request for a token to connect to a session's instance"
+      },
+      "InstanceJoinTokenResponse": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token",
+            "description": "Signed token (JWT) to send to the host of the instance when connecting"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Time Zone Aware Datetime",
+            "description": "Datetime that enforces that a timezone is given. Unix timestamps are allowed and forced into the UTC time zone"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token",
+          "expires_at"
+        ],
+        "title": "InstanceJoinTokenResponse",
+        "description": "A token to connect to a session's instance"
+      },
       "InstanceJoinableStatus": {
         "type": "string",
         "enum": [
@@ -46508,7 +46742,7 @@
             "type": "string",
             "format": "uuid",
             "title": "Instance Request Template Id",
-            "description": "Which instance request template should be used to request this instance. Takes priority over instance_startup_params and host_type"
+            "description": "Instance request template to build the instance from. Fields set on this request override the template's values: custom_data is merged into the template's custom_data, and every other field (such as instance_startup_params and host_type) replaces the template's value. An overriding instance_startup_params is not checked against the template's map selection list."
           },
           "host_player_uuid": {
             "type": "string",
@@ -46686,6 +46920,70 @@
         ],
         "title": "JoinParams",
         "description": "Parameters provided by the allocation system or an instance on how to connect"
+      },
+      "JoinTokenPublicKey": {
+        "properties": {
+          "kid": {
+            "type": "string",
+            "title": "Kid",
+            "description": "Key ID - see https://datatracker.ietf.org/doc/html/rfc7517#section-4.5"
+          },
+          "kty": {
+            "type": "string",
+            "title": "Kty",
+            "description": "Key Type - see https://datatracker.ietf.org/doc/html/rfc7517#section-4.1"
+          },
+          "n": {
+            "type": "string",
+            "title": "N",
+            "description": "Modulus - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1"
+          },
+          "e": {
+            "type": "string",
+            "title": "E",
+            "description": "Exponent - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.3.1"
+          },
+          "crv": {
+            "type": "string",
+            "title": "Crv",
+            "description": "Curve - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.1 and https://www.rfc-editor.org/rfc/rfc8037.html#section-2"
+          },
+          "x": {
+            "type": "string",
+            "title": "X",
+            "description": "X coordinate of an EC key, or the public key of an OKP key - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.2 and https://www.rfc-editor.org/rfc/rfc8037.html#section-2"
+          },
+          "y": {
+            "type": "string",
+            "title": "Y",
+            "description": "Y coordinate of an EC key - see https://www.rfc-editor.org/rfc/rfc7518.html#section-6.2.1.3"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kid",
+          "kty"
+        ],
+        "title": "JoinTokenPublicKey",
+        "description": "Public key for verifying instance join tokens\n\nThis is in the JWK format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-4\n\nWhich other members a key has depends on its `kty`: an `OKP` key has `crv` and `x`; an `EC` key has `crv`, `x` and `y`;\nan `RSA` key has `n` and `e`. Members that do not apply to a key's type are left out of the response. Keys are currently\nalways `OKP` with the `Ed25519` curve. Ignore keys of a type that you do not support."
+      },
+      "JoinTokenPublicKeyList": {
+        "properties": {
+          "keys": {
+            "items": {
+              "$ref": "#/components/schemas/JoinTokenPublicKey"
+            },
+            "type": "array",
+            "title": "Keys",
+            "description": "List of public keys for verifying instance join tokens"
+          }
+        },
+        "type": "object",
+        "required": [
+          "keys"
+        ],
+        "title": "JoinTokenPublicKeyList",
+        "description": "List of public keys for verifying instance join tokens\n\nThis is in the JWK Set format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-5"
       },
       "MMRGroupingMethod": {
         "type": "string",

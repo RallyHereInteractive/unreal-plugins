@@ -33,9 +33,13 @@
 #include "InstanceHealthStatusUpdate.h"
 #include "InstanceInfo.h"
 #include "InstanceInfoUpdate.h"
+#include "InstanceJoinTokenRequest.h"
+#include "InstanceJoinTokenResponse.h"
 #include "InstanceLaunchTemplate.h"
 #include "InstanceRequest.h"
 #include "InstanceRequestTemplate.h"
+#include "JoinTokenPublicKey.h"
+#include "JoinTokenPublicKeyList.h"
 #include "MatchMakingProfile.h"
 #include "MatchMakingProfileV2.h"
 #include "MatchMakingSessionRequest.h"
@@ -414,6 +418,135 @@ struct RALLYHEREAPI_API Traits_BackfillConfig
 	typedef FResponse_BackfillConfig Response;
 	/** The delegate type, triggered by the response */
 	typedef FDelegate_BackfillConfig Delegate;
+	/** The API object that supports this API call */
+	typedef FSessionsAPI API;
+	/** A human readable name for this API call */
+	static FString Name;
+
+	/**
+	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
+	 * @param [in] InAPI The API object the call will be made with
+	 * @param [in] InRequest The request to submit to the API call
+	 * @param [in] InDelegate An optional delegate to call when the API call completes, containing the response information
+	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
+	 * @return A http request object, if the call was successfully queued.
+	 */
+	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+};
+
+/**
+ * @brief Create Instance Join Token
+ * Get a short-lived, signed token for connecting to the session's current instance. The host of the instance verifies it with the
+ * public keys from `/v1/publickeys`, and reads the player, session, instance and team from it.
+ * 
+ * Request one right before connecting, and a new one for every attempt to join.
+ * 
+ * Required Permissions: none, but the requesting player must be a leader or member of the session
+*/
+struct RALLYHEREAPI_API FRequest_CreateInstanceJoinToken : public FRequest
+{
+	FRequest_CreateInstanceJoinToken();
+	virtual ~FRequest_CreateInstanceJoinToken() = default;
+	
+	/** @brief Given a http request, apply data and settings from this request object to it */
+	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	/** @brief Compute the URL path for this request instance */
+	FString ComputePath() const override;
+	/** @brief Get the simplified URL path for this request, not including the verb */
+	FName GetSimplifiedPath() const override;
+	/** @brief Get the simplified URL path for this request, including the verb */
+	FName GetSimplifiedPathWithVerb() const override;
+	/** @brief Get the auth context used for this request */
+	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
+
+	/** The specified auth context to use for this request */
+	TSharedPtr<FAuthContext> AuthContext;
+	FString SessionId;
+	FRHAPI_InstanceJoinTokenRequest InstanceJoinTokenRequest;
+	TOptional<bool> RefreshTtl;
+};
+
+/** The response type for FRequest_CreateInstanceJoinToken */
+struct RALLYHEREAPI_API FResponse_CreateInstanceJoinToken : public FResponseAccessorTemplate<FRHAPI_InstanceJoinTokenResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+{
+	typedef FResponseAccessorTemplate<FRHAPI_InstanceJoinTokenResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
+
+	FResponse_CreateInstanceJoinToken(FRequestMetadata InRequestMetadata);
+	//virtual ~FResponse_CreateInstanceJoinToken() = default;
+	
+	/** @brief Parse out response content into local storage from a given JsonValue */
+	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	/** @brief Parse out header information for later usage */
+	virtual bool ParseHeaders() override;
+	/** @brief Gets the description of the response code */
+	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+
+#if ALLOW_LEGACY_RESPONSE_CONTENT
+	/** Default Response Content */
+	UE_DEPRECATED(5.0, "Direct use of Content is deprecated, please use TryGetDefaultContent(), TryGetContent(), TryGetResponse<>(), or TryGetContentFor<>() instead.")
+	FRHAPI_InstanceJoinTokenResponse Content;
+#endif //ALLOW_LEGACY_RESPONSE_CONTENT
+
+	// Default Response Helpers
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(FRHAPI_InstanceJoinTokenResponse& OutContent) const { return TryGetContent<FRHAPI_InstanceJoinTokenResponse>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(TOptional<FRHAPI_InstanceJoinTokenResponse>& OutContent) const { return TryGetContent<FRHAPI_InstanceJoinTokenResponse>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	const FRHAPI_InstanceJoinTokenResponse* TryGetDefaultContentAsPointer() const { return TryGetContentAsPointer<FRHAPI_InstanceJoinTokenResponse>(); }
+	/** @brief Attempt to retrieve the content in the default response */
+	TOptional<FRHAPI_InstanceJoinTokenResponse> TryGetDefaultContentAsOptional() const { return TryGetContentAsOptional<FRHAPI_InstanceJoinTokenResponse>(); }
+
+	// Individual Response Helpers	
+	/* Response 200
+	Successful Response
+	*/
+	bool TryGetContentFor200(FRHAPI_InstanceJoinTokenResponse& OutContent) const;
+
+	/* Response 400
+	Bad Request
+	*/
+	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+
+	/* Response 403
+	Forbidden
+	*/
+	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+
+	/* Response 404
+	Not Found
+	*/
+	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+
+	/* Response 409
+	Conflict
+	*/
+	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+
+	/* Response 422
+	Validation Error
+	*/
+	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+
+	/* Response 503
+	Service Unavailable
+	*/
+	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+
+};
+
+/** The delegate class for FRequest_CreateInstanceJoinToken */
+DECLARE_DELEGATE_OneParam(FDelegate_CreateInstanceJoinToken, const FResponse_CreateInstanceJoinToken&);
+
+/** @brief A helper metadata object for CreateInstanceJoinToken that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
+struct RALLYHEREAPI_API Traits_CreateInstanceJoinToken
+{
+	/** The request type */
+	typedef FRequest_CreateInstanceJoinToken Request;
+	/** The response type */
+	typedef FResponse_CreateInstanceJoinToken Response;
+	/** The delegate type, triggered by the response */
+	typedef FDelegate_CreateInstanceJoinToken Delegate;
 	/** The API object that supports this API call */
 	typedef FSessionsAPI API;
 	/** A human readable name for this API call */
@@ -1569,6 +1702,98 @@ struct RALLYHEREAPI_API Traits_GenerateSessionShortCode
 };
 
 /**
+ * @brief Get All Join Token Public Keys
+ * Get all public keys that instance join tokens can currently be verified with. The list is empty when join tokens are not configured.
+ * 
+ * There can be several keys, for example while the signing key is being replaced. Accept a token signed by any of them, using the
+ * key whose `kid` is in the token's header.
+ * 
+ * These are not the keys for access tokens.
+*/
+struct RALLYHEREAPI_API FRequest_GetAllJoinTokenPublicKeys : public FRequest
+{
+	FRequest_GetAllJoinTokenPublicKeys();
+	virtual ~FRequest_GetAllJoinTokenPublicKeys() = default;
+	
+	/** @brief Given a http request, apply data and settings from this request object to it */
+	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	/** @brief Compute the URL path for this request instance */
+	FString ComputePath() const override;
+	/** @brief Get the simplified URL path for this request, not including the verb */
+	FName GetSimplifiedPath() const override;
+	/** @brief Get the simplified URL path for this request, including the verb */
+	FName GetSimplifiedPathWithVerb() const override;
+
+};
+
+/** The response type for FRequest_GetAllJoinTokenPublicKeys */
+struct RALLYHEREAPI_API FResponse_GetAllJoinTokenPublicKeys : public FResponseAccessorTemplate<FRHAPI_JoinTokenPublicKeyList>
+{
+	typedef FResponseAccessorTemplate<FRHAPI_JoinTokenPublicKeyList> Super;
+
+	FResponse_GetAllJoinTokenPublicKeys(FRequestMetadata InRequestMetadata);
+	//virtual ~FResponse_GetAllJoinTokenPublicKeys() = default;
+	
+	/** @brief Parse out response content into local storage from a given JsonValue */
+	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	/** @brief Parse out header information for later usage */
+	virtual bool ParseHeaders() override;
+	/** @brief Gets the description of the response code */
+	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+
+#if ALLOW_LEGACY_RESPONSE_CONTENT
+	/** Default Response Content */
+	UE_DEPRECATED(5.0, "Direct use of Content is deprecated, please use TryGetDefaultContent(), TryGetContent(), TryGetResponse<>(), or TryGetContentFor<>() instead.")
+	FRHAPI_JoinTokenPublicKeyList Content;
+#endif //ALLOW_LEGACY_RESPONSE_CONTENT
+
+	// Default Response Helpers
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(FRHAPI_JoinTokenPublicKeyList& OutContent) const { return TryGetContent<FRHAPI_JoinTokenPublicKeyList>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(TOptional<FRHAPI_JoinTokenPublicKeyList>& OutContent) const { return TryGetContent<FRHAPI_JoinTokenPublicKeyList>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	const FRHAPI_JoinTokenPublicKeyList* TryGetDefaultContentAsPointer() const { return TryGetContentAsPointer<FRHAPI_JoinTokenPublicKeyList>(); }
+	/** @brief Attempt to retrieve the content in the default response */
+	TOptional<FRHAPI_JoinTokenPublicKeyList> TryGetDefaultContentAsOptional() const { return TryGetContentAsOptional<FRHAPI_JoinTokenPublicKeyList>(); }
+
+	// Individual Response Helpers	
+	/* Response 200
+	Successful Response
+	*/
+	bool TryGetContentFor200(FRHAPI_JoinTokenPublicKeyList& OutContent) const;
+
+};
+
+/** The delegate class for FRequest_GetAllJoinTokenPublicKeys */
+DECLARE_DELEGATE_OneParam(FDelegate_GetAllJoinTokenPublicKeys, const FResponse_GetAllJoinTokenPublicKeys&);
+
+/** @brief A helper metadata object for GetAllJoinTokenPublicKeys that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
+struct RALLYHEREAPI_API Traits_GetAllJoinTokenPublicKeys
+{
+	/** The request type */
+	typedef FRequest_GetAllJoinTokenPublicKeys Request;
+	/** The response type */
+	typedef FResponse_GetAllJoinTokenPublicKeys Response;
+	/** The delegate type, triggered by the response */
+	typedef FDelegate_GetAllJoinTokenPublicKeys Delegate;
+	/** The API object that supports this API call */
+	typedef FSessionsAPI API;
+	/** A human readable name for this API call */
+	static FString Name;
+
+	/**
+	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
+	 * @param [in] InAPI The API object the call will be made with
+	 * @param [in] InRequest The request to submit to the API call
+	 * @param [in] InDelegate An optional delegate to call when the API call completes, containing the response information
+	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
+	 * @return A http request object, if the call was successfully queued.
+	 */
+	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+};
+
+/**
  * @brief Get All Map Game Info
  * Get the config used to launch an instance by the launch template id. Launch template ID can be found in
  * MatchMakingProfiles that are return by the `/v1/match-making-templates/` endpoint
@@ -2661,6 +2886,104 @@ struct RALLYHEREAPI_API Traits_GetInstanceRequestTemplate
 	typedef FResponse_GetInstanceRequestTemplate Response;
 	/** The delegate type, triggered by the response */
 	typedef FDelegate_GetInstanceRequestTemplate Delegate;
+	/** The API object that supports this API call */
+	typedef FSessionsAPI API;
+	/** A human readable name for this API call */
+	static FString Name;
+
+	/**
+	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
+	 * @param [in] InAPI The API object the call will be made with
+	 * @param [in] InRequest The request to submit to the API call
+	 * @param [in] InDelegate An optional delegate to call when the API call completes, containing the response information
+	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
+	 * @return A http request object, if the call was successfully queued.
+	 */
+	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+};
+
+/**
+ * @brief Get Join Token Public Key By Id
+ * Get a current public key for verifying instance join tokens by `key_id`.
+*/
+struct RALLYHEREAPI_API FRequest_GetJoinTokenPublicKeyById : public FRequest
+{
+	FRequest_GetJoinTokenPublicKeyById();
+	virtual ~FRequest_GetJoinTokenPublicKeyById() = default;
+	
+	/** @brief Given a http request, apply data and settings from this request object to it */
+	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	/** @brief Compute the URL path for this request instance */
+	FString ComputePath() const override;
+	/** @brief Get the simplified URL path for this request, not including the verb */
+	FName GetSimplifiedPath() const override;
+	/** @brief Get the simplified URL path for this request, including the verb */
+	FName GetSimplifiedPathWithVerb() const override;
+
+	FString KeyId;
+};
+
+/** The response type for FRequest_GetJoinTokenPublicKeyById */
+struct RALLYHEREAPI_API FResponse_GetJoinTokenPublicKeyById : public FResponseAccessorTemplate<FRHAPI_JoinTokenPublicKey, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+{
+	typedef FResponseAccessorTemplate<FRHAPI_JoinTokenPublicKey, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
+
+	FResponse_GetJoinTokenPublicKeyById(FRequestMetadata InRequestMetadata);
+	//virtual ~FResponse_GetJoinTokenPublicKeyById() = default;
+	
+	/** @brief Parse out response content into local storage from a given JsonValue */
+	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	/** @brief Parse out header information for later usage */
+	virtual bool ParseHeaders() override;
+	/** @brief Gets the description of the response code */
+	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+
+#if ALLOW_LEGACY_RESPONSE_CONTENT
+	/** Default Response Content */
+	UE_DEPRECATED(5.0, "Direct use of Content is deprecated, please use TryGetDefaultContent(), TryGetContent(), TryGetResponse<>(), or TryGetContentFor<>() instead.")
+	FRHAPI_JoinTokenPublicKey Content;
+#endif //ALLOW_LEGACY_RESPONSE_CONTENT
+
+	// Default Response Helpers
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(FRHAPI_JoinTokenPublicKey& OutContent) const { return TryGetContent<FRHAPI_JoinTokenPublicKey>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	bool TryGetDefaultContent(TOptional<FRHAPI_JoinTokenPublicKey>& OutContent) const { return TryGetContent<FRHAPI_JoinTokenPublicKey>(OutContent); }
+	/** @brief Attempt to retrieve the content in the default response */
+	const FRHAPI_JoinTokenPublicKey* TryGetDefaultContentAsPointer() const { return TryGetContentAsPointer<FRHAPI_JoinTokenPublicKey>(); }
+	/** @brief Attempt to retrieve the content in the default response */
+	TOptional<FRHAPI_JoinTokenPublicKey> TryGetDefaultContentAsOptional() const { return TryGetContentAsOptional<FRHAPI_JoinTokenPublicKey>(); }
+
+	// Individual Response Helpers	
+	/* Response 200
+	Successful Response
+	*/
+	bool TryGetContentFor200(FRHAPI_JoinTokenPublicKey& OutContent) const;
+
+	/* Response 404
+	Not Found
+	*/
+	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+
+	/* Response 422
+	Validation Error
+	*/
+	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+
+};
+
+/** The delegate class for FRequest_GetJoinTokenPublicKeyById */
+DECLARE_DELEGATE_OneParam(FDelegate_GetJoinTokenPublicKeyById, const FResponse_GetJoinTokenPublicKeyById&);
+
+/** @brief A helper metadata object for GetJoinTokenPublicKeyById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
+struct RALLYHEREAPI_API Traits_GetJoinTokenPublicKeyById
+{
+	/** The request type */
+	typedef FRequest_GetJoinTokenPublicKeyById Request;
+	/** The response type */
+	typedef FResponse_GetJoinTokenPublicKeyById Response;
+	/** The delegate type, triggered by the response */
+	typedef FDelegate_GetJoinTokenPublicKeyById Delegate;
 	/** The API object that supports this API call */
 	typedef FSessionsAPI API;
 	/** A human readable name for this API call */
@@ -7423,7 +7746,7 @@ struct RALLYHEREAPI_API Traits_PostBrowserInfo
 
 /**
  * @brief Promote Player By Uuid V2
- * Invite a player to the session
+ * Promote a player in the session to leader. The current leader, if any, becomes a member
  * 
  * Required Permissions:
  * 
@@ -7431,7 +7754,7 @@ struct RALLYHEREAPI_API Traits_PostBrowserInfo
  * 
  * 
  * 
- * Required Session Permissions: `session_admin` for users that do not have the `session:promote:any` auth permission
+ * Required Session Permissions: `session_admin` (the session's current leader) for users that do not have the `session:promote:any` or `session:*` auth permission
 */
 struct RALLYHEREAPI_API FRequest_PromotePlayerByUuidV2 : public FRequest
 {
@@ -8973,6 +9296,8 @@ public:
 	void OnAddPlatformSessionToRallyHereSessionResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_AddPlatformSessionToRallyHereSession Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr BackfillConfig(const FRequest_BackfillConfig& Request, const FDelegate_BackfillConfig& Delegate = FDelegate_BackfillConfig(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnBackfillConfigResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_BackfillConfig Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
+	FHttpRequestPtr CreateInstanceJoinToken(const FRequest_CreateInstanceJoinToken& Request, const FDelegate_CreateInstanceJoinToken& Delegate = FDelegate_CreateInstanceJoinToken(), int32 Priority = DefaultRallyHereAPIPriority);
+	void OnCreateInstanceJoinTokenResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_CreateInstanceJoinToken Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr CreateInstanceRequest(const FRequest_CreateInstanceRequest& Request, const FDelegate_CreateInstanceRequest& Delegate = FDelegate_CreateInstanceRequest(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnCreateInstanceRequestResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_CreateInstanceRequest Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr CreateMatchmadeSession(const FRequest_CreateMatchmadeSession& Request, const FDelegate_CreateMatchmadeSession& Delegate = FDelegate_CreateMatchmadeSession(), int32 Priority = DefaultRallyHereAPIPriority);
@@ -8993,6 +9318,8 @@ public:
 	void OnEndInstanceResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_EndInstance Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GenerateSessionShortCode(const FRequest_GenerateSessionShortCode& Request, const FDelegate_GenerateSessionShortCode& Delegate = FDelegate_GenerateSessionShortCode(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnGenerateSessionShortCodeResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GenerateSessionShortCode Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
+	FHttpRequestPtr GetAllJoinTokenPublicKeys(const FRequest_GetAllJoinTokenPublicKeys& Request, const FDelegate_GetAllJoinTokenPublicKeys& Delegate = FDelegate_GetAllJoinTokenPublicKeys(), int32 Priority = DefaultRallyHereAPIPriority);
+	void OnGetAllJoinTokenPublicKeysResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetAllJoinTokenPublicKeys Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GetAllMapGameInfo(const FRequest_GetAllMapGameInfo& Request, const FDelegate_GetAllMapGameInfo& Delegate = FDelegate_GetAllMapGameInfo(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnGetAllMapGameInfoResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetAllMapGameInfo Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GetAllQueueInfo(const FRequest_GetAllQueueInfo& Request, const FDelegate_GetAllQueueInfo& Delegate = FDelegate_GetAllQueueInfo(), int32 Priority = DefaultRallyHereAPIPriority);
@@ -9011,6 +9338,8 @@ public:
 	void OnGetEpicVoiceJoinTokenMeResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetEpicVoiceJoinTokenMe Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GetInstanceRequestTemplate(const FRequest_GetInstanceRequestTemplate& Request, const FDelegate_GetInstanceRequestTemplate& Delegate = FDelegate_GetInstanceRequestTemplate(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnGetInstanceRequestTemplateResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetInstanceRequestTemplate Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
+	FHttpRequestPtr GetJoinTokenPublicKeyById(const FRequest_GetJoinTokenPublicKeyById& Request, const FDelegate_GetJoinTokenPublicKeyById& Delegate = FDelegate_GetJoinTokenPublicKeyById(), int32 Priority = DefaultRallyHereAPIPriority);
+	void OnGetJoinTokenPublicKeyByIdResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetJoinTokenPublicKeyById Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GetMatchMakingProfile(const FRequest_GetMatchMakingProfile& Request, const FDelegate_GetMatchMakingProfile& Delegate = FDelegate_GetMatchMakingProfile(), int32 Priority = DefaultRallyHereAPIPriority);
 	void OnGetMatchMakingProfileResponse(FHttpRequestPtr HttpRequest, FHttpResponsePtr HttpResponse, bool bSucceeded, FDelegate_GetMatchMakingProfile Delegate, FRequestMetadata RequestMetadata, TSharedPtr<FAuthContext> AuthContextForRetry, int32 Priority);
 	FHttpRequestPtr GetMatchMakingProfileV2(const FRequest_GetMatchMakingProfileV2& Request, const FDelegate_GetMatchMakingProfileV2& Delegate = FDelegate_GetMatchMakingProfileV2(), int32 Priority = DefaultRallyHereAPIPriority);
