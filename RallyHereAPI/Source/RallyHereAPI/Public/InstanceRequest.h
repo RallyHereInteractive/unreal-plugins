@@ -116,7 +116,7 @@ struct RALLYHEREAPI_API FRHAPI_InstanceRequest : public FRHAPI_Model
 	/** @brief Clears the value of HostType_Optional and sets HostType_IsSet to false */
 	void ClearHostType() { HostType_IsSet = false;  }
 
-	/** @brief Which instance request template should be used to request this instance. Takes priority over instance_startup_params and host_type */
+	/** @brief Instance request template to build the instance from. Fields set on this request override the template's values: custom_data is merged into the template's custom_data, and every other field (such as instance_startup_params and host_type) replaces the template's value. An overriding instance_startup_params is not checked against the template's map selection list. */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	FGuid InstanceRequestTemplateId_Optional{  };
 	/** @brief true if InstanceRequestTemplateId_Optional has been set to a value */

@@ -79,6 +79,17 @@ FString IRH_LocalPlayerInterface::GetSecurityTokenForServerAuth() const
 	return FString();
 }
 
+FString IRH_LocalPlayerInterface::GetJoinTokenForServerAuth() const
+{
+	const auto* RH_GISS = GetRH_GameInstanceSubsystem();
+	if (RH_GISS != nullptr && RH_GISS->GetSessionSubsystem() != nullptr)
+	{
+		return RH_GISS->GetSessionSubsystem()->GetJoinTokenForServerAuth(GetRHPlayerUuid());
+	}
+
+	return FString();
+}
+
 ///////////////////////////////////////////////////////////////////////////////
 
 URH_LocalPlayer::URH_LocalPlayer(const FObjectInitializer& ObjectInitializer)
@@ -98,6 +109,12 @@ FString URH_LocalPlayer::GetGameLoginOptions() const
 	if (AuthToken.Len() > 0)
 	{
 		options += FString::Printf(TEXT("?RHSecurityToken=%s"), *AuthToken);
+	}
+
+	const FString JoinToken = GetJoinTokenForServerAuth();
+	if (JoinToken.Len() > 0)
+	{
+		options += FString::Printf(TEXT("?%s=%s"), RH_JoinToken::LoginOptionName, *JoinToken);
 	}
 
 	return options;

@@ -1878,6 +1878,50 @@ void URH_OnlineSession::GenerateEpicVoiceJoinToken(ERHAPI_VoipSessionType VoipSe
 	Helper->Start(RH_APIs::GetSessionsAPI(), Request);
 }
 
+void URH_OnlineSession::CreateInstanceJoinToken(const FRH_OnSessionGetInstanceJoinTokenDelegateBlock& Delegate)
+{
+	UE_LOG(LogRHSession, Verbose, TEXT("[%s]"), ANSI_TO_TCHAR(__FUNCTION__));
+
+	const FRHAPI_InstanceInfo* Instance = GetInstanceData();
+	if (Instance == nullptr)
+	{
+		Delegate.ExecuteIfBound(false, FRHAPI_InstanceJoinTokenResponse(), FRH_ErrorInfo());
+		return;
+	}
+
+	typedef RallyHereAPI::Traits_CreateInstanceJoinToken BaseType;
+	BaseType::Request Request;
+	Request.AuthContext = GetSessionOwner()->GetSessionAuthContext();
+	Request.SessionId = GetSessionId();
+	Request.InstanceJoinTokenRequest.SetInstanceId(Instance->GetInstanceId());
+
+	struct FRH_InstanceJoinTokenResponseContext
+	{
+		TOptional<FRHAPI_InstanceJoinTokenResponse> Resp;
+	};
+	auto ResponseContext = MakeShared<FRH_InstanceJoinTokenResponseContext>();
+
+	auto Helper = MakeShared<FRH_SimpleQueryHelper<BaseType>>(
+		BaseType::Delegate::CreateLambda([ResponseContext](const BaseType::Response& Resp)
+			{
+				ResponseContext->Resp = Resp.TryGetDefaultContentAsOptional();
+			}),
+		FRH_GenericSuccessWithErrorDelegate::CreateLambda([ResponseContext, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
+			{
+				if (bSuccess && ResponseContext->Resp.IsSet())
+				{
+					Delegate.ExecuteIfBound(true, ResponseContext->Resp.GetValue(), ErrorInfo);
+				}
+				else
+				{
+					Delegate.ExecuteIfBound(false, FRHAPI_InstanceJoinTokenResponse(), ErrorInfo);
+				}
+			}),
+		GetDefault<URH_IntegrationSettings>()->SessionJoinPriority);
+
+	Helper->Start(RH_APIs::GetSessionsAPI(), Request);
+}
+
 
 void URH_OnlineSession::UpdateSessionInfo(const FRHAPI_SessionUpdate& Update, const FRH_OnSessionUpdatedDelegateBlock& Delegate)
 {

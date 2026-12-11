@@ -74,6 +74,13 @@ void URH_GameInstanceSessionSubsystem::Deinitialize()
 	InstanceHealthPoller.Reset();
 	BackfillPoller.Reset();
 
+	FTSTicker::GetCoreTicker().RemoveTicker(JoinTokenKeyReloadHandle);
+	FTSTicker::GetCoreTicker().RemoveTicker(MakeJoinableRetryHandle);
+	JoinTokenKeyReloadHandle.Reset();
+	MakeJoinableRetryHandle.Reset();
+	JoinTokenKeyLoadWaiters.Empty();
+	PendingJoinToken.Empty();
+
 	FWorldDelegates::OnPostWorldInitialization.RemoveAll(this);
 	if (GEngine != nullptr)
 	{
@@ -150,6 +157,33 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 	if (ActiveSession == nullptr || !IsLocallyHostedSession(ActiveSession))
 	{
 		return false;
+	}
+
+	// A host that checks join tokens opens the instance only once it has the keys. Hosting does not wait: only other players do
+	if (ShouldUseJoinTokensForJoining() && ShouldInstanceBeNetworked(ActiveSession))
+	{
+		StartJoinTokenKeyReloads();
+		if (!JoinTokenKeys.HasLoaded())
+		{
+			UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable waiting for join token keys"));
+			LoadJoinTokenKeys([this, WeakThis = MakeWeakObjectPtr(this), WeakWorld = MakeWeakObjectPtr(pWorld), WeakSession = MakeWeakObjectPtr(ActiveSession)](bool bSuccess)
+				{
+					if (!WeakThis.IsValid() || !WeakWorld.IsValid() || GetActiveSession() != WeakSession.Get())
+					{
+						return;
+					}
+					if (bSuccess)
+					{
+						MakeActiveSessionJoinable(WeakWorld.Get());
+					}
+					else
+					{
+						UE_LOG(LogRallyHereIntegration, Warning, TEXT("Could not load join token keys, the instance stays closed to other players for now"));
+						RetryMakeActiveSessionJoinable(WeakWorld.Get());
+					}
+				});
+			return true;
+		}
 	}
 
 	UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable EnqueueUpdateInstanceInfo"));
@@ -230,8 +264,26 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 
 				const bool bRequireConnectivity = IsRunningDedicatedServer(); //|| World->URL.HasOption(TEXT("listen"));
 				UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable %i || %i || %i"), bRequireConnectivity, InstanceInfo.GetJoinParams().PublicConnStr.Len(), InstanceInfo.GetJoinParams().PrivateConnStr.Len());
+				// Join tokens are advertised only once there are keys to check them with. With no keys, the instance opens only if
+				// security tokens are accepted, and otherwise waits for the environment to have a key
+				const bool bChecksJoinTokens = ShouldUseJoinTokensForJoining() && ShouldInstanceBeNetworked(ActiveSession);
+				const bool bAdvertiseJoinTokens = bChecksJoinTokens && JoinTokenKeys.Num() > 0;
+				if (bChecksJoinTokens && !bAdvertiseJoinTokens && !ShouldUseSecurityTokensForJoining())
+				{
+					UE_LOG(LogRallyHereIntegration, Error, TEXT("Session %s stays closed to other players: this host accepts only join tokens, and the environment has no join token key"), *ActiveSession->GetSessionId());
+					RetryMakeActiveSessionJoinable(pWorld);
+					return;
+				}
+
 				if (!bRequireConnectivity || InstanceInfo.GetJoinParams().PublicConnStr.Len() > 0 || InstanceInfo.GetJoinParams().PrivateConnStr.Len() > 0)
 				{
+					if (bAdvertiseJoinTokens)
+					{
+						InstanceInfo.GetJoinParams().GetCustomData().Add(RH_SessionCustomDataKeys::JoinTokenAlgorithmsName, TEXT("EdDSA"));
+						InstanceInfo.GetJoinParams().CustomData_IsSet = true;
+						InstanceInfo.JoinParams_IsSet = true;
+					}
+
 					// a platform net driver may have no IP address, so this is not an error
 					UE_CLOG(ShouldInstanceBeNetworked(ActiveSession) && InstanceInfo.GetJoinParams().PublicConnStr.IsEmpty() && InstanceInfo.GetJoinParams().PrivateConnStr.IsEmpty(), LogRallyHereIntegration, Warning, TEXT("Session %s is made joinable without a connection string, other players may not be able to connect to this host"), *ActiveSession->GetSessionId());
 					InstanceInfo.SetJoinStatus(ERHAPI_InstanceJoinableStatus::Joinable);
@@ -860,7 +912,7 @@ bool URH_GameInstanceSessionSubsystem::ValidateIncomingConnection(UNetConnection
 
 	if (Connection != nullptr)
 	{
-		Event.ConnectionString = Connection->RequestURL; // todo: sanitize?
+		Event.ConnectionString = RH_JoinToken::RemoveTokensFromURL(Connection->RequestURL);
 		auto Platform = RH_GetPlatformFromOSSName(Connection->PlayerId.GetType());
 		if (Platform.IsSet())
 		{
@@ -930,13 +982,35 @@ bool URH_GameInstanceSessionSubsystem::ValidateIncomingConnection(UNetConnection
 		}
 	}
 
-	bool bRequiresSecurityToken = pSettings->bUseSecurityTokenForJoining;
-	URH_GameInstanceSubsystem* rhGameInstanceSubsys = GetGameInstanceSubsystem();
-	URH_ConfigSubsystem* configSubsys = IsValid(rhGameInstanceSubsys) ? rhGameInstanceSubsys->GetConfigSubsystem() : nullptr;;
-	FString overrideRequireSecurityToken = TEXT("");
-	if(IsValid(configSubsys) && configSubsys->GetKV("KVOverrideUseSecurityTokenForJoining", overrideRequireSecurityToken))
+	const bool bRequiresSecurityToken = ShouldUseSecurityTokensForJoining();
+
+	// A join token that is sent is always checked, and wins over a security token. Without one, the security token is the only way in
+	if (ShouldUseJoinTokensForJoining())
 	{
-		bRequiresSecurityToken = overrideRequireSecurityToken.ToBool();
+		const FURL TempURL(nullptr, *RequestURL, TRAVEL_Absolute);
+		const FString LoginJoinToken = TempURL.GetOption(*FString::Printf(TEXT("%s="), RH_JoinToken::LoginOptionName), TEXT(""));
+		if (LoginJoinToken.Len() > 0 || !bRequiresSecurityToken)
+		{
+			const bool bHasInstance = pSession != nullptr && pSession->GetInstanceData() != nullptr;
+			if (!bHasInstance)
+			{
+				// Same as security tokens: with no session to check against, only a bootstrapped dedicated server refuses
+				if (IsRunningDedicatedServer() && GetGameInstanceSubsystem()->GetServerBootstrapper() != nullptr && GetGameInstanceSubsystem()->GetServerBootstrapper()->IsBootstrapModeEnabled())
+				{
+					ErrorMessage = TEXT("Join token could not be validated");
+					return false;
+				}
+				return true;
+			}
+
+			FGuid VerifiedPlayerUuid;
+			if (!ValidateIncomingJoinToken(Connection, LoginJoinToken, ErrorMessage, VerifiedPlayerUuid))
+			{
+				return false;
+			}
+			Event.UserId = VerifiedPlayerUuid;
+			return true;
+		}
 	}
 
 	if (ErrorMessage.Len() == 0 && bRequiresSecurityToken)
@@ -985,6 +1059,239 @@ bool URH_GameInstanceSessionSubsystem::ValidateIncomingConnection(UNetConnection
 	}
 
 	return true;
+}
+
+bool URH_GameInstanceSessionSubsystem::ValidateIncomingJoinToken(UNetConnection* Connection, const FString& Token, FString& ErrorMessage, FGuid& OutPlayerUuid) const
+{
+	OutPlayerUuid.Invalidate();
+
+	// The player ID the connection claimed, if any, must be the one in the token
+	auto* pRH_Conn = Cast<IRH_IpConnectionInterface>(Connection);
+	const FGuid ClaimedPlayerUuid = pRH_Conn != nullptr ? pRH_Conn->GetRHPlayerUuid() : FGuid();
+
+	FRH_JoinTokenClaims Claims;
+	const ERH_JoinTokenResult Result = CheckJoinToken(Token, ClaimedPlayerUuid, Claims);
+	if (Result != ERH_JoinTokenResult::Valid)
+	{
+		ErrorMessage = RH_JoinToken::GetRejectReason(Result);
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("Refused a login with join token: %s"), *ErrorMessage);
+		return false;
+	}
+
+	if (pRH_Conn != nullptr)
+	{
+		pRH_Conn->SetVerifiedRHPlayerUuid(Claims.PlayerUuid);
+	}
+	OutPlayerUuid = Claims.PlayerUuid;
+
+	UE_LOG(LogRallyHereIntegration, Log, TEXT("Accepted a login with join token %s for player %s"), *Claims.TokenId, *Claims.PlayerUuid.ToString(EGuidFormats::DigitsWithHyphens));
+	return true;
+}
+
+ERH_JoinTokenResult URH_GameInstanceSessionSubsystem::CheckJoinToken(const FString& Token, const FGuid& ClaimedPlayerUuid, FRH_JoinTokenClaims& OutClaims) const
+{
+	const URH_JoinedSession* pSession = GetActiveSession();
+	const FRHAPI_InstanceInfo* pInstance = pSession != nullptr ? pSession->GetInstanceData() : nullptr;
+
+	FRH_JoinTokenExpectations Expected;
+	Expected.ClaimedPlayerUuid = ClaimedPlayerUuid;
+	if (pInstance != nullptr)
+	{
+		Expected.SessionId = pSession->GetSessionId();
+		Expected.InstanceId = pInstance->GetInstanceId();
+	}
+
+	// The issuer can't be worked out from the environment ID, but the host's own access token comes from the same environment
+	if (pSession != nullptr && pSession->GetSessionOwner().GetInterface() != nullptr)
+	{
+		const FAuthContextPtr AuthContext = pSession->GetSessionOwner()->GetSessionAuthContext();
+		if (AuthContext.IsValid())
+		{
+			Expected.Issuer = RH_JoinToken::GetIssuerFromAccessToken(AuthContext->GetAccessToken());
+		}
+	}
+
+	// A player host's clock can't be trusted, so use the server's time when it is known
+	Expected.Now = FDateTime::UtcNow();
+	URH_GameInstanceSubsystem* pGISS = GetGameInstanceSubsystem();
+	if (pGISS != nullptr && pGISS->GetConfigSubsystem() != nullptr)
+	{
+		FDateTime ServerTime;
+		if (pGISS->GetConfigSubsystem()->GetServerTime(ServerTime))
+		{
+			Expected.Now = ServerTime;
+		}
+	}
+
+	FString KeyId;
+	const ERH_JoinTokenResult Result = JoinTokenKeys.Verify(Token, Expected, OutClaims, KeyId);
+
+	// A key this host does not know may be new: reload the list, at most once every 30 seconds, so a retry can succeed
+	if (Result == ERH_JoinTokenResult::UnknownKey && !KeyId.IsEmpty())
+	{
+		const double Now = FPlatformTime::Seconds();
+		if (Now - LastUnknownJoinTokenKeyReloadTime > 30.0)
+		{
+			LastUnknownJoinTokenKeyReloadTime = Now;
+			const_cast<URH_GameInstanceSessionSubsystem*>(this)->LoadJoinTokenKeys();
+		}
+	}
+
+	return Result;
+}
+
+bool URH_GameInstanceSessionSubsystem::ShouldUseSecurityTokensForJoining() const
+{
+	bool bUse = GetDefault<URH_IntegrationSettings>()->bUseSecurityTokenForJoining;
+
+	URH_GameInstanceSubsystem* pGISS = GetGameInstanceSubsystem();
+	URH_ConfigSubsystem* pConfig = IsValid(pGISS) ? pGISS->GetConfigSubsystem() : nullptr;
+	FString Override;
+	if (IsValid(pConfig) && pConfig->GetKV(TEXT("KVOverrideUseSecurityTokenForJoining"), Override))
+	{
+		bUse = Override.ToBool();
+	}
+	return bUse;
+}
+
+bool URH_GameInstanceSessionSubsystem::ShouldUseJoinTokensForJoining() const
+{
+	bool bUse = GetDefault<URH_IntegrationSettings>()->bUseJoinTokenForJoining;
+
+	URH_GameInstanceSubsystem* pGISS = GetGameInstanceSubsystem();
+	URH_ConfigSubsystem* pConfig = IsValid(pGISS) ? pGISS->GetConfigSubsystem() : nullptr;
+	FString Override;
+	if (IsValid(pConfig) && pConfig->GetKV(TEXT("KVOverrideUseJoinTokenForJoining"), Override))
+	{
+		bUse = Override.ToBool();
+	}
+	return bUse && RH_JoinToken::IsSupported();
+}
+
+bool URH_GameInstanceSessionSubsystem::DoesInstanceAcceptJoinTokens(const FRHAPI_InstanceInfo& Instance)
+{
+	if (const auto JoinParams = Instance.GetJoinParamsOrNull())
+	{
+		if (const auto CustomData = JoinParams->GetCustomDataOrNull())
+		{
+			if (const FString* Algorithms = CustomData->Find(RH_SessionCustomDataKeys::JoinTokenAlgorithmsName))
+			{
+				TArray<FString> Names;
+				Algorithms->ParseIntoArray(Names, TEXT(","));
+				return Names.Contains(TEXT("EdDSA"));
+			}
+		}
+	}
+	return false;
+}
+
+void URH_GameInstanceSessionSubsystem::LoadJoinTokenKeys(TFunction<void(bool)> Done)
+{
+	if (Done)
+	{
+		JoinTokenKeyLoadWaiters.Add(MoveTemp(Done));
+	}
+	if (bJoinTokenKeysLoading)
+	{
+		return;
+	}
+	bJoinTokenKeysLoading = true;
+
+	typedef RallyHereAPI::Traits_GetAllJoinTokenPublicKeys BaseType;
+	BaseType::Request Request;
+
+	auto Delegate = BaseType::Delegate::CreateWeakLambda(this, [this](const BaseType::Response& Resp)
+		{
+			bJoinTokenKeysLoading = false;
+
+			bool bSuccess = false;
+			if (Resp.IsSuccessful())
+			{
+				if (const TOptional<FRHAPI_JoinTokenPublicKeyList> Content = Resp.TryGetDefaultContentAsOptional())
+				{
+					JoinTokenKeys.SetKeys(Content->GetKeys());
+					bSuccess = true;
+					UE_LOG(LogRallyHereIntegration, Log, TEXT("Loaded %d join token keys"), JoinTokenKeys.Num());
+				}
+			}
+			UE_CLOG(!bSuccess, LogRallyHereIntegration, Warning, TEXT("Could not load join token keys, keeping the %d already loaded"), JoinTokenKeys.Num());
+
+			TArray<TFunction<void(bool)>> Waiters = MoveTemp(JoinTokenKeyLoadWaiters);
+			JoinTokenKeyLoadWaiters.Reset();
+			for (const auto& Waiter : Waiters)
+			{
+				Waiter(bSuccess);
+			}
+		});
+
+	if (!RH_APIs::GetSessionsAPI()->GetAllJoinTokenPublicKeys(Request, Delegate, GetDefault<URH_IntegrationSettings>()->SessionGetTemplatePriority).IsValid())
+	{
+		// The request could not be sent, so the delegate will not be called
+		bJoinTokenKeysLoading = false;
+		TArray<TFunction<void(bool)>> Waiters = MoveTemp(JoinTokenKeyLoadWaiters);
+		JoinTokenKeyLoadWaiters.Reset();
+		for (const auto& Waiter : Waiters)
+		{
+			Waiter(false);
+		}
+	}
+}
+
+void URH_GameInstanceSessionSubsystem::StartJoinTokenKeyReloads()
+{
+	if (JoinTokenKeyReloadHandle.IsValid())
+	{
+		return;
+	}
+
+	const float Interval = FMath::Max(60.0f, GetDefault<URH_IntegrationSettings>()->JoinTokenKeyReloadSeconds);
+	JoinTokenKeyReloadHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this, [this](float)
+		{
+			const URH_JoinedSession* ActiveSession = GetActiveSession();
+			if (ActiveSession == nullptr || !IsLocallyHostedSession(ActiveSession) || !ShouldUseJoinTokensForJoining())
+			{
+				// Not hosting any more: stop, and load fresh keys when hosting starts again
+				JoinTokenKeys.Reset();
+				JoinTokenKeyReloadHandle.Reset();
+				return false;
+			}
+			LoadJoinTokenKeys();
+			return true;
+		}), Interval);
+}
+
+void URH_GameInstanceSessionSubsystem::RetryMakeActiveSessionJoinable(UWorld* pWorld)
+{
+	if (MakeJoinableRetryHandle.IsValid())
+	{
+		return;
+	}
+
+	MakeJoinableRetryHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this, [this, WeakWorld = MakeWeakObjectPtr(pWorld), WeakSession = MakeWeakObjectPtr(GetActiveSession())](float)
+		{
+			MakeJoinableRetryHandle.Reset();
+			if (WeakWorld.IsValid() && WeakSession.IsValid() && GetActiveSession() == WeakSession.Get())
+			{
+				// MakeActiveSessionJoinable loads the keys first when it has none
+				if (JoinTokenKeys.Num() == 0)
+				{
+					JoinTokenKeys.Reset();
+				}
+				MakeActiveSessionJoinable(WeakWorld.Get());
+			}
+			return false;
+		}), 30.0f);
+}
+
+FString URH_GameInstanceSessionSubsystem::GetJoinTokenForServerAuth(const FGuid& PlayerUuid) const
+{
+	const URH_JoinedSession* pSession = GetActiveSession();
+	const FRHAPI_InstanceInfo* pInstance = pSession != nullptr ? pSession->GetInstanceData() : nullptr;
+	if (pInstance != nullptr && PendingJoinToken.Len() > 0 && PendingJoinTokenInstanceId == pInstance->GetInstanceId() && PendingJoinTokenPlayerUuid == PlayerUuid)
+	{
+		return PendingJoinToken;
+	}
+	return FString();
 }
 
 void URH_GameInstanceSessionSubsystem::GameModePreloginEvent(class AGameModeBase* GameMode, const FUniqueNetIdRepl& NewPlayer, FString& ErrorMessage)
@@ -1883,6 +2190,84 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 			return false;
 		}
 	}
+
+	// A token from an earlier join is never sent to another instance
+	PendingJoinToken.Empty();
+	PendingJoinTokenInstanceId.Empty();
+	PendingJoinTokenPlayerUuid.Invalidate();
+
+	// The engine asks for login options when it connects, so the join token has to be in hand before travel starts
+	if (DoesInstanceAcceptJoinTokens(Instance))
+	{
+		URH_JoinedSession* JoiningSession = DesiredSession;
+		const FString InstanceId = Instance.GetInstanceId();
+		const URH_LocalPlayerSubsystem* pOwner = JoiningSession->GetSessionOwner().GetInterface() != nullptr ? JoiningSession->GetSessionOwner()->GetLocalPlayerSubsystem() : nullptr;
+		const FGuid OwnerPlayerUuid = pOwner != nullptr ? pOwner->GetPlayerUuid() : FGuid();
+
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("Getting a join token for Instance %s"), *InstanceId);
+		JoiningSession->CreateInstanceJoinToken(FRH_OnSessionGetInstanceJoinTokenDelegate::CreateWeakLambda(this, [this, JoiningSession, InstanceId, OwnerPlayerUuid, Delegate](bool bSuccess, const FRHAPI_InstanceJoinTokenResponse& Response, const FRH_ErrorInfo& ErrorInfo)
+			{
+				const FRHAPI_InstanceInfo* CurrentInstance = DesiredSession == JoiningSession ? JoiningSession->GetInstanceData() : nullptr;
+				if (CurrentInstance == nullptr || CurrentInstance->GetInstanceId() != InstanceId)
+				{
+					Delegate.ExecuteIfBound(false, JoiningSession, TEXT("Session or instance changed while getting a join token"), ErrorInfo);
+					return;
+				}
+
+				if (bSuccess)
+				{
+					PendingJoinToken = Response.GetToken();
+					PendingJoinTokenInstanceId = InstanceId;
+					PendingJoinTokenPlayerUuid = OwnerPlayerUuid;
+				}
+				else if (GetSecurityTokenForInstance(*CurrentInstance).IsEmpty())
+				{
+					UE_LOG(LogRallyHereIntegration, Warning, TEXT("Could not get a join token for Instance %s, and it has no other way to join"), *InstanceId);
+					Delegate.ExecuteIfBound(false, JoiningSession, TEXT("Could not get a join token"), ErrorInfo);
+					return;
+				}
+				else
+				{
+					UE_LOG(LogRallyHereIntegration, Warning, TEXT("Could not get a join token for Instance %s, joining with its security token"), *InstanceId);
+				}
+
+				TravelToRemoteInstance(Delegate);
+			}));
+		return true;
+	}
+
+	return TravelToRemoteInstance(Delegate);
+}
+
+FString URH_GameInstanceSessionSubsystem::GetSecurityTokenForInstance(const FRHAPI_InstanceInfo& Instance)
+{
+	if (const auto JoinParams = Instance.GetJoinParamsOrNull())
+	{
+		if (const auto CustomData = JoinParams->GetCustomDataOrNull())
+		{
+			if (const FString* SecurityToken = CustomData->Find(RH_SessionCustomDataKeys::SessionSecurityTokenName))
+			{
+				return *SecurityToken;
+			}
+		}
+	}
+	return FString();
+}
+
+bool URH_GameInstanceSessionSubsystem::TravelToRemoteInstance(const FRH_GameInstanceSessionSyncBlock& Delegate)
+{
+	if (DesiredSession == nullptr || DesiredSession->GetInstanceData() == nullptr)
+	{
+		Delegate.ExecuteIfBound(false, DesiredSession, TEXT("Instance does not exist"), FRH_ErrorInfo());
+		return false;
+	}
+
+	const FRHAPI_InstanceInfo& Instance = *DesiredSession->GetInstanceData();
+
+	UGameInstance* pGameInstance = GetGameInstanceSubsystem()->GetGameInstance();
+	check(pGameInstance != nullptr);
+	FWorldContext* pWorldContext = pGameInstance->GetWorldContext();
+	check(pWorldContext != nullptr && pWorldContext->World() != nullptr);
 
 	FURL JoinURL;
 	if (GenerateJoinURL(DesiredSession, pWorldContext->LastURL, JoinURL))

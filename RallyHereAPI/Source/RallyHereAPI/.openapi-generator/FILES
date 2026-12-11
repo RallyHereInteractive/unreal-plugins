@@ -107,6 +107,8 @@ Private/InstanceHealthStatusResponse.cpp
 Private/InstanceHealthStatusUpdate.cpp
 Private/InstanceInfo.cpp
 Private/InstanceInfoUpdate.cpp
+Private/InstanceJoinTokenRequest.cpp
+Private/InstanceJoinTokenResponse.cpp
 Private/InstanceJoinableStatus.cpp
 Private/InstanceLaunchTemplate.cpp
 Private/InstanceRequest.cpp
@@ -138,6 +140,8 @@ Private/ItemTags.cpp
 Private/ItemType.cpp
 Private/Items.cpp
 Private/JoinParams.cpp
+Private/JoinTokenPublicKey.cpp
+Private/JoinTokenPublicKeyList.cpp
 Private/KVV1.cpp
 Private/KVsResponseV1.cpp
 Private/KVsResponseV2.cpp
@@ -571,6 +575,8 @@ Public/InstanceHealthStatusResponse.h
 Public/InstanceHealthStatusUpdate.h
 Public/InstanceInfo.h
 Public/InstanceInfoUpdate.h
+Public/InstanceJoinTokenRequest.h
+Public/InstanceJoinTokenResponse.h
 Public/InstanceJoinableStatus.h
 Public/InstanceLaunchTemplate.h
 Public/InstanceRequest.h
@@ -602,6 +608,8 @@ Public/ItemTags.h
 Public/ItemType.h
 Public/Items.h
 Public/JoinParams.h
+Public/JoinTokenPublicKey.h
+Public/JoinTokenPublicKeyList.h
 Public/KVV1.h
 Public/KVsResponseV1.h
 Public/KVsResponseV2.h

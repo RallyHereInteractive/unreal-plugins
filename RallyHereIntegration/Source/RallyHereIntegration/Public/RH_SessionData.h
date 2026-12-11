@@ -57,6 +57,12 @@ DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_OnSessionGetEpicVoiceJoinTokenDynamicDe
 DECLARE_DELEGATE_ThreeParams(FRH_OnSessionGetEpicVoiceJoinTokenDelegate, bool, const FRHAPI_EpicVoipCredentialsResponse&, const FRH_ErrorInfo&);
 DECLARE_RH_DELEGATE_BLOCK(FRH_OnSessionGetEpicVoiceJoinTokenDelegateBlock, FRH_OnSessionGetEpicVoiceJoinTokenDelegate, FRH_OnSessionGetEpicVoiceJoinTokenDynamicDelegate, bool, const FRHAPI_EpicVoipCredentialsResponse&, const FRH_ErrorInfo&);
 
+// delegate for retrieving instance join tokens
+UDELEGATE()
+DECLARE_DYNAMIC_DELEGATE_ThreeParams(FRH_OnSessionGetInstanceJoinTokenDynamicDelegate, bool, bSuccess, const FRHAPI_InstanceJoinTokenResponse&, JoinToken, const FRH_ErrorInfo&, ErrorInfo);
+DECLARE_DELEGATE_ThreeParams(FRH_OnSessionGetInstanceJoinTokenDelegate, bool, const FRHAPI_InstanceJoinTokenResponse&, const FRH_ErrorInfo&);
+DECLARE_RH_DELEGATE_BLOCK(FRH_OnSessionGetInstanceJoinTokenDelegateBlock, FRH_OnSessionGetInstanceJoinTokenDelegate, FRH_OnSessionGetInstanceJoinTokenDynamicDelegate, bool, const FRHAPI_InstanceJoinTokenResponse&, const FRH_ErrorInfo&);
+
 UDELEGATE()
 DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_QueuedSessionInstanceInfoUpdateDynamicDelegate, URH_JoinedSession*, Session);
 RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_QueuedSessionInstanceInfoUpdateDelegate, URH_JoinedSession*);)
@@ -229,6 +235,8 @@ namespace RH_SessionCustomDataKeys
 
 	// instance data keys
 	static constexpr auto SessionSecurityTokenName = TEXT("rh.SessionSecurityToken");
+	// set when the host accepts join tokens, to the algorithms it accepts them with
+	static constexpr auto JoinTokenAlgorithmsName = TEXT("rh.JoinTokenAlgorithms");
 	static constexpr auto BeaconFlag = TEXT("rh.IsBeacon");
 }
 
@@ -988,6 +996,19 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Session", meta = (DisplayName = "Generate Epic Voice Join Token", AutoCreateRefTerm = "Delegate"))
 	void BLUEPRINT_GenerateEpicVoiceJoinToken(ERHAPI_VoipSessionType VoipSessionType, const FRH_OnSessionGetEpicVoiceJoinTokenDynamicDelegate& Delegate) { GenerateEpicVoiceJoinToken(VoipSessionType, Delegate); }
+	/**
+	* @brief Get a join token for the session's current instance, for the session's owner to send to the host when connecting.
+	* Get one right before connecting, and a new one for each attempt: it expires after a couple of minutes.
+	* @param [in] Delegate Callback delegate with the token
+	*/
+	virtual void CreateInstanceJoinToken(const FRH_OnSessionGetInstanceJoinTokenDelegateBlock& Delegate) { Delegate.ExecuteIfBound(false, FRHAPI_InstanceJoinTokenResponse(), FRH_ErrorInfo()); }
+	/**
+	 * @private
+	 * @brief Blueprint compatible version of CreateInstanceJoinToken
+	 * @param [in] Delegate Callback delegate with the token
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session", meta = (DisplayName = "Create Instance Join Token", AutoCreateRefTerm = "Delegate"))
+	void BLUEPRINT_CreateInstanceJoinToken(const FRH_OnSessionGetInstanceJoinTokenDynamicDelegate& Delegate) { CreateInstanceJoinToken(Delegate); }
 
 	/**
 	 * @brief Updates the session info.
@@ -1595,6 +1616,11 @@ public:
 	* @param [in] Delegate Callback delegate with the new voip token
 	*/
 	virtual void GenerateEpicVoiceJoinToken(ERHAPI_VoipSessionType VoipSessionType, const FRH_OnSessionGetEpicVoiceJoinTokenDelegateBlock& Delegate);
+	/**
+	* @brief Get a join token for the session's current instance, for the session's owner to send to the host when connecting.
+	* @param [in] Delegate Callback delegate with the token
+	*/
+	virtual void CreateInstanceJoinToken(const FRH_OnSessionGetInstanceJoinTokenDelegateBlock& Delegate) override;
 
 	// Host only functions
 	/**

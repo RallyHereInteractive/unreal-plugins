@@ -63,6 +63,8 @@ URH_IntegrationSettings::URH_IntegrationSettings(const FObjectInitializer& Objec
 
 	bAutoMakeSessionsJoinableOnHostMapLoadComplete = true;
 	bUseSecurityTokenForJoining = true;
+	bUseJoinTokenForJoining = false;
+	JoinTokenKeyReloadSeconds = 600.0f;
 	bRequireImportedPlayerIdsForJoining = true;
 	bRequireValidPlayerIdsForJoining = true;
 
