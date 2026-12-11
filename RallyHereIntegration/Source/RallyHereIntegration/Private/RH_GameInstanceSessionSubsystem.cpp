@@ -127,6 +127,11 @@ void URH_GameInstanceSessionSubsystem::OnMapLoadComplete(UWorld* pWorld)
 			return;
 		}
 
+		if (IsLocallyHostedSession(ActiveSession))
+		{
+			TrackPlayersInHostedWorld(pWorld);
+		}
+
 		if (IsLocallyHostedSession(ActiveSession) && GetDefault<URH_IntegrationSettings>()->bAutoMakeSessionsJoinableOnHostMapLoadComplete)
 		{
 			if (!MakeActiveSessionJoinable(pWorld))
@@ -218,7 +223,7 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 	            }
 
 				// if it is a beacon, convert world to beacon mode
-				if (ActiveSession && ActiveSession->IsBeaconSession())
+				if (ActiveSession && ActiveSession->IsBeaconSession() && ShouldInstanceBeNetworked(ActiveSession))
 				{
 					CreateBeaconHost(pWorld, pWorld->URL.Port, true);
 				}
@@ -227,10 +232,36 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 				UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable %i || %i || %i"), bRequireConnectivity, InstanceInfo.GetJoinParams().PublicConnStr.Len(), InstanceInfo.GetJoinParams().PrivateConnStr.Len());
 				if (!bRequireConnectivity || InstanceInfo.GetJoinParams().PublicConnStr.Len() > 0 || InstanceInfo.GetJoinParams().PrivateConnStr.Len() > 0)
 				{
+					// a platform net driver may have no IP address, so this is not an error
+					UE_CLOG(ShouldInstanceBeNetworked(ActiveSession) && InstanceInfo.GetJoinParams().PublicConnStr.IsEmpty() && InstanceInfo.GetJoinParams().PrivateConnStr.IsEmpty(), LogRallyHereIntegration, Warning, TEXT("Session %s is made joinable without a connection string, other players may not be able to connect to this host"), *ActiveSession->GetSessionId());
 					InstanceInfo.SetJoinStatus(ERHAPI_InstanceJoinableStatus::Joinable);
 					if (!InstanceInfo.GetJoinParams().GetCustomData().Contains(RH_SessionCustomDataKeys::SessionSecurityTokenName))
 					{
-						FString SecurityToken = FGuid::NewGuid().ToString();
+						// Keep one token for the life of the instance: a client that reconnects after the host changes map sends the one it
+						// already has. The update above starts empty, so it never holds the instance's current token.
+						FString SecurityToken;
+						if (const FRHAPI_InstanceInfo* CurrentInstance = ActiveSession->GetInstanceData())
+						{
+							if (const auto CurrentJoinParams = CurrentInstance->GetJoinParamsOrNull())
+							{
+								if (const auto CurrentCustomData = CurrentJoinParams->GetCustomDataOrNull())
+								{
+									if (const FString* CurrentToken = CurrentCustomData->Find(RH_SessionCustomDataKeys::SessionSecurityTokenName))
+									{
+										SecurityToken = *CurrentToken;
+									}
+								}
+							}
+						}
+						if (SecurityToken.IsEmpty() && ActiveSessionState.FallbackSecurityToken.IsSet())
+						{
+							// made for this active session, but its instance update has not been read back yet
+							SecurityToken = ActiveSessionState.FallbackSecurityToken.GetValue();
+						}
+						if (SecurityToken.IsEmpty())
+						{
+							SecurityToken = FGuid::NewGuid().ToString();
+						}
 
 						ActiveSessionState.FallbackSecurityToken = SecurityToken;
 
@@ -558,7 +589,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 					UpdateRequest.SetDurationSeconds(Duration.GetTotalSeconds());
 				}
 				
-				MatchSubsystem->UpdateMatch(MatchId, UpdateRequest);
+				CloseActiveMatch(UpdateRequest);
 
 				// Trigger the bootstrapper log file upload if configured
 				if (GetGameInstanceSubsystem()->GetServerBootstrapper() != nullptr)
@@ -753,12 +784,9 @@ bool URH_GameInstanceSessionSubsystem::GenerateHostURL(const URH_JoinedSession* 
 	// add the RH Instance Id to the URL.  This is used to identify if a map loaded was on behalf of the instance, for tracking reasons (ex: enable it to be joined once load completes)
 	TravelURL.AddOption(*FString::Printf(TEXT("%s%s"), RH_INSTANCE_PARAMETER_NAME, *Instance->GetInstanceId()));
 
-	if (!IsRunningDedicatedServer())	// dedicated servers always listen
+	if (!IsRunningDedicatedServer() && ShouldInstanceBeNetworked(Session))	// dedicated servers always listen
 	{
-		if (!Session->IsOffline())		// temporary check until we have a template setting for joinability type
-		{
-			TravelURL.AddOption(TEXT("Listen"));
-		}
+		TravelURL.AddOption(TEXT("Listen"));
 	}
 
 	if (TravelURL.Valid && TravelURL.Map.Len() > 0)
@@ -1032,6 +1060,7 @@ void URH_GameInstanceSessionSubsystem::GameModePostLoginEvent(class AGameModeBas
 		// update the context with the new controller, and set join time
 		PlayerContext->Controller = NewPlayer;
 		PlayerContext->JoinedTime = FDateTime::UtcNow();
+		PlayerContext->LeaveTime = FDateTime(); // unset means connected
 
 		// update the match player
 		auto Settings = GetDefault<URH_IntegrationSettings>();
@@ -1288,6 +1317,91 @@ void URH_GameInstanceSessionSubsystem::CreateMatchForSession(const URH_JoinedSes
 	}
 }
 
+// The host's own players log in before the world begins play, so GameModePostLoginEvent never gives them a player context
+void URH_GameInstanceSessionSubsystem::TrackPlayersInHostedWorld(UWorld* pWorld)
+{
+	if (pWorld == nullptr || !ActiveSessionState.bIsHost)
+	{
+		return;
+	}
+
+	const FDateTime Now = FDateTime::UtcNow();
+	for (auto It = pWorld->GetPlayerControllerIterator(); It; ++It)
+	{
+		APlayerController* PC = It->Get();
+		const TOptional<FGuid> PlayerId = RH_GetPlayerUuidFromPlayerController(PC);
+		if (!PlayerId.IsSet() || !PlayerId->IsValid())
+		{
+			continue;
+		}
+
+		auto* PlayerContext = ActiveSessionState.PlayerContexts.FindByPredicate([&PlayerId](const FRH_ActiveSessionStatePlayerContext& Context) { return Context.RHPlayerId == PlayerId.GetValue(); });
+		if (PlayerContext == nullptr)
+		{
+			PlayerContext = &ActiveSessionState.PlayerContexts.AddDefaulted_GetRef();
+			PlayerContext->RHPlayerId = PlayerId.GetValue();
+			// CreateMatchForSession added the player to the match when the session became active
+			PlayerContext->JoinedTime = ActiveSessionState.ActivationTime.GetTicks() > 0 ? ActiveSessionState.ActivationTime : Now;
+		}
+		else if (PlayerContext->LeaveTime.GetTicks() > 0)
+		{
+			// back after a map change, which logged the player out and counted the time until then
+			PlayerContext->JoinedTime = Now;
+			PlayerContext->LeaveTime = FDateTime();
+		}
+		// else the player never logged out (seamless travel can replace the controller): the time since JoinedTime still counts
+		PlayerContext->Controller = PC;
+	}
+}
+
+void URH_GameInstanceSessionSubsystem::CloseActiveMatch(const FRHAPI_MatchRequest& CloseRequest)
+{
+	auto* pMatchSubsystem = GetGameInstanceSubsystem()->GetMatchSubsystem();
+	const FString MatchId = ActiveSessionState.MatchId;
+	if (pMatchSubsystem == nullptr || MatchId.IsEmpty())
+	{
+		return;
+	}
+
+	// A player host sends every player again, also those that have left: a leave time sent moments ago by
+	// GameModeLogoutEvent would race with the close. The leave times cannot be part of the close request itself, since a
+	// player list in a match update replaces the players of the match. A dedicated server may write to a closed match.
+	TArray<FRHAPI_MatchPlayerRequest> MatchPlayers;
+	if (!IsRunningDedicatedServer() && GetDefault<URH_IntegrationSettings>()->bAutoAddConnectedPlayersToMatches)
+	{
+		const FDateTime Now = FDateTime::UtcNow();
+		for (const auto& PlayerContext : ActiveSessionState.PlayerContexts)
+		{
+			// not a test of the controller: it can be replaced or destroyed without a logout
+			const bool bConnected = PlayerContext.LeaveTime.GetTicks() == 0;
+
+			FRHAPI_MatchPlayerRequest& MatchPlayer = MatchPlayers.AddDefaulted_GetRef();
+			MatchPlayer.SetPlayerUuid(PlayerContext.RHPlayerId);
+			MatchPlayer.SetLeftMatchTimestamp(bConnected ? Now : PlayerContext.LeaveTime);
+			MatchPlayer.SetDurationSeconds(PlayerContext.DurationSeconds + (bConnected ? (Now - PlayerContext.JoinedTime).GetTotalSeconds() : 0.0));
+		}
+	}
+
+	if (MatchPlayers.Num() == 0)
+	{
+		pMatchSubsystem->UpdateMatch(MatchId, CloseRequest);
+		return;
+	}
+
+	// close the match once every player update has been answered, whether it succeeded or not
+	TSharedRef<int32> NumPending = MakeShared<int32>(MatchPlayers.Num());
+	for (const auto& MatchPlayer : MatchPlayers)
+	{
+		pMatchSubsystem->UpdateMatchPlayer(MatchId, MatchPlayer.GetPlayerUuid(), MatchPlayer, FRH_OnMatchPlayerUpdateCompleteDelegate::CreateWeakLambda(pMatchSubsystem, [pMatchSubsystem, MatchId, CloseRequest, NumPending](bool bSuccess, const FRHAPI_MatchPlayerWithMatch& Player, const FRH_ErrorInfo& ErrorInfo)
+			{
+				if (--(*NumPending) == 0)
+				{
+					pMatchSubsystem->UpdateMatch(MatchId, CloseRequest);
+				}
+			}));
+	}
+}
+
 URH_PEXCollector* URH_GameInstanceSessionSubsystem::CreatePEXCollector()
 {
 	auto PEXCollector = NewObject<URH_PEXCollector>(this);
@@ -1357,7 +1471,7 @@ void URH_GameInstanceSessionSubsystem::PollInstanceHealth(const FRH_PollComplete
 bool URH_GameInstanceSessionSubsystem::GetShouldKeepBackfillAlive_Implementation() const
 {
 	auto* ActiveSession = GetActiveSession();
-	if (ActiveSession == nullptr || ActiveSession->GetInstanceData() == nullptr || ActiveSession->IsOffline())
+	if (ActiveSession == nullptr || ActiveSession->GetInstanceData() == nullptr || !ShouldInstanceBeNetworked(ActiveSession))
 	{
 		return false;
 	}
@@ -1634,7 +1748,7 @@ bool URH_GameInstanceSessionSubsystem::IsLocallyHostedInstance(const FRHAPI_Inst
 		//check(Instance.HostType == ERHAPI_HostType::Dedicated);
 		return true;
 	}
-	else if (Instance.HostType == ERHAPI_HostType::Player)
+	else if (Instance.HostType == ERHAPI_HostType::Player || Instance.HostType == ERHAPI_HostType::Standalone)
 	{
 		// see if host player id is in the list of local players
 		UGameInstance* pGameInstance = GetGameInstanceSubsystem()->GetGameInstance();
@@ -1654,6 +1768,24 @@ bool URH_GameInstanceSessionSubsystem::IsLocallyHostedInstance(const FRHAPI_Inst
 	}
 
 	return false;
+}
+
+bool URH_GameInstanceSessionSubsystem::ShouldInstanceBeNetworked(const URH_JoinedSession* Session) const
+{
+	if (Session == nullptr)
+	{
+		return false;
+	}
+
+	// dedicated servers always listen
+	if (IsRunningDedicatedServer())
+	{
+		return true;
+	}
+
+	// only the host can play on a standalone instance, so there is nothing to listen for
+	// temporary check until we have a template setting for joinability type
+	return !Session->IsOffline() && !Session->IsInstanceStandalone();
 }
 
 bool URH_GameInstanceSessionSubsystem::IsPlayerLocal(const FRHAPI_SessionPlayer& Player) const
@@ -1811,17 +1943,18 @@ bool URH_GameInstanceSessionSubsystem::HostTravel(UWorld* pWorld, const FURL& Ho
 
 	bool bNetworkStateMatch = true;
 	{
-		// assume that instances for online sessions require a netdriver and are networked, so if existing world is not networked that is a mismatch
 		const bool bExistingNetworked = pWorld->NetDriver != nullptr && pWorld->NetDriver->IsServer();
-		const bool bOnlineMatch = ActiveSession->IsOnline() == bExistingNetworked;
-		const bool bServerNetworkMatch = bExistingNetworked == bOnlineMatch;
-		UE_CLOG(!bServerNetworkMatch, LogRHSession, Verbose, TEXT("HostTravel: Existing world network is %s, but session is %s"), bExistingNetworked ? TEXT("online") : TEXT("offline"), ActiveSession->IsOnline() ? TEXT("online") : TEXT("offline"));
+		const bool bShouldBeNetworked = ShouldInstanceBeNetworked(ActiveSession);
+		const bool bServerNetworkMatch = bExistingNetworked == bShouldBeNetworked;
+		UE_CLOG(!bServerNetworkMatch, LogRHSession, Verbose, TEXT("HostTravel: Existing world is %s, but instance should be %s"), bExistingNetworked ? TEXT("networked") : TEXT("not networked"), bShouldBeNetworked ? TEXT("networked") : TEXT("not networked"));
 		bNetworkStateMatch &= bServerNetworkMatch;
-		
-		
-		// we must be hosting on the same port as the existing world
-		UE_CLOG(ExistingURL.Port != HostURL.Port, LogRHSession, Verbose, TEXT("HostTravel: Existing world port is %d, but session port is %d"), ExistingURL.Port, HostURL.Port);
-		bNetworkStateMatch &= ExistingURL.Port == HostURL.Port;
+
+		// if networked, we must be hosting on the same port as the existing world
+		if (bShouldBeNetworked)
+		{
+			UE_CLOG(ExistingURL.Port != HostURL.Port, LogRHSession, Verbose, TEXT("HostTravel: Existing world port is %d, but session port is %d"), ExistingURL.Port, HostURL.Port);
+			bNetworkStateMatch &= ExistingURL.Port == HostURL.Port;
+		}
 	}
 
 	// determine if players can be transferred to the new world, and kick them if not
@@ -1882,13 +2015,10 @@ bool URH_GameInstanceSessionSubsystem::HostTravel(UWorld* pWorld, const FURL& Ho
 	{
 		UE_LOG(LogRHSession, Log, TEXT("HostTravel: Existing world %s matches state, marking as joinable"), *pWorld->GetName());
 		
-		// since map is already in the correct stage, mark as joinable to allow clients to join
-		FRHAPI_InstanceInfoUpdate InstanceInfo = ActiveSession->GetInstanceUpdateInfoDefaults();
-		InstanceInfo.SetJoinStatus(ERHAPI_InstanceJoinableStatus::Joinable);
-		InstanceInfo.SetVersion(URH_JoinedSession::GetClientVersionForSession());
-		ActiveSession->UpdateInstanceInfo(InstanceInfo);
-
-		return true;
+		// since map is already in the correct stage, mark as joinable to allow clients to join. No map load follows to track the
+		// players or to add the connection address, match id and security token, so do all of it here
+		TrackPlayersInHostedWorld(pWorld);
+		return MakeActiveSessionJoinable(pWorld);
 	}
 	else
 	{

@@ -179,6 +179,9 @@ public:
 	virtual void Initialize() override;
 	/**
 	 * @brief Safely tears down the subsystem.
+	 * @note Does not leave the active instance. By the time it runs, the engine has removed the local players and their
+	 * logins. A game that hosts on a player's machine (player or standalone host) has to call SyncToSession(nullptr) before
+	 * its local players are removed, and let the requests finish, or the instance stays joinable and its match pending.
 	 */
 	virtual void Deinitialize() override;
 	/**
@@ -211,6 +214,14 @@ public:
 	*/
 	UFUNCTION(BlueprintCallable, Category = "Session|Instance")
 	virtual bool IsLocallyHostedSession(const URH_JoinedSession* Session) const { return Session != nullptr && Session->GetInstanceData() ? IsLocallyHostedInstance(*Session->GetInstanceData()) : false; }
+	/**
+	* @brief Checks if the instance of a session should be hosted on a networked world that other players can connect to.
+	* Having a session online is not enough: only its host can play on a standalone instance.
+	* @param [in] Session The session being checked.
+	* @return If true, the host should listen for connections.
+	*/
+	UFUNCTION(BlueprintCallable, Category = "Session|Instance")
+	virtual bool ShouldInstanceBeNetworked(const URH_JoinedSession* Session) const;
 	/**
 	* @brief Checks if a given player in a session is local to the client.
 	* @param [in] Player The player being checked.
@@ -456,6 +467,19 @@ protected:
 	 */
 	virtual void GameModeLogoutEvent(class AGameModeBase* GameMode, AController* Exiting);
 
+	/**
+	 * @brief Starts tracking the players that are already in the hosted world. The host's own players log in before the
+	 * world begins play, so GameModePostLoginEvent skips them. Only records them: CreateMatchForSession has already
+	 * added them to the match with their join time.
+	 * @param [in] pWorld The world that hosts the active session
+	 */
+	virtual void TrackPlayersInHostedWorld(UWorld* pWorld);
+	/**
+	 * @brief Closes the match of the active session. A player host may only write to a match that is still pending, so it
+	 * sends the leave time of its players first and closes the match when those requests have been answered.
+	 * @param [in] CloseRequest The update that closes the match
+	 */
+	virtual void CloseActiveMatch(const FRHAPI_MatchRequest& CloseRequest);
 	/**
 	 * @brief Creates a PlayerExperience (PEX) collector for the active session and match
 	 */
