@@ -45,6 +45,8 @@ public:
 	virtual FString GetPlayerUuidForServerAuth() const;
 	/** @brief Helper function for retrieving SecurityToken for server authentication */
 	virtual FString GetSecurityTokenForServerAuth() const;
+	/** @brief Helper function for retrieving the join token this player got for the instance it is joining, sent as the RHJoinToken login option */
+	virtual FString GetJoinTokenForServerAuth() const;
 };
 
 /** @ingroup LocalPlayer
@@ -104,6 +106,8 @@ public:
 #if WITH_EDITOR
 	FORCEINLINE void SetRHPlayerUuid(const FGuid& InPlayerUuid) { RH_PlayerUuid = InPlayerUuid; }
 #endif
+	/** @brief Set the player ID from a join token the host has checked, replacing any the connection claimed */
+	FORCEINLINE void SetVerifiedRHPlayerUuid(const FGuid& InPlayerUuid) { RH_PlayerUuid = InPlayerUuid; }
 
 	virtual void ImportPlayerOptionsfromURL(bool& bFound, bool& bValid);
 	virtual void ClearLocalIds()

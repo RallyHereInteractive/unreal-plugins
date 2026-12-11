@@ -149,6 +149,19 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Sessions|Joining")
 	bool bUseSecurityTokenForJoining;
 
+	/**
+	 * @brief If set, the host accepts instance join tokens: a token signed by the environment for one player and one instance, which the
+	 * player gets just before connecting. The host checks it with the environment's public keys and takes the player's ID from it.
+	 * A join token that is sent but not valid is always refused. With bUseSecurityTokenForJoining also set, a player may connect with
+	 * either, which is meant for moving a game from one to the other. The KV KVOverrideUseJoinTokenForJoining overrides this.
+	 */
+	UPROPERTY(EditAnywhere, Config, Category = "Sessions|Joining")
+	bool bUseJoinTokenForJoining;
+
+	/** @brief How often a host reloads the environment's join token keys, in seconds */
+	UPROPERTY(EditAnywhere, Config, Category = "Sessions|Joining", meta = (ClampMin = 60))
+	float JoinTokenKeyReloadSeconds;
+
 	UPROPERTY(EditAnywhere, Config, Category = "Sessions|Joining")
 	/** @brief If set, the Player Id must have been imported to the instance before being allowed to connect. */
 	bool bRequireImportedPlayerIdsForJoining;

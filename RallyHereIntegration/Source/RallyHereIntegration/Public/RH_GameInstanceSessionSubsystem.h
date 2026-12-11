@@ -14,6 +14,8 @@
 
 #include "RH_SessionData.h"
 #include "RH_Polling.h"
+#include "RH_JoinToken.h"
+#include "Containers/Ticker.h"
 
 #include "RH_GameInstanceSessionSubsystem.generated.h"
 
@@ -290,6 +292,53 @@ public:
 	virtual bool ValidateIncomingConnection(class UNetConnection* Connection, FString& ErrorMessage) const;
 
 	/**
+	 * @brief Whether this host accepts security tokens: bUseSecurityTokenForJoining, or the KV KVOverrideUseSecurityTokenForJoining.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session|Instance")
+	virtual bool ShouldUseSecurityTokensForJoining() const;
+	/**
+	 * @brief Whether this host accepts join tokens: bUseJoinTokenForJoining, or the KV KVOverrideUseJoinTokenForJoining.
+	 * Always false on a platform that can't check them.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session|Instance")
+	virtual bool ShouldUseJoinTokensForJoining() const;
+	/**
+	 * @brief Whether an instance's host accepts join tokens, from what it advertises in its join parameters.
+	 * @param [in] Instance The instance being checked.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session|Instance")
+	static bool DoesInstanceAcceptJoinTokens(const FRHAPI_InstanceInfo& Instance);
+	/**
+	 * @brief The security token an instance's host advertises, or an empty string.
+	 * @param [in] Instance The instance being checked.
+	 */
+	static FString GetSecurityTokenForInstance(const FRHAPI_InstanceInfo& Instance);
+	/**
+	 * @brief Check a join token sent to this host.
+	 * @param [in] Token The token as the client sent it.
+	 * @param [in] ClaimedPlayerUuid The player the connection says it is, if it says. It must match the token.
+	 * @param [out] OutClaims The token's values, when it is valid.
+	 * @return Valid, or the reason it was refused.
+	 */
+	virtual ERH_JoinTokenResult CheckJoinToken(const FString& Token, const FGuid& ClaimedPlayerUuid, FRH_JoinTokenClaims& OutClaims) const;
+	/**
+	 * @brief The keys this host checks join tokens with.
+	 */
+	const FRH_JoinTokenKeys& GetJoinTokenKeys() const { return JoinTokenKeys; }
+	/**
+	 * @brief Load the environment's join token keys. If a load is already running, waits for it.
+	 * If a load fails, the keys already loaded are kept.
+	 * @param [in] Done Called with whether the load succeeded.
+	 */
+	virtual void LoadJoinTokenKeys(TFunction<void(bool)> Done = nullptr);
+	/**
+	 * @brief The join token this client got for a player to join the instance of the active session.
+	 * @param [in] PlayerUuid The local player connecting.
+	 * @return The token, or an empty string if that player has none for this instance.
+	 */
+	virtual FString GetJoinTokenForServerAuth(const FGuid& PlayerUuid) const;
+
+	/**
 	 * @brief Gets whether backfill should be kept alive
 	 */
 	UFUNCTION(BlueprintNativeEvent, Category = "Session", meta = (DisplayName = "Should Keep Instance Health Alive"))
@@ -408,6 +457,51 @@ protected:
 	
 	/** @brief Poller for the host's health check. */
 	FRH_AutoPollerPtr BackfillPoller;
+
+	/** @brief Keys this host checks join tokens with */
+	FRH_JoinTokenKeys JoinTokenKeys;
+	/** @brief Whether a load of the join token keys is running */
+	bool bJoinTokenKeysLoading = false;
+	/** @brief Callers waiting for the running load of the join token keys */
+	TArray<TFunction<void(bool)>> JoinTokenKeyLoadWaiters;
+	/** @brief Platform time of the last reload started because a token named an unknown key */
+	mutable double LastUnknownJoinTokenKeyReloadTime = -1.0e9;
+	/** @brief Reloads the join token keys while hosting */
+	FTSTicker::FDelegateHandle JoinTokenKeyReloadHandle;
+	/** @brief Retries making the active session joinable when it had to wait for join token keys */
+	FTSTicker::FDelegateHandle MakeJoinableRetryHandle;
+
+	/** @brief The join token the client got for the instance it is joining */
+	FString PendingJoinToken;
+	/** @brief The instance PendingJoinToken is for */
+	FString PendingJoinTokenInstanceId;
+	/** @brief The local player PendingJoinToken is for */
+	FGuid PendingJoinTokenPlayerUuid;
+
+	/**
+	 * @brief Travel to the desired session's instance, hosted elsewhere. Called by StartJoinInstanceFlow, once it has a join token if the
+	 * instance takes them.
+	 * @param [in] Delegate Callback delegate for when travel starts, or fails to.
+	 */
+	virtual bool TravelToRemoteInstance(const FRH_GameInstanceSessionSyncBlock& Delegate);
+	/**
+	 * @brief Check the join token a connection sent, and take the player's ID from it.
+	 * @param [in] Connection The connection logging in.
+	 * @param [in] Token The join token it sent.
+	 * @param [out] ErrorMessage The reason it was refused.
+	 * @param [out] OutPlayerUuid The player the token was issued to.
+	 * @return Whether the token is valid.
+	 */
+	virtual bool ValidateIncomingJoinToken(class UNetConnection* Connection, const FString& Token, FString& ErrorMessage, FGuid& OutPlayerUuid) const;
+	/**
+	 * @brief Start reloading the join token keys every JoinTokenKeyReloadSeconds while hosting, if not already.
+	 */
+	void StartJoinTokenKeyReloads();
+	/**
+	 * @brief Try MakeActiveSessionJoinable again a little later, for when it had to wait for join token keys.
+	 * @param [in] pWorld The world that is being hosted
+	 */
+	void RetryMakeActiveSessionJoinable(UWorld* pWorld);
 
 	/**
 	 * @brief Sends the Match Played gamesight event

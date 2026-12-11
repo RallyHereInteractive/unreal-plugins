@@ -42,6 +42,17 @@ public class RallyHereIntegration : ModuleRules
 			}
 		);
 
+		// Hosts check instance join tokens (Ed25519 signatures) with the engine's OpenSSL
+		if (bSupportsJoinTokenCrypto)
+		{
+			AddEngineThirdPartyPrivateStaticDependencies(Target, "OpenSSL");
+			PrivateDefinitions.Add("RH_WITH_JOIN_TOKEN_CRYPTO=1");
+		}
+		else
+		{
+			PrivateDefinitions.Add("RH_WITH_JOIN_TOKEN_CRYPTO=0");
+		}
+
 		if ((Target.IsInPlatformGroup(UnrealPlatformGroup.Windows)))
 		{
 			// Uses DXGI to query GPU hardware
@@ -49,4 +60,10 @@ public class RallyHereIntegration : ModuleRules
 			PublicSystemLibraries.Add("DXGI.lib");
 		}
     }
+
+	/** Whether the engine's OpenSSL is available on the target platform. Without it, hosts can't accept join tokens */
+	protected virtual bool bSupportsJoinTokenCrypto
+	{
+		get { return true; }
+	}
 }
