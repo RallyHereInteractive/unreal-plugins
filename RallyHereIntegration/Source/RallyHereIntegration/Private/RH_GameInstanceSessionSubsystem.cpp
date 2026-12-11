@@ -237,7 +237,31 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 					InstanceInfo.SetJoinStatus(ERHAPI_InstanceJoinableStatus::Joinable);
 					if (!InstanceInfo.GetJoinParams().GetCustomData().Contains(RH_SessionCustomDataKeys::SessionSecurityTokenName))
 					{
-						FString SecurityToken = FGuid::NewGuid().ToString();
+						// Keep one token for the life of the instance: a client that reconnects after the host changes map sends the one it
+						// already has. The update above starts empty, so it never holds the instance's current token.
+						FString SecurityToken;
+						if (const FRHAPI_InstanceInfo* CurrentInstance = ActiveSession->GetInstanceData())
+						{
+							if (const auto CurrentJoinParams = CurrentInstance->GetJoinParamsOrNull())
+							{
+								if (const auto CurrentCustomData = CurrentJoinParams->GetCustomDataOrNull())
+								{
+									if (const FString* CurrentToken = CurrentCustomData->Find(RH_SessionCustomDataKeys::SessionSecurityTokenName))
+									{
+										SecurityToken = *CurrentToken;
+									}
+								}
+							}
+						}
+						if (SecurityToken.IsEmpty() && ActiveSessionState.FallbackSecurityToken.IsSet())
+						{
+							// made for this active session, but its instance update has not been read back yet
+							SecurityToken = ActiveSessionState.FallbackSecurityToken.GetValue();
+						}
+						if (SecurityToken.IsEmpty())
+						{
+							SecurityToken = FGuid::NewGuid().ToString();
+						}
 
 						ActiveSessionState.FallbackSecurityToken = SecurityToken;
 
