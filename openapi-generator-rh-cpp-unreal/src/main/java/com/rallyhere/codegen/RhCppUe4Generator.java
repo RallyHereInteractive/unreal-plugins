@@ -50,6 +50,7 @@ public class RhCppUe4Generator extends AbstractCppCodegen {
     protected String outputDir = "";
     protected String apiGenerationMode = "";
     protected String stripBlueprintCompatibility = "";
+    protected String allowLegacyResponseContent = "true";
     protected Set<String> pointerClasses = new HashSet<>();
     protected Map<String, String> namespaces = new HashMap<>();
     protected Set<String> systemIncludes = new HashSet<>();
@@ -113,6 +114,7 @@ public class RhCppUe4Generator extends AbstractCppCodegen {
         addOption("outputDir", "Output directory for files within the unreal Public/Private folders", this.outputDir);
         addOption("apiGenerationMode", "Mode switch for handling some generation different (optional, defaults to empty string)", this.apiGenerationMode);
         addOption("stripBlueprintCompatibility", "Mode switch for disabling Bleuprint tags in code gen (optional, defaults to empty string)", this.stripBlueprintCompatibility);
+        addOption("allowLegacyResponseContent", "Value of ALLOW_LEGACY_RESPONSE_CONTENT in the generated Build.cs: true keeps the deprecated Content and header members on responses, false removes them (optional, defaults to true)", this.allowLegacyResponseContent);
         /**
          * Additional Properties.  These values can be passed to the templates and
          * are available in models, apis, and supporting files
@@ -128,6 +130,7 @@ public class RhCppUe4Generator extends AbstractCppCodegen {
         additionalProperties.put("unrealCategory", unrealCategory);
         additionalProperties.put("apiGenerationMode", apiGenerationMode);
         additionalProperties.put("stripBlueprintCompatibility", stripBlueprintCompatibility);
+        additionalProperties.put("isAllowLegacyResponseContent", true);
         additionalProperties.put("lambdaCommentDescription", new RhDescriptionCommentLambda());
         additionalProperties.put("lambdaSplitString", new RhUnrealCppSplitStringLambda());
         additionalProperties.put("lambdaDedupTrimString", new RhDeduplicateTrimCommaListLambda());
@@ -270,6 +273,12 @@ public class RhCppUe4Generator extends AbstractCppCodegen {
         if (additionalProperties.containsKey("stripBlueprintCompatibility")) {
             stripBlueprintCompatibility = (String) additionalProperties.get("stripBlueprintCompatibility");
             additionalProperties.put("isStripBlueprintCompatibility", stripBlueprintCompatibility.equals(""));
+            updateSupportingFiles = true;
+        }
+
+        if (additionalProperties.containsKey("allowLegacyResponseContent")) {
+            allowLegacyResponseContent = String.valueOf(additionalProperties.get("allowLegacyResponseContent"));
+            additionalProperties.put("isAllowLegacyResponseContent", !allowLegacyResponseContent.equalsIgnoreCase("false"));
             updateSupportingFiles = true;
         }
 

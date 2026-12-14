@@ -35,6 +35,6 @@ public class {{unrealModuleName}} : ModuleRules
 			}
 		);
 		
-		PublicDefinitions.Add("ALLOW_LEGACY_RESPONSE_CONTENT=1");
+		PublicDefinitions.Add("ALLOW_LEGACY_RESPONSE_CONTENT={{#isAllowLegacyResponseContent}}1{{/isAllowLegacyResponseContent}}{{^isAllowLegacyResponseContent}}0{{/isAllowLegacyResponseContent}}");
 	}
 }
