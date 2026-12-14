@@ -177,6 +177,13 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Player Directory", Meta = (DisplayName = "On Notification Routed"))
 	FRH_OnNotificationRoutedDynamic BLUEPRINT_OnNotificationRouted;
 
+	/** @brief Every player's URH_PlayerInfoV2::OnDataChanged, fired right after it (at most once per frame per player). */
+	FRH_OnPlayerDataChangedNative OnPlayerDataChanged;
+
+	/** @brief Every player's OnDataChanged (Blueprint); Kinds is an ERH_PlayerDataKinds bitmask. */
+	UPROPERTY(BlueprintAssignable, Category = "Player Directory", Meta = (DisplayName = "On Player Data Changed"))
+	FRH_OnPlayerDataChangedDynamic BLUEPRINT_OnPlayerDataChanged;
+
 	// Inventory settings
 
 	/** @brief Seconds between polls of a pending order. */

@@ -48,6 +48,13 @@ enum class ERH_PlayerDataKinds : uint32
 };
 ENUM_CLASS_FLAGS(ERH_PlayerDataKinds);
 
+class URH_PlayerInfoV2;
+
+/** Fired at most once per frame per player, with every kind that changed (value or status) since the last time. */
+DECLARE_MULTICAST_DELEGATE_TwoParams(FRH_OnPlayerDataChangedNative, URH_PlayerInfoV2* /*Player*/, ERH_PlayerDataKinds /*Kinds*/);
+/** Fired at most once per frame per player; Kinds is an ERH_PlayerDataKinds bitmask. */
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_OnPlayerDataChangedDynamic, URH_PlayerInfoV2*, Player, int32, Kinds);
+
 namespace RH_PlayerData
 {
 	/** Converts a Blueprint bitmask to kinds, dropping unknown bits */

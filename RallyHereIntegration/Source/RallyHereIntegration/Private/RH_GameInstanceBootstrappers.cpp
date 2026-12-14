@@ -35,6 +35,7 @@
 #endif
 
 #include "RH_GameHostProviderGHA.h"
+#include "RH_PlayerDirectory.h"
 
 #if PLATFORM_UNIX
 #include <signal.h>
@@ -1628,6 +1629,13 @@ URH_PlayerInfoSubsystem* URH_GameInstanceServerBootstrapper::GetPlayerInfoSubsys
 		}
 	}
 	return nullptr;
+}
+
+URH_PlayerDirectory* URH_GameInstanceServerBootstrapper::GetPlayerDirectory() const
+{
+	auto* GI = GetGameInstanceSubsystem()->GetGameInstance();
+	auto* RHGI = GI != nullptr ? GI->GetSubsystem<URH_GameInstanceSubsystem>() : nullptr;
+	return RHGI != nullptr ? RHGI->GetPlayerDirectory() : nullptr;
 }
 
 IOnlineSubsystem* URH_GameInstanceServerBootstrapper::GetOSS() const

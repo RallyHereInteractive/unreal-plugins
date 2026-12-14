@@ -305,6 +305,13 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Inventory V2", Meta = (DisplayName = "Create Order", AutoCreateRefTerm = "OnComplete"))
 	void BLUEPRINT_CreateOrder(const TArray<FRH_InventoryOrderEntry>& Entries, ERHAPI_Source Source, bool bIsTransaction, const FRH_OnInventoryOrderCompleteDynamicDelegate& OnComplete);
 
+	/**
+	 * @brief Creates an inventory session for the player, for inventory that is scoped to a platform session (session
+	 * based grants). Completes true on success. Done once at login by URH_LocalPlayerSubsystem when
+	 * bAutoCreateInventorySessionOnLogin is set.
+	 */
+	TFuture<bool> CreateInventorySessionAsync(TOptional<ERHAPI_InventoryPlatform> Platform);
+
 	/** @brief Redeems a promotion code (an order with one PromotionCode entry). */
 	TFuture<FRH_InventoryOrderResult> RedeemPromoCodeAsync(const FString& PromoCode);
 	/** @brief As RedeemPromoCodeAsync, with a delegate. */

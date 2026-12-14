@@ -5,6 +5,7 @@
 #include "RH_OnlineSubsystemNames.h"
 #include "SessionsAPI.h"
 #include "RH_GameInstanceSubsystem.h"
+#include "RH_PlayerDirectory.h"
 
 
 URH_SessionBrowserCache::URH_SessionBrowserCache()
@@ -342,6 +343,12 @@ void URH_SessionBrowserCache::ImportAPITemplate(const FRHAPI_SessionTemplate& Te
 URH_PlayerInfoSubsystem* URH_SessionBrowserCache::GetPlayerInfoSubsystem() const
 {
 	return GetGameInstanceSubsystem()->GetPlayerInfoSubsystem();
+}
+
+URH_PlayerDirectory* URH_SessionBrowserCache::GetPlayerDirectory() const
+{
+	const URH_GameInstanceSubsystem* RHGI = GetGameInstanceSubsystem();
+	return RHGI != nullptr ? RHGI->GetPlayerDirectory() : nullptr;
 }
 
 void URH_SessionBrowserCache::RemoveSessionById(const FString& SessionId)

@@ -164,6 +164,7 @@ public:
 	* @brief Utility function to look up the player info subsystem (IRH_SessionOwnerInterface requirement)
 	*/
 	virtual class URH_PlayerInfoSubsystem* GetPlayerInfoSubsystem() const;
+	virtual class URH_PlayerDirectory* GetPlayerDirectory() const override;
 	/**
 	* @brief Utility function to look up the OnlineSubsystem to use for session calls (IRH_SessionOwnerInterface requirement)
 	*/

@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 
 #include "RH_LocalPlayerSubsystem.h"
+#include "Common/RH_Future.h"
+#include "RH_PlayerInfoV2.h"
+#include "RH_PlayerInventoryV2.h"
 #include "RH_IntegrationSettings.h"
 #include "RallyHereIntegrationModule.h"
 #include "OnlineSubsystemUtils.h"
@@ -465,11 +468,43 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 			AutoProcessPlatformEntitlements.Execute();
 		}
 	}
-	// With V1 PlayerInfo off there is no V1 notification stream or inventory session to start here; still process entitlements
+	// With V1 PlayerInfo off the inventory session is created through Inventory V2 (notifications stream through the directory below); then entitlements are processed
 	else if (!Settings->bPlayerInfoSubsystemEnabled && GetPlayerUuid().IsValid())
 	{
-		UE_LOG(LogRallyHereIntegration, Log, TEXT("[%s] V1 PlayerInfoSubsystem is disabled; skipping V1 notification streaming and auto inventory session"), ANSI_TO_TCHAR(__FUNCTION__));
-		AutoProcessPlatformEntitlements.Execute();
+		URH_PlayerInfoV2* Player = Directory != nullptr ? Directory->GetOrCreatePlayer(GetPlayerUuid()) : nullptr;
+		URH_PlayerInventoryV2* InventoryV2 = Player != nullptr ? Player->GetOrCreateInventory() : nullptr;
+		const auto PlatformId = GetPlayerPlatformId();
+		if (InventoryV2 != nullptr && Settings->bAutoCreateInventorySessionOnLogin && PlatformId.IsValid())
+		{
+			TOptional<ERHAPI_InventoryPlatform> InventoryPlatformOptional;
+			ERHAPI_InventoryPlatform InventoryPlatform;
+			if (EnumFromString(EnumToString(PlatformId.PlatformType), InventoryPlatform))
+			{
+				InventoryPlatformOptional = InventoryPlatform;
+			}
+			else
+			{
+				UE_LOG(LogRallyHereIntegration, Warning, TEXT("Failed to get inventory platform for player"));
+			}
+
+			RH::Then(InventoryV2->CreateInventorySessionAsync(InventoryPlatformOptional), this, [this, AutoProcessPlatformEntitlements](bool bSuccess)
+				{
+					if (bSuccess)
+					{
+						UE_LOG(LogRallyHereIntegration, Verbose, TEXT("Inventory session created successfully (Inventory V2)"));
+					}
+					else
+					{
+						UE_LOG(LogRallyHereIntegration, Warning, TEXT("Failed to create inventory session (Inventory V2)"));
+					}
+					OnAutoInventorySessionCreated.Broadcast(bSuccess);
+					AutoProcessPlatformEntitlements.Execute();
+				});
+		}
+		else
+		{
+			AutoProcessPlatformEntitlements.Execute();
+		}
 	}
 
 	// Stream V2 notifications for the logged-in player (relaying V1's stream when V1 streams too)

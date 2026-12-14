@@ -824,6 +824,29 @@ void URH_PlayerInventoryV2::BLUEPRINT_RedeemPromoCode(const FString& PromoCode, 
 	}));
 }
 
+TFuture<bool> URH_PlayerInventoryV2::CreateInventorySessionAsync(TOptional<ERHAPI_InventoryPlatform> Platform)
+{
+	using TCreateSession = RallyHereAPI::Traits_CreateNewInventorySessionByPlayerUuid;
+
+	TCreateSession::Request Request;
+	Request.PlayerUuid = GetPlayerUuid();
+	Request.AuthContext = GetAuthContext();
+	if (Platform.IsSet())
+	{
+		Request.InventorySessionCreateRequest.SetSessionPlatform(Platform.GetValue());
+	}
+	if (!Request.AuthContext.IsValid() || !Request.AuthContext->IsLoggedIn())
+	{
+		return MakeFulfilledPromise<bool>(false).GetFuture();
+	}
+
+	const int32 Priority = GetDefault<URH_IntegrationSettings>()->InventoryCreateSessionPriority;
+	return RH::Then(RH::CallAPI<TCreateSession>(RH_APIs::GetInventoryAPI(), Request, Priority), this, [](RH::TAPIResponse<TCreateSession> Response)
+	{
+		return Response.IsValid() && Response->IsSuccessful();
+	});
+}
+
 TFuture<FRH_InventoryOrderResult> URH_PlayerInventoryV2::SubmitOrder(TCreateOrder::Request&& Request, const TArray<FGuid>& LootUuids, const FString& PromoCode)
 {
 	using FGuard = RH::FutureDetail::TPromiseGuard<FRH_InventoryOrderResult>;
