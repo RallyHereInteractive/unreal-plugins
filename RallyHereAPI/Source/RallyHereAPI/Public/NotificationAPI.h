@@ -37,19 +37,19 @@ class FNotificationAPI;
  * 
  * - For the player themselves any of: `notification:player:self:*`, `notification:player:self:write`
 */
-struct RALLYHEREAPI_API FRequest_PlayerCreateNotification : public FRequest
+struct FRequest_PlayerCreateNotification : public FRequest
 {
-	FRequest_PlayerCreateNotification();
+	RALLYHEREAPI_API FRequest_PlayerCreateNotification();
 	virtual ~FRequest_PlayerCreateNotification() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -60,19 +60,19 @@ struct RALLYHEREAPI_API FRequest_PlayerCreateNotification : public FRequest
 };
 
 /** The response type for FRequest_PlayerCreateNotification */
-struct RALLYHEREAPI_API FResponse_PlayerCreateNotification : public FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerCreateNotification : public FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerCreateNotification(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerCreateNotification(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerCreateNotification() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -94,32 +94,32 @@ struct RALLYHEREAPI_API FResponse_PlayerCreateNotification : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_NotificationCreateResult& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_NotificationCreateResult& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -127,7 +127,7 @@ struct RALLYHEREAPI_API FResponse_PlayerCreateNotification : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerCreateNotification, const FResponse_PlayerCreateNotification&);
 
 /** @brief A helper metadata object for PlayerCreateNotification that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerCreateNotification
+struct Traits_PlayerCreateNotification
 {
 	/** The request type */
 	typedef FRequest_PlayerCreateNotification Request;
@@ -138,7 +138,7 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotification
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -148,7 +148,7 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotification
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -158,19 +158,19 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotification
  * 
  * - For any player (including themselves) any of: `notification:player:*`, `notification:player:self:*`, `notification:player:self:write`, `notification:player:write`
 */
-struct RALLYHEREAPI_API FRequest_PlayerCreateNotificationSelf : public FRequest
+struct FRequest_PlayerCreateNotificationSelf : public FRequest
 {
-	FRequest_PlayerCreateNotificationSelf();
+	RALLYHEREAPI_API FRequest_PlayerCreateNotificationSelf();
 	virtual ~FRequest_PlayerCreateNotificationSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -180,19 +180,19 @@ struct RALLYHEREAPI_API FRequest_PlayerCreateNotificationSelf : public FRequest
 };
 
 /** The response type for FRequest_PlayerCreateNotificationSelf */
-struct RALLYHEREAPI_API FResponse_PlayerCreateNotificationSelf : public FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerCreateNotificationSelf : public FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_NotificationCreateResult, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerCreateNotificationSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerCreateNotificationSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerCreateNotificationSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -214,32 +214,32 @@ struct RALLYHEREAPI_API FResponse_PlayerCreateNotificationSelf : public FRespons
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_NotificationCreateResult& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_NotificationCreateResult& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -247,7 +247,7 @@ struct RALLYHEREAPI_API FResponse_PlayerCreateNotificationSelf : public FRespons
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerCreateNotificationSelf, const FResponse_PlayerCreateNotificationSelf&);
 
 /** @brief A helper metadata object for PlayerCreateNotificationSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerCreateNotificationSelf
+struct Traits_PlayerCreateNotificationSelf
 {
 	/** The request type */
 	typedef FRequest_PlayerCreateNotificationSelf Request;
@@ -258,7 +258,7 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotificationSelf
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -268,7 +268,7 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotificationSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -283,19 +283,19 @@ struct RALLYHEREAPI_API Traits_PlayerCreateNotificationSelf
  * 
  * - For the player themselves any of: `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerGetNotificationById : public FRequest
+struct FRequest_PlayerGetNotificationById : public FRequest
 {
-	FRequest_PlayerGetNotificationById();
+	RALLYHEREAPI_API FRequest_PlayerGetNotificationById();
 	virtual ~FRequest_PlayerGetNotificationById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -306,19 +306,19 @@ struct RALLYHEREAPI_API FRequest_PlayerGetNotificationById : public FRequest
 };
 
 /** The response type for FRequest_PlayerGetNotificationById */
-struct RALLYHEREAPI_API FResponse_PlayerGetNotificationById : public FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerGetNotificationById : public FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerGetNotificationById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerGetNotificationById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerGetNotificationById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -340,37 +340,37 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationById : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notification& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notification& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `resource_not_found` - Notification could not be found 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -378,7 +378,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationById : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerGetNotificationById, const FResponse_PlayerGetNotificationById&);
 
 /** @brief A helper metadata object for PlayerGetNotificationById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerGetNotificationById
+struct Traits_PlayerGetNotificationById
 {
 	/** The request type */
 	typedef FRequest_PlayerGetNotificationById Request;
@@ -389,7 +389,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationById
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -399,7 +399,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -410,19 +410,19 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationById
  * 
  * - For any player (including themselves) any of: `notification:player:*`, `notification:player:read`, `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerGetNotificationByIdSelf : public FRequest
+struct FRequest_PlayerGetNotificationByIdSelf : public FRequest
 {
-	FRequest_PlayerGetNotificationByIdSelf();
+	RALLYHEREAPI_API FRequest_PlayerGetNotificationByIdSelf();
 	virtual ~FRequest_PlayerGetNotificationByIdSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -432,19 +432,19 @@ struct RALLYHEREAPI_API FRequest_PlayerGetNotificationByIdSelf : public FRequest
 };
 
 /** The response type for FRequest_PlayerGetNotificationByIdSelf */
-struct RALLYHEREAPI_API FResponse_PlayerGetNotificationByIdSelf : public FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerGetNotificationByIdSelf : public FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notification, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerGetNotificationByIdSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerGetNotificationByIdSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerGetNotificationByIdSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -466,37 +466,37 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationByIdSelf : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notification& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notification& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `resource_not_found` - Notification could not be found 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -504,7 +504,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationByIdSelf : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerGetNotificationByIdSelf, const FResponse_PlayerGetNotificationByIdSelf&);
 
 /** @brief A helper metadata object for PlayerGetNotificationByIdSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerGetNotificationByIdSelf
+struct Traits_PlayerGetNotificationByIdSelf
 {
 	/** The request type */
 	typedef FRequest_PlayerGetNotificationByIdSelf Request;
@@ -515,7 +515,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationByIdSelf
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -525,7 +525,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationByIdSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -549,19 +549,19 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationByIdSelf
  * 
  * - For the player themselves any of: `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerGetNotificationsPage : public FRequest
+struct FRequest_PlayerGetNotificationsPage : public FRequest
 {
-	FRequest_PlayerGetNotificationsPage();
+	RALLYHEREAPI_API FRequest_PlayerGetNotificationsPage();
 	virtual ~FRequest_PlayerGetNotificationsPage() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -578,19 +578,19 @@ struct RALLYHEREAPI_API FRequest_PlayerGetNotificationsPage : public FRequest
 };
 
 /** The response type for FRequest_PlayerGetNotificationsPage */
-struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPage : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerGetNotificationsPage : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerGetNotificationsPage(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerGetNotificationsPage(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerGetNotificationsPage() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -612,7 +612,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPage : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
 
 	/* Response 304
 	Not Modified
@@ -621,27 +621,27 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPage : public FResponseA
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -649,7 +649,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPage : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerGetNotificationsPage, const FResponse_PlayerGetNotificationsPage&);
 
 /** @brief A helper metadata object for PlayerGetNotificationsPage that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPage
+struct Traits_PlayerGetNotificationsPage
 {
 	/** The request type */
 	typedef FRequest_PlayerGetNotificationsPage Request;
@@ -660,7 +660,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPage
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -670,7 +670,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPage
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -690,19 +690,19 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPage
  * 
  * - For any player (including themselves) any of: `notification:player:*`, `notification:player:read`, `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerGetNotificationsPageSelf : public FRequest
+struct FRequest_PlayerGetNotificationsPageSelf : public FRequest
 {
-	FRequest_PlayerGetNotificationsPageSelf();
+	RALLYHEREAPI_API FRequest_PlayerGetNotificationsPageSelf();
 	virtual ~FRequest_PlayerGetNotificationsPageSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -718,19 +718,19 @@ struct RALLYHEREAPI_API FRequest_PlayerGetNotificationsPageSelf : public FReques
 };
 
 /** The response type for FRequest_PlayerGetNotificationsPageSelf */
-struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPageSelf : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerGetNotificationsPageSelf : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerGetNotificationsPageSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerGetNotificationsPageSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerGetNotificationsPageSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -752,7 +752,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPageSelf : public FRespo
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
 
 	/* Response 304
 	Not Modified
@@ -761,27 +761,27 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPageSelf : public FRespo
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -789,7 +789,7 @@ struct RALLYHEREAPI_API FResponse_PlayerGetNotificationsPageSelf : public FRespo
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerGetNotificationsPageSelf, const FResponse_PlayerGetNotificationsPageSelf&);
 
 /** @brief A helper metadata object for PlayerGetNotificationsPageSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPageSelf
+struct Traits_PlayerGetNotificationsPageSelf
 {
 	/** The request type */
 	typedef FRequest_PlayerGetNotificationsPageSelf Request;
@@ -800,7 +800,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPageSelf
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -810,7 +810,7 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPageSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -831,19 +831,19 @@ struct RALLYHEREAPI_API Traits_PlayerGetNotificationsPageSelf
  * 
  * - For the player themselves any of: `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerLongPollForNotifications : public FRequest
+struct FRequest_PlayerLongPollForNotifications : public FRequest
 {
-	FRequest_PlayerLongPollForNotifications();
+	RALLYHEREAPI_API FRequest_PlayerLongPollForNotifications();
 	virtual ~FRequest_PlayerLongPollForNotifications() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -861,19 +861,19 @@ struct RALLYHEREAPI_API FRequest_PlayerLongPollForNotifications : public FReques
 };
 
 /** The response type for FRequest_PlayerLongPollForNotifications */
-struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotifications : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerLongPollForNotifications : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerLongPollForNotifications(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerLongPollForNotifications(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerLongPollForNotifications() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -895,32 +895,32 @@ struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotifications : public FRespo
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -928,7 +928,7 @@ struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotifications : public FRespo
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerLongPollForNotifications, const FResponse_PlayerLongPollForNotifications&);
 
 /** @brief A helper metadata object for PlayerLongPollForNotifications that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerLongPollForNotifications
+struct Traits_PlayerLongPollForNotifications
 {
 	/** The request type */
 	typedef FRequest_PlayerLongPollForNotifications Request;
@@ -939,7 +939,7 @@ struct RALLYHEREAPI_API Traits_PlayerLongPollForNotifications
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -949,7 +949,7 @@ struct RALLYHEREAPI_API Traits_PlayerLongPollForNotifications
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -966,19 +966,19 @@ struct RALLYHEREAPI_API Traits_PlayerLongPollForNotifications
  * 
  * - For any player (including themselves) any of: `notification:player:*`, `notification:player:read`, `notification:player:self:*`, `notification:player:self:read`
 */
-struct RALLYHEREAPI_API FRequest_PlayerLongPollForNotificationsSelf : public FRequest
+struct FRequest_PlayerLongPollForNotificationsSelf : public FRequest
 {
-	FRequest_PlayerLongPollForNotificationsSelf();
+	RALLYHEREAPI_API FRequest_PlayerLongPollForNotificationsSelf();
 	virtual ~FRequest_PlayerLongPollForNotificationsSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -995,19 +995,19 @@ struct RALLYHEREAPI_API FRequest_PlayerLongPollForNotificationsSelf : public FRe
 };
 
 /** The response type for FRequest_PlayerLongPollForNotificationsSelf */
-struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotificationsSelf : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_PlayerLongPollForNotificationsSelf : public FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Notifications, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_PlayerLongPollForNotificationsSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_PlayerLongPollForNotificationsSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_PlayerLongPollForNotificationsSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1029,32 +1029,32 @@ struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotificationsSelf : public FR
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Notifications& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `bad_id` - Passed client id is not a valid id 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	 Error Codes: - `too_many_listening_to_single_client` - An enumeration. 
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 503
 	 Error Codes: - `connection_limit_reached` - An enumeration. 
 	*/
-	bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor503(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -1062,7 +1062,7 @@ struct RALLYHEREAPI_API FResponse_PlayerLongPollForNotificationsSelf : public FR
 DECLARE_DELEGATE_OneParam(FDelegate_PlayerLongPollForNotificationsSelf, const FResponse_PlayerLongPollForNotificationsSelf&);
 
 /** @brief A helper metadata object for PlayerLongPollForNotificationsSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_PlayerLongPollForNotificationsSelf
+struct Traits_PlayerLongPollForNotificationsSelf
 {
 	/** The request type */
 	typedef FRequest_PlayerLongPollForNotificationsSelf Request;
@@ -1073,7 +1073,7 @@ struct RALLYHEREAPI_API Traits_PlayerLongPollForNotificationsSelf
 	/** The API object that supports this API call */
 	typedef FNotificationAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1083,7 +1083,7 @@ struct RALLYHEREAPI_API Traits_PlayerLongPollForNotificationsSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

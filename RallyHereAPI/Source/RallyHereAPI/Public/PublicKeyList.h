@@ -20,7 +20,7 @@
  * @brief List of public keys for verifying Access Token JWTs.  This is in the JWK Set format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-5
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_PublicKeyList : public FRHAPI_Model
+struct FRHAPI_PublicKeyList : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -31,14 +31,14 @@ struct RALLYHEREAPI_API FRHAPI_PublicKeyList : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief List of public keys for verifying Access Token JWTs */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

@@ -44,19 +44,19 @@ class FSettingsAPI;
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteAllPlayerIdSettingsForSettingType : public FRequest
+struct FRequest_DeleteAllPlayerIdSettingsForSettingType : public FRequest
 {
-	FRequest_DeleteAllPlayerIdSettingsForSettingType();
+	RALLYHEREAPI_API FRequest_DeleteAllPlayerIdSettingsForSettingType();
 	virtual ~FRequest_DeleteAllPlayerIdSettingsForSettingType() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -74,19 +74,19 @@ struct RALLYHEREAPI_API FRequest_DeleteAllPlayerIdSettingsForSettingType : publi
 };
 
 /** The response type for FRequest_DeleteAllPlayerIdSettingsForSettingType */
-struct RALLYHEREAPI_API FResponse_DeleteAllPlayerIdSettingsForSettingType : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteAllPlayerIdSettingsForSettingType : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteAllPlayerIdSettingsForSettingType(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteAllPlayerIdSettingsForSettingType(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteAllPlayerIdSettingsForSettingType() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -108,22 +108,22 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerIdSettingsForSettingType : publ
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -132,7 +132,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerIdSettingsForSettingType : publ
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -140,7 +140,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerIdSettingsForSettingType : publ
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteAllPlayerIdSettingsForSettingType, const FResponse_DeleteAllPlayerIdSettingsForSettingType&);
 
 /** @brief A helper metadata object for DeleteAllPlayerIdSettingsForSettingType that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteAllPlayerIdSettingsForSettingType
+struct Traits_DeleteAllPlayerIdSettingsForSettingType
 {
 	/** The request type */
 	typedef FRequest_DeleteAllPlayerIdSettingsForSettingType Request;
@@ -151,7 +151,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerIdSettingsForSettingType
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -161,7 +161,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerIdSettingsForSettingType
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -182,19 +182,19 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerIdSettingsForSettingType
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingType : public FRequest
+struct FRequest_DeleteAllPlayerUuidSettingsForSettingType : public FRequest
 {
-	FRequest_DeleteAllPlayerUuidSettingsForSettingType();
+	RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingType();
 	virtual ~FRequest_DeleteAllPlayerUuidSettingsForSettingType() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -213,19 +213,19 @@ struct RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingType : pub
 };
 
 /** The response type for FRequest_DeleteAllPlayerUuidSettingsForSettingType */
-struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingType : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteAllPlayerUuidSettingsForSettingType : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteAllPlayerUuidSettingsForSettingType(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingType(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteAllPlayerUuidSettingsForSettingType() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -247,22 +247,22 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingType : pu
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -271,7 +271,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingType : pu
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -279,7 +279,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingType : pu
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteAllPlayerUuidSettingsForSettingType, const FResponse_DeleteAllPlayerUuidSettingsForSettingType&);
 
 /** @brief A helper metadata object for DeleteAllPlayerUuidSettingsForSettingType that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingType
+struct Traits_DeleteAllPlayerUuidSettingsForSettingType
 {
 	/** The request type */
 	typedef FRequest_DeleteAllPlayerUuidSettingsForSettingType Request;
@@ -290,7 +290,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingType
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -300,7 +300,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingType
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -321,19 +321,19 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingType
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf : public FRequest
+struct FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf : public FRequest
 {
-	FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf();
+	RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf();
 	virtual ~FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -350,19 +350,19 @@ struct RALLYHEREAPI_API FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf :
 };
 
 /** The response type for FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf */
-struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -384,22 +384,22 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf 
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -408,7 +408,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -416,7 +416,7 @@ struct RALLYHEREAPI_API FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf 
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteAllPlayerUuidSettingsForSettingTypeSelf, const FResponse_DeleteAllPlayerUuidSettingsForSettingTypeSelf&);
 
 /** @brief A helper metadata object for DeleteAllPlayerUuidSettingsForSettingTypeSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingTypeSelf
+struct Traits_DeleteAllPlayerUuidSettingsForSettingTypeSelf
 {
 	/** The request type */
 	typedef FRequest_DeleteAllPlayerUuidSettingsForSettingTypeSelf Request;
@@ -427,7 +427,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingTypeSelf
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -437,7 +437,7 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingTypeSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -458,19 +458,19 @@ struct RALLYHEREAPI_API Traits_DeleteAllPlayerUuidSettingsForSettingTypeSelf
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerIdSetting : public FRequest
+struct FRequest_DeleteSinglePlayerIdSetting : public FRequest
 {
-	FRequest_DeleteSinglePlayerIdSetting();
+	RALLYHEREAPI_API FRequest_DeleteSinglePlayerIdSetting();
 	virtual ~FRequest_DeleteSinglePlayerIdSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -491,19 +491,19 @@ struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerIdSetting : public FRequest
 };
 
 /** The response type for FRequest_DeleteSinglePlayerIdSetting */
-struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerIdSetting : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteSinglePlayerIdSetting : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteSinglePlayerIdSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -525,22 +525,22 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerIdSetting : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -549,7 +549,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerIdSetting : public FResponse
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -557,7 +557,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerIdSetting : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteSinglePlayerIdSetting, const FResponse_DeleteSinglePlayerIdSetting&);
 
 /** @brief A helper metadata object for DeleteSinglePlayerIdSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteSinglePlayerIdSetting
+struct Traits_DeleteSinglePlayerIdSetting
 {
 	/** The request type */
 	typedef FRequest_DeleteSinglePlayerIdSetting Request;
@@ -568,7 +568,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerIdSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -578,7 +578,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerIdSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -599,19 +599,19 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerIdSetting
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSetting : public FRequest
+struct FRequest_DeleteSinglePlayerUuidSetting : public FRequest
 {
-	FRequest_DeleteSinglePlayerUuidSetting();
+	RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSetting();
 	virtual ~FRequest_DeleteSinglePlayerUuidSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -632,19 +632,19 @@ struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSetting : public FRequest
 };
 
 /** The response type for FRequest_DeleteSinglePlayerUuidSetting */
-struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSetting : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteSinglePlayerUuidSetting : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteSinglePlayerUuidSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -666,22 +666,22 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSetting : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -690,7 +690,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSetting : public FRespon
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -698,7 +698,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSetting : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteSinglePlayerUuidSetting, const FResponse_DeleteSinglePlayerUuidSetting&);
 
 /** @brief A helper metadata object for DeleteSinglePlayerUuidSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSetting
+struct Traits_DeleteSinglePlayerUuidSetting
 {
 	/** The request type */
 	typedef FRequest_DeleteSinglePlayerUuidSetting Request;
@@ -709,7 +709,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -719,7 +719,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -740,19 +740,19 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSetting
  * 
  * - For the player themselves : `setting:internal:write:self`
 */
-struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSettingSelf : public FRequest
+struct FRequest_DeleteSinglePlayerUuidSettingSelf : public FRequest
 {
-	FRequest_DeleteSinglePlayerUuidSettingSelf();
+	RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSettingSelf();
 	virtual ~FRequest_DeleteSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -771,19 +771,19 @@ struct RALLYHEREAPI_API FRequest_DeleteSinglePlayerUuidSettingSelf : public FReq
 };
 
 /** The response type for FRequest_DeleteSinglePlayerUuidSettingSelf */
-struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -805,22 +805,22 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSettingSelf : public FRe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `does_not_exist` - Setting Key(s) do not exist         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -829,7 +829,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSettingSelf : public FRe
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -837,7 +837,7 @@ struct RALLYHEREAPI_API FResponse_DeleteSinglePlayerUuidSettingSelf : public FRe
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteSinglePlayerUuidSettingSelf, const FResponse_DeleteSinglePlayerUuidSettingSelf&);
 
 /** @brief A helper metadata object for DeleteSinglePlayerUuidSettingSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSettingSelf
+struct Traits_DeleteSinglePlayerUuidSettingSelf
 {
 	/** The request type */
 	typedef FRequest_DeleteSinglePlayerUuidSettingSelf Request;
@@ -848,7 +848,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSettingSelf
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -858,7 +858,7 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSettingSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -879,19 +879,19 @@ struct RALLYHEREAPI_API Traits_DeleteSinglePlayerUuidSettingSelf
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPlayerIdSettingsForSettingType : public FRequest
+struct FRequest_GetAllPlayerIdSettingsForSettingType : public FRequest
 {
-	FRequest_GetAllPlayerIdSettingsForSettingType();
+	RALLYHEREAPI_API FRequest_GetAllPlayerIdSettingsForSettingType();
 	virtual ~FRequest_GetAllPlayerIdSettingsForSettingType() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -914,19 +914,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPlayerIdSettingsForSettingType : public F
 };
 
 /** The response type for FRequest_GetAllPlayerIdSettingsForSettingType */
-struct RALLYHEREAPI_API FResponse_GetAllPlayerIdSettingsForSettingType : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetAllPlayerIdSettingsForSettingType : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAllPlayerIdSettingsForSettingType(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPlayerIdSettingsForSettingType(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPlayerIdSettingsForSettingType() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -973,34 +973,34 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerIdSettingsForSettingType : public 
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1009,7 +1009,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerIdSettingsForSettingType : public 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1017,7 +1017,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerIdSettingsForSettingType : public 
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPlayerIdSettingsForSettingType, const FResponse_GetAllPlayerIdSettingsForSettingType&);
 
 /** @brief A helper metadata object for GetAllPlayerIdSettingsForSettingType that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPlayerIdSettingsForSettingType
+struct Traits_GetAllPlayerIdSettingsForSettingType
 {
 	/** The request type */
 	typedef FRequest_GetAllPlayerIdSettingsForSettingType Request;
@@ -1028,7 +1028,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerIdSettingsForSettingType
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1038,7 +1038,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerIdSettingsForSettingType
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1059,19 +1059,19 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerIdSettingsForSettingType
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingType : public FRequest
+struct FRequest_GetAllPlayerUuidSettingsForSettingType : public FRequest
 {
-	FRequest_GetAllPlayerUuidSettingsForSettingType();
+	RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingType();
 	virtual ~FRequest_GetAllPlayerUuidSettingsForSettingType() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1094,19 +1094,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingType : public
 };
 
 /** The response type for FRequest_GetAllPlayerUuidSettingsForSettingType */
-struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingType : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetAllPlayerUuidSettingsForSettingType : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAllPlayerUuidSettingsForSettingType(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingType(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPlayerUuidSettingsForSettingType() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1153,34 +1153,34 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingType : publi
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1189,7 +1189,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingType : publi
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1197,7 +1197,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingType : publi
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPlayerUuidSettingsForSettingType, const FResponse_GetAllPlayerUuidSettingsForSettingType&);
 
 /** @brief A helper metadata object for GetAllPlayerUuidSettingsForSettingType that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingType
+struct Traits_GetAllPlayerUuidSettingsForSettingType
 {
 	/** The request type */
 	typedef FRequest_GetAllPlayerUuidSettingsForSettingType Request;
@@ -1208,7 +1208,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingType
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1218,7 +1218,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingType
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1239,19 +1239,19 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingType
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf : public FRequest
+struct FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf : public FRequest
 {
-	FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf();
+	RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf();
 	virtual ~FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1272,19 +1272,19 @@ struct RALLYHEREAPI_API FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf : pu
 };
 
 /** The response type for FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf */
-struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1331,34 +1331,34 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf : p
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1367,7 +1367,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf : p
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1375,7 +1375,7 @@ struct RALLYHEREAPI_API FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf : p
 DECLARE_DELEGATE_OneParam(FDelegate_GetAllPlayerUuidSettingsForSettingTypeSelf, const FResponse_GetAllPlayerUuidSettingsForSettingTypeSelf&);
 
 /** @brief A helper metadata object for GetAllPlayerUuidSettingsForSettingTypeSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingTypeSelf
+struct Traits_GetAllPlayerUuidSettingsForSettingTypeSelf
 {
 	/** The request type */
 	typedef FRequest_GetAllPlayerUuidSettingsForSettingTypeSelf Request;
@@ -1386,7 +1386,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingTypeSelf
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1396,7 +1396,7 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingTypeSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1407,19 +1407,19 @@ struct RALLYHEREAPI_API Traits_GetAllPlayerUuidSettingsForSettingTypeSelf
  * 
  * - For any player (including themselves) any of: `setting-config:read`, `setting:*:*`
 */
-struct RALLYHEREAPI_API FRequest_GetConfigForAllSettingTypes : public FRequest
+struct FRequest_GetConfigForAllSettingTypes : public FRequest
 {
-	FRequest_GetConfigForAllSettingTypes();
+	RALLYHEREAPI_API FRequest_GetConfigForAllSettingTypes();
 	virtual ~FRequest_GetConfigForAllSettingTypes() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1436,19 +1436,19 @@ struct RALLYHEREAPI_API FRequest_GetConfigForAllSettingTypes : public FRequest
 };
 
 /** The response type for FRequest_GetConfigForAllSettingTypes */
-struct RALLYHEREAPI_API FResponse_GetConfigForAllSettingTypes : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingType>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetConfigForAllSettingTypes : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingType>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingType>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetConfigForAllSettingTypes(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetConfigForAllSettingTypes(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetConfigForAllSettingTypes() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1495,24 +1495,24 @@ struct RALLYHEREAPI_API FResponse_GetConfigForAllSettingTypes : public FResponse
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingType>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingType>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1521,7 +1521,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForAllSettingTypes : public FResponse
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1529,7 +1529,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForAllSettingTypes : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_GetConfigForAllSettingTypes, const FResponse_GetConfigForAllSettingTypes&);
 
 /** @brief A helper metadata object for GetConfigForAllSettingTypes that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetConfigForAllSettingTypes
+struct Traits_GetConfigForAllSettingTypes
 {
 	/** The request type */
 	typedef FRequest_GetConfigForAllSettingTypes Request;
@@ -1540,7 +1540,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForAllSettingTypes
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1550,7 +1550,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForAllSettingTypes
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1561,19 +1561,19 @@ struct RALLYHEREAPI_API Traits_GetConfigForAllSettingTypes
  * 
  * - For any player (including themselves) any of: `setting-config:read`, `setting:*:*`
 */
-struct RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAllVersions : public FRequest
+struct FRequest_GetConfigForSingleSettingTypeAllVersions : public FRequest
 {
-	FRequest_GetConfigForSingleSettingTypeAllVersions();
+	RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAllVersions();
 	virtual ~FRequest_GetConfigForSingleSettingTypeAllVersions() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1591,19 +1591,19 @@ struct RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAllVersions : publ
 };
 
 /** The response type for FRequest_GetConfigForSingleSettingTypeAllVersions */
-struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAllVersions : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingTypeVersion>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetConfigForSingleSettingTypeAllVersions : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingTypeVersion>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingTypeVersion>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetConfigForSingleSettingTypeAllVersions(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAllVersions(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetConfigForSingleSettingTypeAllVersions() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1650,29 +1650,29 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAllVersions : pub
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingTypeVersion>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingTypeVersion>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1681,7 +1681,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAllVersions : pub
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1689,7 +1689,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAllVersions : pub
 DECLARE_DELEGATE_OneParam(FDelegate_GetConfigForSingleSettingTypeAllVersions, const FResponse_GetConfigForSingleSettingTypeAllVersions&);
 
 /** @brief A helper metadata object for GetConfigForSingleSettingTypeAllVersions that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAllVersions
+struct Traits_GetConfigForSingleSettingTypeAllVersions
 {
 	/** The request type */
 	typedef FRequest_GetConfigForSingleSettingTypeAllVersions Request;
@@ -1700,7 +1700,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAllVersions
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1710,7 +1710,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAllVersions
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1721,19 +1721,19 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAllVersions
  * 
  * - For any player (including themselves) any of: `setting-config:read`, `setting:*:*`
 */
-struct RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAndVersion : public FRequest
+struct FRequest_GetConfigForSingleSettingTypeAndVersion : public FRequest
 {
-	FRequest_GetConfigForSingleSettingTypeAndVersion();
+	RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAndVersion();
 	virtual ~FRequest_GetConfigForSingleSettingTypeAndVersion() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1752,19 +1752,19 @@ struct RALLYHEREAPI_API FRequest_GetConfigForSingleSettingTypeAndVersion : publi
 };
 
 /** The response type for FRequest_GetConfigForSingleSettingTypeAndVersion */
-struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAndVersion : public FResponseAccessorTemplate<FRHAPI_SettingTypeVersion, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetConfigForSingleSettingTypeAndVersion : public FResponseAccessorTemplate<FRHAPI_SettingTypeVersion, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SettingTypeVersion, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetConfigForSingleSettingTypeAndVersion(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAndVersion(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetConfigForSingleSettingTypeAndVersion() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1811,29 +1811,29 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAndVersion : publ
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SettingTypeVersion& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SettingTypeVersion& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `setting_version_id_not_found` - The setting Version was not found for that type 
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -1842,7 +1842,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAndVersion : publ
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1850,7 +1850,7 @@ struct RALLYHEREAPI_API FResponse_GetConfigForSingleSettingTypeAndVersion : publ
 DECLARE_DELEGATE_OneParam(FDelegate_GetConfigForSingleSettingTypeAndVersion, const FResponse_GetConfigForSingleSettingTypeAndVersion&);
 
 /** @brief A helper metadata object for GetConfigForSingleSettingTypeAndVersion that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAndVersion
+struct Traits_GetConfigForSingleSettingTypeAndVersion
 {
 	/** The request type */
 	typedef FRequest_GetConfigForSingleSettingTypeAndVersion Request;
@@ -1861,7 +1861,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAndVersion
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1871,7 +1871,7 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAndVersion
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1892,19 +1892,19 @@ struct RALLYHEREAPI_API Traits_GetConfigForSingleSettingTypeAndVersion
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetSinglePlayerIdSetting : public FRequest
+struct FRequest_GetSinglePlayerIdSetting : public FRequest
 {
-	FRequest_GetSinglePlayerIdSetting();
+	RALLYHEREAPI_API FRequest_GetSinglePlayerIdSetting();
 	virtual ~FRequest_GetSinglePlayerIdSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1927,19 +1927,19 @@ struct RALLYHEREAPI_API FRequest_GetSinglePlayerIdSetting : public FRequest
 };
 
 /** The response type for FRequest_GetSinglePlayerIdSetting */
-struct RALLYHEREAPI_API FResponse_GetSinglePlayerIdSetting : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetSinglePlayerIdSetting : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetSinglePlayerIdSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1986,34 +1986,34 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerIdSetting : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `not_found` - The setting key was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2022,7 +2022,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerIdSetting : public FResponseAcc
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2030,7 +2030,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerIdSetting : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_GetSinglePlayerIdSetting, const FResponse_GetSinglePlayerIdSetting&);
 
 /** @brief A helper metadata object for GetSinglePlayerIdSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetSinglePlayerIdSetting
+struct Traits_GetSinglePlayerIdSetting
 {
 	/** The request type */
 	typedef FRequest_GetSinglePlayerIdSetting Request;
@@ -2041,7 +2041,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerIdSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2051,7 +2051,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerIdSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2072,19 +2072,19 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerIdSetting
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSetting : public FRequest
+struct FRequest_GetSinglePlayerUuidSetting : public FRequest
 {
-	FRequest_GetSinglePlayerUuidSetting();
+	RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSetting();
 	virtual ~FRequest_GetSinglePlayerUuidSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2107,19 +2107,19 @@ struct RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSetting : public FRequest
 };
 
 /** The response type for FRequest_GetSinglePlayerUuidSetting */
-struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSetting : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetSinglePlayerUuidSetting : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetSinglePlayerUuidSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2166,34 +2166,34 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSetting : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `not_found` - The setting key was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2202,7 +2202,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSetting : public FResponseA
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2210,7 +2210,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSetting : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_GetSinglePlayerUuidSetting, const FResponse_GetSinglePlayerUuidSetting&);
 
 /** @brief A helper metadata object for GetSinglePlayerUuidSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSetting
+struct Traits_GetSinglePlayerUuidSetting
 {
 	/** The request type */
 	typedef FRequest_GetSinglePlayerUuidSetting Request;
@@ -2221,7 +2221,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2231,7 +2231,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2252,19 +2252,19 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSetting
  * 
  * - For the player themselves : `setting:internal:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSettingSelf : public FRequest
+struct FRequest_GetSinglePlayerUuidSettingSelf : public FRequest
 {
-	FRequest_GetSinglePlayerUuidSettingSelf();
+	RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSettingSelf();
 	virtual ~FRequest_GetSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2285,19 +2285,19 @@ struct RALLYHEREAPI_API FRequest_GetSinglePlayerUuidSettingSelf : public FReques
 };
 
 /** The response type for FRequest_GetSinglePlayerUuidSettingSelf */
-struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SettingData, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2344,34 +2344,34 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSettingSelf : public FRespo
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SettingData& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 400
 	 Error Codes: - `setting_type_not_supported` - The setting type is not supported at this time.  Contact an administrator 
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	 Error Codes: - `setting_type_id_not_found` - The setting type ID was not found - `not_found` - The setting key was not found         
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2380,7 +2380,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSettingSelf : public FRespo
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2388,7 +2388,7 @@ struct RALLYHEREAPI_API FResponse_GetSinglePlayerUuidSettingSelf : public FRespo
 DECLARE_DELEGATE_OneParam(FDelegate_GetSinglePlayerUuidSettingSelf, const FResponse_GetSinglePlayerUuidSettingSelf&);
 
 /** @brief A helper metadata object for GetSinglePlayerUuidSettingSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSettingSelf
+struct Traits_GetSinglePlayerUuidSettingSelf
 {
 	/** The request type */
 	typedef FRequest_GetSinglePlayerUuidSettingSelf Request;
@@ -2399,7 +2399,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSettingSelf
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2409,7 +2409,7 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSettingSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2437,19 +2437,19 @@ struct RALLYHEREAPI_API Traits_GetSinglePlayerUuidSettingSelf
  * * Setting Type `loadout` - Version `1` - key `create` - creates a new loadout and returns the new key and document in the response.  All items keys will be given a new key 
  * * Setting Type `loadout` - Version `1` - key is integer - Modify an existing loadout.  If it does not exist, a 404 response with the `does_not_exist` error code.  When modifying loadout items, item keys that convert into integers/longs are treated as updates (and will error the update if they are not valid), all others are treated as creates and will be given a new key.
 */
-struct RALLYHEREAPI_API FRequest_SetSinglePlayerIdSetting : public FRequest
+struct FRequest_SetSinglePlayerIdSetting : public FRequest
 {
-	FRequest_SetSinglePlayerIdSetting();
+	RALLYHEREAPI_API FRequest_SetSinglePlayerIdSetting();
 	virtual ~FRequest_SetSinglePlayerIdSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2471,19 +2471,19 @@ struct RALLYHEREAPI_API FRequest_SetSinglePlayerIdSetting : public FRequest
 };
 
 /** The response type for FRequest_SetSinglePlayerIdSetting */
-struct RALLYHEREAPI_API FResponse_SetSinglePlayerIdSetting : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_SetSinglePlayerIdSetting : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_SetSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_SetSinglePlayerIdSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_SetSinglePlayerIdSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2530,24 +2530,24 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerIdSetting : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2556,7 +2556,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerIdSetting : public FResponseAcc
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2564,7 +2564,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerIdSetting : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_SetSinglePlayerIdSetting, const FResponse_SetSinglePlayerIdSetting&);
 
 /** @brief A helper metadata object for SetSinglePlayerIdSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_SetSinglePlayerIdSetting
+struct Traits_SetSinglePlayerIdSetting
 {
 	/** The request type */
 	typedef FRequest_SetSinglePlayerIdSetting Request;
@@ -2575,7 +2575,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerIdSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2585,7 +2585,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerIdSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2613,19 +2613,19 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerIdSetting
  * * Setting Type `loadout` - Version `1` - key `create` - creates a new loadout and returns the new key and document in the response.  All items keys will be given a new key 
  * * Setting Type `loadout` - Version `1` - key is integer - Modify an existing loadout.  If it does not exist, a 404 response with the `does_not_exist` error code.  When modifying loadout items, item keys that convert into integers/longs are treated as updates (and will error the update if they are not valid), all others are treated as creates and will be given a new key.
 */
-struct RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSetting : public FRequest
+struct FRequest_SetSinglePlayerUuidSetting : public FRequest
 {
-	FRequest_SetSinglePlayerUuidSetting();
+	RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSetting();
 	virtual ~FRequest_SetSinglePlayerUuidSetting() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2647,19 +2647,19 @@ struct RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSetting : public FRequest
 };
 
 /** The response type for FRequest_SetSinglePlayerUuidSetting */
-struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSetting : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_SetSinglePlayerUuidSetting : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_SetSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSetting(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_SetSinglePlayerUuidSetting() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2706,24 +2706,24 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSetting : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2732,7 +2732,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSetting : public FResponseA
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2740,7 +2740,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSetting : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_SetSinglePlayerUuidSetting, const FResponse_SetSinglePlayerUuidSetting&);
 
 /** @brief A helper metadata object for SetSinglePlayerUuidSetting that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSetting
+struct Traits_SetSinglePlayerUuidSetting
 {
 	/** The request type */
 	typedef FRequest_SetSinglePlayerUuidSetting Request;
@@ -2751,7 +2751,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSetting
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2761,7 +2761,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSetting
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2789,19 +2789,19 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSetting
  * * Setting Type `loadout` - Version `1` - key `create` - creates a new loadout and returns the new key and document in the response.  All items keys will be given a new key 
  * * Setting Type `loadout` - Version `1` - key is integer - Modify an existing loadout.  If it does not exist, a 404 response with the `does_not_exist` error code.  When modifying loadout items, item keys that convert into integers/longs are treated as updates (and will error the update if they are not valid), all others are treated as creates and will be given a new key.
 */
-struct RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSettingSelf : public FRequest
+struct FRequest_SetSinglePlayerUuidSettingSelf : public FRequest
 {
-	FRequest_SetSinglePlayerUuidSettingSelf();
+	RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSettingSelf();
 	virtual ~FRequest_SetSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2821,19 +2821,19 @@ struct RALLYHEREAPI_API FRequest_SetSinglePlayerUuidSettingSelf : public FReques
 };
 
 /** The response type for FRequest_SetSinglePlayerUuidSettingSelf */
-struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_SetSinglePlayerUuidSettingSelf : public FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TMap<FString, FRHAPI_SettingData>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_SetSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSettingSelf(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_SetSinglePlayerUuidSettingSelf() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2880,24 +2880,24 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSettingSelf : public FRespo
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TMap<FString, FRHAPI_SettingData>& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader200_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader200_LastModified() const;
 
 	/* Response 304
 	The resource has not been modified from the provided preconditions.
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader304_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader304_ETag() const;
 	/* The Last-Modified date for the resource.  Used for caching and preconditions. */
-	TOptional<FDateTime> GetHeader304_LastModified() const;
+	RALLYHEREAPI_API TOptional<FDateTime> GetHeader304_LastModified() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource does not meet the provided preconditions.
@@ -2906,7 +2906,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSettingSelf : public FRespo
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2914,7 +2914,7 @@ struct RALLYHEREAPI_API FResponse_SetSinglePlayerUuidSettingSelf : public FRespo
 DECLARE_DELEGATE_OneParam(FDelegate_SetSinglePlayerUuidSettingSelf, const FResponse_SetSinglePlayerUuidSettingSelf&);
 
 /** @brief A helper metadata object for SetSinglePlayerUuidSettingSelf that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSettingSelf
+struct Traits_SetSinglePlayerUuidSettingSelf
 {
 	/** The request type */
 	typedef FRequest_SetSinglePlayerUuidSettingSelf Request;
@@ -2925,7 +2925,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSettingSelf
 	/** The API object that supports this API call */
 	typedef FSettingsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2935,7 +2935,7 @@ struct RALLYHEREAPI_API Traits_SetSinglePlayerUuidSettingSelf
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

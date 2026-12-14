@@ -20,7 +20,7 @@
  * @brief A KeyClaim is a reward a player for fulfilling requirements of an eternal marketing campaign. Once the player has completed the requirements of the campaign and have been assigned a sku of the campaign by the Platform, invoke Process Key Entitlements to consume the sku from the Platform for a Key Claim.
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_KeyClaim : public FRHAPI_Model
+struct FRHAPI_KeyClaim : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -31,14 +31,14 @@ struct RALLYHEREAPI_API FRHAPI_KeyClaim : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	ERHAPI_Portal PortalId_Optional{  };

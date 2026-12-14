@@ -20,7 +20,7 @@
  * @brief Request to Update Inventory by an existing Inventory ID. If the Inventory entry does not exist, then the request will fail.
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_UpdateInventoryRequestById : public FRHAPI_Model
+struct FRHAPI_UpdateInventoryRequestById : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -31,14 +31,14 @@ struct RALLYHEREAPI_API FRHAPI_UpdateInventoryRequestById : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	ERHAPI_InventoryBucket Bucket_Optional{  };

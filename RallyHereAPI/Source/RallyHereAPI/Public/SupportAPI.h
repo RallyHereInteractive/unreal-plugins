@@ -33,19 +33,19 @@ class FSupportAPI;
  * 
  * - For any user (including themselves) any of: `support:log:write`, `user:*`
 */
-struct RALLYHEREAPI_API FRequest_CreateSupportLog : public FRequest
+struct FRequest_CreateSupportLog : public FRequest
 {
-	FRequest_CreateSupportLog();
+	RALLYHEREAPI_API FRequest_CreateSupportLog();
 	virtual ~FRequest_CreateSupportLog() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -55,19 +55,19 @@ struct RALLYHEREAPI_API FRequest_CreateSupportLog : public FRequest
 };
 
 /** The response type for FRequest_CreateSupportLog */
-struct RALLYHEREAPI_API FResponse_CreateSupportLog : public FResponseAccessorTemplate<FRHAPI_SupportLogEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_CreateSupportLog : public FResponseAccessorTemplate<FRHAPI_SupportLogEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SupportLogEntry, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_CreateSupportLog(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_CreateSupportLog(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_CreateSupportLog() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -89,27 +89,27 @@ struct RALLYHEREAPI_API FResponse_CreateSupportLog : public FResponseAccessorTem
 	/* Response 201
 	Successful Response
 	*/
-	bool TryGetContentFor201(FRHAPI_SupportLogEntry& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor201(FRHAPI_SupportLogEntry& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -117,7 +117,7 @@ struct RALLYHEREAPI_API FResponse_CreateSupportLog : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_CreateSupportLog, const FResponse_CreateSupportLog&);
 
 /** @brief A helper metadata object for CreateSupportLog that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_CreateSupportLog
+struct Traits_CreateSupportLog
 {
 	/** The request type */
 	typedef FRequest_CreateSupportLog Request;
@@ -128,7 +128,7 @@ struct RALLYHEREAPI_API Traits_CreateSupportLog
 	/** The API object that supports this API call */
 	typedef FSupportAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -138,7 +138,7 @@ struct RALLYHEREAPI_API Traits_CreateSupportLog
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -149,19 +149,19 @@ struct RALLYHEREAPI_API Traits_CreateSupportLog
  * 
  * - For any user (including themselves) any of: `support:log:read`, `user:*`
 */
-struct RALLYHEREAPI_API FRequest_GetSupportLogs : public FRequest
+struct FRequest_GetSupportLogs : public FRequest
 {
-	FRequest_GetSupportLogs();
+	RALLYHEREAPI_API FRequest_GetSupportLogs();
 	virtual ~FRequest_GetSupportLogs() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -178,19 +178,19 @@ struct RALLYHEREAPI_API FRequest_GetSupportLogs : public FRequest
 };
 
 /** The response type for FRequest_GetSupportLogs */
-struct RALLYHEREAPI_API FResponse_GetSupportLogs : public FResponseAccessorTemplate<FRHAPI_SupportLogPageResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetSupportLogs : public FResponseAccessorTemplate<FRHAPI_SupportLogPageResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_SupportLogPageResponse, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetSupportLogs(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetSupportLogs(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetSupportLogs() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -212,27 +212,27 @@ struct RALLYHEREAPI_API FResponse_GetSupportLogs : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_SupportLogPageResponse& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_SupportLogPageResponse& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -240,7 +240,7 @@ struct RALLYHEREAPI_API FResponse_GetSupportLogs : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_GetSupportLogs, const FResponse_GetSupportLogs&);
 
 /** @brief A helper metadata object for GetSupportLogs that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetSupportLogs
+struct Traits_GetSupportLogs
 {
 	/** The request type */
 	typedef FRequest_GetSupportLogs Request;
@@ -251,7 +251,7 @@ struct RALLYHEREAPI_API Traits_GetSupportLogs
 	/** The API object that supports this API call */
 	typedef FSupportAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -261,7 +261,7 @@ struct RALLYHEREAPI_API Traits_GetSupportLogs
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

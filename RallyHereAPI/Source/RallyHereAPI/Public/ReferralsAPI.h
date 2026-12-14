@@ -35,19 +35,19 @@ class FReferralsAPI;
  * 
  * - For the player themselves : `refer:set:self`
 */
-struct RALLYHEREAPI_API FRequest_GenerateReferralCode : public FRequest
+struct FRequest_GenerateReferralCode : public FRequest
 {
-	FRequest_GenerateReferralCode();
+	RALLYHEREAPI_API FRequest_GenerateReferralCode();
 	virtual ~FRequest_GenerateReferralCode() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -58,19 +58,19 @@ struct RALLYHEREAPI_API FRequest_GenerateReferralCode : public FRequest
 };
 
 /** The response type for FRequest_GenerateReferralCode */
-struct RALLYHEREAPI_API FResponse_GenerateReferralCode : public FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GenerateReferralCode : public FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GenerateReferralCode(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GenerateReferralCode(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GenerateReferralCode() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -92,17 +92,17 @@ struct RALLYHEREAPI_API FResponse_GenerateReferralCode : public FResponseAccesso
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerReferralCode& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerReferralCode& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -110,7 +110,7 @@ struct RALLYHEREAPI_API FResponse_GenerateReferralCode : public FResponseAccesso
 DECLARE_DELEGATE_OneParam(FDelegate_GenerateReferralCode, const FResponse_GenerateReferralCode&);
 
 /** @brief A helper metadata object for GenerateReferralCode that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GenerateReferralCode
+struct Traits_GenerateReferralCode
 {
 	/** The request type */
 	typedef FRequest_GenerateReferralCode Request;
@@ -121,7 +121,7 @@ struct RALLYHEREAPI_API Traits_GenerateReferralCode
 	/** The API object that supports this API call */
 	typedef FReferralsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -131,7 +131,7 @@ struct RALLYHEREAPI_API Traits_GenerateReferralCode
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -144,19 +144,19 @@ struct RALLYHEREAPI_API Traits_GenerateReferralCode
  * 
  * - For the player themselves : `refer:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerReferrals : public FRequest
+struct FRequest_GetPlayerReferrals : public FRequest
 {
-	FRequest_GetPlayerReferrals();
+	RALLYHEREAPI_API FRequest_GetPlayerReferrals();
 	virtual ~FRequest_GetPlayerReferrals() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -167,19 +167,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerReferrals : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerReferrals */
-struct RALLYHEREAPI_API FResponse_GetPlayerReferrals : public FResponseAccessorTemplate<TArray<FRHAPI_PlayerReferral>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerReferrals : public FResponseAccessorTemplate<TArray<FRHAPI_PlayerReferral>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<TArray<FRHAPI_PlayerReferral>, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerReferrals(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerReferrals(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerReferrals() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -201,17 +201,17 @@ struct RALLYHEREAPI_API FResponse_GetPlayerReferrals : public FResponseAccessorT
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(TArray<FRHAPI_PlayerReferral>& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(TArray<FRHAPI_PlayerReferral>& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -219,7 +219,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerReferrals : public FResponseAccessorT
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerReferrals, const FResponse_GetPlayerReferrals&);
 
 /** @brief A helper metadata object for GetPlayerReferrals that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerReferrals
+struct Traits_GetPlayerReferrals
 {
 	/** The request type */
 	typedef FRequest_GetPlayerReferrals Request;
@@ -230,7 +230,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrals
 	/** The API object that supports this API call */
 	typedef FReferralsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -240,7 +240,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrals
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -253,19 +253,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrals
  * 
  * - For the player themselves : `refer:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetPlayerReferrer : public FRequest
+struct FRequest_GetPlayerReferrer : public FRequest
 {
-	FRequest_GetPlayerReferrer();
+	RALLYHEREAPI_API FRequest_GetPlayerReferrer();
 	virtual ~FRequest_GetPlayerReferrer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -276,19 +276,19 @@ struct RALLYHEREAPI_API FRequest_GetPlayerReferrer : public FRequest
 };
 
 /** The response type for FRequest_GetPlayerReferrer */
-struct RALLYHEREAPI_API FResponse_GetPlayerReferrer : public FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetPlayerReferrer : public FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetPlayerReferrer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetPlayerReferrer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetPlayerReferrer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -310,22 +310,22 @@ struct RALLYHEREAPI_API FResponse_GetPlayerReferrer : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerReferral& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerReferral& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -333,7 +333,7 @@ struct RALLYHEREAPI_API FResponse_GetPlayerReferrer : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_GetPlayerReferrer, const FResponse_GetPlayerReferrer&);
 
 /** @brief A helper metadata object for GetPlayerReferrer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetPlayerReferrer
+struct Traits_GetPlayerReferrer
 {
 	/** The request type */
 	typedef FRequest_GetPlayerReferrer Request;
@@ -344,7 +344,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrer
 	/** The API object that supports this API call */
 	typedef FReferralsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -354,7 +354,7 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -367,19 +367,19 @@ struct RALLYHEREAPI_API Traits_GetPlayerReferrer
  * 
  * - For the player themselves : `refer:read:self`
 */
-struct RALLYHEREAPI_API FRequest_GetReferralCode : public FRequest
+struct FRequest_GetReferralCode : public FRequest
 {
-	FRequest_GetReferralCode();
+	RALLYHEREAPI_API FRequest_GetReferralCode();
 	virtual ~FRequest_GetReferralCode() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -390,19 +390,19 @@ struct RALLYHEREAPI_API FRequest_GetReferralCode : public FRequest
 };
 
 /** The response type for FRequest_GetReferralCode */
-struct RALLYHEREAPI_API FResponse_GetReferralCode : public FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetReferralCode : public FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerReferralCode, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetReferralCode(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetReferralCode(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetReferralCode() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -424,17 +424,17 @@ struct RALLYHEREAPI_API FResponse_GetReferralCode : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerReferralCode& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerReferralCode& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -442,7 +442,7 @@ struct RALLYHEREAPI_API FResponse_GetReferralCode : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_GetReferralCode, const FResponse_GetReferralCode&);
 
 /** @brief A helper metadata object for GetReferralCode that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetReferralCode
+struct Traits_GetReferralCode
 {
 	/** The request type */
 	typedef FRequest_GetReferralCode Request;
@@ -453,7 +453,7 @@ struct RALLYHEREAPI_API Traits_GetReferralCode
 	/** The API object that supports this API call */
 	typedef FReferralsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -463,7 +463,7 @@ struct RALLYHEREAPI_API Traits_GetReferralCode
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -476,19 +476,19 @@ struct RALLYHEREAPI_API Traits_GetReferralCode
  * 
  * - For the player themselves : `refer:set:self`
 */
-struct RALLYHEREAPI_API FRequest_SetPlayerReferrer : public FRequest
+struct FRequest_SetPlayerReferrer : public FRequest
 {
-	FRequest_SetPlayerReferrer();
+	RALLYHEREAPI_API FRequest_SetPlayerReferrer();
 	virtual ~FRequest_SetPlayerReferrer() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -500,19 +500,19 @@ struct RALLYHEREAPI_API FRequest_SetPlayerReferrer : public FRequest
 };
 
 /** The response type for FRequest_SetPlayerReferrer */
-struct RALLYHEREAPI_API FResponse_SetPlayerReferrer : public FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_SetPlayerReferrer : public FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerReferral, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_SetPlayerReferrer(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_SetPlayerReferrer(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_SetPlayerReferrer() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -534,27 +534,27 @@ struct RALLYHEREAPI_API FResponse_SetPlayerReferrer : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerReferral& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerReferral& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -562,7 +562,7 @@ struct RALLYHEREAPI_API FResponse_SetPlayerReferrer : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_SetPlayerReferrer, const FResponse_SetPlayerReferrer&);
 
 /** @brief A helper metadata object for SetPlayerReferrer that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_SetPlayerReferrer
+struct Traits_SetPlayerReferrer
 {
 	/** The request type */
 	typedef FRequest_SetPlayerReferrer Request;
@@ -573,7 +573,7 @@ struct RALLYHEREAPI_API Traits_SetPlayerReferrer
 	/** The API object that supports this API call */
 	typedef FReferralsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -583,7 +583,7 @@ struct RALLYHEREAPI_API Traits_SetPlayerReferrer
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

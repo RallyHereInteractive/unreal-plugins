@@ -21,7 +21,7 @@
  * @brief Collection of Create Inventory Requests. This will create new Inventory for each request. Each individual entry will be processed in the order they are specified in the collection.  &lt;b&gt;Note: Partial success is possible as each request is processed individually.&lt;/b&gt;
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_CreateInventoryRequests : public FRHAPI_Model
+struct FRHAPI_CreateInventoryRequests : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -32,14 +32,14 @@ struct RALLYHEREAPI_API FRHAPI_CreateInventoryRequests : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")
 	ERHAPI_Source Source_Optional{  };

@@ -19,7 +19,7 @@
  * @brief Public key for verifying Access Token JWTs  This is in the JWK format as defined in https://datatracker.ietf.org/doc/html/rfc7517#section-4  Which other members a key has depends on its &#x60;kty&#x60;: an &#x60;RSA&#x60; key has &#x60;n&#x60; and &#x60;e&#x60;; an &#x60;EC&#x60; key has &#x60;crv&#x60;, &#x60;x&#x60; and &#x60;y&#x60;; an &#x60;OKP&#x60; key has &#x60;crv&#x60; and &#x60;x&#x60;.  Members that do not apply to a key&#39;s type are left out of the response.
  */
 USTRUCT(BlueprintType)
-struct RALLYHEREAPI_API FRHAPI_PublicKey : public FRHAPI_Model
+struct FRHAPI_PublicKey : public FRHAPI_Model
 {
 	GENERATED_BODY()
 
@@ -30,14 +30,14 @@ struct RALLYHEREAPI_API FRHAPI_PublicKey : public FRHAPI_Model
 	*
 	* @return true if parsing of the JSON data was successful.
 	*/
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override final;
 
 	/**
 	* @brief Writes the data from this object into the specified JSON Writer stream
 	*
 	* @param [in] Writer JSON Writer stream to push .
 	*/
-	virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
+	RALLYHEREAPI_API virtual void WriteJson(TSharedRef<TJsonWriter<>>& Writer) const override final;
 
 	/** @brief Key ID - see https://datatracker.ietf.org/doc/html/rfc7517#section-4.5 */
 	UPROPERTY(BlueprintReadWrite, Category = "RallyHere")

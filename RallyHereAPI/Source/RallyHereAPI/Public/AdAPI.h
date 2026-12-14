@@ -30,19 +30,19 @@ class FAdAPI;
  * @brief Begin New Session
  * Start a new session for the user. This will generate a new ad api token that is returned in the response header.
 */
-struct RALLYHEREAPI_API FRequest_BeginNewSession : public FRequest
+struct FRequest_BeginNewSession : public FRequest
 {
-	FRequest_BeginNewSession();
+	RALLYHEREAPI_API FRequest_BeginNewSession();
 	virtual ~FRequest_BeginNewSession() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -54,19 +54,19 @@ struct RALLYHEREAPI_API FRequest_BeginNewSession : public FRequest
 };
 
 /** The response type for FRequest_BeginNewSession */
-struct RALLYHEREAPI_API FResponse_BeginNewSession : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_BeginNewSession : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_BeginNewSession(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_BeginNewSession(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_BeginNewSession() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -102,25 +102,25 @@ struct RALLYHEREAPI_API FResponse_BeginNewSession : public FResponseAccessorTemp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader200_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_XHzAdApiToken() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader500_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader500_XHzAdApiToken() const;
 
 };
 
@@ -128,7 +128,7 @@ struct RALLYHEREAPI_API FResponse_BeginNewSession : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_BeginNewSession, const FResponse_BeginNewSession&);
 
 /** @brief A helper metadata object for BeginNewSession that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_BeginNewSession
+struct Traits_BeginNewSession
 {
 	/** The request type */
 	typedef FRequest_BeginNewSession Request;
@@ -139,7 +139,7 @@ struct RALLYHEREAPI_API Traits_BeginNewSession
 	/** The API object that supports this API call */
 	typedef FAdAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -149,26 +149,26 @@ struct RALLYHEREAPI_API Traits_BeginNewSession
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Find Opportunities
  * Find ad opportunities for the user given optional screen sizes. This will generate a new ad api token that is returned in the response header.
 */
-struct RALLYHEREAPI_API FRequest_FindOpportunities : public FRequest
+struct FRequest_FindOpportunities : public FRequest
 {
-	FRequest_FindOpportunities();
+	RALLYHEREAPI_API FRequest_FindOpportunities();
 	virtual ~FRequest_FindOpportunities() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -180,19 +180,19 @@ struct RALLYHEREAPI_API FRequest_FindOpportunities : public FRequest
 };
 
 /** The response type for FRequest_FindOpportunities */
-struct RALLYHEREAPI_API FResponse_FindOpportunities : public FResponseAccessorTemplate<FRHAPI_AdOpportunities, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_FindOpportunities : public FResponseAccessorTemplate<FRHAPI_AdOpportunities, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_AdOpportunities, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_FindOpportunities(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_FindOpportunities(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_FindOpportunities() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -228,25 +228,25 @@ struct RALLYHEREAPI_API FResponse_FindOpportunities : public FResponseAccessorTe
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_AdOpportunities& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_AdOpportunities& OutContent) const;
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader200_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_XHzAdApiToken() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader500_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader500_XHzAdApiToken() const;
 
 };
 
@@ -254,7 +254,7 @@ struct RALLYHEREAPI_API FResponse_FindOpportunities : public FResponseAccessorTe
 DECLARE_DELEGATE_OneParam(FDelegate_FindOpportunities, const FResponse_FindOpportunities&);
 
 /** @brief A helper metadata object for FindOpportunities that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_FindOpportunities
+struct Traits_FindOpportunities
 {
 	/** The request type */
 	typedef FRequest_FindOpportunities Request;
@@ -265,7 +265,7 @@ struct RALLYHEREAPI_API Traits_FindOpportunities
 	/** The API object that supports this API call */
 	typedef FAdAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -275,26 +275,26 @@ struct RALLYHEREAPI_API Traits_FindOpportunities
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Unity Ad Watched
  * Callback URL for the Unity Ad API. Docs here https://docs.unity.com/ads/ImplementingS2SRedeemCallbacks.html
 */
-struct RALLYHEREAPI_API FRequest_UnityAdWatched : public FRequest
+struct FRequest_UnityAdWatched : public FRequest
 {
-	FRequest_UnityAdWatched();
+	RALLYHEREAPI_API FRequest_UnityAdWatched();
 	virtual ~FRequest_UnityAdWatched() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 	/* Product ID in the Unity console */
 	int32 Productid = 0;
@@ -307,19 +307,19 @@ struct RALLYHEREAPI_API FRequest_UnityAdWatched : public FRequest
 };
 
 /** The response type for FRequest_UnityAdWatched */
-struct RALLYHEREAPI_API FResponse_UnityAdWatched : public FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError>
+struct FResponse_UnityAdWatched : public FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UnityAdWatched(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UnityAdWatched(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UnityAdWatched() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -341,12 +341,12 @@ struct RALLYHEREAPI_API FResponse_UnityAdWatched : public FResponseAccessorTempl
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FString& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FString& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -354,7 +354,7 @@ struct RALLYHEREAPI_API FResponse_UnityAdWatched : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_UnityAdWatched, const FResponse_UnityAdWatched&);
 
 /** @brief A helper metadata object for UnityAdWatched that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UnityAdWatched
+struct Traits_UnityAdWatched
 {
 	/** The request type */
 	typedef FRequest_UnityAdWatched Request;
@@ -365,7 +365,7 @@ struct RALLYHEREAPI_API Traits_UnityAdWatched
 	/** The API object that supports this API call */
 	typedef FAdAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -375,26 +375,26 @@ struct RALLYHEREAPI_API Traits_UnityAdWatched
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Unity Mediation Ad Watched
  * Callback URL for the Unity Ad API. Docs here https://docs.unity.com/mediation/S2SRedeemCallbacks.html
 */
-struct RALLYHEREAPI_API FRequest_UnityMediationAdWatched : public FRequest
+struct FRequest_UnityMediationAdWatched : public FRequest
 {
-	FRequest_UnityMediationAdWatched();
+	RALLYHEREAPI_API FRequest_UnityMediationAdWatched();
 	virtual ~FRequest_UnityMediationAdWatched() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 
 	/* Custom data provide by client. Expected to be client type */
 	FString CustomizedData;
@@ -409,19 +409,19 @@ struct RALLYHEREAPI_API FRequest_UnityMediationAdWatched : public FRequest
 };
 
 /** The response type for FRequest_UnityMediationAdWatched */
-struct RALLYHEREAPI_API FResponse_UnityMediationAdWatched : public FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError>
+struct FResponse_UnityMediationAdWatched : public FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FString, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UnityMediationAdWatched(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UnityMediationAdWatched(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UnityMediationAdWatched() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -443,12 +443,12 @@ struct RALLYHEREAPI_API FResponse_UnityMediationAdWatched : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FString& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FString& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -456,7 +456,7 @@ struct RALLYHEREAPI_API FResponse_UnityMediationAdWatched : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_UnityMediationAdWatched, const FResponse_UnityMediationAdWatched&);
 
 /** @brief A helper metadata object for UnityMediationAdWatched that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UnityMediationAdWatched
+struct Traits_UnityMediationAdWatched
 {
 	/** The request type */
 	typedef FRequest_UnityMediationAdWatched Request;
@@ -467,7 +467,7 @@ struct RALLYHEREAPI_API Traits_UnityMediationAdWatched
 	/** The API object that supports this API call */
 	typedef FAdAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -477,26 +477,26 @@ struct RALLYHEREAPI_API Traits_UnityMediationAdWatched
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Update Opportunity By Id
  * Update the opportunity with the given id. This will generate a new ad api token that is returned in the response header.
 */
-struct RALLYHEREAPI_API FRequest_UpdateOpportunityById : public FRequest
+struct FRequest_UpdateOpportunityById : public FRequest
 {
-	FRequest_UpdateOpportunityById();
+	RALLYHEREAPI_API FRequest_UpdateOpportunityById();
 	virtual ~FRequest_UpdateOpportunityById() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -509,19 +509,19 @@ struct RALLYHEREAPI_API FRequest_UpdateOpportunityById : public FRequest
 };
 
 /** The response type for FRequest_UpdateOpportunityById */
-struct RALLYHEREAPI_API FResponse_UpdateOpportunityById : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_UpdateOpportunityById : public FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_JsonValue, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UpdateOpportunityById(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UpdateOpportunityById(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UpdateOpportunityById() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -557,25 +557,25 @@ struct RALLYHEREAPI_API FResponse_UpdateOpportunityById : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_JsonValue& OutContent) const;
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader200_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_XHzAdApiToken() const;
 
 	/* Response 403
 	 Error Codes: - `auth_invalid_key_id` - Invalid Authorization - Invalid Key ID in Access Token - `auth_invalid_version` - Invalid Authorization - version - `auth_malformed_access` - Invalid Authorization - malformed access token - `auth_not_jwt` - Invalid Authorization - `auth_token_expired` - Token is expired - `auth_token_format` - Invalid Authorization - {} - `auth_token_invalid_claim` - Token contained invalid claim value: {} - `auth_token_invalid_type` - Invalid Authorization - Invalid Token Type - `auth_token_sig_invalid` - Token Signature is invalid - `auth_token_unknown` - Failed to parse token - `insufficient_permissions` - Insufficient Permissions 
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
 	/* Provide this token to future requests for the same user to make their requests faster (as a new token doesn't need to be generated) */
-	TOptional<FString> GetHeader500_XHzAdApiToken() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader500_XHzAdApiToken() const;
 
 };
 
@@ -583,7 +583,7 @@ struct RALLYHEREAPI_API FResponse_UpdateOpportunityById : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_UpdateOpportunityById, const FResponse_UpdateOpportunityById&);
 
 /** @brief A helper metadata object for UpdateOpportunityById that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UpdateOpportunityById
+struct Traits_UpdateOpportunityById
 {
 	/** The request type */
 	typedef FRequest_UpdateOpportunityById Request;
@@ -594,7 +594,7 @@ struct RALLYHEREAPI_API Traits_UpdateOpportunityById
 	/** The API object that supports this API call */
 	typedef FAdAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -604,7 +604,7 @@ struct RALLYHEREAPI_API Traits_UpdateOpportunityById
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

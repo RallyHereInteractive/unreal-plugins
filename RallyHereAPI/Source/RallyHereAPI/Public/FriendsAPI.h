@@ -38,19 +38,19 @@ class FFriendsAPI;
  * 
  * Permissions Required: friend:friend_list:write
 */
-struct RALLYHEREAPI_API FRequest_AddFriendV2 : public FRequest
+struct FRequest_AddFriendV2 : public FRequest
 {
-	FRequest_AddFriendV2();
+	RALLYHEREAPI_API FRequest_AddFriendV2();
 	virtual ~FRequest_AddFriendV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -64,19 +64,19 @@ struct RALLYHEREAPI_API FRequest_AddFriendV2 : public FRequest
 };
 
 /** The response type for FRequest_AddFriendV2 */
-struct RALLYHEREAPI_API FResponse_AddFriendV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AddFriendV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AddFriendV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AddFriendV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AddFriendV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -112,24 +112,24 @@ struct RALLYHEREAPI_API FResponse_AddFriendV2 : public FResponseAccessorTemplate
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource's Etag does not match the Etag provided. Get the Etag from the Get request and try again
@@ -138,7 +138,7 @@ struct RALLYHEREAPI_API FResponse_AddFriendV2 : public FResponseAccessorTemplate
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -146,7 +146,7 @@ struct RALLYHEREAPI_API FResponse_AddFriendV2 : public FResponseAccessorTemplate
 DECLARE_DELEGATE_OneParam(FDelegate_AddFriendV2, const FResponse_AddFriendV2&);
 
 /** @brief A helper metadata object for AddFriendV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AddFriendV2
+struct Traits_AddFriendV2
 {
 	/** The request type */
 	typedef FRequest_AddFriendV2 Request;
@@ -157,7 +157,7 @@ struct RALLYHEREAPI_API Traits_AddFriendV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -167,7 +167,7 @@ struct RALLYHEREAPI_API Traits_AddFriendV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -176,19 +176,19 @@ struct RALLYHEREAPI_API Traits_AddFriendV2
  * 
  * Permissions Required: friend:friend_list:write
 */
-struct RALLYHEREAPI_API FRequest_AddNotesV2 : public FRequest
+struct FRequest_AddNotesV2 : public FRequest
 {
-	FRequest_AddNotesV2();
+	RALLYHEREAPI_API FRequest_AddNotesV2();
 	virtual ~FRequest_AddNotesV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -202,19 +202,19 @@ struct RALLYHEREAPI_API FRequest_AddNotesV2 : public FRequest
 };
 
 /** The response type for FRequest_AddNotesV2 */
-struct RALLYHEREAPI_API FResponse_AddNotesV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AddNotesV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AddNotesV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AddNotesV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AddNotesV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -250,29 +250,29 @@ struct RALLYHEREAPI_API FResponse_AddNotesV2 : public FResponseAccessorTemplate<
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -280,7 +280,7 @@ struct RALLYHEREAPI_API FResponse_AddNotesV2 : public FResponseAccessorTemplate<
 DECLARE_DELEGATE_OneParam(FDelegate_AddNotesV2, const FResponse_AddNotesV2&);
 
 /** @brief A helper metadata object for AddNotesV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AddNotesV2
+struct Traits_AddNotesV2
 {
 	/** The request type */
 	typedef FRequest_AddNotesV2 Request;
@@ -291,7 +291,7 @@ struct RALLYHEREAPI_API Traits_AddNotesV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -301,7 +301,7 @@ struct RALLYHEREAPI_API Traits_AddNotesV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -312,19 +312,19 @@ struct RALLYHEREAPI_API Traits_AddNotesV2
  * 
  * Permissions Required: friend:block_list:write
 */
-struct RALLYHEREAPI_API FRequest_BlockV2 : public FRequest
+struct FRequest_BlockV2 : public FRequest
 {
-	FRequest_BlockV2();
+	RALLYHEREAPI_API FRequest_BlockV2();
 	virtual ~FRequest_BlockV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -335,19 +335,19 @@ struct RALLYHEREAPI_API FRequest_BlockV2 : public FRequest
 };
 
 /** The response type for FRequest_BlockV2 */
-struct RALLYHEREAPI_API FResponse_BlockV2 : public FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_BlockV2 : public FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_BlockV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_BlockV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_BlockV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -369,27 +369,27 @@ struct RALLYHEREAPI_API FResponse_BlockV2 : public FResponseAccessorTemplate<FRH
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_BlockedPlayer& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_BlockedPlayer& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -397,7 +397,7 @@ struct RALLYHEREAPI_API FResponse_BlockV2 : public FResponseAccessorTemplate<FRH
 DECLARE_DELEGATE_OneParam(FDelegate_BlockV2, const FResponse_BlockV2&);
 
 /** @brief A helper metadata object for BlockV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_BlockV2
+struct Traits_BlockV2
 {
 	/** The request type */
 	typedef FRequest_BlockV2 Request;
@@ -408,7 +408,7 @@ struct RALLYHEREAPI_API Traits_BlockV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -418,7 +418,7 @@ struct RALLYHEREAPI_API Traits_BlockV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -431,19 +431,19 @@ struct RALLYHEREAPI_API Traits_BlockV2
  *  
  * Permissions Required: friend:friend_list:write
 */
-struct RALLYHEREAPI_API FRequest_DeleteFriendV2 : public FRequest
+struct FRequest_DeleteFriendV2 : public FRequest
 {
-	FRequest_DeleteFriendV2();
+	RALLYHEREAPI_API FRequest_DeleteFriendV2();
 	virtual ~FRequest_DeleteFriendV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -456,19 +456,19 @@ struct RALLYHEREAPI_API FRequest_DeleteFriendV2 : public FRequest
 };
 
 /** The response type for FRequest_DeleteFriendV2 */
-struct RALLYHEREAPI_API FResponse_DeleteFriendV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteFriendV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteFriendV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteFriendV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteFriendV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -494,22 +494,22 @@ struct RALLYHEREAPI_API FResponse_DeleteFriendV2 : public FResponseAccessorTempl
 	Successful Response
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader204_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader204_ETag() const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 412
 	The resource's Etag does not match the Etag provided. Get the Etag from the Get request and try again
@@ -518,7 +518,7 @@ struct RALLYHEREAPI_API FResponse_DeleteFriendV2 : public FResponseAccessorTempl
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -526,7 +526,7 @@ struct RALLYHEREAPI_API FResponse_DeleteFriendV2 : public FResponseAccessorTempl
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteFriendV2, const FResponse_DeleteFriendV2&);
 
 /** @brief A helper metadata object for DeleteFriendV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteFriendV2
+struct Traits_DeleteFriendV2
 {
 	/** The request type */
 	typedef FRequest_DeleteFriendV2 Request;
@@ -537,7 +537,7 @@ struct RALLYHEREAPI_API Traits_DeleteFriendV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -547,26 +547,26 @@ struct RALLYHEREAPI_API Traits_DeleteFriendV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Delete Friends V2
  * Remove the friend's relationship status with the other players
 */
-struct RALLYHEREAPI_API FRequest_DeleteFriendsV2 : public FRequest
+struct FRequest_DeleteFriendsV2 : public FRequest
 {
-	FRequest_DeleteFriendsV2();
+	RALLYHEREAPI_API FRequest_DeleteFriendsV2();
 	virtual ~FRequest_DeleteFriendsV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -577,19 +577,19 @@ struct RALLYHEREAPI_API FRequest_DeleteFriendsV2 : public FRequest
 };
 
 /** The response type for FRequest_DeleteFriendsV2 */
-struct RALLYHEREAPI_API FResponse_DeleteFriendsV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteFriendsV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteFriendsV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteFriendsV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteFriendsV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -604,22 +604,22 @@ struct RALLYHEREAPI_API FResponse_DeleteFriendsV2 : public FResponseAccessorTemp
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -627,7 +627,7 @@ struct RALLYHEREAPI_API FResponse_DeleteFriendsV2 : public FResponseAccessorTemp
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteFriendsV2, const FResponse_DeleteFriendsV2&);
 
 /** @brief A helper metadata object for DeleteFriendsV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteFriendsV2
+struct Traits_DeleteFriendsV2
 {
 	/** The request type */
 	typedef FRequest_DeleteFriendsV2 Request;
@@ -638,7 +638,7 @@ struct RALLYHEREAPI_API Traits_DeleteFriendsV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -648,7 +648,7 @@ struct RALLYHEREAPI_API Traits_DeleteFriendsV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -657,19 +657,19 @@ struct RALLYHEREAPI_API Traits_DeleteFriendsV2
  *     
  * Permissions Required: friend:friend_list:write
 */
-struct RALLYHEREAPI_API FRequest_DeleteNotesV2 : public FRequest
+struct FRequest_DeleteNotesV2 : public FRequest
 {
-	FRequest_DeleteNotesV2();
+	RALLYHEREAPI_API FRequest_DeleteNotesV2();
 	virtual ~FRequest_DeleteNotesV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -682,19 +682,19 @@ struct RALLYHEREAPI_API FRequest_DeleteNotesV2 : public FRequest
 };
 
 /** The response type for FRequest_DeleteNotesV2 */
-struct RALLYHEREAPI_API FResponse_DeleteNotesV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_DeleteNotesV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_DeleteNotesV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_DeleteNotesV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_DeleteNotesV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -709,22 +709,22 @@ struct RALLYHEREAPI_API FResponse_DeleteNotesV2 : public FResponseAccessorTempla
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -732,7 +732,7 @@ struct RALLYHEREAPI_API FResponse_DeleteNotesV2 : public FResponseAccessorTempla
 DECLARE_DELEGATE_OneParam(FDelegate_DeleteNotesV2, const FResponse_DeleteNotesV2&);
 
 /** @brief A helper metadata object for DeleteNotesV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_DeleteNotesV2
+struct Traits_DeleteNotesV2
 {
 	/** The request type */
 	typedef FRequest_DeleteNotesV2 Request;
@@ -743,7 +743,7 @@ struct RALLYHEREAPI_API Traits_DeleteNotesV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -753,7 +753,7 @@ struct RALLYHEREAPI_API Traits_DeleteNotesV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -766,19 +766,19 @@ struct RALLYHEREAPI_API Traits_DeleteNotesV2
  * 
  * Permissions Required: friend:block_list:read
 */
-struct RALLYHEREAPI_API FRequest_GetBlockedListForPlayerV2 : public FRequest
+struct FRequest_GetBlockedListForPlayerV2 : public FRequest
 {
-	FRequest_GetBlockedListForPlayerV2();
+	RALLYHEREAPI_API FRequest_GetBlockedListForPlayerV2();
 	virtual ~FRequest_GetBlockedListForPlayerV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -792,19 +792,19 @@ struct RALLYHEREAPI_API FRequest_GetBlockedListForPlayerV2 : public FRequest
 };
 
 /** The response type for FRequest_GetBlockedListForPlayerV2 */
-struct RALLYHEREAPI_API FResponse_GetBlockedListForPlayerV2 : public FResponseAccessorTemplate<FRHAPI_BlockedList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetBlockedListForPlayerV2 : public FResponseAccessorTemplate<FRHAPI_BlockedList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_BlockedList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetBlockedListForPlayerV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetBlockedListForPlayerV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetBlockedListForPlayerV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -840,9 +840,9 @@ struct RALLYHEREAPI_API FResponse_GetBlockedListForPlayerV2 : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_BlockedList& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_BlockedList& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -851,22 +851,22 @@ struct RALLYHEREAPI_API FResponse_GetBlockedListForPlayerV2 : public FResponseAc
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -874,7 +874,7 @@ struct RALLYHEREAPI_API FResponse_GetBlockedListForPlayerV2 : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_GetBlockedListForPlayerV2, const FResponse_GetBlockedListForPlayerV2&);
 
 /** @brief A helper metadata object for GetBlockedListForPlayerV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetBlockedListForPlayerV2
+struct Traits_GetBlockedListForPlayerV2
 {
 	/** The request type */
 	typedef FRequest_GetBlockedListForPlayerV2 Request;
@@ -885,7 +885,7 @@ struct RALLYHEREAPI_API Traits_GetBlockedListForPlayerV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -895,7 +895,7 @@ struct RALLYHEREAPI_API Traits_GetBlockedListForPlayerV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -904,19 +904,19 @@ struct RALLYHEREAPI_API Traits_GetBlockedListForPlayerV2
  *     
  * Permissions Required: friend:block_list:read
 */
-struct RALLYHEREAPI_API FRequest_GetBlockedV2 : public FRequest
+struct FRequest_GetBlockedV2 : public FRequest
 {
-	FRequest_GetBlockedV2();
+	RALLYHEREAPI_API FRequest_GetBlockedV2();
 	virtual ~FRequest_GetBlockedV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -927,19 +927,19 @@ struct RALLYHEREAPI_API FRequest_GetBlockedV2 : public FRequest
 };
 
 /** The response type for FRequest_GetBlockedV2 */
-struct RALLYHEREAPI_API FResponse_GetBlockedV2 : public FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetBlockedV2 : public FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_BlockedPlayer, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetBlockedV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetBlockedV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetBlockedV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -961,27 +961,27 @@ struct RALLYHEREAPI_API FResponse_GetBlockedV2 : public FResponseAccessorTemplat
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_BlockedPlayer& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_BlockedPlayer& OutContent) const;
 
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -989,7 +989,7 @@ struct RALLYHEREAPI_API FResponse_GetBlockedV2 : public FResponseAccessorTemplat
 DECLARE_DELEGATE_OneParam(FDelegate_GetBlockedV2, const FResponse_GetBlockedV2&);
 
 /** @brief A helper metadata object for GetBlockedV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetBlockedV2
+struct Traits_GetBlockedV2
 {
 	/** The request type */
 	typedef FRequest_GetBlockedV2 Request;
@@ -1000,7 +1000,7 @@ struct RALLYHEREAPI_API Traits_GetBlockedV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1010,7 +1010,7 @@ struct RALLYHEREAPI_API Traits_GetBlockedV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1023,19 +1023,19 @@ struct RALLYHEREAPI_API Traits_GetBlockedV2
  * 
  * Permissions Required: friend:friend_list:read
 */
-struct RALLYHEREAPI_API FRequest_GetFriendRelationshipV2 : public FRequest
+struct FRequest_GetFriendRelationshipV2 : public FRequest
 {
-	FRequest_GetFriendRelationshipV2();
+	RALLYHEREAPI_API FRequest_GetFriendRelationshipV2();
 	virtual ~FRequest_GetFriendRelationshipV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1048,19 +1048,19 @@ struct RALLYHEREAPI_API FRequest_GetFriendRelationshipV2 : public FRequest
 };
 
 /** The response type for FRequest_GetFriendRelationshipV2 */
-struct RALLYHEREAPI_API FResponse_GetFriendRelationshipV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetFriendRelationshipV2 : public FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FriendRelationship, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetFriendRelationshipV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetFriendRelationshipV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetFriendRelationshipV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1096,9 +1096,9 @@ struct RALLYHEREAPI_API FResponse_GetFriendRelationshipV2 : public FResponseAcce
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FriendRelationship& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1107,22 +1107,22 @@ struct RALLYHEREAPI_API FResponse_GetFriendRelationshipV2 : public FResponseAcce
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1130,7 +1130,7 @@ struct RALLYHEREAPI_API FResponse_GetFriendRelationshipV2 : public FResponseAcce
 DECLARE_DELEGATE_OneParam(FDelegate_GetFriendRelationshipV2, const FResponse_GetFriendRelationshipV2&);
 
 /** @brief A helper metadata object for GetFriendRelationshipV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetFriendRelationshipV2
+struct Traits_GetFriendRelationshipV2
 {
 	/** The request type */
 	typedef FRequest_GetFriendRelationshipV2 Request;
@@ -1141,7 +1141,7 @@ struct RALLYHEREAPI_API Traits_GetFriendRelationshipV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1151,7 +1151,7 @@ struct RALLYHEREAPI_API Traits_GetFriendRelationshipV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1162,19 +1162,19 @@ struct RALLYHEREAPI_API Traits_GetFriendRelationshipV2
  * 
  * Clients can utilize the `if-none-match` header to avoid having to reload the response if it has not changed.
 */
-struct RALLYHEREAPI_API FRequest_GetFriendsListForPlayerV2 : public FRequest
+struct FRequest_GetFriendsListForPlayerV2 : public FRequest
 {
-	FRequest_GetFriendsListForPlayerV2();
+	RALLYHEREAPI_API FRequest_GetFriendsListForPlayerV2();
 	virtual ~FRequest_GetFriendsListForPlayerV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1188,19 +1188,19 @@ struct RALLYHEREAPI_API FRequest_GetFriendsListForPlayerV2 : public FRequest
 };
 
 /** The response type for FRequest_GetFriendsListForPlayerV2 */
-struct RALLYHEREAPI_API FResponse_GetFriendsListForPlayerV2 : public FResponseAccessorTemplate<FRHAPI_FriendsList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_GetFriendsListForPlayerV2 : public FResponseAccessorTemplate<FRHAPI_FriendsList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_FriendsList, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_GetFriendsListForPlayerV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_GetFriendsListForPlayerV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_GetFriendsListForPlayerV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1236,9 +1236,9 @@ struct RALLYHEREAPI_API FResponse_GetFriendsListForPlayerV2 : public FResponseAc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_FriendsList& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_FriendsList& OutContent) const;
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 304
 	Content still has the same etag and has not changed
@@ -1247,22 +1247,22 @@ struct RALLYHEREAPI_API FResponse_GetFriendsListForPlayerV2 : public FResponseAc
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1270,7 +1270,7 @@ struct RALLYHEREAPI_API FResponse_GetFriendsListForPlayerV2 : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_GetFriendsListForPlayerV2, const FResponse_GetFriendsListForPlayerV2&);
 
 /** @brief A helper metadata object for GetFriendsListForPlayerV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_GetFriendsListForPlayerV2
+struct Traits_GetFriendsListForPlayerV2
 {
 	/** The request type */
 	typedef FRequest_GetFriendsListForPlayerV2 Request;
@@ -1281,7 +1281,7 @@ struct RALLYHEREAPI_API Traits_GetFriendsListForPlayerV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1291,7 +1291,7 @@ struct RALLYHEREAPI_API Traits_GetFriendsListForPlayerV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1300,19 +1300,19 @@ struct RALLYHEREAPI_API Traits_GetFriendsListForPlayerV2
  *     
  * Permissions Required: friend:block_list:write
 */
-struct RALLYHEREAPI_API FRequest_UnblockV2 : public FRequest
+struct FRequest_UnblockV2 : public FRequest
 {
-	FRequest_UnblockV2();
+	RALLYHEREAPI_API FRequest_UnblockV2();
 	virtual ~FRequest_UnblockV2() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1323,19 +1323,19 @@ struct RALLYHEREAPI_API FRequest_UnblockV2 : public FRequest
 };
 
 /** The response type for FRequest_UnblockV2 */
-struct RALLYHEREAPI_API FResponse_UnblockV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_UnblockV2 : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_UnblockV2(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_UnblockV2(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_UnblockV2() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -1350,22 +1350,22 @@ struct RALLYHEREAPI_API FResponse_UnblockV2 : public FResponseAccessorTemplate<F
 	/* Response 400
 	Bad Request
 	*/
-	bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor400(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 409
 	Conflict
 	*/
-	bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor409(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1373,7 +1373,7 @@ struct RALLYHEREAPI_API FResponse_UnblockV2 : public FResponseAccessorTemplate<F
 DECLARE_DELEGATE_OneParam(FDelegate_UnblockV2, const FResponse_UnblockV2&);
 
 /** @brief A helper metadata object for UnblockV2 that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_UnblockV2
+struct Traits_UnblockV2
 {
 	/** The request type */
 	typedef FRequest_UnblockV2 Request;
@@ -1384,7 +1384,7 @@ struct RALLYHEREAPI_API Traits_UnblockV2
 	/** The API object that supports this API call */
 	typedef FFriendsAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1394,7 +1394,7 @@ struct RALLYHEREAPI_API Traits_UnblockV2
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 

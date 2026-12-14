@@ -33,19 +33,19 @@ class FPresenceAdminAPI;
  * @brief Admin Get Known Platforms
  * Get all of the platforms that presence has been told about by players updating their presence
 */
-struct RALLYHEREAPI_API FRequest_AdminGetKnownPlatforms : public FRequest
+struct FRequest_AdminGetKnownPlatforms : public FRequest
 {
-	FRequest_AdminGetKnownPlatforms();
+	RALLYHEREAPI_API FRequest_AdminGetKnownPlatforms();
 	virtual ~FRequest_AdminGetKnownPlatforms() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -54,19 +54,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetKnownPlatforms : public FRequest
 };
 
 /** The response type for FRequest_AdminGetKnownPlatforms */
-struct RALLYHEREAPI_API FResponse_AdminGetKnownPlatforms : public FResponseAccessorTemplate<FRHAPI_Platforms, FRHAPI_HzApiErrorModel>
+struct FResponse_AdminGetKnownPlatforms : public FResponseAccessorTemplate<FRHAPI_Platforms, FRHAPI_HzApiErrorModel>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_Platforms, FRHAPI_HzApiErrorModel> Super;
 
-	FResponse_AdminGetKnownPlatforms(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetKnownPlatforms(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetKnownPlatforms() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -88,12 +88,12 @@ struct RALLYHEREAPI_API FResponse_AdminGetKnownPlatforms : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_Platforms& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_Platforms& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -101,7 +101,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetKnownPlatforms : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetKnownPlatforms, const FResponse_AdminGetKnownPlatforms&);
 
 /** @brief A helper metadata object for AdminGetKnownPlatforms that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetKnownPlatforms
+struct Traits_AdminGetKnownPlatforms
 {
 	/** The request type */
 	typedef FRequest_AdminGetKnownPlatforms Request;
@@ -112,7 +112,7 @@ struct RALLYHEREAPI_API Traits_AdminGetKnownPlatforms
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -122,7 +122,7 @@ struct RALLYHEREAPI_API Traits_AdminGetKnownPlatforms
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -130,19 +130,19 @@ struct RALLYHEREAPI_API Traits_AdminGetKnownPlatforms
  * Get the player's presence information. The status reflects the true value and is not modified before it
  * is returned.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetPlayerPresence : public FRequest
+struct FRequest_AdminGetPlayerPresence : public FRequest
 {
-	FRequest_AdminGetPlayerPresence();
+	RALLYHEREAPI_API FRequest_AdminGetPlayerPresence();
 	virtual ~FRequest_AdminGetPlayerPresence() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -153,19 +153,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetPlayerPresence : public FRequest
 };
 
 /** The response type for FRequest_AdminGetPlayerPresence */
-struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresence : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetPlayerPresence : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetPlayerPresence(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetPlayerPresence(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetPlayerPresence() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -187,22 +187,22 @@ struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresence : public FResponseAcces
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -210,7 +210,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresence : public FResponseAcces
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetPlayerPresence, const FResponse_AdminGetPlayerPresence&);
 
 /** @brief A helper metadata object for AdminGetPlayerPresence that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetPlayerPresence
+struct Traits_AdminGetPlayerPresence
 {
 	/** The request type */
 	typedef FRequest_AdminGetPlayerPresence Request;
@@ -221,7 +221,7 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresence
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -231,7 +231,7 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresence
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -239,19 +239,19 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresence
  * Get the player's presence information. The status reflects the true value and is not modified before it
  * is returned.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetPlayerPresenceId : public FRequest
+struct FRequest_AdminGetPlayerPresenceId : public FRequest
 {
-	FRequest_AdminGetPlayerPresenceId();
+	RALLYHEREAPI_API FRequest_AdminGetPlayerPresenceId();
 	virtual ~FRequest_AdminGetPlayerPresenceId() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -262,19 +262,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetPlayerPresenceId : public FRequest
 };
 
 /** The response type for FRequest_AdminGetPlayerPresenceId */
-struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresenceId : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetPlayerPresenceId : public FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlayerPresence, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetPlayerPresenceId(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetPlayerPresenceId(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetPlayerPresenceId() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -296,22 +296,22 @@ struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresenceId : public FResponseAcc
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlayerPresence& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 404
 	Not Found
 	*/
-	bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor404(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -319,7 +319,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetPlayerPresenceId : public FResponseAcc
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetPlayerPresenceId, const FResponse_AdminGetPlayerPresenceId&);
 
 /** @brief A helper metadata object for AdminGetPlayerPresenceId that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetPlayerPresenceId
+struct Traits_AdminGetPlayerPresenceId
 {
 	/** The request type */
 	typedef FRequest_AdminGetPlayerPresenceId Request;
@@ -330,7 +330,7 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresenceId
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -340,7 +340,7 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresenceId
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -351,19 +351,19 @@ struct RALLYHEREAPI_API Traits_AdminGetPlayerPresenceId
  * For example, if you request the CCU over an hour you'll receive one number in which players that were around over that time period will only be
  * counted once.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcu : public FRequest
+struct FRequest_AdminGetRequestingCcu : public FRequest
 {
-	FRequest_AdminGetRequestingCcu();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcu();
 	virtual ~FRequest_AdminGetRequestingCcu() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -374,19 +374,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcu : public FRequest
 };
 
 /** The response type for FRequest_AdminGetRequestingCcu */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcu(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcu(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcu() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -408,17 +408,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcu : public FResponseAccess
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -426,7 +426,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcu : public FResponseAccess
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcu, const FResponse_AdminGetRequestingCcu&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcu that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcu
+struct Traits_AdminGetRequestingCcu
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcu Request;
@@ -437,7 +437,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcu
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -447,26 +447,26 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcu
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Requesting Ccu All Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformCombined : public FRequest
+struct FRequest_AdminGetRequestingCcuAllPlatformCombined : public FRequest
 {
-	FRequest_AdminGetRequestingCcuAllPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformCombined();
 	virtual ~FRequest_AdminGetRequestingCcuAllPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -477,19 +477,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformCombined : publ
 };
 
 /** The response type for FRequest_AdminGetRequestingCcuAllPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcuAllPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -511,17 +511,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformCombined : pub
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -529,7 +529,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformCombined : pub
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcuAllPlatformCombined, const FResponse_AdminGetRequestingCcuAllPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcuAllPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformCombined
+struct Traits_AdminGetRequestingCcuAllPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcuAllPlatformCombined Request;
@@ -540,7 +540,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -550,26 +550,26 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Requesting Ccu All Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformIndividual : public FRequest
+struct FRequest_AdminGetRequestingCcuAllPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetRequestingCcuAllPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformIndividual();
 	virtual ~FRequest_AdminGetRequestingCcuAllPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -580,19 +580,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuAllPlatformIndividual : pu
 };
 
 /** The response type for FRequest_AdminGetRequestingCcuAllPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcuAllPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -614,17 +614,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformIndividual : p
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -632,7 +632,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuAllPlatformIndividual : p
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcuAllPlatformIndividual, const FResponse_AdminGetRequestingCcuAllPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcuAllPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformIndividual
+struct Traits_AdminGetRequestingCcuAllPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcuAllPlatformIndividual Request;
@@ -643,7 +643,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -653,7 +653,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -662,19 +662,19 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuAllPlatformIndividual
  * range. These values should not be combined directly unless you've accounted for duplicates in some other way. The combined endpoint allows you to
  * combine the values within a time range without counting the same player multiple times.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuIndividual : public FRequest
+struct FRequest_AdminGetRequestingCcuIndividual : public FRequest
 {
-	FRequest_AdminGetRequestingCcuIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcuIndividual();
 	virtual ~FRequest_AdminGetRequestingCcuIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -685,19 +685,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuIndividual : public FReque
 };
 
 /** The response type for FRequest_AdminGetRequestingCcuIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcuIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcuIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcuIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -719,17 +719,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuIndividual : public FResp
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -737,7 +737,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuIndividual : public FResp
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcuIndividual, const FResponse_AdminGetRequestingCcuIndividual&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcuIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuIndividual
+struct Traits_AdminGetRequestingCcuIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcuIndividual Request;
@@ -748,7 +748,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -758,26 +758,26 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Requesting Ccu Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformCombined : public FRequest
+struct FRequest_AdminGetRequestingCcuPlatformCombined : public FRequest
 {
-	FRequest_AdminGetRequestingCcuPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformCombined();
 	virtual ~FRequest_AdminGetRequestingCcuPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -789,19 +789,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformCombined : public 
 };
 
 /** The response type for FRequest_AdminGetRequestingCcuPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcuPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcuPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -823,17 +823,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformCombined : public
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -841,7 +841,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformCombined : public
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcuPlatformCombined, const FResponse_AdminGetRequestingCcuPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcuPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformCombined
+struct Traits_AdminGetRequestingCcuPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcuPlatformCombined Request;
@@ -852,7 +852,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -862,26 +862,26 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Requesting Ccu Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformIndividual : public FRequest
+struct FRequest_AdminGetRequestingCcuPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetRequestingCcuPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformIndividual();
 	virtual ~FRequest_AdminGetRequestingCcuPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -893,19 +893,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetRequestingCcuPlatformIndividual : publi
 };
 
 /** The response type for FRequest_AdminGetRequestingCcuPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetRequestingCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetRequestingCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetRequestingCcuPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -927,17 +927,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformIndividual : publ
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -945,7 +945,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetRequestingCcuPlatformIndividual : publ
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetRequestingCcuPlatformIndividual, const FResponse_AdminGetRequestingCcuPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetRequestingCcuPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformIndividual
+struct Traits_AdminGetRequestingCcuPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetRequestingCcuPlatformIndividual Request;
@@ -956,7 +956,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -966,7 +966,7 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -977,19 +977,19 @@ struct RALLYHEREAPI_API Traits_AdminGetRequestingCcuPlatformIndividual
  * For example, if you request the CCU over an hour you'll receive one number in which players that were around over that time period will only be
  * counted once.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcu : public FRequest
+struct FRequest_AdminGetTotalCcu : public FRequest
 {
-	FRequest_AdminGetTotalCcu();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcu();
 	virtual ~FRequest_AdminGetTotalCcu() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1000,19 +1000,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcu : public FRequest
 };
 
 /** The response type for FRequest_AdminGetTotalCcu */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcu(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcu(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcu() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1034,17 +1034,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcu : public FResponseAccessorTem
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1052,7 +1052,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcu : public FResponseAccessorTem
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcu, const FResponse_AdminGetTotalCcu&);
 
 /** @brief A helper metadata object for AdminGetTotalCcu that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcu
+struct Traits_AdminGetTotalCcu
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcu Request;
@@ -1063,7 +1063,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcu
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1073,26 +1073,26 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcu
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Total Ccu All Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformCombined : public FRequest
+struct FRequest_AdminGetTotalCcuAllPlatformCombined : public FRequest
 {
-	FRequest_AdminGetTotalCcuAllPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformCombined();
 	virtual ~FRequest_AdminGetTotalCcuAllPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1103,19 +1103,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformCombined : public FR
 };
 
 /** The response type for FRequest_AdminGetTotalCcuAllPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcuAllPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1137,17 +1137,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformCombined : public F
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1155,7 +1155,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformCombined : public F
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcuAllPlatformCombined, const FResponse_AdminGetTotalCcuAllPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetTotalCcuAllPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformCombined
+struct Traits_AdminGetTotalCcuAllPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcuAllPlatformCombined Request;
@@ -1166,7 +1166,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1176,26 +1176,26 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Total Ccu All Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformIndividual : public FRequest
+struct FRequest_AdminGetTotalCcuAllPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetTotalCcuAllPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformIndividual();
 	virtual ~FRequest_AdminGetTotalCcuAllPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1206,19 +1206,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuAllPlatformIndividual : public 
 };
 
 /** The response type for FRequest_AdminGetTotalCcuAllPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcuAllPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1240,17 +1240,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformIndividual : public
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1258,7 +1258,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuAllPlatformIndividual : public
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcuAllPlatformIndividual, const FResponse_AdminGetTotalCcuAllPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetTotalCcuAllPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformIndividual
+struct Traits_AdminGetTotalCcuAllPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcuAllPlatformIndividual Request;
@@ -1269,7 +1269,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1279,7 +1279,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1288,19 +1288,19 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuAllPlatformIndividual
  * values should not be combined directly unless you've accounted for duplicates in some other way. The combined endpoint allows you to combine
  * the values within a time range without counting the same player multiple times.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuIndividual : public FRequest
+struct FRequest_AdminGetTotalCcuIndividual : public FRequest
 {
-	FRequest_AdminGetTotalCcuIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcuIndividual();
 	virtual ~FRequest_AdminGetTotalCcuIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1311,19 +1311,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuIndividual : public FRequest
 };
 
 /** The response type for FRequest_AdminGetTotalCcuIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcuIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcuIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcuIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1345,17 +1345,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuIndividual : public FResponseA
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1363,7 +1363,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuIndividual : public FResponseA
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcuIndividual, const FResponse_AdminGetTotalCcuIndividual&);
 
 /** @brief A helper metadata object for AdminGetTotalCcuIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcuIndividual
+struct Traits_AdminGetTotalCcuIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcuIndividual Request;
@@ -1374,7 +1374,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1384,26 +1384,26 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Total Ccu Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformCombined : public FRequest
+struct FRequest_AdminGetTotalCcuPlatformCombined : public FRequest
 {
-	FRequest_AdminGetTotalCcuPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformCombined();
 	virtual ~FRequest_AdminGetTotalCcuPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1415,19 +1415,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformCombined : public FRequ
 };
 
 /** The response type for FRequest_AdminGetTotalCcuPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcuPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcuPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1449,17 +1449,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformCombined : public FRes
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1467,7 +1467,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformCombined : public FRes
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcuPlatformCombined, const FResponse_AdminGetTotalCcuPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetTotalCcuPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformCombined
+struct Traits_AdminGetTotalCcuPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcuPlatformCombined Request;
@@ -1478,7 +1478,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1488,26 +1488,26 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Total Ccu Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformIndividual : public FRequest
+struct FRequest_AdminGetTotalCcuPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetTotalCcuPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformIndividual();
 	virtual ~FRequest_AdminGetTotalCcuPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1519,19 +1519,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetTotalCcuPlatformIndividual : public FRe
 };
 
 /** The response type for FRequest_AdminGetTotalCcuPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetTotalCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetTotalCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetTotalCcuPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1553,17 +1553,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformIndividual : public FR
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1571,7 +1571,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetTotalCcuPlatformIndividual : public FR
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetTotalCcuPlatformIndividual, const FResponse_AdminGetTotalCcuPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetTotalCcuPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformIndividual
+struct Traits_AdminGetTotalCcuPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetTotalCcuPlatformIndividual Request;
@@ -1582,7 +1582,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1592,7 +1592,7 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1603,19 +1603,19 @@ struct RALLYHEREAPI_API Traits_AdminGetTotalCcuPlatformIndividual
  * For example, if you request the CCU over an hour you'll receive one number in which players that were around over that time period will only be
  * counted once.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcu : public FRequest
+struct FRequest_AdminGetUpdatingCcu : public FRequest
 {
-	FRequest_AdminGetUpdatingCcu();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcu();
 	virtual ~FRequest_AdminGetUpdatingCcu() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1626,19 +1626,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcu : public FRequest
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcu */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcu : public FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_UnionCCU, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcu(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcu(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcu() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1660,17 +1660,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcu : public FResponseAccessor
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_UnionCCU& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1678,7 +1678,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcu : public FResponseAccessor
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcu, const FResponse_AdminGetUpdatingCcu&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcu that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcu
+struct Traits_AdminGetUpdatingCcu
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcu Request;
@@ -1689,7 +1689,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcu
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1699,26 +1699,26 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcu
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Updating Ccu All Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformCombined : public FRequest
+struct FRequest_AdminGetUpdatingCcuAllPlatformCombined : public FRequest
 {
-	FRequest_AdminGetUpdatingCcuAllPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformCombined();
 	virtual ~FRequest_AdminGetUpdatingCcuAllPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1729,19 +1729,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformCombined : public
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcuAllPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcuAllPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcuAllPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1763,17 +1763,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformCombined : publi
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1781,7 +1781,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformCombined : publi
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcuAllPlatformCombined, const FResponse_AdminGetUpdatingCcuAllPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcuAllPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformCombined
+struct Traits_AdminGetUpdatingCcuAllPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcuAllPlatformCombined Request;
@@ -1792,7 +1792,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1802,26 +1802,26 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Updating Ccu All Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformIndividual : public FRequest
+struct FRequest_AdminGetUpdatingCcuAllPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetUpdatingCcuAllPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformIndividual();
 	virtual ~FRequest_AdminGetUpdatingCcuAllPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1832,19 +1832,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuAllPlatformIndividual : publ
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcuAllPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcuAllPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcuAllPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1866,17 +1866,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformIndividual : pub
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1884,7 +1884,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuAllPlatformIndividual : pub
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcuAllPlatformIndividual, const FResponse_AdminGetUpdatingCcuAllPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcuAllPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformIndividual
+struct Traits_AdminGetUpdatingCcuAllPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcuAllPlatformIndividual Request;
@@ -1895,7 +1895,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -1905,7 +1905,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -1914,19 +1914,19 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuAllPlatformIndividual
  * range. These values should not be combined directly unless you've accounted for duplicates in some other way. The combined endpoint allows you to
  * combine the values within a time range without counting the same player multiple times.
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuIndividual : public FRequest
+struct FRequest_AdminGetUpdatingCcuIndividual : public FRequest
 {
-	FRequest_AdminGetUpdatingCcuIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuIndividual();
 	virtual ~FRequest_AdminGetUpdatingCcuIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -1937,19 +1937,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuIndividual : public FRequest
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcuIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcuIndividual : public FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_IndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcuIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcuIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -1971,17 +1971,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuIndividual : public FRespon
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_IndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -1989,7 +1989,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuIndividual : public FRespon
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcuIndividual, const FResponse_AdminGetUpdatingCcuIndividual&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcuIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuIndividual
+struct Traits_AdminGetUpdatingCcuIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcuIndividual Request;
@@ -2000,7 +2000,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2010,26 +2010,26 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Updating Ccu Platform Combined
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformCombined : public FRequest
+struct FRequest_AdminGetUpdatingCcuPlatformCombined : public FRequest
 {
-	FRequest_AdminGetUpdatingCcuPlatformCombined();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformCombined();
 	virtual ~FRequest_AdminGetUpdatingCcuPlatformCombined() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2041,19 +2041,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformCombined : public FR
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcuPlatformCombined */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcuPlatformCombined : public FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformUnionCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcuPlatformCombined(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformCombined(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcuPlatformCombined() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2075,17 +2075,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformCombined : public F
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformUnionCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2093,7 +2093,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformCombined : public F
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcuPlatformCombined, const FResponse_AdminGetUpdatingCcuPlatformCombined&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcuPlatformCombined that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformCombined
+struct Traits_AdminGetUpdatingCcuPlatformCombined
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcuPlatformCombined Request;
@@ -2104,7 +2104,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformCombined
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2114,26 +2114,26 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformCombined
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
  * @brief Admin Get Updating Ccu Platform Individual
 
 */
-struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformIndividual : public FRequest
+struct FRequest_AdminGetUpdatingCcuPlatformIndividual : public FRequest
 {
-	FRequest_AdminGetUpdatingCcuPlatformIndividual();
+	RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformIndividual();
 	virtual ~FRequest_AdminGetUpdatingCcuPlatformIndividual() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2145,19 +2145,19 @@ struct RALLYHEREAPI_API FRequest_AdminGetUpdatingCcuPlatformIndividual : public 
 };
 
 /** The response type for FRequest_AdminGetUpdatingCcuPlatformIndividual */
-struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminGetUpdatingCcuPlatformIndividual : public FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_PlatformIndividualCCUs, FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminGetUpdatingCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformIndividual(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminGetUpdatingCcuPlatformIndividual() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 	/** Default Response Content */
@@ -2179,17 +2179,17 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformIndividual : public
 	/* Response 200
 	Successful Response
 	*/
-	bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor200(FRHAPI_PlatformIndividualCCUs& OutContent) const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 };
 
@@ -2197,7 +2197,7 @@ struct RALLYHEREAPI_API FResponse_AdminGetUpdatingCcuPlatformIndividual : public
 DECLARE_DELEGATE_OneParam(FDelegate_AdminGetUpdatingCcuPlatformIndividual, const FResponse_AdminGetUpdatingCcuPlatformIndividual&);
 
 /** @brief A helper metadata object for AdminGetUpdatingCcuPlatformIndividual that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformIndividual
+struct Traits_AdminGetUpdatingCcuPlatformIndividual
 {
 	/** The request type */
 	typedef FRequest_AdminGetUpdatingCcuPlatformIndividual Request;
@@ -2208,7 +2208,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformIndividual
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2218,7 +2218,7 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformIndividual
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2226,19 +2226,19 @@ struct RALLYHEREAPI_API Traits_AdminGetUpdatingCcuPlatformIndividual
  * Forcibly update the player's last_seen with the specified values. This enables an admin to set the last_seen time
  * to something specific for testing.
 */
-struct RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeen : public FRequest
+struct FRequest_AdminUpdatePlayerLastSeen : public FRequest
 {
-	FRequest_AdminUpdatePlayerLastSeen();
+	RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeen();
 	virtual ~FRequest_AdminUpdatePlayerLastSeen() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2250,19 +2250,19 @@ struct RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeen : public FRequest
 };
 
 /** The response type for FRequest_AdminUpdatePlayerLastSeen */
-struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeen : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminUpdatePlayerLastSeen : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminUpdatePlayerLastSeen(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeen(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminUpdatePlayerLastSeen() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -2288,22 +2288,22 @@ struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeen : public FResponseAc
 	Successful Response
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -2311,7 +2311,7 @@ struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeen : public FResponseAc
 DECLARE_DELEGATE_OneParam(FDelegate_AdminUpdatePlayerLastSeen, const FResponse_AdminUpdatePlayerLastSeen&);
 
 /** @brief A helper metadata object for AdminUpdatePlayerLastSeen that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeen
+struct Traits_AdminUpdatePlayerLastSeen
 {
 	/** The request type */
 	typedef FRequest_AdminUpdatePlayerLastSeen Request;
@@ -2322,7 +2322,7 @@ struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeen
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2332,7 +2332,7 @@ struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeen
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 /**
@@ -2340,19 +2340,19 @@ struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeen
  * Forcibly update the player's last_seen with the specified values. This enables an admin to set the last_seen time
  * to something specific for testing.
 */
-struct RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeenId : public FRequest
+struct FRequest_AdminUpdatePlayerLastSeenId : public FRequest
 {
-	FRequest_AdminUpdatePlayerLastSeenId();
+	RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeenId();
 	virtual ~FRequest_AdminUpdatePlayerLastSeenId() = default;
 	
 	/** @brief Given a http request, apply data and settings from this request object to it */
-	bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
+	RALLYHEREAPI_API bool SetupHttpRequest(const FHttpRequestRef& HttpRequest) const override;
 	/** @brief Compute the URL path for this request instance */
-	FString ComputePath() const override;
+	RALLYHEREAPI_API FString ComputePath() const override;
 	/** @brief Get the simplified URL path for this request, not including the verb */
-	FName GetSimplifiedPath() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPath() const override;
 	/** @brief Get the simplified URL path for this request, including the verb */
-	FName GetSimplifiedPathWithVerb() const override;
+	RALLYHEREAPI_API FName GetSimplifiedPathWithVerb() const override;
 	/** @brief Get the auth context used for this request */
 	TSharedPtr<FAuthContext> GetAuthContext() const override { return AuthContext; }
 
@@ -2364,19 +2364,19 @@ struct RALLYHEREAPI_API FRequest_AdminUpdatePlayerLastSeenId : public FRequest
 };
 
 /** The response type for FRequest_AdminUpdatePlayerLastSeenId */
-struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeenId : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
+struct FResponse_AdminUpdatePlayerLastSeenId : public FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError>
 {
 	typedef FResponseAccessorTemplate<FRHAPI_HzApiErrorModel, FRHAPI_HTTPValidationError> Super;
 
-	FResponse_AdminUpdatePlayerLastSeenId(FRequestMetadata InRequestMetadata);
+	RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeenId(FRequestMetadata InRequestMetadata);
 	//virtual ~FResponse_AdminUpdatePlayerLastSeenId() = default;
 	
 	/** @brief Parse out response content into local storage from a given JsonValue */
-	virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
+	RALLYHEREAPI_API virtual bool FromJson(const TSharedPtr<FJsonValue>& JsonValue) override;
 	/** @brief Parse out header information for later usage */
-	virtual bool ParseHeaders() override;
+	RALLYHEREAPI_API virtual bool ParseHeaders() override;
 	/** @brief Gets the description of the response code */
-	virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
+	RALLYHEREAPI_API virtual FString GetHttpResponseCodeDescription(EHttpResponseCodes::Type InHttpResponseCode) const override;
 
 #if ALLOW_LEGACY_RESPONSE_CONTENT
 
@@ -2402,22 +2402,22 @@ struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeenId : public FResponse
 	Successful Response
 	*/
 	/* Used to identify this version of the content.  Provide with a get request to avoid downloading the same data multiple times. */
-	TOptional<FString> GetHeader200_ETag() const;
+	RALLYHEREAPI_API TOptional<FString> GetHeader200_ETag() const;
 
 	/* Response 403
 	Forbidden
 	*/
-	bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor403(FRHAPI_HzApiErrorModel& OutContent) const;
 
 	/* Response 422
 	Validation Error
 	*/
-	bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor422(FRHAPI_HTTPValidationError& OutContent) const;
 
 	/* Response 500
 	Internal Server Error
 	*/
-	bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
+	RALLYHEREAPI_API bool TryGetContentFor500(FRHAPI_HzApiErrorModel& OutContent) const;
 
 };
 
@@ -2425,7 +2425,7 @@ struct RALLYHEREAPI_API FResponse_AdminUpdatePlayerLastSeenId : public FResponse
 DECLARE_DELEGATE_OneParam(FDelegate_AdminUpdatePlayerLastSeenId, const FResponse_AdminUpdatePlayerLastSeenId&);
 
 /** @brief A helper metadata object for AdminUpdatePlayerLastSeenId that defines the relationship between Request, Delegate, API, etc.  Intended for use with templating */
-struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeenId
+struct Traits_AdminUpdatePlayerLastSeenId
 {
 	/** The request type */
 	typedef FRequest_AdminUpdatePlayerLastSeenId Request;
@@ -2436,7 +2436,7 @@ struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeenId
 	/** The API object that supports this API call */
 	typedef FPresenceAdminAPI API;
 	/** A human readable name for this API call */
-	static FString Name;
+	RALLYHEREAPI_API static FString Name;
 
 	/**
 	 * @brief A helper that uses all of the above types to initiate an API call, with a specified priority.
@@ -2446,7 +2446,7 @@ struct RALLYHEREAPI_API Traits_AdminUpdatePlayerLastSeenId
 	 * @param [in] InPriority An optional priority override for the API call, for use when API calls are being throttled
 	 * @return A http request object, if the call was successfully queued.
 	 */
-	static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
+	RALLYHEREAPI_API static FHttpRequestPtr DoCall(TSharedRef<API> InAPI, const Request& InRequest, Delegate InDelegate = Delegate(), int32 InPriority = DefaultRallyHereAPIPriority);
 };
 
 
