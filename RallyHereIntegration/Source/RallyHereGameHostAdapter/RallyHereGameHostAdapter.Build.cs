@@ -21,25 +21,29 @@ public class RallyHereGameHostAdapter : ModuleRules
 			}
 			else if (Target.Platform == UnrealTargetPlatform.Win64)
 			{
-				RuntimeDependencies.Add("$(TargetOutputDir)/game-host-adapter.dll",
+				// For editor targets the output folder is the engine's Binaries/Win64, which every project built against a
+				// source engine shares. Copy the DLLs next to the plugin module instead; RH_GameHostAdapter.cpp
+				// loads the adapter from that folder.
+				string OutputDir = Target.Type == TargetType.Editor ? "$(PluginDir)/Binaries/Win64" : "$(TargetOutputDir)";
+				RuntimeDependencies.Add(OutputDir + "/game-host-adapter.dll",
 					Path.Combine(LibSubdirectory, "Win64", "game-host-adapter.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/boost_filesystem-vc143-mt-x64-1_88.dll",
+				RuntimeDependencies.Add(OutputDir + "/boost_filesystem-vc143-mt-x64-1_88.dll",
 					Path.Combine(LibSubdirectory, "Win64", "boost_filesystem-vc143-mt-x64-1_88.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/boost_json-vc143-mt-x64-1_88.dll",
+				RuntimeDependencies.Add(OutputDir + "/boost_json-vc143-mt-x64-1_88.dll",
 					Path.Combine(LibSubdirectory, "Win64", "boost_json-vc143-mt-x64-1_88.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/boost_url-vc143-mt-x64-1_88.dll",
+				RuntimeDependencies.Add(OutputDir + "/boost_url-vc143-mt-x64-1_88.dll",
 					Path.Combine(LibSubdirectory, "Win64", "boost_url-vc143-mt-x64-1_88.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/libcrypto-3-x64.dll",
+				RuntimeDependencies.Add(OutputDir + "/libcrypto-3-x64.dll",
 					Path.Combine(LibSubdirectory, "Win64", "libcrypto-3-x64.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/libssl-3-x64.dll",
+				RuntimeDependencies.Add(OutputDir + "/libssl-3-x64.dll",
 					Path.Combine(LibSubdirectory, "Win64", "libssl-3-x64.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/zlib1.dll",
+				RuntimeDependencies.Add(OutputDir + "/zlib1.dll",
 					Path.Combine(LibSubdirectory, "Win64", "zlib1.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/fmt.dll",
+				RuntimeDependencies.Add(OutputDir + "/fmt.dll",
 					Path.Combine(LibSubdirectory, "Win64", "fmt.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/civetweb.dll",
+				RuntimeDependencies.Add(OutputDir + "/civetweb.dll",
 					Path.Combine(LibSubdirectory, "Win64", "civetweb.dll"));
-				RuntimeDependencies.Add("$(TargetOutputDir)/civetweb-cpp.dll",
+				RuntimeDependencies.Add(OutputDir + "/civetweb-cpp.dll",
 					Path.Combine(LibSubdirectory, "Win64", "civetweb-cpp.dll"));
 			}
 			
