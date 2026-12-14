@@ -49,6 +49,8 @@ DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_OnInventorySessionUpdateDynamicDelegate, b
 RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_OnInventorySessionUpdateDelegate, bool);)
 DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_OnInventorySessionUpdateDelegateBlock, FRH_OnInventorySessionUpdateDelegate, FRH_OnInventorySessionUpdateDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 
+DECLARE_MULTICAST_DELEGATE(FRH_FullInventoryReceived);
+
 class URH_PlayerOrderEntry;
 class URH_PlayerInfo;
 
@@ -1135,6 +1137,10 @@ public:
 	void ParseOrderResult(const FRHAPI_PlayerOrder& Content);
 
 	bool HasRecievedPlayerInventory() const { return LastAnyInventoryTime.IsSet(); }
+
+	FRH_FullInventoryReceived OnFullInventoryReceived;
+
+	bool HaveFullInventory() const { return LastFullInventoryTime.IsSet(); }
 
 	/**
 	* @brief Gets the count of the first cached inventory record of an item that has a positive count, without a request.

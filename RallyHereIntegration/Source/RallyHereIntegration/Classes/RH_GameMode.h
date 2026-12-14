@@ -22,6 +22,8 @@ public:
 	 */
 	virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage);
 
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+
 	/** @brief Called when a new player logs in, updates empty timer */
 	virtual void PostLogin(APlayerController* NewPlayer) override;
 	/** @brief Called when a player logs out, updates empty timer */

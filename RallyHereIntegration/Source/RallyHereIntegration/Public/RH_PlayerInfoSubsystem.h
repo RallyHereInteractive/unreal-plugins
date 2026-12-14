@@ -1215,6 +1215,9 @@ public:
 	*/
 	virtual void InitializeForPlayer(const FGuid& PlayerUuid);
 
+	UFUNCTION(BlueprintPure, Category = "Player Info Subsystem | Player Info")
+	virtual bool IsUsingLegacyName() const { return false; }
+	
 	/**
 	* @brief Gets the last known display name for the player, will make required API calls to retrieve the information if needed.
 	* @param [in] LocalPlayerSubsystem The Local Player Subsystem to sanitizing player names.

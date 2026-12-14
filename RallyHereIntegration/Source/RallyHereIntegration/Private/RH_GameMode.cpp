@@ -27,6 +27,13 @@ void ARH_GameMode::InitGame(const FString& MapName, const FString& Options, FStr
 	RallyHere::TermSignalHandler::OnSoftStopRequstedGameThread.AddUObject(this, &ARH_GameMode::NotifySoftStopRequested);
 }
 
+void ARH_GameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	RallyHere::TermSignalHandler::OnSoftStopRequstedGameThread.RemoveAll(this);
+
+	Super::EndPlay(EndPlayReason);
+}
+
 
 void ARH_GameMode::PostLogin(APlayerController* NewPlayer)
 {

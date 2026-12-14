@@ -69,12 +69,12 @@ public:
 	 * @param [in] NewMessage The new message to set.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Presence")
-	void SetDesiredMessage(FString NewMessage, bool bImmediateRefresh = true) { DesiredPresenceState.SetMessage(NewMessage); RefreshStatus(); }
+	void SetDesiredMessage(FString NewMessage, bool bImmediateRefresh = true);
 	/**
 	 * @brief Gets the desired message that the player wants to be set to.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Presence")
-	FString GetDesiredMessage() const { return DesiredPresenceState.GetMessage(FString()); }
+	FString GetDesiredMessage() const;
 	/**
 	 * @brief Requests an update of your presence do not disturb setting to be set to the desired setting.
 	 * @param [in] NewDoNotDisturb The new do not disturb setting desired.
@@ -102,7 +102,7 @@ public:
 	 * @param [in] NewPresenceState The new custom data desired.
 	 */
 	UFUNCTION(BlueprintSetter, Category = "Presence")
-	void SetDesiredPresence(FRHAPI_PlayerPresenceUpdateSelf NewPresenceState) { DesiredPresenceState = NewPresenceState; RefreshStatus(); }
+	void SetDesiredPresence(FRHAPI_PlayerPresenceUpdateSelf NewPresenceState);
 	/**
 	 * @brief Gets the desired custom data that the player wants to be set to.
 	 */
@@ -147,6 +147,12 @@ protected:
 	/** @brief The Status that the local player is being changed to. */
 	UPROPERTY(BlueprintGetter = GetDesiredPresence, BlueprintSetter = SetDesiredPresence, Category = "Presence")
 	FRHAPI_PlayerPresenceUpdateSelf DesiredPresenceState;
+
+	/** @brief Message value from the last successful presence update. Used to detect clears (empty desired vs omit). */
+	FString LastSentMessage;
+
+	/** @brief True when DesiredPresenceState's message changed and still needs to be shipped. */
+	bool bDesiredMessageDirty = false;
 
 	/** @brief The last ETag from the last successful poll. */
 	TOptional<FString> LastETag;

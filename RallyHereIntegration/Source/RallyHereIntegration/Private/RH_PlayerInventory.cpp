@@ -502,16 +502,22 @@ bool URH_PlayerInventory::IsAnyInventoryStale(const FTimespan& StaleThreshold) c
 	return IsBeyondStaleThreshold(*LastAnyInventoryTime, StaleThreshold);
 }
 
-void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bForce, TArray<int32> ItemIds, TArray<FString> TagsToCount, TArray<int32> LevelItemIds, const FRH_OnInventoryUpdateDelegateBlock& Delegate)
+void URH_PlayerInventory::GetInventory(
+	const FTimespan& StaleThresold,
+	bool bForce,
+	TArray<int32> FilterInventoryItemIds,
+	TArray<FString> TagsToCount,
+	TArray<int32> LevelItemIds,
+	const FRH_OnInventoryUpdateDelegateBlock& Delegate)
 {
 	auto Request = RallyHereAPI::FRequest_GetPlayerInventoryUuid();
 
 	Request.PlayerUuid = GetRHPlayerUuid();
 	Request.AuthContext = GetAuthContext();
 
-	if (ItemIds.Num())
+	if (FilterInventoryItemIds.Num())
 	{
-		Request.ItemIds = ItemIds;
+		Request.ItemIds = FilterInventoryItemIds;
 	}
 
 	if (TagsToCount.Num())
@@ -527,7 +533,7 @@ void URH_PlayerInventory::GetInventory(const FTimespan& StaleThresold, bool bFor
 	const auto HttpPtr = RH_APIs::GetAPIs().GetInventory()->GetPlayerInventoryUuid(Request,
 			RallyHereAPI::FDelegate_GetPlayerInventoryUuid::CreateUObject(
 				this, &URH_PlayerInventory::HandleGetInventory,
-				ItemIds, Delegate), GetDefault<URH_IntegrationSettings>()->InventoryGetPriority);
+				FilterInventoryItemIds, Delegate), GetDefault<URH_IntegrationSettings>()->InventoryGetPriority);
 
 	if (HttpPtr == nullptr)
 	{
@@ -665,6 +671,8 @@ void URH_PlayerInventory::HandleGetInventory(const RallyHereAPI::FResponse_GetPl
 	if (bHasHeaderDate)
 	{
 		LastFullInventoryTime = LastAnyInventoryTime;
+
+		OnFullInventoryReceived.Broadcast();
 	}
 
 	BroadcastOnInventoryCacheUpdated(FullInventoryItemIds);
@@ -1193,7 +1201,7 @@ void URH_PlayerInventory::UpdateInventoryFromOrderDetails(const TArray<FRHAPI_Pl
 						});
 						if (ModifiedCount > 0)
 						{
-							UE_LOG(LogRallyHereIntegration, Warning, TEXT("Found an existing inventory record to update for item id %d with inventory id %s"), *AfterItemIdPtr, *AfterRecord.GetInventoryId().ToString(EGuidFormats::DigitsWithHyphensLower));
+							UE_LOG(LogRallyHereIntegration, Verbose, TEXT("Found an existing inventory record to update for item id %d with inventory id %s"), *AfterItemIdPtr, *AfterRecord.GetInventoryId().ToString(EGuidFormats::DigitsWithHyphensLower));
 						}
 						
 						InventoryForItem->Push(NewInventoryItem);
@@ -1604,7 +1612,7 @@ bool URH_PlayerOrderWatch::RequestOrders(const FRH_GenericSuccessWithErrorBlock&
 	// if we have not yet requested the player's inventory, do so now and wait for completion
 	if (!PlayerInventory->LastFullInventoryTime.IsSet())
 	{
-		PlayerInventory->GetInventory(FTimespan{}, true, TArray<int32>(), FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
+		PlayerInventory->GetInventory(FTimespan{}, true, {}, {}, {}, FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 			{
 				auto PlayerInventory = GetPlayerInventory(); 
 				if (bSuccess && PlayerInventory != nullptr && PlayerInventory->LastFullInventoryTime.IsSet())

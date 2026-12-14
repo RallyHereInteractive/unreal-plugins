@@ -260,6 +260,15 @@ public:
 		MatchesCache.Empty();
 	}
 
+	/**
+	 * @brief Remove a single match from the cache
+	 * @param [in] MatchId The match to remove
+	 */
+	void RemoveMatchFromCache(const FString& MatchId)
+	{
+		MatchesCache.Remove(MatchId);
+	}
+
 protected:
 	UPROPERTY(VisibleInstanceOnly, Category = "Session")
 	TMap<FString, FRHAPI_MatchWithPlayers> MatchesCache;
