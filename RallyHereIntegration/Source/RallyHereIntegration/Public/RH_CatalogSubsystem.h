@@ -20,6 +20,8 @@ DECLARE_DYNAMIC_DELEGATE_OneParam(FRH_CatalogCallDynamicDelegate, bool, bSuccess
 RH_LEGACY_DELEGATE(DECLARE_DELEGATE_OneParam(FRH_CatalogCallDelegate, bool);)
 DECLARE_RH_CONFORMING_DELEGATE_BLOCK(FRH_CatalogCallBlock, FRH_CatalogCallDelegate, FRH_CatalogCallDynamicDelegate, FRH_LegacyBlockShape_NoErrorInfo)
 DECLARE_DELEGATE_OneParam(FRH_CatalogItemUpdatedDelegate, URH_CatalogItem*);
+// Fired when the catalog's integer id <-> UUID indexes change or first become ready
+DECLARE_MULTICAST_DELEGATE(FRH_OnCatalogIdMapUpdated);
 
 /** @defgroup Catalog RallyHere Catalog
  *  @{
@@ -168,6 +170,53 @@ public:
 		OutAwaitedVendors = GetAwaitedVendorIds();
 		return OutAwaitedVendors.Num() == 0;
 	}
+};
+
+// Two-way integer id <-> UUID index for one catalog type (V2 is UUID only, the API is integer only)
+/**
+ * @brief Two-way index between a catalog type's integer id and its UUID. Entries without a valid UUID are not indexed.
+ */
+struct RALLYHEREINTEGRATION_API FRH_CatalogIdUuidIndex
+{
+	/**
+	 * @brief Sets the UUID of an id, replacing any earlier one. A null or invalid UUID removes the id.
+	 * @param [in] Id The integer id.
+	 * @param [in] Uuid The UUID of the entry, or nullptr if it has none.
+	 * @param [in] TypeName Name of the catalog type, for logging.
+	 * @return True if the index changed.
+	 */
+	bool Set(int32 Id, const FGuid* Uuid, const TCHAR* TypeName);
+	/** @brief Removes an id and its UUID. Returns true if the index changed. */
+	bool Remove(int32 Id);
+	/** @brief Removes every entry. Returns true if the index changed. */
+	bool Reset();
+	/** @brief Gets the UUID of an id, if known. */
+	TOptional<FGuid> FindUuid(int32 Id) const
+	{
+		if (const FGuid* Found = IdToUuid.Find(Id))
+		{
+			return *Found;
+		}
+		return TOptional<FGuid>();
+	}
+	/** @brief Gets the id of a UUID, if known. */
+	TOptional<int32> FindId(const FGuid& Uuid) const
+	{
+		if (Uuid.IsValid())
+		{
+			if (const int32* Found = UuidToId.Find(Uuid))
+			{
+				return *Found;
+			}
+		}
+		return TOptional<int32>();
+	}
+	/** @brief Number of indexed ids. */
+	int32 Num() const { return IdToUuid.Num(); }
+
+private:
+	TMap<int32, FGuid> IdToUuid;
+	TMap<FGuid, int32> UuidToId;
 };
 
 /**
@@ -598,6 +647,201 @@ public:
 	*/
 	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
 	const TMap<int32, FRHAPI_TimeFrame>& GetTimeFrames() const { return TimeFrames; }
+	// UUID lookups and integer id <-> UUID translation for items, loot, vendors and XP tables.
+	// Only entries that are in the catalog cache and carry a UUID can be found; a missing mapping returns false.
+	/**
+	* @brief Gets a cached catalog item by its item UUID.
+	* @param [in] ItemUuid The item UUID.
+	* @return The catalog item if found, otherwise nullptr.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	URH_CatalogItem* GetCatalogItemByUuid(const FGuid& ItemUuid) const;
+	/**
+	* @brief Gets a cached item by its item UUID.
+	* @param [in] ItemUuid The item UUID.
+	* @param [out] Item The item to be returned.
+	* @return If true, the item was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetItemByUuid(const FGuid& ItemUuid, FRHAPI_Item& Item) const;
+	/**
+	* @brief Gets a cached loot by its loot UUID.
+	* @param [in] LootUuid The loot UUID.
+	* @param [out] Loot The loot to be returned.
+	* @return If true, the loot was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetLootByUuid(const FGuid& LootUuid, FRHAPI_Loot& Loot) const;
+	/** @brief Gets a cached loot by its loot UUID, or nullptr. */
+	const FRHAPI_Loot* FindLootByUuid(const FGuid& LootUuid) const;
+	/**
+	* @brief Gets a cached vendor by its vendor UUID.
+	* @param [in] VendorUuid The vendor UUID.
+	* @param [out] Vendor The vendor to be returned.
+	* @return If true, the vendor was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetVendorByUuid(const FGuid& VendorUuid, FRHAPI_Vendor& Vendor) const;
+	/** @brief Gets a cached vendor by its vendor UUID, or nullptr. */
+	const FRHAPI_Vendor* FindVendorByUuid(const FGuid& VendorUuid) const;
+	/**
+	* @brief Gets a cached XP table by its XP table UUID.
+	* @param [in] XpTableUuid The XP table UUID.
+	* @param [out] XpTable The XP table to be returned.
+	* @return If true, the XP table was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetXpTableByUuid(const FGuid& XpTableUuid, FRHAPI_XpTable& XpTable) const;
+	/** @brief Gets a cached XP table by its XP table UUID, or nullptr. */
+	const FRHAPI_XpTable* FindXpTableByUuid(const FGuid& XpTableUuid) const;
+	/**
+	* @brief Translates an item UUID to its integer item id.
+	* @param [in] ItemUuid The item UUID.
+	* @param [out] ItemId The item id, or 0 if not found.
+	* @return If true, the item id was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetItemIdForUuid(const FGuid& ItemUuid, int32& ItemId) const;
+	/**
+	* @brief Translates an integer item id to its item UUID.
+	* @param [in] ItemId The item id.
+	* @param [out] ItemUuid The item UUID, or an invalid guid if not found.
+	* @return If true, the item UUID was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetItemUuidForId(int32 ItemId, FGuid& ItemUuid) const;
+	/** @brief Translates an item UUID to its integer item id, if known. */
+	TOptional<int32> FindItemIdForUuid(const FGuid& ItemUuid) const { return ItemUuidIndex.FindId(ItemUuid); }
+	/** @brief Translates an integer item id to its item UUID, if known. */
+	TOptional<FGuid> FindItemUuidForId(int32 ItemId) const { return ItemUuidIndex.FindUuid(ItemId); }
+	/**
+	* @brief Translates a loot UUID to its integer loot id.
+	* @param [in] LootUuid The loot UUID.
+	* @param [out] LootId The loot id, or 0 if not found.
+	* @return If true, the loot id was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetLootIdForUuid(const FGuid& LootUuid, int32& LootId) const;
+	/**
+	* @brief Translates an integer loot id to its loot UUID.
+	* @param [in] LootId The loot id.
+	* @param [out] LootUuid The loot UUID, or an invalid guid if not found.
+	* @return If true, the loot UUID was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetLootUuidForId(int32 LootId, FGuid& LootUuid) const;
+	/** @brief Translates a loot UUID to its integer loot id, if known. */
+	TOptional<int32> FindLootIdForUuid(const FGuid& LootUuid) const { return LootUuidIndex.FindId(LootUuid); }
+	/** @brief Translates an integer loot id to its loot UUID, if known. */
+	TOptional<FGuid> FindLootUuidForId(int32 LootId) const { return LootUuidIndex.FindUuid(LootId); }
+	/**
+	* @brief Translates a vendor UUID to its integer vendor id.
+	* @param [in] VendorUuid The vendor UUID.
+	* @param [out] VendorId The vendor id, or 0 if not found.
+	* @return If true, the vendor id was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetVendorIdForUuid(const FGuid& VendorUuid, int32& VendorId) const;
+	/**
+	* @brief Translates an integer vendor id to its vendor UUID.
+	* @param [in] VendorId The vendor id.
+	* @param [out] VendorUuid The vendor UUID, or an invalid guid if not found.
+	* @return If true, the vendor UUID was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetVendorUuidForId(int32 VendorId, FGuid& VendorUuid) const;
+	/** @brief Translates a vendor UUID to its integer vendor id, if known. */
+	TOptional<int32> FindVendorIdForUuid(const FGuid& VendorUuid) const { return VendorUuidIndex.FindId(VendorUuid); }
+	/** @brief Translates an integer vendor id to its vendor UUID, if known. */
+	TOptional<FGuid> FindVendorUuidForId(int32 VendorId) const { return VendorUuidIndex.FindUuid(VendorId); }
+	/**
+	* @brief Translates an XP table UUID to its integer XP table id.
+	* @param [in] XpTableUuid The XP table UUID.
+	* @param [out] XpTableId The XP table id, or 0 if not found.
+	* @return If true, the XP table id was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetXpTableIdForUuid(const FGuid& XpTableUuid, int32& XpTableId) const;
+	/**
+	* @brief Translates an integer XP table id to its XP table UUID.
+	* @param [in] XpTableId The XP table id.
+	* @param [out] XpTableUuid The XP table UUID, or an invalid guid if not found.
+	* @return If true, the XP table UUID was found.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool GetXpTableUuidForId(int32 XpTableId, FGuid& XpTableUuid) const;
+	/** @brief Translates an XP table UUID to its integer XP table id, if known. */
+	TOptional<int32> FindXpTableIdForUuid(const FGuid& XpTableUuid) const { return XpTableUuidIndex.FindId(XpTableUuid); }
+	/** @brief Translates an integer XP table id to its XP table UUID, if known. */
+	TOptional<FGuid> FindXpTableUuidForId(int32 XpTableId) const { return XpTableUuidIndex.FindUuid(XpTableId); }
+	// Resolve FRH_ItemId / FRH_LootId (GUID + legacy integer side by side) to either side,
+	// so content that has only one half filled works with both V1 (integer) and V2 (UUID) inventory
+	/**
+	* @brief Gets the item UUID of an item id: its GUID if valid, else the catalog's UUID for its legacy integer id.
+	* @param [in] ItemId The item id.
+	* @return The item UUID, or an invalid guid if the id has neither.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FGuid ResolveItemUuid(const FRH_ItemId& ItemId) const;
+	/**
+	* @brief Gets the legacy integer id of an item id: its legacy id if set, else the catalog's integer id for its GUID.
+	* @param [in] ItemId The item id.
+	* @return The integer item id, or INDEX_NONE if the id has neither.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	int32 ResolveItemLegacyId(const FRH_ItemId& ItemId) const;
+	/**
+	* @brief Makes an item id from an item UUID, with the legacy integer id filled in when the catalog knows it.
+	* @param [in] ItemUuid The item UUID.
+	* @return The item id.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FRH_ItemId MakeItemId(const FGuid& ItemUuid) const;
+	/**
+	* @brief Makes an item id from a legacy integer item id, with the UUID filled in when the catalog knows it.
+	* @param [in] LegacyItemId The integer item id.
+	* @return The item id.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FRH_ItemId MakeItemIdFromLegacyId(int32 LegacyItemId) const;
+	/**
+	* @brief Gets the loot UUID of a loot id: its GUID if valid, else the catalog's UUID for its legacy integer id.
+	* @param [in] LootId The loot id.
+	* @return The loot UUID, or an invalid guid if the id has neither.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FGuid ResolveLootUuid(const FRH_LootId& LootId) const;
+	/**
+	* @brief Gets the legacy integer id of a loot id: its legacy id if set, else the catalog's integer id for its GUID.
+	* @param [in] LootId The loot id.
+	* @return The integer loot id, or INDEX_NONE if the id has neither.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	int32 ResolveLootLegacyId(const FRH_LootId& LootId) const;
+	/**
+	* @brief Makes a loot id from a loot UUID, with the legacy integer id filled in when the catalog knows it.
+	* @param [in] LootUuid The loot UUID.
+	* @return The loot id.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FRH_LootId MakeLootId(const FGuid& LootUuid) const;
+	/**
+	* @brief Makes a loot id from a legacy integer loot id, with the UUID filled in when the catalog knows it.
+	* @param [in] LegacyLootId The integer loot id.
+	* @return The loot id.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	FRH_LootId MakeLootIdFromLegacyId(int32 LegacyLootId) const;
+	/**
+	* @brief True once a full catalog (fetched, or imported from a dump at boot) has been applied, so the id <-> UUID map is built.
+	*/
+	UFUNCTION(BlueprintPure, Category = "Catalog Subsystem")
+	bool IsCatalogIdMapReady() const { return bCatalogIdMapReady; }
+	/**
+	 * @brief Fires when the id <-> UUID map changes, and once when it first becomes ready (even if nothing in it changed).
+	 * Fired before the completion callback of the call that caused it.
+	 */
+	FRH_OnCatalogIdMapUpdated OnCatalogIdMapUpdated;
 	/**
 	 * @brief Delegate that fires whenever a catalog item is added to the cashed catalog items.
 	 */
@@ -721,6 +965,29 @@ protected:
 	TMap<FGuid, FRHAPI_PricePoint> CatalogPricePoints;
 	/** @brief Inventory Bucket to Inventory Bucket Use Ruleset Map */
 	TMap<FString, FRHAPI_InventoryBucketUseRuleSet> InventoryBucketUseRuleSets;
+	// Integer id <-> UUID indexes, kept in step with the integer-keyed maps above
+	/** @brief Item id <-> item UUID. */
+	FRH_CatalogIdUuidIndex ItemUuidIndex;
+	/** @brief Loot id <-> loot UUID. */
+	FRH_CatalogIdUuidIndex LootUuidIndex;
+	/** @brief Vendor id <-> vendor UUID. */
+	FRH_CatalogIdUuidIndex VendorUuidIndex;
+	/** @brief XP table id <-> XP table UUID. */
+	FRH_CatalogIdUuidIndex XpTableUuidIndex;
+	/** @brief Set once a full catalog has been applied. */
+	bool bCatalogIdMapReady = false;
+	/** @brief Set when an index changed and OnCatalogIdMapUpdated has not been fired for it yet. */
+	bool bCatalogIdMapDirty = false;
+	/** @brief Indexes (or unindexes) one entry. */
+	void IndexItemUuid(int32 ItemId, const FRHAPI_Item& Item);
+	void IndexLootUuid(int32 LootId, const FRHAPI_Loot& Loot);
+	void IndexVendorUuid(int32 VendorId, const FRHAPI_Vendor& Vendor);
+	void IndexXpTableUuid(int32 XpTableId, const FRHAPI_XpTable& XpTable);
+	/** @brief Fires OnCatalogIdMapUpdated if an index changed since the last time it fired. */
+	void BroadcastCatalogIdMapUpdatedIfDirty();
+	/** @brief Logs (Verbose) how many cached entries of each type have no UUID, so gaps in the catalog are visible. */
+	void LogCatalogUuidGaps(const TCHAR* Context) const;
+
 	/** @brief ETag of last GetCatalogAll call response */
 	TOptional<FString> GetCatalogAllETag;
 	/** @brief ETag of last GetCatalogXpAll call response */

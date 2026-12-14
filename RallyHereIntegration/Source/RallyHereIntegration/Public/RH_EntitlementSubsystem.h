@@ -18,6 +18,13 @@
 #include "RH_EntitlementSubsystem.generated.h"
 
 class URH_LocalPlayerSubsystem;
+// Inventory V2 and Notifications V2 types
+class URH_PlayerInfoV2;
+class URH_PlayerInventoryV2;
+class URH_PlayerDirectory;
+struct FRH_InventoryOrderResult;
+struct FRH_NotificationRoute;
+struct FRHAPI_PlayerOrderEntry;
 
 DECLARE_DELEGATE_TwoParams(FRH_ProcessEntitlementCompletedDelegate, bool /*Success*/, FRHAPI_PlatformEntitlementProcessResult)
 DECLARE_DELEGATE_RetVal(ERHAPI_PlatformRegion, FRH_GetPlatformRegionDelegate)
@@ -153,6 +160,25 @@ protected:
 	/** @brief Online Subsystem to use for entitlements.  If not provided, will use the default OSS */
 	UPROPERTY(Config)
 	FName EntitlementOSSName;
+
+	// Listen to Inventory V2 orders and Notifications V2 when the player directory is enabled
+	/** @brief Binds to the local player's V2 inventory and the directory's notification routes, if the directory exists. */
+	void BindPlayerDirectory();
+	/** @brief Removes the V2 bindings. */
+	void UnbindPlayerDirectory();
+	/** @brief A V2 order of the local player completed: purchase analytics (Gamesight) for store purchases. */
+	void HandleOrderCompletedV2(URH_PlayerInfoV2* Player, const FRH_InventoryOrderResult& Result);
+	/** @brief A V2 notification was routed: inventory entitlement notifications of the local player. */
+	void HandleNotificationRoutedV2(URH_PlayerInfoV2* Player, const FRHAPI_Notification& Notification, const FRH_NotificationRoute& Route);
+	/** @brief Sends a Gamesight real money purchase event for an order entry that matches a cached store offer. */
+	void SendGamesightPurchaseEvent(const FRHAPI_PlayerOrderEntry& Entry, const TArray<FOnlineStoreOfferRef>& StoreOffers);
+
+	/** @brief The V2 inventory bound to (the local player's). */
+	TWeakObjectPtr<URH_PlayerInventoryV2> BoundInventoryV2;
+	FDelegateHandle OrderCompletedV2Handle;
+	/** @brief The directory whose notification routes are bound. */
+	TWeakObjectPtr<URH_PlayerDirectory> BoundDirectory;
+	FDelegateHandle NotificationRoutedV2Handle;
 };
 
 /** @} */

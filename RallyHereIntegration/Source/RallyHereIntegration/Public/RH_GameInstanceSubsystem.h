@@ -20,6 +20,7 @@ class URH_MatchmakingBrowserCache;
 class URH_GameInstanceServerBootstrapper;
 class URH_GameInstanceClientBootstrapper;
 class URH_PlayerInfoSubsystem;
+class URH_PlayerDirectory; // PlayerInfo V2 directory
 class URH_CatalogSubsystem;
 class URH_ConfigSubsystem;
 class URH_SettingsSubsystem;
@@ -102,6 +103,12 @@ public:
 	*/
 	UFUNCTION(BlueprintGetter, Category = "PlayerInfo")
 	FORCEINLINE URH_PlayerInfoSubsystem* GetPlayerInfoSubsystem() const { return PlayerInfoSubsystem; }
+	// PlayerInfo V2 directory
+	/**
+	* @brief Gets the player directory (PlayerInfo V2). Null unless bPlayerDirectoryEnabled.
+	*/
+	UFUNCTION(BlueprintGetter, Category = "PlayerInfo")
+	FORCEINLINE URH_PlayerDirectory* GetPlayerDirectory() const { return PlayerDirectory; }
 	/**
 	* @brief Gets the catalog subsystem on the instance.
 	*/
@@ -253,6 +260,10 @@ protected:
 	/** @brief The Player Info Subsystem. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintGetter = GetPlayerInfoSubsystem, Category = "Player Info")
 	URH_PlayerInfoSubsystem* PlayerInfoSubsystem;
+	// PlayerInfo V2 directory
+	/** @brief The player directory (PlayerInfo V2). */
+	UPROPERTY(VisibleInstanceOnly, BlueprintGetter = GetPlayerDirectory, Category = "Player Info")
+	TObjectPtr<URH_PlayerDirectory> PlayerDirectory;
 	/** @brief The Catalog Subsystem. */
 	UPROPERTY(VisibleInstanceOnly, BlueprintGetter = GetCatalogSubsystem, Category = "Catalog")
 	URH_CatalogSubsystem* CatalogSubsystem;

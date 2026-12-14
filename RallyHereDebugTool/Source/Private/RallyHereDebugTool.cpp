@@ -52,6 +52,11 @@
 #include "RHDTW_Guide.h"
 #include "RHDTW_Automation.h"
 #include "RHDTW_Leaderboards.h"
+// V2 windows
+#include "RHDTW_PlayerDirectory.h"
+#include "RHDTW_FriendsV2.h"
+#include "RHDTW_InventoryV2.h"
+#include "RHDTW_NotificationsV2.h"
 
 #include "Runtime/Launch/Resources/Version.h"
 
@@ -153,6 +158,19 @@ void URallyHereDebugTool::Initialize(FSubsystemCollectionBase& Collection)
 
 	LeaderboardWindow = MakeShared<FRHDTW_Leaderboards>();
 	LeaderboardWindow->Init(this, TEXT("Leaderboards"));
+
+	// V2 windows
+	PlayerDirectoryWindow = MakeShared<FRHDTW_PlayerDirectory>();
+	PlayerDirectoryWindow->Init(this, TEXT("Player Directory"));
+
+	FriendsV2Window = MakeShared<FRHDTW_FriendsV2>();
+	FriendsV2Window->Init(this, TEXT("Friends V2"));
+
+	InventoryV2Window = MakeShared<FRHDTW_InventoryV2>();
+	InventoryV2Window->Init(this, TEXT("Inventory V2"));
+
+	NotificationsV2Window = MakeShared<FRHDTW_NotificationsV2>();
+	NotificationsV2Window->Init(this, TEXT("Notifications V2"));
 
 #if WITH_DEV_AUTOMATION_TESTS
 	AutomationWindow = MakeShared<FRHDTW_Automation>();

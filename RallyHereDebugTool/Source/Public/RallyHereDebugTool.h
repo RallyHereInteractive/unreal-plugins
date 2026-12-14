@@ -131,6 +131,11 @@ public:
 	TSharedPtr<struct FRHDTW_Guide> GuidesWindow;
 	TSharedPtr<struct FRHDTW_Automation> AutomationWindow;
 	TSharedPtr<struct FRHDTW_Leaderboards> LeaderboardWindow;
+	// Windows for the player directory, Friends V2, Inventory V2 and Notifications V2
+	TSharedPtr<struct FRHDTW_PlayerDirectory> PlayerDirectoryWindow;
+	TSharedPtr<struct FRHDTW_FriendsV2> FriendsV2Window;
+	TSharedPtr<struct FRHDTW_InventoryV2> InventoryV2Window;
+	TSharedPtr<struct FRHDTW_NotificationsV2> NotificationsV2Window;
 
 	TMap<FString, bool> SavedWindowVisibilities;
 

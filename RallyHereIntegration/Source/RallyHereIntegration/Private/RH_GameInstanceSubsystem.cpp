@@ -15,6 +15,7 @@
 #include "RH_GameInstanceSessionSubsystem.h"
 #include "RH_GameInstanceBootstrappers.h"
 #include "RH_PlayerInfoSubsystem.h"
+#include "RH_PlayerDirectory.h" // PlayerInfo V2 directory
 #include "RH_CatalogSubsystem.h"
 #include "RH_ConfigSubsystem.h"
 #include "RH_EntitlementSubsystem.h"
@@ -78,7 +79,19 @@ void URH_GameInstanceSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		AppReactivatedHandle = FCoreDelegates::ApplicationHasReactivatedDelegate.AddUObject(this, &URH_GameInstanceSubsystem::AppReactivatedCallback);
 	}
 
-	PlayerInfoSubsystem = AddSubsystemPlugin<URH_PlayerInfoSubsystem>(Settings->PlayerInfoSubsystemClass);
+	// V1 PlayerInfo can be switched off; the V2 player directory is created alongside when switched on
+	if (Settings->bPlayerInfoSubsystemEnabled)
+	{
+		PlayerInfoSubsystem = AddSubsystemPlugin<URH_PlayerInfoSubsystem>(Settings->PlayerInfoSubsystemClass);
+	}
+	else
+	{
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("[%s] V1 PlayerInfoSubsystem is disabled (bPlayerInfoSubsystemEnabled=false)"), ANSI_TO_TCHAR(__FUNCTION__));
+	}
+	if (Settings->bPlayerDirectoryEnabled)
+	{
+		PlayerDirectory = AddSubsystemPlugin<URH_PlayerDirectory>(Settings->PlayerDirectoryClass);
+	}
 	CatalogSubsystem = AddSubsystemPlugin<URH_CatalogSubsystem>(Settings->CatalogSubsystemClass);
 	ConfigSubsystem = AddSubsystemPlugin<URH_ConfigSubsystem>(Settings->ConfigSubsystemClass);
 	SettingsSubsystem = AddSubsystemPlugin<URH_SettingsSubsystem>(Settings->SettingsSubsystemClass);
@@ -120,6 +133,7 @@ void URH_GameInstanceSubsystem::Deinitialize()
 	ServerBootstrapper = nullptr;
 	ClientBootstrapper = nullptr;
 	PlayerInfoSubsystem = nullptr;
+	PlayerDirectory = nullptr; // release the player directory with the others
 	CatalogSubsystem = nullptr;
 	ConfigSubsystem = nullptr;
 	SettingsSubsystem = nullptr;

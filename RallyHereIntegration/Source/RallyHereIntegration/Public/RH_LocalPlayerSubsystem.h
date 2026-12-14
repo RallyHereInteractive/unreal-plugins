@@ -16,6 +16,7 @@
 class URH_LocalPlayerLoginSubsystem;
 class URH_AdSubsystem;
 class URH_FriendSubsystem;
+class URH_FriendSubsystemV2; // Friends V2
 class URH_LocalPlayerSessionSubsystem;
 class URH_LocalPlayerPresenceSubsystem;
 class URH_PurgeSubsystem;
@@ -124,6 +125,12 @@ public:
 	*/
 	UFUNCTION(BlueprintGetter, Category = "RallyHere|LocalPlayerSubsystem")
 	FORCEINLINE URH_FriendSubsystem* GetFriendSubsystem() const { return FriendSubsystem; }
+	// Friends V2
+	/**
+	* @brief Gets the player's V2 friend subsystem. Null unless bFriendSubsystemV2Enabled.
+	*/
+	UFUNCTION(BlueprintGetter, Category = "RallyHere|LocalPlayerSubsystem")
+	FORCEINLINE URH_FriendSubsystemV2* GetFriendSubsystemV2() const { return FriendSubsystemV2; }
 	/**
 	* @brief Gets the player's session subsystem.
 	*/
@@ -296,6 +303,10 @@ protected:
 	/** @brief The Friend Subsystem for the player. */
 	UPROPERTY(BlueprintGetter = GetFriendSubsystem, Category = "RallyHere|LocalPlayerSubsystem")
 	URH_FriendSubsystem* FriendSubsystem;
+	// Friends V2
+	/** @brief The V2 friend subsystem for the player. */
+	UPROPERTY(BlueprintGetter = GetFriendSubsystemV2, Category = "RallyHere|LocalPlayerSubsystem")
+	TObjectPtr<URH_FriendSubsystemV2> FriendSubsystemV2;
 	/** @brief The Session Subsystem for the player. */
 	UPROPERTY(BlueprintGetter = GetSessionSubsystem, Category = "RallyHere|LocalPlayerSubsystem")
 	URH_LocalPlayerSessionSubsystem* SessionSubsystem;

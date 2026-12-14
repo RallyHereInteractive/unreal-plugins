@@ -18,11 +18,25 @@
 #include "RH_LocalPlayerSessionSubsystem.h"
 #include "RH_AdSubsystem.h"
 #include "RH_FriendSubsystem.h"
+#include "RH_FriendSubsystemV2.h" // Friends V2
 #include "RH_ConfigSubsystem.h"
 #include "RH_EntitlementSubsystem.h"
 #include "RH_PurgeSubsystem.h"
 #include "RH_PlayerNotifications.h"
 #include "RH_Events.h"
+// Notifications V2 streaming through the player directory
+#include "RH_PlayerDirectory.h"
+
+namespace
+{
+	/** The game instance's player directory (PlayerInfo V2), if enabled */
+	URH_PlayerDirectory* FindPlayerDirectory(const ULocalPlayer* LocalPlayer)
+	{
+		const UGameInstance* GameInstance = LocalPlayer != nullptr ? LocalPlayer->GetGameInstance() : nullptr;
+		const URH_GameInstanceSubsystem* GISubsystem = GameInstance != nullptr ? GameInstance->GetSubsystem<URH_GameInstanceSubsystem>() : nullptr;
+		return GISubsystem != nullptr ? GISubsystem->GetPlayerDirectory() : nullptr;
+	}
+}
 
 static FAutoConsoleCommandWithWorldArgsAndOutputDevice ConsoleFlushEvents(
 	TEXT("rh.events.pflush"),
@@ -81,13 +95,25 @@ void URH_LocalPlayerSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	// Create all the subsystem objects first, so they can refer to each other during initialization
     LoginSubsystem = AddSubsystemPlugin<URH_LocalPlayerLoginSubsystem>(Settings->LocalPlayerLoginSubsystemClass);
 	AdSubsystem = AddSubsystemPlugin<URH_AdSubsystem>(Settings->AdSubsystemClass);
-    FriendSubsystem = AddSubsystemPlugin<URH_FriendSubsystem>(Settings->FriendSubsystemClass);
+	// V1 friends can be switched off; V2 friends are created alongside when switched on
+	if (Settings->bFriendSubsystemEnabled)
+	{
+		FriendSubsystem = AddSubsystemPlugin<URH_FriendSubsystem>(Settings->FriendSubsystemClass);
+	}
+	else
+	{
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("[%s] V1 FriendSubsystem is disabled (bFriendSubsystemEnabled=false)"), ANSI_TO_TCHAR(__FUNCTION__));
+	}
+	if (Settings->bFriendSubsystemV2Enabled)
+	{
+		FriendSubsystemV2 = AddSubsystemPlugin<URH_FriendSubsystemV2>(Settings->FriendSubsystemV2Class);
+	}
 	SessionSubsystem = AddSubsystemPlugin<URH_LocalPlayerSessionSubsystem>(Settings->LocalPlayerSessionSubsystemClass);
 	PresenceSubsystem = AddSubsystemPlugin<URH_LocalPlayerPresenceSubsystem>(Settings->LocalPlayerPresenceSubsystemClass);
 	PurgeSubsystem = AddSubsystemPlugin<URH_PurgeSubsystem>(Settings->PurgeSubsystemClass);
 	EntitlementSubsystem = AddSubsystemPlugin<URH_EntitlementSubsystem>(Settings->EntitlementSubsystemClass);
 
-	if (Settings->ShouldUseLocalPlayerSandboxing())
+	if (Settings->ShouldUseLocalPlayerSandboxing() && Settings->bPlayerInfoSubsystemEnabled) // no sandboxed V1 PlayerInfo when V1 PlayerInfo is off
 	{
 		SandboxedPlayerInfoSubsystem = AddSandboxedSubsystemPlugin<URH_PlayerInfoSubsystem>(Settings->PlayerInfoSubsystemClass);
 	}
@@ -153,6 +179,12 @@ void URH_LocalPlayerSubsystem::Deinitialize()
 			pGISubsystem->GetConfigSubsystem()->OnKVsUpdated.RemoveAll(this);
 		}
 	}
+
+	// Stop this player's V2 notification stream
+	if (URH_PlayerDirectory* Directory = FindPlayerDirectory(GetLocalPlayer()))
+	{
+		Directory->StopNotificationStreaming(AuthContext);
+	}
 	
 	if (AnalyticsProvider.IsValid())
 	{
@@ -196,6 +228,7 @@ void URH_LocalPlayerSubsystem::Deinitialize()
 	LoginSubsystem = nullptr;
 	AdSubsystem = nullptr;
 	FriendSubsystem = nullptr;
+	FriendSubsystemV2 = nullptr; // release V2 friends with the others
 	SessionSubsystem = nullptr;
 	PresenceSubsystem = nullptr;
 	PurgeSubsystem = nullptr;
@@ -315,6 +348,13 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 {
 	const auto Settings = GetDefault<URH_IntegrationSettings>();
 
+	// Stop the V2 notification stream of the previous user of these credentials
+	URH_PlayerDirectory* Directory = FindPlayerDirectory(GetLocalPlayer());
+	if (Directory != nullptr)
+	{
+		Directory->StopNotificationStreaming(AuthContext);
+	}
+
 	FGuid OldUuid;
 	URH_PlayerInfo* OldPlayerInfo = PlayerInfoCache.Get();
 	// clear notification watch on last player info
@@ -341,16 +381,8 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 		AnalyticsProvider->SetUserID(PlayerUuid.IsValid() ? PlayerUuid.ToString(EGuidFormats::DigitsWithHyphensLower) : TEXT(""));
 	}
 
-	PlayerInfoCache = GetLocalPlayerInfo();
-	if (PlayerInfoCache.IsValid())
-	{
-		if (PlayerInfoCache->GetPlayerNotifications() != nullptr)
-		{
-			// start streaming notifications for this player
-			PlayerInfoCache->StartStreamingNotifications();
-		}
-
-		auto AutoProcessPlatformEntitlements = FSimpleDelegate::CreateWeakLambda(this, [this]()
+	// Entitlement auto-processing moved out of the PlayerInfo branch so it also runs with V1 PlayerInfo off
+	auto AutoProcessPlatformEntitlements = FSimpleDelegate::CreateWeakLambda(this, [this]()
 			{
 				// if auto processing is enabled, process platform entitlements
 				auto Settings = GetDefault<URH_IntegrationSettings>();
@@ -377,6 +409,15 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 					}
 				}
 			});
+
+	PlayerInfoCache = GetLocalPlayerInfo();
+	if (PlayerInfoCache.IsValid())
+	{
+		if (PlayerInfoCache->GetPlayerNotifications() != nullptr)
+		{
+			// start streaming notifications for this player
+			PlayerInfoCache->StartStreamingNotifications();
+		}
 
 		if (PlayerInfoCache->GetPlayerInventory() != nullptr && Settings->bAutoCreateInventorySessionOnLogin)
 		{
@@ -423,6 +464,19 @@ void URH_LocalPlayerSubsystem::OnUserChanged()
 		{
 			AutoProcessPlatformEntitlements.Execute();
 		}
+	}
+	// With V1 PlayerInfo off there is no V1 notification stream or inventory session to start here; still process entitlements
+	else if (!Settings->bPlayerInfoSubsystemEnabled && GetPlayerUuid().IsValid())
+	{
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("[%s] V1 PlayerInfoSubsystem is disabled; skipping V1 notification streaming and auto inventory session"), ANSI_TO_TCHAR(__FUNCTION__));
+		AutoProcessPlatformEntitlements.Execute();
+	}
+
+	// Stream V2 notifications for the logged-in player (relaying V1's stream when V1 streams too)
+	if (Directory != nullptr && GetPlayerUuid().IsValid() && AuthContext.IsValid() && AuthContext->IsLoggedIn())
+	{
+		URH_PlayerNotifications* V1Notifications = PlayerInfoCache.IsValid() ? PlayerInfoCache->GetPlayerNotifications() : nullptr;
+		Directory->StartNotificationStreaming(GetPlayerUuid(), AuthContext, V1Notifications);
 	}
 }
 

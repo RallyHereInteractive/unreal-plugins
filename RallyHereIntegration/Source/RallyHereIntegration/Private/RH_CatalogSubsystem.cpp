@@ -77,6 +77,13 @@ void URH_CatalogSubsystem::InitPropertiesWithDefaultValues()
 	CatalogLootItems.Empty();
 	CatalogPricePoints.Empty();
 	TimeFrames.Empty();
+	// Clear the id <-> UUID indexes with the maps they follow
+	ItemUuidIndex.Reset();
+	LootUuidIndex.Reset();
+	VendorUuidIndex.Reset();
+	XpTableUuidIndex.Reset();
+	bCatalogIdMapReady = false;
+	bCatalogIdMapDirty = false;
 	
 	GetCatalogAllETag.Reset();
 	GetCatalogXpAllETag.Reset();
@@ -137,6 +144,7 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 		}
 
 		CatalogVendors.Empty();
+		bCatalogIdMapDirty |= VendorUuidIndex.Reset(); // vendor UUID index follows CatalogVendors
 		if (const auto& Data = Content->GetVendorsOrNull())
 		{
 			SCOPED_NAMED_EVENT(Vendors, FColor::Purple);
@@ -145,7 +153,10 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 				CatalogVendors.Reserve(Vendors->Num());
 				for (const auto& VendorPair : (*Vendors))
 				{
-					CatalogVendors.Add(FCString::Atoi(*VendorPair.Key), VendorPair.Value);
+					// Index the vendor UUID
+					const int32 VendorId = FCString::Atoi(*VendorPair.Key);
+					CatalogVendors.Add(VendorId, VendorPair.Value);
+					IndexVendorUuid(VendorId, VendorPair.Value);
 				}
 			}
 			if (auto CacheInfo = Data->GetCacheInfoOrNull())
@@ -157,6 +168,7 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 		// Take the loot from the vendors, as the vendor handlers do. The top-level loot section repeats the same loot
 		// (the server puts the same objects in both), so it is not read, and a saved catalog can leave it out.
 		CatalogLootItems.Empty();
+		bCatalogIdMapDirty |= LootUuidIndex.Reset(); // loot UUID index follows CatalogLootItems
 		{
 			SCOPED_NAMED_EVENT(Loot, FColor::Purple);
 			for (const auto& VendorPair : CatalogVendors)
@@ -166,12 +178,14 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 					for (const auto& VendorItem : (*VendorItems))
 					{
 						CatalogLootItems.Add(VendorItem.Value.GetLootId(), VendorItem.Value);
+						IndexLootUuid(VendorItem.Value.GetLootId(), VendorItem.Value); // index the loot UUID
 					}
 				}
 			}
 		}
 
 		CatalogItems.Empty();
+		bCatalogIdMapDirty |= ItemUuidIndex.Reset(); // item UUID index follows CatalogItems (ParseCatalogItem refills it)
 		if (const auto& Data = Content->GetItemsOrNull())
 		{
 			SCOPED_NAMED_EVENT(Items, FColor::Purple);
@@ -221,8 +235,17 @@ void URH_CatalogSubsystem::OnGetCatalogAllResponse(const TGetCatalogAll::Respons
 				GetCatalogTimeFramesAllETag = CacheInfo->GetEtag();
 			}
 		}
+
+		// A full catalog (fetched or imported from the boot dump) makes the id <-> UUID map ready
+		if (!bCatalogIdMapReady)
+		{
+			bCatalogIdMapReady = true;
+			bCatalogIdMapDirty = true;
+		}
+		LogCatalogUuidGaps(TEXT("GetCatalogAll"));
 	}
 
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the completion callback
 	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
@@ -247,8 +270,10 @@ void URH_CatalogSubsystem::OnGetCatalogXpAllResponse(const TGetCatalogXpAll::Res
 		Resp.TryGetDefaultHeader_ETag(GetCatalogXpAllETag);
 
 		ParseAllXpTables(*Content);
+		LogCatalogUuidGaps(TEXT("GetCatalogXpAll")); // show entries without a UUID
 	}
 
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the completion callback
 	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
@@ -316,6 +341,7 @@ void URH_CatalogSubsystem::OnGetCatalogItemResponse(const TGetCatalogItem::Respo
 		ParseCatalogItem(*Content, ItemId);
 	}
 
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the completion callbacks
 	TArray<FRH_CatalogCallBlock> CallbackList;
 	if (SubmittedGetCatalogItemCalls.RemoveAndCopyValue(ItemId, CallbackList))
 	{
@@ -340,8 +366,10 @@ void URH_CatalogSubsystem::OnGetCatalogLootResponse(const TGetCatalogLoot::Respo
 		{
 			CatalogLootItems.Add(Content->GetLootId(), *Content);
 		}
+		IndexLootUuid(Content->GetLootId(), *Content); // index the loot UUID
 	}
 
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the completion callbacks
 	TArray<FRH_CatalogCallBlock> CallbackList;
 	if (SubmittedGetCatalogLootCalls.RemoveAndCopyValue(LootId, CallbackList))
 	{
@@ -357,11 +385,13 @@ void URH_CatalogSubsystem::ParseAllXpTables(const FRHAPI_XpTables& Content)
 	if (const auto NewXpTables = Content.GetXpTablesOrNull())
 	{
 		XpTables.Empty(NewXpTables->Num());
+		bCatalogIdMapDirty |= XpTableUuidIndex.Reset(); // XP table UUID index follows XpTables
 
 		for (auto const& XpTable : *NewXpTables)
 		{
 			int32 TableId = FCString::Atoi(*XpTable.Key);
 			XpTables.Add(FCString::Atoi(*XpTable.Key), XpTable.Value);
+			IndexXpTableUuid(TableId, XpTable.Value); // index the XP table UUID
 		}
 	}
 }
@@ -567,6 +597,7 @@ void URH_CatalogSubsystem::OnGetCatalogVendorResponseUpdate(const TGetCatalogVen
 	check(Content != nullptr);
 
 	const auto& Vendor = CatalogVendors.Add(VendorId, *Content);
+	IndexVendorUuid(VendorId, Vendor); // index the vendor UUID
 
 	// parse data into local caches
 	TArray<int32> SubVendors;
@@ -582,6 +613,7 @@ void URH_CatalogSubsystem::OnGetCatalogVendorResponseUpdate(const TGetCatalogVen
 			{
 				CatalogLootItems.Add(VendorItem.Value.GetLootId(), VendorItem.Value);
 			}
+			IndexLootUuid(VendorItem.Value.GetLootId(), VendorItem.Value); // index the loot UUID
 
 			if (const auto& Item = VendorItem.Value.GetItemOrNull())
 			{
@@ -594,6 +626,8 @@ void URH_CatalogSubsystem::OnGetCatalogVendorResponseUpdate(const TGetCatalogVen
 			}
 		}
 	}
+
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the vendor request completes
 }
 
 void URH_CatalogSubsystem::OnGetCatalogVendorResponseComplete(bool bSuccess, const FRH_ErrorInfo& ErrorInfo, int32 VendorId, FRH_GenericSuccessWithErrorBlock Delegate)
@@ -711,6 +745,8 @@ URH_CatalogItem* URH_CatalogSubsystem::ParseCatalogItem(const FRHAPI_Item& Catal
 		ItemAdded = true;
 	}
 
+	IndexItemUuid(ItemId, CatalogItem); // index the item UUID (also when the ETag is unchanged; cheap and keeps the index whole)
+
 	if (const auto CacheInfo = CatalogItem.GetCacheInfoOrNull())
 	{
 		// If our ETag is the same, then we don't need to update this item
@@ -756,18 +792,25 @@ void URH_CatalogSubsystem::OnGetCatalogVendorsAllResponse(const TGetCatalogVendo
 
 		CatalogVendors.Empty();
 		CatalogLootItems.Empty();
+		// Vendor and loot UUID indexes follow CatalogVendors and CatalogLootItems
+		bCatalogIdMapDirty |= VendorUuidIndex.Reset();
+		bCatalogIdMapDirty |= LootUuidIndex.Reset();
 
 		if (const auto& Data = Content->GetVendorsOrNull())
 		{
 			for (const auto& VendorPair : (*Data))
 			{
-				CatalogVendors.Add(FCString::Atoi(*VendorPair.Key), VendorPair.Value);
+				// Index the vendor UUID
+				const int32 VendorId = FCString::Atoi(*VendorPair.Key);
+				CatalogVendors.Add(VendorId, VendorPair.Value);
+				IndexVendorUuid(VendorId, VendorPair.Value);
 
 				if (const auto* VendorItems = VendorPair.Value.GetLootOrNull())
 				{
 					for (const auto& VendorItem : (*VendorItems))
 					{
 						CatalogLootItems.Add(VendorItem.Value.GetLootId(), VendorItem.Value);
+						IndexLootUuid(VendorItem.Value.GetLootId(), VendorItem.Value); // index the loot UUID
 
 						if (const auto& Item = VendorItem.Value.GetItemOrNull())
 						{
@@ -782,8 +825,11 @@ void URH_CatalogSubsystem::OnGetCatalogVendorsAllResponse(const TGetCatalogVendo
 				}
 			}
 		}
+
+		LogCatalogUuidGaps(TEXT("GetCatalogVendorsAll")); // show entries without a UUID
 	}
 
+	BroadcastCatalogIdMapUpdatedIfDirty(); // tell UUID consumers before the completion callback
 	Delegate.ExecuteIfBound(Resp.IsSuccessful() || Resp.GetHttpResponseCode() == EHttpResponseCodes::NotModified, FRH_ErrorInfo(Resp));
 }
 
@@ -942,6 +988,286 @@ void URH_CatalogSubsystem::ImportCatalogFromJsonFile(const FString& JsonFilePath
 }
 
 ///
+
+// Integer id <-> UUID indexes, UUID lookups and translation
+bool FRH_CatalogIdUuidIndex::Set(int32 Id, const FGuid* Uuid, const TCHAR* TypeName)
+{
+	const bool bHasNewUuid = Uuid != nullptr && Uuid->IsValid();
+	const FGuid NewUuid = bHasNewUuid ? *Uuid : FGuid();
+
+	bool bChanged = false;
+	if (const FGuid* OldUuid = IdToUuid.Find(Id))
+	{
+		if (bHasNewUuid && *OldUuid == NewUuid)
+		{
+			return false;
+		}
+		bChanged = Remove(Id);
+	}
+
+	if (!bHasNewUuid)
+	{
+		return bChanged;
+	}
+
+	// a UUID belongs to one id; if the catalog moved it, the newest entry wins
+	if (const int32* OtherId = UuidToId.Find(NewUuid))
+	{
+		UE_LOG(LogRallyHereIntegration, Warning, TEXT("[%s] %s UUID %s moved from id %d to id %d"), ANSI_TO_TCHAR(__FUNCTION__), TypeName, *NewUuid.ToString(EGuidFormats::DigitsWithHyphensLower), *OtherId, Id);
+		IdToUuid.Remove(*OtherId);
+	}
+
+	UuidToId.Add(NewUuid, Id);
+	IdToUuid.Add(Id, NewUuid);
+	return true;
+}
+
+bool FRH_CatalogIdUuidIndex::Remove(int32 Id)
+{
+	FGuid OldUuid;
+	if (!IdToUuid.RemoveAndCopyValue(Id, OldUuid))
+	{
+		return false;
+	}
+
+	const int32* Owner = UuidToId.Find(OldUuid);
+	if (Owner != nullptr && *Owner == Id)
+	{
+		UuidToId.Remove(OldUuid);
+	}
+	return true;
+}
+
+bool FRH_CatalogIdUuidIndex::Reset()
+{
+	const bool bChanged = IdToUuid.Num() > 0 || UuidToId.Num() > 0;
+	IdToUuid.Empty();
+	UuidToId.Empty();
+	return bChanged;
+}
+
+void URH_CatalogSubsystem::IndexItemUuid(int32 ItemId, const FRHAPI_Item& Item)
+{
+	bCatalogIdMapDirty |= ItemUuidIndex.Set(ItemId, Item.GetItemUuidOrNull(), TEXT("Item"));
+}
+
+void URH_CatalogSubsystem::IndexLootUuid(int32 LootId, const FRHAPI_Loot& Loot)
+{
+	bCatalogIdMapDirty |= LootUuidIndex.Set(LootId, Loot.GetLootUuidOrNull(), TEXT("Loot"));
+}
+
+void URH_CatalogSubsystem::IndexVendorUuid(int32 VendorId, const FRHAPI_Vendor& Vendor)
+{
+	bCatalogIdMapDirty |= VendorUuidIndex.Set(VendorId, Vendor.GetVendorUuidOrNull(), TEXT("Vendor"));
+}
+
+void URH_CatalogSubsystem::IndexXpTableUuid(int32 XpTableId, const FRHAPI_XpTable& XpTable)
+{
+	bCatalogIdMapDirty |= XpTableUuidIndex.Set(XpTableId, XpTable.GetXpUuidOrNull(), TEXT("XpTable"));
+}
+
+void URH_CatalogSubsystem::BroadcastCatalogIdMapUpdatedIfDirty()
+{
+	if (bCatalogIdMapDirty)
+	{
+		bCatalogIdMapDirty = false;
+		OnCatalogIdMapUpdated.Broadcast();
+	}
+}
+
+void URH_CatalogSubsystem::LogCatalogUuidGaps(const TCHAR* Context) const
+{
+	UE_LOG(LogRallyHereIntegration, Verbose, TEXT("[%s] %s: entries without a UUID: items %d of %d, loot %d of %d, vendors %d of %d, xp tables %d of %d"), ANSI_TO_TCHAR(__FUNCTION__), Context,
+		CatalogItems.Num() - ItemUuidIndex.Num(), CatalogItems.Num(),
+		CatalogLootItems.Num() - LootUuidIndex.Num(), CatalogLootItems.Num(),
+		CatalogVendors.Num() - VendorUuidIndex.Num(), CatalogVendors.Num(),
+		XpTables.Num() - XpTableUuidIndex.Num(), XpTables.Num());
+}
+
+URH_CatalogItem* URH_CatalogSubsystem::GetCatalogItemByUuid(const FGuid& ItemUuid) const
+{
+	const TOptional<int32> ItemId = FindItemIdForUuid(ItemUuid);
+	return ItemId.IsSet() ? GetCatalogItemByItemId(ItemId.GetValue()) : nullptr;
+}
+
+bool URH_CatalogSubsystem::GetItemByUuid(const FGuid& ItemUuid, FRHAPI_Item& Item) const
+{
+	if (const URH_CatalogItem* CatalogItem = GetCatalogItemByUuid(ItemUuid))
+	{
+		Item = CatalogItem->APIItem;
+		return true;
+	}
+	return false;
+}
+
+const FRHAPI_Loot* URH_CatalogSubsystem::FindLootByUuid(const FGuid& LootUuid) const
+{
+	const TOptional<int32> LootId = FindLootIdForUuid(LootUuid);
+	return LootId.IsSet() ? CatalogLootItems.Find(LootId.GetValue()) : nullptr;
+}
+
+bool URH_CatalogSubsystem::GetLootByUuid(const FGuid& LootUuid, FRHAPI_Loot& Loot) const
+{
+	if (const FRHAPI_Loot* Found = FindLootByUuid(LootUuid))
+	{
+		Loot = *Found;
+		return true;
+	}
+	return false;
+}
+
+const FRHAPI_Vendor* URH_CatalogSubsystem::FindVendorByUuid(const FGuid& VendorUuid) const
+{
+	const TOptional<int32> VendorId = FindVendorIdForUuid(VendorUuid);
+	return VendorId.IsSet() ? CatalogVendors.Find(VendorId.GetValue()) : nullptr;
+}
+
+bool URH_CatalogSubsystem::GetVendorByUuid(const FGuid& VendorUuid, FRHAPI_Vendor& Vendor) const
+{
+	if (const FRHAPI_Vendor* Found = FindVendorByUuid(VendorUuid))
+	{
+		Vendor = *Found;
+		return true;
+	}
+	return false;
+}
+
+const FRHAPI_XpTable* URH_CatalogSubsystem::FindXpTableByUuid(const FGuid& XpTableUuid) const
+{
+	const TOptional<int32> XpTableId = FindXpTableIdForUuid(XpTableUuid);
+	return XpTableId.IsSet() ? XpTables.Find(XpTableId.GetValue()) : nullptr;
+}
+
+bool URH_CatalogSubsystem::GetXpTableByUuid(const FGuid& XpTableUuid, FRHAPI_XpTable& XpTable) const
+{
+	if (const FRHAPI_XpTable* Found = FindXpTableByUuid(XpTableUuid))
+	{
+		XpTable = *Found;
+		return true;
+	}
+	return false;
+}
+
+bool URH_CatalogSubsystem::GetItemIdForUuid(const FGuid& ItemUuid, int32& ItemId) const
+{
+	const TOptional<int32> Found = FindItemIdForUuid(ItemUuid);
+	ItemId = Found.Get(0);
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetItemUuidForId(int32 ItemId, FGuid& ItemUuid) const
+{
+	const TOptional<FGuid> Found = FindItemUuidForId(ItemId);
+	ItemUuid = Found.Get(FGuid());
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetLootIdForUuid(const FGuid& LootUuid, int32& LootId) const
+{
+	const TOptional<int32> Found = FindLootIdForUuid(LootUuid);
+	LootId = Found.Get(0);
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetLootUuidForId(int32 LootId, FGuid& LootUuid) const
+{
+	const TOptional<FGuid> Found = FindLootUuidForId(LootId);
+	LootUuid = Found.Get(FGuid());
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetVendorIdForUuid(const FGuid& VendorUuid, int32& VendorId) const
+{
+	const TOptional<int32> Found = FindVendorIdForUuid(VendorUuid);
+	VendorId = Found.Get(0);
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetVendorUuidForId(int32 VendorId, FGuid& VendorUuid) const
+{
+	const TOptional<FGuid> Found = FindVendorUuidForId(VendorId);
+	VendorUuid = Found.Get(FGuid());
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetXpTableIdForUuid(const FGuid& XpTableUuid, int32& XpTableId) const
+{
+	const TOptional<int32> Found = FindXpTableIdForUuid(XpTableUuid);
+	XpTableId = Found.Get(0);
+	return Found.IsSet();
+}
+
+bool URH_CatalogSubsystem::GetXpTableUuidForId(int32 XpTableId, FGuid& XpTableUuid) const
+{
+	const TOptional<FGuid> Found = FindXpTableUuidForId(XpTableId);
+	XpTableUuid = Found.Get(FGuid());
+	return Found.IsSet();
+}
+
+// Resolve FRH_ItemId / FRH_LootId (GUID + legacy integer) to either side
+FGuid URH_CatalogSubsystem::ResolveItemUuid(const FRH_ItemId& ItemId) const
+{
+	const FGuid Uuid = ItemId;
+	if (Uuid.IsValid())
+	{
+		return Uuid;
+	}
+	const int32 LegacyId = ItemId;
+	return LegacyId != INDEX_NONE ? FindItemUuidForId(LegacyId).Get(FGuid()) : FGuid();
+}
+
+int32 URH_CatalogSubsystem::ResolveItemLegacyId(const FRH_ItemId& ItemId) const
+{
+	const int32 LegacyId = ItemId;
+	if (LegacyId != INDEX_NONE)
+	{
+		return LegacyId;
+	}
+	const FGuid Uuid = ItemId;
+	return Uuid.IsValid() ? FindItemIdForUuid(Uuid).Get(INDEX_NONE) : INDEX_NONE;
+}
+
+FRH_ItemId URH_CatalogSubsystem::MakeItemId(const FGuid& ItemUuid) const
+{
+	return FRH_ItemId(ItemUuid, ItemUuid.IsValid() ? FindItemIdForUuid(ItemUuid).Get(INDEX_NONE) : INDEX_NONE);
+}
+
+FRH_ItemId URH_CatalogSubsystem::MakeItemIdFromLegacyId(int32 LegacyItemId) const
+{
+	return FRH_ItemId(LegacyItemId != INDEX_NONE ? FindItemUuidForId(LegacyItemId).Get(FGuid()) : FGuid(), LegacyItemId);
+}
+
+FGuid URH_CatalogSubsystem::ResolveLootUuid(const FRH_LootId& LootId) const
+{
+	const FGuid Uuid = LootId;
+	if (Uuid.IsValid())
+	{
+		return Uuid;
+	}
+	const int32 LegacyId = LootId;
+	return LegacyId != INDEX_NONE ? FindLootUuidForId(LegacyId).Get(FGuid()) : FGuid();
+}
+
+int32 URH_CatalogSubsystem::ResolveLootLegacyId(const FRH_LootId& LootId) const
+{
+	const int32 LegacyId = LootId;
+	if (LegacyId != INDEX_NONE)
+	{
+		return LegacyId;
+	}
+	const FGuid Uuid = LootId;
+	return Uuid.IsValid() ? FindLootIdForUuid(Uuid).Get(INDEX_NONE) : INDEX_NONE;
+}
+
+FRH_LootId URH_CatalogSubsystem::MakeLootId(const FGuid& LootUuid) const
+{
+	return FRH_LootId(LootUuid, LootUuid.IsValid() ? FindLootIdForUuid(LootUuid).Get(INDEX_NONE) : INDEX_NONE);
+}
+
+FRH_LootId URH_CatalogSubsystem::MakeLootIdFromLegacyId(int32 LegacyLootId) const
+{
+	return FRH_LootId(LegacyLootId != INDEX_NONE ? FindLootUuidForId(LegacyLootId).Get(FGuid()) : FGuid(), LegacyLootId);
+}
 
 TArray<FRHAPI_PriceBreakPointCurrency> URH_CatalogBlueprintLibrary::GetUnitPrices(const TArray<FRHAPI_PriceBreakpoint>& PriceBreakpoints, const TArray<int32>& CurrencyIds, int32 Quantity)
 {

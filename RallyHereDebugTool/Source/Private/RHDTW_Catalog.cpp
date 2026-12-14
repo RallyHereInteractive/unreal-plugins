@@ -231,7 +231,14 @@ void FRHDTW_Catalog::DoShowClaim(URH_CatalogSubsystem* catalog)
 		}
 
 		const FString InputAsString = UTF8_TO_TCHAR(PromoCodeInput.GetData());
-		pRH_LocalPlayerSubsystem->GetLocalPlayerInfo()->GetPlayerInventory()->RedeemPromoCode(InputAsString);
+		// The local player info is null when V1 PlayerInfo is off (or not logged in)
+		URH_PlayerInfo* pLocalPlayerInfo = pRH_LocalPlayerSubsystem->GetLocalPlayerInfo();
+		if (pLocalPlayerInfo == nullptr || pLocalPlayerInfo->GetPlayerInventory() == nullptr)
+		{
+			UE_LOG(LogRallyHereDebugTool, Warning, TEXT("[%s] No local player inventory (V1 PlayerInfo subsystem disabled or not logged in)"), ANSI_TO_TCHAR(__FUNCTION__));
+			return;
+		}
+		pLocalPlayerInfo->GetPlayerInventory()->RedeemPromoCode(InputAsString);
 	}
 
 	ImGui::Separator();
@@ -524,7 +531,16 @@ void FRHDTW_Catalog::DoShowVendors(URH_CatalogSubsystem* catalog)
 
 													TArray<URH_PlayerOrderEntry*> PlayerOrderEntries;
 													PlayerOrderEntries.Push(NewPlayerOrderEntry);
-													pRH_LocalPlayerSubsystem->GetLocalPlayerInfo()->GetPlayerInventory()->CreateNewPlayerOrder(ERHAPI_Source::Client, false, PlayerOrderEntries);
+													// The local player info is null when V1 PlayerInfo is off (or not logged in)
+													URH_PlayerInfo* pLocalPlayerInfo = pRH_LocalPlayerSubsystem->GetLocalPlayerInfo();
+													if (pLocalPlayerInfo != nullptr && pLocalPlayerInfo->GetPlayerInventory() != nullptr)
+													{
+														pLocalPlayerInfo->GetPlayerInventory()->CreateNewPlayerOrder(ERHAPI_Source::Client, false, PlayerOrderEntries);
+													}
+													else
+													{
+														UE_LOG(LogRallyHereDebugTool, Warning, TEXT("[%s] No local player inventory (V1 PlayerInfo subsystem disabled or not logged in)"), ANSI_TO_TCHAR(__FUNCTION__));
+													}
 												}
 											}
 										}
