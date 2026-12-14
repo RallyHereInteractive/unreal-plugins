@@ -21,9 +21,10 @@ namespace RallyHereAPI
 
 bool FHttpRetryManager::Tick(float DeltaTime)
 {
-	PRAGMA_DISABLE_DEPRECATION_WARNINGS
+	// From 5.4 the HTTP thread processes retries and FManager::Update is deprecated (it does nothing while Http.RetrySystemNonGameThreadSupportEnabled is on, the default)
+#if UE_VERSION_OLDER_THAN(5, 4, 0)
 	FManager::Update();
-	PRAGMA_ENABLE_DEPRECATION_WARNINGS
+#endif
 	return true;
 }
 
