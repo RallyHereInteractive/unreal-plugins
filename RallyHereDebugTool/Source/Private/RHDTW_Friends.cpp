@@ -11,6 +11,7 @@
 #include "RH_LocalPlayerSubsystem.h"
 #include "RH_GameInstanceSubsystem.h"
 #include "RH_FriendSubsystem.h"
+#include "RH_IntegrationSettings.h" // V1 switch for the disabled message
 #include "RH_ImGuiUtilities.h"
 
 #include "Engine/LocalPlayer.h"
@@ -601,6 +602,12 @@ void FRHDTW_Friends::Do()
 	URH_FriendSubsystem* pRH_FriendSubsystem = pRH_LocalPlayerSubsystem->GetFriendSubsystem();
 	if (pRH_FriendSubsystem == nullptr)
 	{
+		// Say why when V1 friends are switched off
+		if (!GetDefault<URH_IntegrationSettings>()->bFriendSubsystemEnabled)
+		{
+			ImGui::Text("%s", "V1 Friend subsystem is disabled (bFriendSubsystemEnabled=false).");
+			return;
+		}
 		ImGui::Text("%s", "URH_FriendSubsystem not available.");
 		return;
 	}

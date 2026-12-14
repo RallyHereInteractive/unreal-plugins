@@ -243,6 +243,13 @@ void FRHDTW_Players::Do()
 	TArray<FPlayerWrapper> Players;
 	BuildPlayerList(pOwner, Players);
 
+	// Player search needs V1 PlayerInfo; local players stay selectable without it
+	if (pRH_PlayerInfoSubsystem == nullptr)
+	{
+		ImGui::Text("%s", "V1 PlayerInfo subsystem is disabled (bPlayerInfoSubsystemEnabled=false): player search unavailable.");
+	}
+	else
+	{
 	ImGui::SetNextItemWidth(300.f);
 	bool bSearchUuid = ImGui::InputText("Player Uuid", &PlayerUuidInput, ImGuiInputTextFlags_CharsNoBlank | ImGuiInputTextFlags_EnterReturnsTrue);
 
@@ -289,6 +296,7 @@ void FRHDTW_Players::Do()
 				}));
 		}
 	}
+	} // end of player search guarded on V1 PlayerInfo
 
 	bool bAllSelected = AreAllPlayersSelected(pOwner);
 	if (ImGui::Checkbox("Select All", &bAllSelected))

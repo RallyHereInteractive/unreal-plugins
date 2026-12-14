@@ -84,6 +84,19 @@ void URH_FriendSubsystem::OnUserChanged(const FGuid& OldPlayerUuid, class URH_Pl
 		StartFriendsRefreshTimer();
 		StartBlockedRefreshTimer();
 	}
+	// With V1 PlayerInfo off there is no notification stream; keep the friends and blocked lists by polling alone
+	else if (!GetDefault<URH_IntegrationSettings>()->bPlayerInfoSubsystemEnabled)
+	{
+		StopFriendsRefreshTimer();
+		StopBlockedRefreshTimer();
+
+		if (GetLocalPlayerSubsystem()->IsLoggedIn())
+		{
+			UE_LOG(LogRallyHereIntegration, Log, TEXT("[%s] V1 PlayerInfoSubsystem is disabled; friends and blocked lists refresh by polling only, without platform links or presence"), ANSI_TO_TCHAR(__FUNCTION__));
+			StartFriendsRefreshTimer();
+			StartBlockedRefreshTimer();
+		}
+	}
 }
 
 void URH_FriendSubsystem::InitPropertiesWithDefaultValues()
@@ -219,7 +232,7 @@ void URH_FriendSubsystem::OnFetchFriendsListResponse(const GetFriendsListType::R
 				UpdatedFriends.Emplace(UpdatedFriend);
 			}
 
-			if (URH_PlayerInfo* PlayerInfo = PSS->GetOrCreatePlayerInfo(NewFriend.FriendsPlayerUuid))
+			if (URH_PlayerInfo* PlayerInfo = PSS != nullptr ? PSS->GetOrCreatePlayerInfo(NewFriend.FriendsPlayerUuid) : nullptr) // V1 PlayerInfo may be off; then no platform link lookup
 			{
 				PlayerInfo->GetLinkedPlatformInfo(
 					FTimespan(),
@@ -1138,6 +1151,11 @@ void URH_FriendSubsystem::UpdatePlatformFriends(const TArray<URH_PlatformFriend*
 
 					Friend->SetPlayerInfoUpdateBindings();
 				}
+			}
+			// With V1 PlayerInfo off the platform friend still keeps its platform id
+			else
+			{
+				Friend->PlayerAndPlatformInfo.PlayerPlatformId = PlatformFriend->GetPlayerPlatformId();
 			}
 
 			Friends.Add(Friend);

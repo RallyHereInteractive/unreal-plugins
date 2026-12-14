@@ -47,6 +47,12 @@ URH_IntegrationSettings::URH_IntegrationSettings(const FObjectInitializer& Objec
 
 	bLocalPlayerSubsystemSandboxing = false;
 
+	// V1 on and V2 off by default, so titles that do nothing see no change
+	bFriendSubsystemEnabled = true;
+	bPlayerInfoSubsystemEnabled = true;
+	bFriendSubsystemV2Enabled = false;
+	bPlayerDirectoryEnabled = false;
+
 	bAutoCreateInventorySessionOnLogin = true;
 	bAutoProcessPlatformEntitlementsOnLogin = true;
 	bAutoProcessPlatformEntitlementsOnReactivate = true;

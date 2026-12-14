@@ -336,6 +336,26 @@ public:
 	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
 	FSoftClassPath LeaderboardSubsystemClass;
 
+	// V1 Friends and PlayerInfo can be switched off; V2 subsystems are opt-in
+	/** @brief Create the V1 FriendSubsystem for each local player. When false, GetFriendSubsystem returns null. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	bool bFriendSubsystemEnabled;
+	/** @brief Create the V1 PlayerInfoSubsystem on the game instance. When false, GetPlayerInfoSubsystem returns null. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	bool bPlayerInfoSubsystemEnabled;
+	/** @brief Create the V2 friend subsystem for each local player. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	bool bFriendSubsystemV2Enabled;
+	/** @brief Extensible FriendSubsystemV2 class path. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	FSoftClassPath FriendSubsystemV2Class;
+	/** @brief Create the V2 player directory on the game instance. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	bool bPlayerDirectoryEnabled;
+	/** @brief Extensible PlayerDirectory class path. */
+	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
+	FSoftClassPath PlayerDirectoryClass;
+
 	/** @brief Flag to determine if the local player subsystem should use its own subsystems instead of relying on GameInstanceSubsystem shared caches. */
 	UPROPERTY(EditAnywhere, Config, Category = "Subsystem Classes")
 	bool bLocalPlayerSubsystemSandboxing;

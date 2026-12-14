@@ -1076,6 +1076,8 @@ public:
 	*/
 	UFUNCTION(BlueprintGetter, Category = "Player Info Subsystem | Player Info")
 	FORCEINLINE FGuid& GetRHPlayerUuid() { return RHPlayerUuid; }
+// Const overload so code holding a const URH_PlayerInfo can read its uuid (inventory seam)
+	FORCEINLINE const FGuid& GetRHPlayerUuid() const { return RHPlayerUuid; }
 
 	/**
 	* @brief Gets The players presence class.
