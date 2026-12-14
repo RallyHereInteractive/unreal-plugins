@@ -20,6 +20,8 @@
 // needed for offline sessions to mimic some API behavior
 #include "RH_LocalPlayerSubsystem.h"
 #include "RH_LocalPlayerSessionSubsystem.h"
+#include "RH_PlayerDirectory.h"
+#include "RH_PlayerInfoV2.h"
 
 DEFINE_LOG_CATEGORY(LogRHSession);
 
@@ -528,6 +530,54 @@ void URH_JoinedSession::SetWatchingPlayers(bool bWatch)
 	if (bWatch != bWatchingPlayers)
 	{
 		bWatchingPlayers = bWatch;
+
+		// Member presence from the player directory (PlayerInfo V2) when V1 PlayerInfo is off
+		if (GetSessionOwner() != nullptr)
+		{
+			if (URH_PlayerDirectory* PlayerDirectory = GetSessionOwner()->GetPlayerDirectory())
+			{
+				if (bWatchingPlayers)
+				{
+					TArray<FGuid> MemberUuids;
+					for (const auto& Team : GetSessionData().Teams)
+					{
+						for (const auto& Player : Team.Players)
+						{
+							if (Player.PlayerUuid.IsValid())
+							{
+								MemberUuids.AddUnique(Player.PlayerUuid);
+							}
+						}
+					}
+					PlayerDirectory->Watch(this, MemberUuids, ERH_PlayerDataKinds::Presence);
+					PlayerDirectory->OnPlayerDataChanged.AddWeakLambda(this, [this](URH_PlayerInfoV2* Player, ERH_PlayerDataKinds Kinds)
+						{
+							if (Player == nullptr || !EnumHasAnyFlags(Kinds, ERH_PlayerDataKinds::Presence))
+							{
+								return;
+							}
+							const FGuid& PlayerUuid = Player->GetPlayerUuid();
+							for (const auto& Team : GetSessionData().Teams)
+							{
+								for (const auto& Member : Team.Players)
+								{
+									if (Member.PlayerUuid == PlayerUuid)
+									{
+										OnSessionMemberPresenceChangedByUuidDelegate.Broadcast(this, PlayerUuid);
+										BLUEPRINT_OnSessionMemberPresenceChangedByUuidDelegate.Broadcast(this, PlayerUuid);
+										return;
+									}
+								}
+							}
+						});
+				}
+				else
+				{
+					PlayerDirectory->UnwatchAll(this);
+					PlayerDirectory->OnPlayerDataChanged.RemoveAll(this);
+				}
+			}
+		}
 
 		const auto SessionOwner = GetSessionOwner();
 		if (SessionOwner != nullptr)

@@ -496,4 +496,9 @@ void URH_PlayerInfoV2::FlushChanged()
 	SCOPED_NAMED_EVENT(RallyHere_BroadcastPlayerDataChanged, FColor::Purple);
 	OnDataChanged.Broadcast(this, Kinds);
 	BLUEPRINT_OnDataChanged.Broadcast(this, RH_PlayerData::KindsToMask(Kinds));
+	if (URH_PlayerDirectory* PlayerDirectory = GetDirectory())
+	{
+		PlayerDirectory->OnPlayerDataChanged.Broadcast(this, Kinds);
+		PlayerDirectory->BLUEPRINT_OnPlayerDataChanged.Broadcast(this, RH_PlayerData::KindsToMask(Kinds));
+	}
 }

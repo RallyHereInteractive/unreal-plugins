@@ -195,6 +195,7 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Session")
 	virtual class URH_PlayerInfoSubsystem* GetPlayerInfoSubsystem() const override;
+	virtual class URH_PlayerDirectory* GetPlayerDirectory() const override;
 	/**
 	 * @brief Gets the Online Subsystem to use for OSS calls
 	 */

@@ -7,6 +7,8 @@
 #include "RH_OnlineSubsystemNames.h"
 #include "RH_SessionHelpers.h"
 #include "RH_PlayerInfoSubsystem.h"
+#include "RH_PlayerDirectory.h"
+#include "RH_PlayerInfoV2.h"
 
 #include "Interfaces/IMessageSanitizerInterface.h"
 #include "Online/OnlineSessionNames.h"
@@ -275,20 +277,6 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 		return;
 	}
 
-	auto* RHPI = SessionOwnerPtr->GetPlayerInfoSubsystem();
-	if (RHPI == nullptr)
-	{
-		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
-		return;
-	}
-
-	auto* PlayerInfo = RHPI->GetOrCreatePlayerInfo(PlayerUuid);
-	if (PlayerInfo == nullptr)
-	{
-		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
-		return;
-	}
-
 	auto PlatformUserId = SessionOwnerPtr->GetOSSPlatformUserId();
 	
 	if (!PlatformUserId.IsValid())
@@ -320,7 +308,9 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 		return;
 	}
 
-	PlayerInfo->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateLambda([Delegate, SessionOwnerPtr, PlatformUserId, OptionalPlatformId](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo)
+	// The target's platform user id comes from the player directory (PlayerInfo V2) when there is one, else from V1 PlayerInfo.
+	// QueryBlocked asks the platform whether that user is blocked; both lookups below end in it.
+	auto QueryBlocked = [Delegate, SessionOwnerPtr, PlatformUserId, OptionalPlatformId](const FString& TargetPlatformUserId)
 		{
 			// if session owner pointer has become stale, do not continue
 			if (!SessionOwnerPtr.IsValid())
@@ -330,41 +320,25 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 			}
 
 			// look up the OSS again, as this is an async result
-			const IOnlineSubsystem* OSS = SessionOwnerPtr->GetOSS();
-			if (OSS == nullptr)
+			const IOnlineSubsystem* AsyncOSS = SessionOwnerPtr->GetOSS();
+			if (AsyncOSS == nullptr)
 			{
 				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
 			// look up the message sanitizer again, as this is an async result
-			FString AuthTypeToExclude;
-			const IMessageSanitizerPtr MessageSanitizer = OSS->GetMessageSanitizer(PlatformUserId, AuthTypeToExclude);
-			if (!MessageSanitizer.IsValid())
+			FString AsyncAuthTypeToExclude;
+			const IMessageSanitizerPtr AsyncMessageSanitizer = AsyncOSS->GetMessageSanitizer(PlatformUserId, AsyncAuthTypeToExclude);
+			if (!AsyncMessageSanitizer.IsValid() || TargetPlatformUserId.IsEmpty())
 			{
 				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
 				return;
 			}
 
-			// get the platform user id from the linked platforms
-			FString TargetPlatformUserId;
-			for (const auto& PlatformInfo : Platforms)
-			{
-				if (PlatformInfo->GetPlatform() == OptionalPlatformId.GetValue())
-				{
-					TargetPlatformUserId = PlatformInfo->GetPlatformUserId();
-				}
-			}
+			AsyncMessageSanitizer->ResetBlockedUserCache();
 
-			if (TargetPlatformUserId.IsEmpty())
-			{
-				Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
-				return;
-			}
-
-			MessageSanitizer->ResetBlockedUserCache();
-
-			MessageSanitizer->QueryBlockedUser(
+			AsyncMessageSanitizer->QueryBlockedUser(
 				PlatformUserId,
 				TargetPlatformUserId,
 				RH_GetPlatformNameFromPlatformEnum(OptionalPlatformId.GetValue()),
@@ -372,6 +346,55 @@ void URH_PlatformSessionSyncer::IsSessionPlayerBlockedOnPlatformAsync(FRH_Sessio
 					{
 						Delegate.ExecuteIfBound(QueryResult.bIsBlocked || QueryResult.bIsBlockedNonFriends, FRH_ErrorInfo());
 					}));
+		};
+
+	if (URH_PlayerDirectory* PlayerDirectory = SessionOwnerPtr->GetPlayerDirectory())
+	{
+		const ERHAPI_Platform TargetPlatform = OptionalPlatformId.GetValue();
+		TWeakObjectPtr<URH_PlayerDirectory> WeakDirectory(PlayerDirectory);
+		PlayerDirectory->Request({ PlayerUuid }, ERH_PlayerDataKinds::LinkedPlatforms, FRH_PlayerRequestOptions(),
+			FRH_OnPlayerRequestCompleteDelegate::CreateLambda([QueryBlocked, Delegate, WeakDirectory, PlayerUuid, TargetPlatform](const FRH_PlayerRequestResult& Result)
+				{
+					const URH_PlayerInfoV2* Player = WeakDirectory.IsValid() ? WeakDirectory->FindPlayer(PlayerUuid) : nullptr;
+					if (Player == nullptr)
+					{
+						Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
+						return;
+					}
+
+					FString TargetPlatformUserId;
+					for (const FRH_PlayerPlatformId& PlatformId : Player->GetPlatformIds())
+					{
+						if (PlatformId.PlatformType == TargetPlatform)
+						{
+							TargetPlatformUserId = PlatformId.UserId;
+						}
+					}
+					QueryBlocked(TargetPlatformUserId);
+				}));
+		return;
+	}
+
+	auto* RHPI = SessionOwnerPtr->GetPlayerInfoSubsystem();
+	auto* PlayerInfo = RHPI != nullptr ? RHPI->GetOrCreatePlayerInfo(PlayerUuid) : nullptr;
+	if (PlayerInfo == nullptr)
+	{
+		Delegate.ExecuteIfBound(false, FRH_ErrorInfo());
+		return;
+	}
+
+	PlayerInfo->GetLinkedPlatformInfo(FTimespan(), false, FRH_PlayerInfoGetPlatformsBlock::FDelegate::CreateLambda([QueryBlocked, OptionalPlatformId](bool bSuccess, const TArray<URH_PlayerPlatformInfo*>& Platforms, const FRH_ErrorInfo& ErrorInfo)
+		{
+			// get the platform user id from the linked platforms
+			FString TargetPlatformUserId;
+			for (const auto& PlatformInfo : Platforms)
+			{
+				if (PlatformInfo != nullptr && PlatformInfo->GetPlatform() == OptionalPlatformId.GetValue())
+				{
+					TargetPlatformUserId = PlatformInfo->GetPlatformUserId();
+				}
+			}
+			QueryBlocked(TargetPlatformUserId);
 		}));
 }
 

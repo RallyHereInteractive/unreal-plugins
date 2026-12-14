@@ -126,6 +126,9 @@ DECLARE_MULTICAST_DELEGATE_ThreeParams(FRH_OnSessionMemberStateChangedDelegate, 
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_OnSessionMemberPresenceChangedDynamicDelegate, URH_SessionView*, UpdatedSession, class URH_PlayerPresence*, Presence);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FRH_OnSessionMemberPresenceChangedDelegate, URH_SessionView*, class URH_PlayerPresence*);
+// Member presence by player UUID, from the player directory (PlayerInfo V2)
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_OnSessionMemberPresenceChangedByUuidDynamicDelegate, URH_SessionView*, UpdatedSession, const FGuid&, PlayerUuid);
+DECLARE_MULTICAST_DELEGATE_TwoParams(FRH_OnSessionMemberPresenceChangedByUuidDelegate, URH_SessionView*, const FGuid& /*PlayerUuid*/);
 
 DECLARE_DELEGATE_TwoParams(FRH_OnPollAllSessionsDelegate, bool, const TArray<FString>& SessionIds);
 
@@ -1186,6 +1189,17 @@ public:
 	 */
 	UPROPERTY(BlueprintReadWrite, BlueprintAssignable, Category = "Session", meta = (DisplayName = "On Session Member Presence Changed"))
 	FRH_OnSessionMemberPresenceChangedDynamicDelegate BLUEPRINT_OnSessionMemberPresenceChangedDelegate;
+	/**
+	 * @brief Fired when the presence of a session member changes, by player UUID (requires SetWatchingPlayers(true)).
+	 * Works with the player directory (PlayerInfo V2); the presence is URH_PlayerInfoV2::GetPresenceData of the player.
+	 */
+	FRH_OnSessionMemberPresenceChangedByUuidDelegate OnSessionMemberPresenceChangedByUuidDelegate;
+	/**
+	 * @private
+	 * @brief Blueprint form of OnSessionMemberPresenceChangedByUuidDelegate.
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Session", meta = (DisplayName = "On Session Member Presence Changed By Uuid"))
+	FRH_OnSessionMemberPresenceChangedByUuidDynamicDelegate BLUEPRINT_OnSessionMemberPresenceChangedByUuidDelegate;
 
 protected:
 	/**
@@ -1731,6 +1745,10 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Session")
 	virtual class URH_PlayerInfoSubsystem* GetPlayerInfoSubsystem() const = 0;
+	/**
+	 * @brief Gets the player directory (PlayerInfo V2), or null if it is disabled.
+	 */
+	virtual class URH_PlayerDirectory* GetPlayerDirectory() const { return nullptr; }
 	/**
 	 * @brief Gets the Online Subsystem to use for OSS calls
 	 */

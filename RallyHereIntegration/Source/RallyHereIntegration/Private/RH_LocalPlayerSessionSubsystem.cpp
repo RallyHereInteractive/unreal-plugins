@@ -13,6 +13,7 @@
 #include "RH_PlatformSessionSyncer.h"
 #include "Interfaces/OnlineGameActivityInterface.h"
 #include "RH_IntegrationSettings.h"
+#include "RH_PlayerDirectory.h"
 
 URH_LocalPlayerSessionSubsystem::URH_LocalPlayerSessionSubsystem()
 	: Super()
@@ -217,6 +218,15 @@ URH_PlayerInfoSubsystem* URH_LocalPlayerSessionSubsystem::GetPlayerInfoSubsystem
 		return LP->GetPlayerInfoSubsystem();
 	}
 	return nullptr;
+}
+
+URH_PlayerDirectory* URH_LocalPlayerSessionSubsystem::GetPlayerDirectory() const
+{
+	const URH_LocalPlayerSubsystem* RHLocalPlayer = GetLocalPlayerSubsystem();
+	const ULocalPlayer* LocalPlayer = RHLocalPlayer != nullptr ? RHLocalPlayer->GetLocalPlayer<ULocalPlayer>() : nullptr;
+	const UGameInstance* GameInstance = LocalPlayer != nullptr ? LocalPlayer->GetGameInstance() : nullptr;
+	const URH_GameInstanceSubsystem* RHGI = GameInstance != nullptr ? GameInstance->GetSubsystem<URH_GameInstanceSubsystem>() : nullptr;
+	return RHGI != nullptr ? RHGI->GetPlayerDirectory() : nullptr;
 }
 
 IOnlineSubsystem* URH_LocalPlayerSessionSubsystem::GetOSS() const

@@ -142,10 +142,6 @@ struct RALLYHEREINTEGRATION_API FRH_PlayerRankingsData
 	FRHAPI_PlayerRankRequestResponseV2 Rankings;
 };
 
-/** Fired at most once per frame per player, with every kind that changed (value or status) since the last time. */
-DECLARE_MULTICAST_DELEGATE_TwoParams(FRH_OnPlayerDataChangedNative, URH_PlayerInfoV2* /*Player*/, ERH_PlayerDataKinds /*Kinds*/);
-/** Fired at most once per frame per player; Kinds is an ERH_PlayerDataKinds bitmask. */
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FRH_OnPlayerDataChangedDynamic, URH_PlayerInfoV2*, Player, int32, Kinds);
 
 /**
  * @brief PlayerInfo V2: the handle for one player, by UUID, created by URH_PlayerDirectory. Holds the data the
