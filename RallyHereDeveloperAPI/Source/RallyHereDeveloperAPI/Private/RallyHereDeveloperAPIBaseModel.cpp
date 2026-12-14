@@ -13,13 +13,17 @@
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
 #include "HttpModule.h"
+#include "Misc/EngineVersionComparison.h"
 
 namespace RallyHereDeveloperAPI
 {
 
 bool FHttpRetryManager::Tick(float DeltaTime)
 {
+	// From 5.4 the HTTP thread processes retries and FManager::Update is deprecated (it does nothing while Http.RetrySystemNonGameThreadSupportEnabled is on, the default)
+#if UE_VERSION_OLDER_THAN(5, 4, 0)
 	FManager::Update();
+#endif
 	return true;
 }
 
