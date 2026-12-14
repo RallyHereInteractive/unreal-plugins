@@ -371,7 +371,7 @@ void FRHDTW_PlayerInventory::RefreshInventory(URH_PlayerInventory* pURH_PlayerIn
 	}
 
 	auto Delegate = FRH_OnInventoryUpdateDelegateBlock::FDelegate::CreateSP(SharedThis(this), &FRHDTW_PlayerInventory::HandleGetInventory);
-	pURH_PlayerInventory->GetInventory(FTimespan{}, true, ItemIds, MoveTemp(Delegate));
+	pURH_PlayerInventory->GetInventory(FTimespan{}, true, ItemIds, {}, {}, MoveTemp(Delegate));
 }
 
 void FRHDTW_PlayerInventory::HandleGetInventory(bool success, const FRH_ErrorInfo& ErrorInfo)

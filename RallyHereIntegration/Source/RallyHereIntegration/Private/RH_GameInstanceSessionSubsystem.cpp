@@ -12,6 +12,7 @@
 #include "Engine/World.h"
 #include "GameFramework/GameModeBase.h"
 #include "Misc/CoreDelegates.h"
+#include "DynamicRHI.h"
 #include "SessionsAPI.h"
 #include "RH_Beacons.h"
 #include "RH_LocalPlayer.h"
@@ -462,9 +463,10 @@ void PreparePexReportSessionData(T& Report, const FRHAPI_Session& SessionData)
 
 void URH_GameInstanceSessionSubsystem::ModifyPEXHostSummary(FRHAPI_PexHostRequest& Report) const
 {
-	if (ActiveSessionState.ActivationTime.GetTicks() > 0)
+	const FDateTime DurationStartTime = ActiveSessionState.MatchStartTime.GetTicks() > 0 ? ActiveSessionState.MatchStartTime : ActiveSessionState.ActivationTime;
+	if (DurationStartTime.GetTicks() > 0)
 	{
-		const auto Duration = FDateTime::UtcNow() - ActiveSessionState.ActivationTime;
+		const auto Duration = FDateTime::UtcNow() - DurationStartTime;
 		FRHAPI_PexCount Count;
 		Count.SetCount(Duration.GetTotalSeconds());
 		Report.SetMatchDuration(Count);
@@ -514,9 +516,10 @@ void URH_GameInstanceSessionSubsystem::SubmitPEXHostSummary(FRHAPI_PexHostReques
 
 void URH_GameInstanceSessionSubsystem::ModifyPEXClientSummary(FRHAPI_PexClientRequest& Report) const
 {
-	if (ActiveSessionState.ActivationTime.GetTicks() > 0)
+	const FDateTime DurationStartTime = ActiveSessionState.MatchStartTime.GetTicks() > 0 ? ActiveSessionState.MatchStartTime : ActiveSessionState.ActivationTime;
+	if (DurationStartTime.GetTicks() > 0)
 	{
-		const auto Duration = FDateTime::UtcNow() - ActiveSessionState.ActivationTime;
+		const auto Duration = FDateTime::UtcNow() - DurationStartTime;
 		FRHAPI_PexCount Count;
 		Count.SetCount(Duration.GetTotalSeconds());
 		Report.SetMatchDuration(Count);
@@ -611,6 +614,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 	{
 		check(OldSession->IsActive());
 		OldSession->SetActive(false);
+		OldSession->OnSessionUpdatedDelegate.RemoveAll(this);
 		if (Settings->bAutoWatchPlayersOnSessionActive)
 		{
 			OldSession->SetWatchingPlayers(false); // TODO - maybe should be incrementing/decrementing watch counter?
@@ -638,19 +642,33 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 			if (MatchSubsystem != nullptr && !ActiveSessionState.MatchId.IsEmpty())
 			{
 				const auto& MatchId = ActiveSessionState.MatchId;
-				// send an update with the close state and end time
-				FRHAPI_MatchRequest UpdateRequest;
-				UpdateRequest.SetEndTimestamp(FDateTime::UtcNow());
-				UpdateRequest.SetState(ERHAPI_MatchState::Closed);
-
-				// if we can calculate a duration, do so
-				if (ActiveSessionState.ActivationTime.GetTicks() > 0)
+				// A game that closes its matches itself (with the real end time and duration) had the record of its last match
+				// overwritten here with the session end time and the session-long duration. The auto close remains the fallback
+				// for a session that ends without the game closing its match.
+				FRHAPI_MatchWithPlayers CachedMatch;
+				const bool bAlreadyClosed = MatchSubsystem->GetMatch(MatchId, CachedMatch) && CachedMatch.State_IsSet && CachedMatch.GetState() == ERHAPI_MatchState::Closed;
+				if (bAlreadyClosed)
 				{
-					const auto Duration = FDateTime::UtcNow() - ActiveSessionState.ActivationTime;
-					UpdateRequest.SetDurationSeconds(Duration.GetTotalSeconds());
+					UE_LOG(LogRallyHereIntegration, Log, TEXT("Match %s is already closed, not closing it again on session inactive"), *MatchId);
 				}
-				
-				CloseActiveMatch(UpdateRequest);
+				else
+				{
+					// send an update with the close state and end time
+					FRHAPI_MatchRequest UpdateRequest;
+					UpdateRequest.SetEndTimestamp(FDateTime::UtcNow());
+					UpdateRequest.SetState(ERHAPI_MatchState::Closed);
+
+					// if we can calculate a duration, do so
+					const FDateTime DurationStartTime = ActiveSessionState.MatchStartTime.GetTicks() > 0 ? ActiveSessionState.MatchStartTime : ActiveSessionState.ActivationTime;
+					if (DurationStartTime.GetTicks() > 0)
+					{
+						const auto Duration = FDateTime::UtcNow() - DurationStartTime;
+						UpdateRequest.SetDurationSeconds(Duration.GetTotalSeconds());
+					}
+
+					UE_LOG(LogRallyHereIntegration, Log, TEXT("Closing match %s on session inactive"), *MatchId);
+					CloseActiveMatch(UpdateRequest); // was MatchSubsystem->UpdateMatch, see CloseActiveMatch
+				}
 
 				// Trigger the bootstrapper log file upload if configured
 				if (GetGameInstanceSubsystem()->GetServerBootstrapper() != nullptr)
@@ -681,6 +699,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 		auto*& ActiveSession = ActiveSessionState.Session;
 
 		JoinedSession->SetActive(true);
+		JoinedSession->OnSessionUpdatedDelegate.AddUObject(this, &URH_GameInstanceSessionSubsystem::OnActiveSessionUpdated);
 		if (Settings->bAutoWatchPlayersOnSessionActive)
 		{
 			JoinedSession->SetWatchingPlayers(true);
@@ -796,6 +815,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 			if (MatchIdPtr != nullptr)
 			{
 				ActiveSessionState.MatchId = *MatchIdPtr;
+				ActiveSessionState.MatchStartTime = ActiveSessionState.ActivationTime;
 			}
 		}
 		
@@ -1484,8 +1504,10 @@ void URH_GameInstanceSessionSubsystem::CreateMatchForSession(const URH_JoinedSes
 	UE_LOG(LogRallyHereIntegration, Log, TEXT("Creating match for session %s with match id %s"), *Session->GetSessionId(), *MatchId);
 
 	// update the state object with the active match id, to lock it in (all future calls will use this value)
+	const FString PreviousMatchId = ActiveSessionState.MatchId;
 	ActiveSessionState.MatchId = MatchId;
-	
+	HandleActiveMatchChanged(PreviousMatchId);
+
 	// Send a match create request to the match subsystem
 	{
 		// send an update with initial data satte
@@ -1641,6 +1663,100 @@ void URH_GameInstanceSessionSubsystem::CreateMatchForSession(const URH_JoinedSes
 	}
 }
 
+void URH_GameInstanceSessionSubsystem::HandleActiveMatchChanged(const FString& PreviousMatchId)
+{
+	const FDateTime Now = FDateTime::UtcNow();
+
+	if (PreviousMatchId.IsEmpty() || PreviousMatchId == ActiveSessionState.MatchId)
+	{
+		// first match of the active session: nothing has been tracked yet, and SetActiveSession creates the PEX collector
+		if (PreviousMatchId.IsEmpty())
+		{
+			ActiveSessionState.MatchStartTime = Now;
+		}
+		return;
+	}
+
+	// the PEX collector caches the match id it reports under: finish the one of the previous match (before the start
+	// time changes, a summary written here still belongs to the previous match)
+	if (ActiveSessionState.PlayerExperienceCollector != nullptr)
+	{
+		ActiveSessionState.PlayerExperienceCollector->Close();
+		ActiveSessionState.PlayerExperienceCollector = nullptr;
+	}
+
+	ActiveSessionState.MatchStartTime = Now;
+
+	// the connected time of a player is reported per match (GameModeLogoutEvent), so it starts again with the match
+	const auto* Settings = GetDefault<URH_IntegrationSettings>();
+	auto* pMatchSubsystem = GetGameInstanceSubsystem()->GetMatchSubsystem();
+	int32 NumConnectedPlayers = 0;
+	for (auto& PlayerContext : ActiveSessionState.PlayerContexts)
+	{
+		if (!PlayerContext.Controller.IsValid())
+		{
+			continue;
+		}
+		++NumConnectedPlayers;
+
+		// still connected (no map change, or players were carried over): finish the time in the previous match
+		if (ActiveSessionState.bIsHost && pMatchSubsystem != nullptr && Settings->bAutoAddConnectedPlayersToMatches)
+		{
+			FRHAPI_MatchPlayerRequest MatchPlayer;
+			MatchPlayer.SetPlayerUuid(PlayerContext.RHPlayerId);
+			MatchPlayer.SetLeftMatchTimestamp(Now);
+			MatchPlayer.SetDurationSeconds(PlayerContext.DurationSeconds + (Now - PlayerContext.JoinedTime).GetTotalSeconds());
+
+			pMatchSubsystem->UpdateMatchPlayer(PreviousMatchId, PlayerContext.RHPlayerId, MatchPlayer);
+		}
+
+		// and start the clock again for the new match (CreateMatchForSession adds connected players to it with this join time)
+		PlayerContext.JoinedTime = Now;
+		PlayerContext.LeaveTime = FDateTime();
+		PlayerContext.DurationSeconds = 0.0f;
+	}
+
+	// players that have left get a new context if they return (GameModePostLoginEvent)
+	ActiveSessionState.PlayerContexts.RemoveAll([](const FRH_ActiveSessionStatePlayerContext& Context) { return !Context.Controller.IsValid(); });
+
+	// the host keeps every match it updates in the match cache, drop the one that is over
+	if (ActiveSessionState.bIsHost && pMatchSubsystem != nullptr)
+	{
+		pMatchSubsystem->RemoveMatchFromCache(PreviousMatchId);
+	}
+
+	// a new PEX collector, which caches the new match id
+	ActiveSessionState.PlayerExperienceCollector = CreatePEXCollector();
+
+	UE_LOG(LogRallyHereIntegration, Log, TEXT("Active match changed from %s to %s, per-match tracking restarted (%d connected players)"), *PreviousMatchId, *ActiveSessionState.MatchId, NumConnectedPlayers);
+}
+
+void URH_GameInstanceSessionSubsystem::OnActiveSessionUpdated(URH_SessionView* UpdatedSession)
+{
+	// the host sets the active match id itself (CreateMatchForSession); a client mirrors the match id of the instance
+	if (UpdatedSession == nullptr || UpdatedSession != ActiveSessionState.Session || ActiveSessionState.bIsHost)
+	{
+		return;
+	}
+
+	const auto* InstanceData = ActiveSessionState.Session->GetInstanceData();
+	const auto MatchIdPtr = InstanceData != nullptr ? InstanceData->GetMatchIdOrNull() : nullptr;
+	if (MatchIdPtr == nullptr || MatchIdPtr->IsEmpty() || *MatchIdPtr == ActiveSessionState.MatchId)
+	{
+		return;
+	}
+
+	const FString PreviousMatchId = ActiveSessionState.MatchId;
+	ActiveSessionState.MatchId = *MatchIdPtr;
+	HandleActiveMatchChanged(PreviousMatchId);
+
+	// no match id was known when the session became active, so no PEX collector could be created then
+	if (PreviousMatchId.IsEmpty() && ActiveSessionState.PlayerExperienceCollector == nullptr)
+	{
+		ActiveSessionState.PlayerExperienceCollector = CreatePEXCollector();
+	}
+}
+
 // The host's own players log in before the world begins play, so GameModePostLoginEvent never gives them a player context
 void URH_GameInstanceSessionSubsystem::TrackPlayersInHostedWorld(UWorld* pWorld)
 {
@@ -1664,8 +1780,8 @@ void URH_GameInstanceSessionSubsystem::TrackPlayersInHostedWorld(UWorld* pWorld)
 		{
 			PlayerContext = &ActiveSessionState.PlayerContexts.AddDefaulted_GetRef();
 			PlayerContext->RHPlayerId = PlayerId.GetValue();
-			// CreateMatchForSession added the player to the match when the session became active
-			PlayerContext->JoinedTime = ActiveSessionState.ActivationTime.GetTicks() > 0 ? ActiveSessionState.ActivationTime : Now;
+			// the time CreateMatchForSession added the player to the match with
+			PlayerContext->JoinedTime = ActiveSessionState.MatchStartTime.GetTicks() > 0 ? ActiveSessionState.MatchStartTime : Now;
 		}
 		else if (PlayerContext->LeaveTime.GetTicks() > 0)
 		{

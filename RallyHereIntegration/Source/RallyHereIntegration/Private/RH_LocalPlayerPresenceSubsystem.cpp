@@ -110,6 +110,41 @@ bool URH_LocalPlayerPresenceSubsystem::IsRefreshTimerActive(float& TimeRemaining
 	return false;
 }
 
+void URH_LocalPlayerPresenceSubsystem::SetDesiredMessage(FString NewMessage, bool bImmediateRefresh /*= true*/)
+{
+	if (NewMessage.IsEmpty())
+	{
+		DesiredPresenceState.ClearMessage();
+	}
+	else
+	{
+		DesiredPresenceState.SetMessage(MoveTemp(NewMessage));
+	}
+
+	bDesiredMessageDirty = true;
+
+	// bImmediateRefresh is currently always honored via RefreshStatus for backward compatibility.
+	RefreshStatus();
+}
+
+FString URH_LocalPlayerPresenceSubsystem::GetDesiredMessage() const
+{
+	if (DesiredPresenceState.Message_IsSet && !DesiredPresenceState.IsMessageNull())
+	{
+		return DesiredPresenceState.GetMessage();
+	}
+
+	// After a successful ship we clear DesiredPresenceState's message; fall back to last sent.
+	return LastSentMessage;
+}
+
+void URH_LocalPlayerPresenceSubsystem::SetDesiredPresence(FRHAPI_PlayerPresenceUpdateSelf NewPresenceState)
+{
+	DesiredPresenceState = MoveTemp(NewPresenceState);
+	bDesiredMessageDirty = true;
+	RefreshStatus();
+}
+
 void URH_LocalPlayerPresenceSubsystem::RefreshStatus()
 {
 	PollRefreshStatus(FRH_PollCompleteFunc());
@@ -130,10 +165,50 @@ void URH_LocalPlayerPresenceSubsystem::PollRefreshStatus(const FRH_PollCompleteF
 
 	Request.PlayerPresenceUpdateSelf = DesiredPresenceState;
 
+	FString MessageBeingSent = LastSentMessage;
+	const bool bShippingMessage = bDesiredMessageDirty;
+	if (bShippingMessage)
+	{
+		const bool bDesiredMessageSet = DesiredPresenceState.Message_IsSet && !DesiredPresenceState.IsMessageNull();
+		const FString DesiredMessage = bDesiredMessageSet ? DesiredPresenceState.GetMessage() : FString();
+
+		if (!bDesiredMessageSet || DesiredMessage.IsEmpty())
+		{
+			// Omitting message leaves the server value unchanged; send null to clear.
+			if (!LastSentMessage.IsEmpty())
+			{
+				Request.PlayerPresenceUpdateSelf.SetMessageToNull();
+			}
+			else
+			{
+				Request.PlayerPresenceUpdateSelf.ClearMessage();
+			}
+			MessageBeingSent.Reset();
+		}
+		else
+		{
+			Request.PlayerPresenceUpdateSelf.SetMessage(DesiredMessage);
+			MessageBeingSent = DesiredMessage;
+		}
+	}
+	else
+	{
+		// Message already shipped — omit so we don't keep rewriting it every poll.
+		Request.PlayerPresenceUpdateSelf.ClearMessage();
+	}
+
 	auto Helper = MakeShared<FRH_SimpleQueryHelper<BaseType>>(
-		BaseType::Delegate::CreateWeakLambda(this, [this, Delegate](const BaseType::Response& Resp)
+		BaseType::Delegate::CreateWeakLambda(this, [this, Delegate, MessageBeingSent, bShippingMessage](const BaseType::Response& Resp)
 		{
 			LastETag = Resp.TryGetDefaultHeaderAsOptional_ETag();
+			if (Resp.IsSuccessful() && bShippingMessage)
+			{
+				LastSentMessage = MessageBeingSent;
+
+				// Drop message from desired state so subsequent polls omit it unless SetDesiredMessage is called again.
+				DesiredPresenceState.ClearMessage();
+				bDesiredMessageDirty = false;
+			}
 		}),
 		FRH_GenericSuccessWithErrorDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, const FRH_ErrorInfo& ErrorInfo)
 		{
@@ -170,6 +245,8 @@ void URH_LocalPlayerPresenceSubsystem::InitPropertiesWithDefaultValues()
 	// do not use accessor, as that can dispatch updates
 	DesiredPresenceState = FRHAPI_PlayerPresenceUpdateSelf();
 	DesiredPresenceState.SetStatus(ERHAPI_OnlineStatus::Online);
+	LastSentMessage.Reset();
+	bDesiredMessageDirty = false;
 }
 
 void URH_LocalPlayerPresenceSubsystem::GetSettings(RallyHereAPI::FRequest_GetPresenceSettings& Request, const RallyHereAPI::FDelegate_GetPresenceSettings& Delegate)

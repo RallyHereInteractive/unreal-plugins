@@ -17,14 +17,16 @@ namespace
 		}
 
 		TArray<char> buffer;
-		buffer.SetNumUninitialized(bufferLength);
+		buffer.SetNumZeroed(bufferLength);
 		if (!SteamInventory()->GetItemDefinitionProperty(itemDefId, propertyName, buffer.GetData(), &bufferLength))
 		{
 			return FString();
 		}
 
-		buffer.Add(0);
-		return FString(UTF8_TO_TCHAR(buffer.GetData()));
+		// A value that ends partway through a multi-byte character makes the null-terminated UTF-8 conversion
+		// consume the terminator and read past the buffer, so convert by length instead.
+		const int32 valueLength = FCStringAnsi::Strnlen(buffer.GetData(), FMath::Min<uint32>(bufferLength, static_cast<uint32>(buffer.Num())));
+		return FString::ConstructFromPtrSize(reinterpret_cast<const UTF8CHAR*>(buffer.GetData()), valueLength);
 	}
 
 

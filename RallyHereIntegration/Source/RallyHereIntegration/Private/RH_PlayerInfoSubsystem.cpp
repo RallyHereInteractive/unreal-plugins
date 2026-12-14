@@ -929,6 +929,11 @@ void URH_PlayerSettings::GetPlayerSettingsForKeys(const FString& SettingTypeId, 
 						}
 					}
 
+					if (Keys.IsEmpty())
+					{
+						ReturnedSettings.Content = FoundSettings->Content;
+					}
+
 					// if no keys were specified, or all keys specified were found, return the settings, otherwise fall through and request the missing keys
 					if (bHasAllKeys)
 					{

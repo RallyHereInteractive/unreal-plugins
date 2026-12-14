@@ -1438,13 +1438,30 @@ public:
 	 * @param [in] MatchmakingTags Specific data to be passed in as extra params for matchmaking.
 	 * @param [in] Delegate Callback delegate on the session being updated from joining matchmaking.
 	 */
-	virtual void JoinQueue(const FString& QueueId, const TArray<FString>& MatchmakingTags = TArray<FString>(), const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock())
+	virtual void JoinQueue(const FString& QueueId, const TArray<FString>& MatchmakingTags = TArray<FString>(), const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock(), const int AdditionalTimePassed = 0)
 	{
 		FRHAPI_QueueJoinRequest Request = {};
 		FRHAPI_AdditionalJoinParams AdditionalParams = {};
 		Request.SetQueueId(QueueId);
 		AdditionalParams.SetTags(MatchmakingTags);
 		Request.SetAdditionalJoinParams(AdditionalParams);
+		if (AdditionalTimePassed > 0)
+		{
+			Request.SetPassedQueueTimeSeconds(AdditionalTimePassed);
+		}
+		JoinQueue(Request, Delegate);
+	}
+	virtual void JoinQueues(const TArray<FString>& QueueIds, const TArray<FString>& MatchmakingTags = TArray<FString>(), const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock(), const int AdditionalTimePassed = 0)
+	{
+		FRHAPI_QueueJoinRequest Request = {};
+		FRHAPI_AdditionalJoinParams AdditionalParams = {};
+		Request.SetQueueIds(QueueIds);
+		AdditionalParams.SetTags(MatchmakingTags);
+		Request.SetAdditionalJoinParams(AdditionalParams);
+		if (AdditionalTimePassed > 0)
+		{
+			Request.SetPassedQueueTimeSeconds(AdditionalTimePassed);
+		}
 		JoinQueue(Request, Delegate);
 	}
 	/**

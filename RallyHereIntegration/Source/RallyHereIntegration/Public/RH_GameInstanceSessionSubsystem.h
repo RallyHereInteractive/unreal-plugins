@@ -130,6 +130,10 @@ public:
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	FDateTime ActivationTime;
 
+	/** @brief Time the active match (MatchId) was created on the host, or was first seen on a client */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
+	FDateTime MatchStartTime;
+
 	/** @brief Time the session was made active */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	bool bIsHost;
@@ -162,6 +166,7 @@ public:
 			PlayerExperienceCollector = nullptr;
 		}
 		ActivationTime = FDateTime();
+		MatchStartTime = FDateTime();
 		bIsHost = false;
 		ActivationSessionInfo = FRHAPI_Session();
 	}
@@ -561,6 +566,18 @@ protected:
 	 */
 	virtual void GameModeLogoutEvent(class AGameModeBase* GameMode, AController* Exiting);
 
+	/**
+	 * @brief Called when the active match id (ActiveSessionState.MatchId) has been set or replaced: on the host by
+	 * CreateMatchForSession, on a client when a session update carries a new instance match id. Restarts what is tracked
+	 * per match: the match start time, the players' connected time, the PEX collector.
+	 * @param [in] PreviousMatchId The match id that was active before, empty for the first match of the active session
+	 */
+	virtual void HandleActiveMatchChanged(const FString& PreviousMatchId);
+	/**
+	 * @brief Called when the active session's data is updated, used on clients to follow the instance's match id
+	 * @param [in] UpdatedSession The session that was updated
+	 */
+	virtual void OnActiveSessionUpdated(URH_SessionView* UpdatedSession);
 	/**
 	 * @brief Starts tracking the players that are already in the hosted world. The host's own players log in before the
 	 * world begins play, so GameModePostLoginEvent skips them. Only records them: CreateMatchForSession has already

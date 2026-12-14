@@ -15,7 +15,9 @@ limitations under the License.
 */
 #if defined(_WIN32) || defined(WIN32) || defined(__CYGWIN__) || defined(__MINGW32__) || defined(__BORLANDC__)
 #define PLATFORM_WINDOWS 1
+#ifndef WIN32_LEAN_AND_MEAN
 #define WIN32_LEAN_AND_MEAN 1
+#endif
 #define BOOST_JSON_NO_LIB 1
 #else
 #define PLATFORM_LINUX 1
