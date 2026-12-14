@@ -7,6 +7,7 @@
 #include "HAL/PlatformProcess.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Paths.h"
+#include "Modules/ModuleManager.h"
 #include "Ssl.h"
 
 #ifdef WITH_RALLYHERE_GAME_HOST_ADAPTER
@@ -47,6 +48,17 @@ GameHostAdapterImporter::GameHostAdapterImporter()
 		gameHostAdapterLibPath = FPaths::Combine(FPaths::GetPath(FPlatformProcess::ExecutablePath()), "libgame-host-adapter.so");
 #else
 		gameHostAdapterLibPath = "game-host-adapter.dll";
+		// In modular (editor) builds the adapter is copied next to this module instead of into the
+		// engine binaries folder (see RallyHereGameHostAdapter.Build.cs). Load it from there when present.
+		const FString ModuleFilename = FModuleManager::Get().GetModuleFilename(TEXT("RallyHereGameHostProvider"));
+		if (!ModuleFilename.IsEmpty())
+		{
+			const FString LocalLibPath = FPaths::Combine(FPaths::GetPath(ModuleFilename), TEXT("game-host-adapter.dll"));
+			if (FPaths::FileExists(LocalLibPath))
+			{
+				gameHostAdapterLibPath = LocalLibPath;
+			}
+		}
 #endif
 	}
 
