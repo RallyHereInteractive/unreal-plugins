@@ -48,8 +48,10 @@ GameHostAdapterImporter::GameHostAdapterImporter()
 		gameHostAdapterLibPath = FPaths::Combine(FPaths::GetPath(FPlatformProcess::ExecutablePath()), "libgame-host-adapter.so");
 #else
 		gameHostAdapterLibPath = "game-host-adapter.dll";
+#if !IS_MONOLITHIC
 		// In modular (editor) builds the adapter is copied next to this module instead of into the
 		// engine binaries folder (see RallyHereGameHostAdapter.Build.cs). Load it from there when present.
+		// Monolithic builds have no module files, and FModuleManager does not declare GetModuleFilename in them.
 		const FString ModuleFilename = FModuleManager::Get().GetModuleFilename(TEXT("RallyHereGameHostProvider"));
 		if (!ModuleFilename.IsEmpty())
 		{
@@ -59,6 +61,7 @@ GameHostAdapterImporter::GameHostAdapterImporter()
 				gameHostAdapterLibPath = LocalLibPath;
 			}
 		}
+#endif // !IS_MONOLITHIC
 #endif
 	}
 
