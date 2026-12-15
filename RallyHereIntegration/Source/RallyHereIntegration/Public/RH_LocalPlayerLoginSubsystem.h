@@ -221,6 +221,18 @@ public:
 	*/
 	virtual void HandleNotification(const struct FRHAPI_Notification& Notification, const FString& APIName, const TArray<FString>& APIParams);
 
+	// Social V2: notifications through the player directory when V1 PlayerInfo is off
+	/** @brief Binds to the directory's notification routes when V1 PlayerInfo is off. */
+	void BindNotificationsV2();
+	/** @brief Removes the V2 binding. */
+	void UnbindNotificationsV2();
+	/** @brief A V2 notification was routed: passes the local player's own to HandleNotification. */
+	void HandleNotificationRoutedV2(class URH_PlayerInfoV2* Player, const struct FRHAPI_Notification& Notification, const struct FRH_NotificationRoute& Route);
+
+	/** @brief The directory whose notification routes are bound. */
+	TWeakObjectPtr<class URH_PlayerDirectory> BoundDirectory;
+	FDelegateHandle NotificationRoutedV2Handle;
+
     /** @brief Begins a complete multi-phased login to the OnlineSubsystem with the credentials provided on the command line,
       * checking if the user has appropriate permissions, and logging into RallyHere */
     void SubmitAutoLogin(bool bAcceptEULA = false,

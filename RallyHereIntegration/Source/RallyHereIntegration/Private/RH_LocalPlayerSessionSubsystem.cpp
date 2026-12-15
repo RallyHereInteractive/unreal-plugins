@@ -14,6 +14,8 @@
 #include "Interfaces/OnlineGameActivityInterface.h"
 #include "RH_IntegrationSettings.h"
 #include "RH_PlayerDirectory.h"
+#include "RH_PlayerInfoV2.h"
+#include "RH_PlayerNotificationsV2.h"
 
 URH_LocalPlayerSessionSubsystem::URH_LocalPlayerSessionSubsystem()
 	: Super()
@@ -64,6 +66,8 @@ void URH_LocalPlayerSessionSubsystem::Deinitialize()
 		Poller->StopPoll();
 		Poller.Reset();
 	}
+
+	UnbindNotificationsV2();
 
 	// this should not be necessary in normal flow, but worth doing in case of abnormal cases
 	if (GetLocalPlayerSubsystem()->GetPlayerNotifications() != nullptr)
@@ -131,6 +135,10 @@ void URH_LocalPlayerSessionSubsystem::OnUserChanged(const FGuid& OldPlayerUuid, 
 		GetLocalPlayerSubsystem()->GetPlayerNotifications()->OnNotificationStreamedByAPI.FindOrAdd(TEXT("session")).AddUObject(this, &URH_LocalPlayerSessionSubsystem::HandleNotification);
 	}
 
+	// Social V2: notifications through the player directory when V1 PlayerInfo is off
+	UnbindNotificationsV2();
+	BindNotificationsV2();
+
 	URH_SessionView::PollAllSessions(this, true, true, FRH_OnPollAllSessionsDelegate::CreateUObject(this, &URH_LocalPlayerSessionSubsystem::HandlePollAllSessionsComplete));	// immediate update
 	StartPolling();		// start poll timer
 }
@@ -138,6 +146,52 @@ void URH_LocalPlayerSessionSubsystem::OnUserChanged(const FGuid& OldPlayerUuid, 
 void URH_LocalPlayerSessionSubsystem::InitPropertiesWithDefaultValues()
 {
 	// intentionally empty for now.  Assume it is valid to have sessions in the expiring list, as we may be cleaning up old user sessions for this local player
+}
+
+// Social V2: notifications through the player directory when V1 PlayerInfo is off
+void URH_LocalPlayerSessionSubsystem::BindNotificationsV2()
+{
+	// with V1 PlayerInfo on, V1's stream delivers these (the V2 stream relays it, so binding both would handle each twice)
+	if (GetDefault<URH_IntegrationSettings>()->bPlayerInfoSubsystemEnabled)
+	{
+		return;
+	}
+
+	// bind to the directory, not to the player's stream: the stream only starts after every subsystem has seen the user change
+	const URH_GameInstanceSubsystem* GISubsystem = GetGameInstanceSubsystem();
+	if (URH_PlayerDirectory* Directory = GISubsystem != nullptr ? GISubsystem->GetPlayerDirectory() : nullptr)
+	{
+		BoundDirectory = Directory;
+		NotificationRoutedV2Handle = Directory->OnNotificationRouted.AddUObject(this, &URH_LocalPlayerSessionSubsystem::HandleNotificationRoutedV2);
+	}
+}
+
+void URH_LocalPlayerSessionSubsystem::UnbindNotificationsV2()
+{
+	if (URH_PlayerDirectory* Directory = BoundDirectory.Get())
+	{
+		Directory->OnNotificationRouted.Remove(NotificationRoutedV2Handle);
+	}
+	BoundDirectory.Reset();
+	NotificationRoutedV2Handle.Reset();
+}
+
+void URH_LocalPlayerSessionSubsystem::HandleNotificationRoutedV2(URH_PlayerInfoV2* Player, const FRHAPI_Notification& Notification, const FRH_NotificationRoute& Route)
+{
+	if (Route.Api != TEXT("session"))
+	{
+		return;
+	}
+
+	// the directory routes the streams of every local player: only ours counts
+	const URH_LocalPlayerSubsystem* LPSS = GetLocalPlayerSubsystem();
+	if (Player == nullptr || LPSS == nullptr || !Player->GetPlayerUuid().IsValid() || Player->GetPlayerUuid() != LPSS->GetPlayerUuid())
+	{
+		return;
+	}
+
+	// the route's segments are split from the URL the same way as V1's API params
+	HandleNotification(Notification, Route.Api, Route.Segments);
 }
 
 void URH_LocalPlayerSessionSubsystem::HandleNotification(const FRHAPI_Notification& Notification, const FString& APIName, const TArray<FString>& APIParams)
