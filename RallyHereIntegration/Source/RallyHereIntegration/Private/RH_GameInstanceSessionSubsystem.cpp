@@ -151,6 +151,16 @@ void URH_GameInstanceSessionSubsystem::OnMapLoadComplete(UWorld* pWorld)
 	}
 }
 
+// The game can keep the instance closed
+void URH_GameInstanceSessionSubsystem::KeepActiveSessionClosed()
+{
+	if (GetActiveSession() != nullptr && !ActiveSessionState.bIsKeptClosed)
+	{
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("Session %s is being ended by the game and will not be made joinable again"), *GetActiveSession()->GetSessionId());
+		ActiveSessionState.bIsKeptClosed = true;
+	}
+}
+
 bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 {
 	UE_LOG(LogRallyHereIntegration, Log, TEXT("URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable"));
@@ -158,6 +168,14 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 	if (ActiveSession == nullptr || !IsLocallyHostedSession(ActiveSession))
 	{
 		return false;
+	}
+
+	// The game can keep the instance closed
+	if (ActiveSessionState.bIsKeptClosed)
+	{
+		// Not a failure: the session stays active until the game has ended it
+		UE_LOG(LogRallyHereIntegration, Log, TEXT("Session %s is not made joinable, the game is ending it"), *ActiveSession->GetSessionId());
+		return true;
 	}
 
 	// A host that checks join tokens opens the instance only once it has the keys. Hosting does not wait: only other players do
@@ -195,6 +213,13 @@ bool URH_GameInstanceSessionSubsystem::MakeActiveSessionJoinable(UWorld* pWorld)
 			{
 				const auto pWorld = WeakWorld.Get();
 				auto ActiveSession = Session;
+
+				// The game can keep the instance closed; it may have done so while this update was queued
+				if (ActiveSessionState.bIsKeptClosed)
+				{
+					UE_LOG(LogRallyHereIntegration, Log, TEXT("Session %s is not made joinable, the game started to end it"), *ActiveSession->GetSessionId());
+					return;
+				}
 
 				// instance info updates are not really properly using optional flags, so get a default object and pass it
 				FRHAPI_InstanceInfoUpdate InstanceInfo = ActiveSession->GetInstanceUpdateInfoDefaults();

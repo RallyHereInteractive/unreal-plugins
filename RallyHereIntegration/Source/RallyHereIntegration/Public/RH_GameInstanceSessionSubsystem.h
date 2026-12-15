@@ -114,6 +114,11 @@ public:
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	bool bIsBackfillTerminated;
 
+	// The game can keep the instance closed, see URH_GameInstanceSessionSubsystem::KeepActiveSessionClosed
+	/** @brief Whether the game is ending this session, and the instance must not be made joinable any more */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
+	bool bIsKeptClosed = false;
+
 	/** @brief Array player contexts for the active session, used to track connectivity times and such */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	TArray<FRH_ActiveSessionStatePlayerContext> PlayerContexts;
@@ -158,6 +163,7 @@ public:
 		Session = nullptr;
 		FallbackSecurityToken.Reset();
 		bIsBackfillTerminated = false;
+		bIsKeptClosed = false;
 		PlayerContexts.Reset();
 		MatchId.Empty();
 		if (PlayerExperienceCollector != nullptr)
@@ -372,6 +378,16 @@ public:
 	 * @param [in] pWorld The world that is being hosted
 	 */
 	virtual bool MakeActiveSessionJoinable(UWorld* pWorld);
+
+	// The game can keep the instance closed
+	/**
+	 * @brief The game is ending the active session: from here on MakeActiveSessionJoinable does nothing for it, also when
+	 * it was called before and is still waiting (for join token keys or for another instance update). Without this, a game
+	 * that closes its instance while the map is still loading is opened to players again by the automatic call that
+	 * follows the map load. It does not change the instance status; the game does that. Ends with the active session.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session", meta = (DisplayName = "Keep Active Session Closed"))
+	virtual void KeepActiveSessionClosed();
 
 	/**
 	 * @brief Multicast delegate fired when a beacon is created so that host objects can be registered.
