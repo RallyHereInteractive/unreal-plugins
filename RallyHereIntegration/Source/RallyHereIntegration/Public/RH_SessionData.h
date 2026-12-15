@@ -1104,6 +1104,12 @@ public:
 	 * @param [in] Delegate Callback delegate for the session being updated with backfill data
 	 */
 	virtual void AcknowledgeBackfill(bool bEnable, const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock()) { PURE_VIRTUAL(URH_JoinedSession::AcknowledgeBackfill, ); };
+	// Refresh the backfill request. Rally Here recounts a backfill's open seats on join, invite and leave but not on a team move; a host that moved players asks for a recount
+	/**
+	 * @brief Ask Rally Here to work out the session's backfill request again from the session's teams (the backfill update without teams)
+	 * @param [in] Delegate Callback delegate for completion
+	 */
+	virtual void RefreshBackfill(const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock()) { Delegate.ExecuteIfBound(false, this, FRH_ErrorInfo()); };
 	/**
 	 * @private
 	 * @brief Blueprint compatible version of AcknowledgeBackfill
@@ -1685,6 +1691,11 @@ public:
 	* @param [in] Delegate Callback delegate for the session being updated with backfill data
 	*/
 	virtual void AcknowledgeBackfill(bool bEnable, const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock()) override;
+	/**
+	* @brief Ask Rally Here to work out the session's backfill request again from the session's teams
+	* @param [in] Delegate Callback delegate for completion
+	*/
+	virtual void RefreshBackfill(const FRH_OnSessionUpdatedDelegateBlock& Delegate = FRH_OnSessionUpdatedDelegateBlock()) override;
 	/**
 	* @brief Delete active backfill request for the session
 	* @param [in] Delegate Callback delegate for the session being updated with backfill data

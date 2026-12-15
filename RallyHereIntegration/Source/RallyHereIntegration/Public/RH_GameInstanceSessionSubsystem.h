@@ -114,6 +114,11 @@ public:
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	bool bIsBackfillTerminated;
 
+	// The game can keep the instance closed, see URH_GameInstanceSessionSubsystem::KeepActiveSessionClosed
+	/** @brief Whether the game is ending this session, and the instance must not be made joinable any more */
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
+	bool bIsKeptClosed = false;
+
 	/** @brief Array player contexts for the active session, used to track connectivity times and such */
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Session|Instance")
 	TArray<FRH_ActiveSessionStatePlayerContext> PlayerContexts;
@@ -158,6 +163,7 @@ public:
 		Session = nullptr;
 		FallbackSecurityToken.Reset();
 		bIsBackfillTerminated = false;
+		bIsKeptClosed = false;
 		PlayerContexts.Reset();
 		MatchId.Empty();
 		if (PlayerExperienceCollector != nullptr)
@@ -373,6 +379,16 @@ public:
 	 */
 	virtual bool MakeActiveSessionJoinable(UWorld* pWorld);
 
+	// The game can keep the instance closed
+	/**
+	 * @brief The game is ending the active session: from here on MakeActiveSessionJoinable does nothing for it, also when
+	 * it was called before and is still waiting (for join token keys or for another instance update). Without this, a game
+	 * that closes its instance while the map is still loading is opened to players again by the automatic call that
+	 * follows the map load. It does not change the instance status; the game does that. Ends with the active session.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Session", meta = (DisplayName = "Keep Active Session Closed"))
+	virtual void KeepActiveSessionClosed();
+
 	/**
 	 * @brief Multicast delegate fired when a beacon is created so that host objects can be registered.
 	 */
@@ -463,6 +479,23 @@ protected:
 	/** @brief Poller for the host's health check. */
 	FRH_AutoPollerPtr BackfillPoller;
 
+	// Backfill keepalive logging. A lost backfill was invisible in the server log; log when the keepalive starts, stops and why, failed acks, and restart it if the session gets a backfill again
+	/** @brief Backfill id the keepalive was started for (empty when not running) */
+	FString BackfillKeepAliveId;
+	/** @brief Acknowledges sent and failed since the keepalive started */
+	int32 BackfillAcksSent = 0;
+	int32 BackfillAcksFailed = 0;
+	/** @brief Whether the last poll skipped the acknowledge because the instance was not joinable */
+	bool bBackfillAckSkipped = false;
+	/** @brief Time of the last successful acknowledge */
+	FDateTime BackfillLastAckTime;
+	/** @brief Why the backfill is not kept alive, empty when it is */
+	FString GetBackfillKeepAliveStopReason() const;
+	/** @brief Start the backfill keepalive for the active session, logging it */
+	void StartBackfillKeepAlive(const TCHAR* Why);
+	/** @brief Log that the keepalive stopped, once */
+	void LogBackfillKeepAliveStopped(const FString& Reason);
+
 	/** @brief Keys this host checks join tokens with */
 	FRH_JoinTokenKeys JoinTokenKeys;
 	/** @brief Whether a load of the join token keys is running */
@@ -482,6 +515,29 @@ protected:
 	FString PendingJoinTokenInstanceId;
 	/** @brief The local player PendingJoinToken is for */
 	FGuid PendingJoinTokenPlayerUuid;
+	/** @brief Renews PendingJoinToken before it expires */
+	FTSTicker::FDelegateHandle JoinTokenRenewalHandle;
+	/** @brief Shortest and longest time between join token renewals, the shortest is also the wait after a failed one */
+	static constexpr float JoinTokenRenewalMinSeconds = 30.0f;
+	static constexpr float JoinTokenRenewalMaxSeconds = 150.0f;
+
+	/**
+	 * @brief Forget the join token and stop renewing it.
+	 */
+	void ClearPendingJoinToken();
+	/**
+	 * @brief How long to wait before renewing a join token.
+	 * @param [in] ExpiresAt When the token expires (UTC).
+	 */
+	static float GetJoinTokenRenewalDelay(const FDateTime& ExpiresAt);
+	/**
+	 * @brief Renew the join token after a delay, replacing a renewal that was already scheduled.
+	 */
+	void ScheduleJoinTokenRenewal(float DelaySeconds);
+	/**
+	 * @brief Get a new join token for the instance the client is in. Stops when the player has left its session.
+	 */
+	void RenewJoinToken();
 
 	/**
 	 * @brief Travel to the desired session's instance, hosted elsewhere. Called by StartJoinInstanceFlow, once it has a join token if the
