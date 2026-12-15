@@ -6,6 +6,11 @@
 #include "RH_LocalPlayerSubsystem.h"
 #include "RH_OnlineSubsystemNames.h"
 #include "RH_Events.h"
+// Social V2: notifications through the player directory when V1 PlayerInfo is off
+#include "RH_IntegrationSettings.h"
+#include "RH_PlayerDirectory.h"
+#include "RH_PlayerInfoV2.h"
+#include "RH_PlayerNotificationsV2.h"
 
 #include "GenericPlatform/GenericPlatformChunkInstall.h"
 #include "Misc/ConfigCacheIni.h"
@@ -48,6 +53,8 @@ void URH_LocalPlayerLoginSubsystem::Deinitialize()
 {
     UE_LOG(LogRallyHereIntegration, Verbose, TEXT("[%s]"), ANSI_TO_TCHAR(__FUNCTION__));
 
+	UnbindNotificationsV2();
+
 	// this should not be necessary in normal flow, but worth doing in case of abnormal cases
 	if (GetLocalPlayerSubsystem()->GetPlayerNotifications() != nullptr)
 	{
@@ -73,6 +80,56 @@ void URH_LocalPlayerLoginSubsystem::OnUserChanged(const FGuid& OldPlayerUuid, cl
 	{
 		GetLocalPlayerSubsystem()->GetPlayerNotifications()->OnNotificationStreamedByAPI.FindOrAdd(TEXT("users")).AddUObject(this, &URH_LocalPlayerLoginSubsystem::HandleNotification);
 	}
+
+	// Social V2: notifications through the player directory when V1 PlayerInfo is off
+	UnbindNotificationsV2();
+	BindNotificationsV2();
+}
+
+// Social V2: notifications through the player directory when V1 PlayerInfo is off
+void URH_LocalPlayerLoginSubsystem::BindNotificationsV2()
+{
+	// with V1 PlayerInfo on, V1's stream delivers these (the V2 stream relays it, so binding both would handle each twice)
+	if (GetDefault<URH_IntegrationSettings>()->bPlayerInfoSubsystemEnabled)
+	{
+		return;
+	}
+
+	// bind to the directory, not to the player's stream: the stream only starts after every subsystem has seen the user change
+	const URH_GameInstanceSubsystem* GISubsystem = GetGameInstanceSubsystem();
+	if (URH_PlayerDirectory* Directory = GISubsystem != nullptr ? GISubsystem->GetPlayerDirectory() : nullptr)
+	{
+		BoundDirectory = Directory;
+		NotificationRoutedV2Handle = Directory->OnNotificationRouted.AddUObject(this, &URH_LocalPlayerLoginSubsystem::HandleNotificationRoutedV2);
+	}
+}
+
+void URH_LocalPlayerLoginSubsystem::UnbindNotificationsV2()
+{
+	if (URH_PlayerDirectory* Directory = BoundDirectory.Get())
+	{
+		Directory->OnNotificationRouted.Remove(NotificationRoutedV2Handle);
+	}
+	BoundDirectory.Reset();
+	NotificationRoutedV2Handle.Reset();
+}
+
+void URH_LocalPlayerLoginSubsystem::HandleNotificationRoutedV2(URH_PlayerInfoV2* Player, const FRHAPI_Notification& Notification, const FRH_NotificationRoute& Route)
+{
+	if (Route.Api != TEXT("users"))
+	{
+		return;
+	}
+
+	// the directory routes the streams of every local player: only ours counts
+	const URH_LocalPlayerSubsystem* LPSS = GetLocalPlayerSubsystem();
+	if (Player == nullptr || LPSS == nullptr || !Player->GetPlayerUuid().IsValid() || Player->GetPlayerUuid() != LPSS->GetPlayerUuid())
+	{
+		return;
+	}
+
+	// the route's segments are split from the URL the same way as V1's API params
+	HandleNotification(Notification, Route.Api, Route.Segments);
 }
 
 void URH_LocalPlayerLoginSubsystem::HandleNotification(const FRHAPI_Notification& Notification, const FString& APIName, const TArray<FString>& APIParams)
