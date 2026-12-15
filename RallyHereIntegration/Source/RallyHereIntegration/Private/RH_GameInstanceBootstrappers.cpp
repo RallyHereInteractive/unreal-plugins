@@ -35,6 +35,7 @@
 #endif
 
 #include "RH_GameHostProviderGHA.h"
+#include "RH_GameHostProviderGHA2.h"
 #include "RH_PlayerDirectory.h"
 
 #if PLATFORM_UNIX
@@ -760,6 +761,14 @@ void URH_GameInstanceServerBootstrapper::BeginRegistration()
 		UE_LOG(LogRallyHereIntegration, Verbose, TEXT("[%s] - Create game host provider: %s"), ANSI_TO_TCHAR(__FUNCTION__), *arguments);
 
 #ifdef WITH_RALLYHERE_GAME_HOST_ADAPTER
+		// version 2 of the game host adapter is experimental, and only used on request. If it cannot be used, fail instead of quietly using another provider
+		int32 GHAVersion = 1;
+		if (FParse::Value(*arguments, TEXT("rh.ghaversion="), GHAVersion) && GHAVersion == 2
+			&& !FParse::Param(*arguments, TEXT("ForceNoGHA")) && !FParse::Param(*arguments, TEXT("rh.ForceNoGHA")))
+		{
+			return IRH_GameHostProviderInterface::Create<FRH_GameHostProviderGHA2>(arguments);
+		}
+
 		if (auto* GHAInterface = IRH_GameHostProviderInterface::Create<FRH_GameHostProviderGHA>(arguments))
 		{
 			return GHAInterface;
