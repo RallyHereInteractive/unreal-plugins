@@ -2132,6 +2132,30 @@ void URH_OnlineSession::AcknowledgeBackfill(bool bEnable, const FRH_OnSessionUpd
 	}
 }
 
+// Refresh the backfill request, see URH_JoinedSession::RefreshBackfill
+void URH_OnlineSession::RefreshBackfill(const FRH_OnSessionUpdatedDelegateBlock& Delegate)
+{
+	typedef RallyHereAPI::Traits_UpdateBackfillRequest BaseType;
+	BaseType::Request Request;
+	Request.AuthContext = GetSessionOwner()->GetSessionAuthContext();
+	Request.SessionId = GetSessionId();
+
+	auto BoundInstanceId = GetSessionOwner()->GetBoundInstanceId();
+	if (BoundInstanceId.IsSet())
+	{
+		Request.UpdateBackfillRequest.SetInstanceId(BoundInstanceId.GetValue());
+	}
+	else if (const auto* Instance = GetSessionData().GetInstanceOrNull())
+	{
+		Request.UpdateBackfillRequest.SetInstanceId(Instance->GetInstanceId());
+	}
+	// no teams: Rally Here works the open seats out from the session; empty join params change no search field
+	Request.UpdateBackfillRequest.SetAdditionalJoinParams(FRHAPI_AdditionalJoinParams());
+
+	const auto Helper = MakeShared<FRH_SessionRequestAndModifyHelper<BaseType>>(MakeWeakInterface(GetSessionOwner()), GetSessionId(), Delegate, GetDefault<URH_IntegrationSettings>()->SessionUpdateBrowserInfoPriority);
+	Helper->Start(Request);
+}
+
 void URH_OnlineSession::DeleteBackfill(const FRH_OnSessionUpdatedDelegateBlock& Delegate)
 {
 	typedef RallyHereAPI::Traits_DeleteBackfillRequest BaseType;

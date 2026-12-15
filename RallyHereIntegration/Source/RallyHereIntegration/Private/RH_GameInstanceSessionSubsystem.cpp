@@ -626,6 +626,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 		{
 			BackfillPoller->StopPoll();
 		}
+		LogBackfillKeepAliveStopped(TEXT("the active session changed"));
 
 		// reset any polling override as needed for instance health
 		auto* PollControl = FRH_PollControl::Get();
@@ -761,10 +762,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 			if (GetShouldKeepBackfillAlive())
 			{
 				// initiate polling
-				if (BackfillPoller.IsValid())
-				{
-					BackfillPoller->StartPoll(FRH_PollFunc::CreateUObject(this, &URH_GameInstanceSessionSubsystem::PollBackfill), BackfillPollTimerName, false);
-				}
+				StartBackfillKeepAlive(TEXT("session became active"));
 
 				// kick off a check to determine if we need to override our health interval
 				auto* PollControl = FRH_PollControl::Get();
@@ -798,6 +796,11 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 
 					Helper->Start(RH_APIs::GetSessionsAPI(), Request);
 				}
+			}
+			// Backfill keepalive logging
+			else
+			{
+				UE_LOG(LogRHSession, Log, TEXT("Backfill keepalive not started for session %s: %s"), *ActiveSession->GetSessionId(), *GetBackfillKeepAliveStopReason());
 			}
 		}
 		else if (ActiveSession->GetInstanceData() != nullptr)
@@ -1799,6 +1802,13 @@ void URH_GameInstanceSessionSubsystem::HandleActiveMatchChanged(const FString& P
 
 void URH_GameInstanceSessionSubsystem::OnActiveSessionUpdated(URH_SessionView* UpdatedSession)
 {
+	// Backfill keepalive logging: a host whose keepalive stopped restarts it when the session has a backfill to keep alive again (a new backfill id, or an instance joinable again)
+	if (UpdatedSession != nullptr && UpdatedSession == ActiveSessionState.Session && ActiveSessionState.bIsHost
+		&& BackfillPoller.IsValid() && !BackfillPoller->IsActive() && GetShouldKeepBackfillAlive())
+	{
+		StartBackfillKeepAlive(TEXT("the session has a backfill again"));
+	}
+
 	// the host sets the active match id itself (CreateMatchForSession); a client mirrors the match id of the instance
 	if (UpdatedSession == nullptr || UpdatedSession != ActiveSessionState.Session || ActiveSessionState.bIsHost)
 	{
@@ -2006,6 +2016,74 @@ bool URH_GameInstanceSessionSubsystem::GetShouldKeepBackfillAlive_Implementation
 	return true;
 }
 
+// Backfill keepalive logging
+FString URH_GameInstanceSessionSubsystem::GetBackfillKeepAliveStopReason() const
+{
+	auto* ActiveSession = GetActiveSession();
+	if (ActiveSession == nullptr)
+	{
+		return TEXT("no active session");
+	}
+	if (ActiveSession->GetInstanceData() == nullptr)
+	{
+		return TEXT("the session has no instance");
+	}
+	if (!IsLocallyHostedInstance(*ActiveSession->GetInstanceData()))
+	{
+		return TEXT("the instance is not hosted here");
+	}
+	if (!ShouldInstanceBeNetworked(ActiveSession))
+	{
+		return TEXT("the instance is not networked");
+	}
+	const auto BackfillInfo = ActiveSession->GetSessionData().GetBackfillOrNull();
+	if (!BackfillInfo || BackfillInfo->GetBackfillId().IsEmpty())
+	{
+		return TEXT("the session has no backfill (none was made, or it was deleted or expired)");
+	}
+	if (IsBackfillTerminated())
+	{
+		return TEXT("TerminateBackfill was called");
+	}
+	if (ActiveSession->GetInstanceData()->GetJoinStatus() == ERHAPI_InstanceJoinableStatus::Closed)
+	{
+		return TEXT("the instance is Closed");
+	}
+	if (!GetShouldKeepBackfillAlive())
+	{
+		return TEXT("GetShouldKeepBackfillAlive returned false");
+	}
+	return FString();
+}
+
+void URH_GameInstanceSessionSubsystem::StartBackfillKeepAlive(const TCHAR* Why)
+{
+	auto* ActiveSession = GetActiveSession();
+	if (!BackfillPoller.IsValid() || ActiveSession == nullptr)
+	{
+		return;
+	}
+	const auto BackfillInfo = ActiveSession->GetSessionData().GetBackfillOrNull();
+	BackfillKeepAliveId = BackfillInfo ? BackfillInfo->GetBackfillId() : FString();
+	BackfillAcksSent = 0;
+	BackfillAcksFailed = 0;
+	bBackfillAckSkipped = false;
+	BackfillLastAckTime = FDateTime::UtcNow();
+	UE_LOG(LogRHSession, Log, TEXT("Backfill keepalive started for session %s, backfill %s (%s)"), *ActiveSession->GetSessionId(), *BackfillKeepAliveId, Why);
+	BackfillPoller->StartPoll(FRH_PollFunc::CreateUObject(this, &URH_GameInstanceSessionSubsystem::PollBackfill), FName(TEXT("SessionBackfill")), false); // same timer name as BackfillPollTimerName in SyncToSession
+}
+
+void URH_GameInstanceSessionSubsystem::LogBackfillKeepAliveStopped(const FString& Reason)
+{
+	if (BackfillKeepAliveId.IsEmpty())
+	{
+		return;
+	}
+	const double SecondsSinceAck = (FDateTime::UtcNow() - BackfillLastAckTime).GetTotalSeconds();
+	UE_LOG(LogRHSession, Warning, TEXT("Backfill keepalive stopped for backfill %s: %s (%d acks sent, %d failed, last ack %.0f s ago)"), *BackfillKeepAliveId, *Reason, BackfillAcksSent, BackfillAcksFailed, SecondsSinceAck);
+	BackfillKeepAliveId.Empty();
+}
+
 void URH_GameInstanceSessionSubsystem::PollBackfill(const FRH_PollCompleteFunc& Delegate)
 {
 	// make sure the active session is locally hosted, and that we want to keep backfill alive
@@ -2019,9 +2097,27 @@ void URH_GameInstanceSessionSubsystem::PollBackfill(const FRH_PollCompleteFunc& 
 		// send acknowledge if instance is joinable, else just cycle polling
 		if (ActiveSession->GetInstanceData()->GetJoinStatus() == ERHAPI_InstanceJoinableStatus::Joinable)
 		{
+			// Backfill keepalive logging
+			if (bBackfillAckSkipped)
+			{
+				UE_LOG(LogRHSession, Log, TEXT("Backfill keepalive: instance joinable again, acknowledging backfill %s"), *BackfillKeepAliveId);
+				bBackfillAckSkipped = false;
+			}
 			ActiveSession->AcknowledgeBackfill(true,
 				FRH_OnSessionUpdatedDelegate::CreateWeakLambda(this, [this, Delegate](bool bSuccess, URH_SessionView* Session, const FRH_ErrorInfo& ErrorInfo)
 					{
+						// Backfill keepalive logging: a failed ack is logged every time, a success on the first ack and then every 15th (about 5 minutes)
+						if (bSuccess)
+						{
+							++BackfillAcksSent;
+							BackfillLastAckTime = FDateTime::UtcNow();
+							UE_CLOG(BackfillAcksSent == 1 || BackfillAcksSent % 15 == 0, LogRHSession, Log, TEXT("Backfill keepalive: %d acks sent for backfill %s"), BackfillAcksSent, *BackfillKeepAliveId);
+						}
+						else
+						{
+							++BackfillAcksFailed;
+							UE_LOG(LogRHSession, Warning, TEXT("Backfill keepalive: ack failed for backfill %s (HTTP %d, %s), last success %.0f s ago"), *BackfillKeepAliveId, ErrorInfo.ResponseCode, *ErrorInfo.ResponseContent.Left(200), (FDateTime::UtcNow() - BackfillLastAckTime).GetTotalSeconds());
+						}
 						if (!bSuccess && ErrorInfo.ResponseCode == EHttpResponseCodes::NotFound)
 						{
 							UE_LOG(LogRHSession, Warning, TEXT("[%s] - Backfill not found, polling session"), ANSI_TO_TCHAR(__FUNCTION__))
@@ -2033,17 +2129,34 @@ void URH_GameInstanceSessionSubsystem::PollBackfill(const FRH_PollCompleteFunc& 
 							}
 						}
 
-						Delegate.ExecuteIfBound(bSuccess, GetShouldKeepBackfillAlive());
+						const bool bKeepGoing = GetShouldKeepBackfillAlive();
+						if (!bKeepGoing)
+						{
+							LogBackfillKeepAliveStopped(GetBackfillKeepAliveStopReason());
+						}
+						Delegate.ExecuteIfBound(bSuccess, bKeepGoing);
 					}
 			));
 		}
 		else
 		{
-			Delegate.ExecuteIfBound(false, GetShouldKeepBackfillAlive());
+			// Backfill keepalive logging. Open Match deletes a backfill that is not acknowledged for about 96 s
+			if (!bBackfillAckSkipped)
+			{
+				UE_LOG(LogRHSession, Log, TEXT("Backfill keepalive: instance is %s, not acknowledging backfill %s until it is Joinable"), *EnumToString(ActiveSession->GetInstanceData()->GetJoinStatus()), *BackfillKeepAliveId);
+				bBackfillAckSkipped = true;
+			}
+			const bool bKeepGoing = GetShouldKeepBackfillAlive();
+			if (!bKeepGoing)
+			{
+				LogBackfillKeepAliveStopped(GetBackfillKeepAliveStopReason());
+			}
+			Delegate.ExecuteIfBound(false, bKeepGoing);
 		}
 	}
 	else
 	{
+		LogBackfillKeepAliveStopped(GetBackfillKeepAliveStopReason());
 		// stop the timer if no active session and instance
 		Delegate.ExecuteIfBound(false, false);
 	}

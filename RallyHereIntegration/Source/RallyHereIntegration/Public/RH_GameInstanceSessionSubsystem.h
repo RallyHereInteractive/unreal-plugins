@@ -463,6 +463,23 @@ protected:
 	/** @brief Poller for the host's health check. */
 	FRH_AutoPollerPtr BackfillPoller;
 
+	// Backfill keepalive logging. A lost backfill was invisible in the server log; log when the keepalive starts, stops and why, failed acks, and restart it if the session gets a backfill again
+	/** @brief Backfill id the keepalive was started for (empty when not running) */
+	FString BackfillKeepAliveId;
+	/** @brief Acknowledges sent and failed since the keepalive started */
+	int32 BackfillAcksSent = 0;
+	int32 BackfillAcksFailed = 0;
+	/** @brief Whether the last poll skipped the acknowledge because the instance was not joinable */
+	bool bBackfillAckSkipped = false;
+	/** @brief Time of the last successful acknowledge */
+	FDateTime BackfillLastAckTime;
+	/** @brief Why the backfill is not kept alive, empty when it is */
+	FString GetBackfillKeepAliveStopReason() const;
+	/** @brief Start the backfill keepalive for the active session, logging it */
+	void StartBackfillKeepAlive(const TCHAR* Why);
+	/** @brief Log that the keepalive stopped, once */
+	void LogBackfillKeepAliveStopped(const FString& Reason);
+
 	/** @brief Keys this host checks join tokens with */
 	FRH_JoinTokenKeys JoinTokenKeys;
 	/** @brief Whether a load of the join token keys is running */
