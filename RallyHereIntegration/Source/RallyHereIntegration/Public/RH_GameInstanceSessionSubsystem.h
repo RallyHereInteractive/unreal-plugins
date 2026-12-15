@@ -482,6 +482,29 @@ protected:
 	FString PendingJoinTokenInstanceId;
 	/** @brief The local player PendingJoinToken is for */
 	FGuid PendingJoinTokenPlayerUuid;
+	/** @brief Renews PendingJoinToken before it expires */
+	FTSTicker::FDelegateHandle JoinTokenRenewalHandle;
+	/** @brief Shortest and longest time between join token renewals, the shortest is also the wait after a failed one */
+	static constexpr float JoinTokenRenewalMinSeconds = 30.0f;
+	static constexpr float JoinTokenRenewalMaxSeconds = 150.0f;
+
+	/**
+	 * @brief Forget the join token and stop renewing it.
+	 */
+	void ClearPendingJoinToken();
+	/**
+	 * @brief How long to wait before renewing a join token.
+	 * @param [in] ExpiresAt When the token expires (UTC).
+	 */
+	static float GetJoinTokenRenewalDelay(const FDateTime& ExpiresAt);
+	/**
+	 * @brief Renew the join token after a delay, replacing a renewal that was already scheduled.
+	 */
+	void ScheduleJoinTokenRenewal(float DelaySeconds);
+	/**
+	 * @brief Get a new join token for the instance the client is in. Stops when the player has left its session.
+	 */
+	void RenewJoinToken();
 
 	/**
 	 * @brief Travel to the desired session's instance, hosted elsewhere. Called by StartJoinInstanceFlow, once it has a join token if the

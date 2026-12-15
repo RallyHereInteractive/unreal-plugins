@@ -80,7 +80,7 @@ void URH_GameInstanceSessionSubsystem::Deinitialize()
 	JoinTokenKeyReloadHandle.Reset();
 	MakeJoinableRetryHandle.Reset();
 	JoinTokenKeyLoadWaiters.Empty();
-	PendingJoinToken.Empty();
+	ClearPendingJoinToken();
 
 	FWorldDelegates::OnPostWorldInitialization.RemoveAll(this);
 	if (GEngine != nullptr)
@@ -604,9 +604,7 @@ void URH_GameInstanceSessionSubsystem::SetActiveSession(URH_JoinedSession* Joine
 	const FRHAPI_InstanceInfo* NewInstance = JoinedSession != nullptr ? JoinedSession->GetInstanceData() : nullptr;
 	if (NewInstance == nullptr || NewInstance->GetInstanceId() != PendingJoinTokenInstanceId)
 	{
-		PendingJoinToken.Empty();
-		PendingJoinTokenInstanceId.Empty();
-		PendingJoinTokenPlayerUuid.Invalidate();
+		ClearPendingJoinToken();
 	}
 
 	auto OldSession = GetActiveSession();
@@ -1310,6 +1308,74 @@ void URH_GameInstanceSessionSubsystem::RetryMakeActiveSessionJoinable(UWorld* pW
 			}
 			return false;
 		}), 30.0f);
+}
+
+void URH_GameInstanceSessionSubsystem::ClearPendingJoinToken()
+{
+	PendingJoinToken.Empty();
+	PendingJoinTokenInstanceId.Empty();
+	PendingJoinTokenPlayerUuid.Invalidate();
+	FTSTicker::GetCoreTicker().RemoveTicker(JoinTokenRenewalHandle);
+	JoinTokenRenewalHandle.Reset();
+}
+
+float URH_GameInstanceSessionSubsystem::GetJoinTokenRenewalDelay(const FDateTime& ExpiresAt)
+{
+	// Renew at half of the remaining time. The upper limit covers a local clock that is behind the API's: the remaining time then
+	// looks longer than it is.
+	const double SecondsLeft = (ExpiresAt - FDateTime::UtcNow()).GetTotalSeconds();
+	return FMath::Clamp(static_cast<float>(SecondsLeft * 0.5), JoinTokenRenewalMinSeconds, JoinTokenRenewalMaxSeconds);
+}
+
+void URH_GameInstanceSessionSubsystem::ScheduleJoinTokenRenewal(float DelaySeconds)
+{
+	FTSTicker::GetCoreTicker().RemoveTicker(JoinTokenRenewalHandle);
+	JoinTokenRenewalHandle = FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateWeakLambda(this, [this](float)
+		{
+			JoinTokenRenewalHandle.Reset();
+			RenewJoinToken();
+			return false;
+		}), DelaySeconds);
+}
+
+void URH_GameInstanceSessionSubsystem::RenewJoinToken()
+{
+	if (PendingJoinToken.IsEmpty())
+	{
+		return;
+	}
+
+	// The client connects again with the same token at every map change, so it is kept valid for as long as the player is in the session
+	URH_JoinedSession* Session = GetActiveSession() != nullptr ? GetActiveSession() : DesiredSession;
+	const FRHAPI_InstanceInfo* Instance = Session != nullptr ? Session->GetInstanceData() : nullptr;
+	const TScriptInterface<IRH_SessionOwnerInterface> Owner = Session != nullptr ? Session->GetSessionOwner() : nullptr;
+	if (Instance == nullptr || Instance->GetInstanceId() != PendingJoinTokenInstanceId || Owner.GetInterface() == nullptr || Owner->GetSessionById(Session->GetSessionId()) != Session)
+	{
+		UE_LOG(LogRallyHereIntegration, Verbose, TEXT("No longer in the session of the join token, not renewing it"));
+		ClearPendingJoinToken();
+		return;
+	}
+
+	Session->CreateInstanceJoinToken(FRH_OnSessionGetInstanceJoinTokenDelegate::CreateWeakLambda(this, [this, InstanceId = PendingJoinTokenInstanceId](bool bSuccess, const FRHAPI_InstanceJoinTokenResponse& Response, const FRH_ErrorInfo& ErrorInfo)
+		{
+			if (PendingJoinToken.IsEmpty() || PendingJoinTokenInstanceId != InstanceId)
+			{
+				return; // left, or joining another instance
+			}
+
+			if (bSuccess)
+			{
+				PendingJoinToken = Response.GetToken();
+				UE_LOG(LogRallyHereIntegration, Log, TEXT("Renewed the join token for Instance %s, it expires at %s"), *InstanceId, *Response.GetExpiresAt().ToIso8601());
+				ScheduleJoinTokenRenewal(GetJoinTokenRenewalDelay(Response.GetExpiresAt()));
+			}
+			else
+			{
+				// The current token may still be valid: keep it and try again soon
+				UE_LOG(LogRallyHereIntegration, Warning, TEXT("Could not renew the join token for Instance %s, trying again in %.0f seconds"), *InstanceId, JoinTokenRenewalMinSeconds);
+				ScheduleJoinTokenRenewal(JoinTokenRenewalMinSeconds);
+			}
+		}));
 }
 
 FString URH_GameInstanceSessionSubsystem::GetJoinTokenForServerAuth(const FGuid& PlayerUuid) const
@@ -2325,9 +2391,7 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 	}
 
 	// A token from an earlier join is never sent to another instance
-	PendingJoinToken.Empty();
-	PendingJoinTokenInstanceId.Empty();
-	PendingJoinTokenPlayerUuid.Invalidate();
+	ClearPendingJoinToken();
 
 	// The engine asks for login options when it connects, so the join token has to be in hand before travel starts
 	if (DoesInstanceAcceptJoinTokens(Instance))
@@ -2352,6 +2416,7 @@ bool URH_GameInstanceSessionSubsystem::StartJoinInstanceFlow(const FRH_GameInsta
 					PendingJoinToken = Response.GetToken();
 					PendingJoinTokenInstanceId = InstanceId;
 					PendingJoinTokenPlayerUuid = OwnerPlayerUuid;
+					ScheduleJoinTokenRenewal(GetJoinTokenRenewalDelay(Response.GetExpiresAt()));
 				}
 				else if (GetSecurityTokenForInstance(*CurrentInstance).IsEmpty())
 				{
